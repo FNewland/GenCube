@@ -20,7 +20,7 @@ data:
   box_mm:
   - 226.3
   - 100.0
-  - 340.5
+  - 366.0
   basic_mass_kg: 7.889
   predicted_mass_kg: 9.4259
   unknown_masses: []

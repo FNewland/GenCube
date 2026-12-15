@@ -25,7 +25,7 @@ Puissance de réchauffeur dimensionnée par l'enveloppe thermique contre le puit
 
 | Repère | Puissance du réchauffeur |
 |---|---|
-| batt | 3,73 W |
+| batt | 3,78 W |
 
 La classe de tension de batterie du profil GC-B n'est pas arrêtée. Les chiffres sont en wattheures et valent pour toute classe ; le courant de bus devra être vérifié une fois la classe fixée.
 

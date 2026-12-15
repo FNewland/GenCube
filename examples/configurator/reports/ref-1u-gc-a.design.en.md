@@ -78,7 +78,7 @@ The check above is of the boards as delivered, stacked without adapters. The ada
 
 Connected (backbone function and pin, then the board pin where it differs): I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32, VBAT H2-45, VBAT H2-46, P3V3 H2-27->H1-45, P3V3 H2-28->H1-46
 Left open: H1-7, H1-8, H1-9, H1-11, H1-12, H1-17, H1-18, H1-19, H1-20, H1-29, H1-30, H1-31, H1-32, H1-35, H1-37, H1-39, H1-40, H1-45, H1-46, H2-3, H2-4, H2-8, H2-11, H2-12, H2-13, H2-14, H2-35, H2-36, H2-49, H2-51
-Harness breakout, port class P1, connector J-P1: H2-49, H2-51
+Harness breakout, port class P1, connector -: H2-49, H2-51
 Open pins that could be brought out, by port class: P4: H1-17, H1-19; P8: H1-35, H1-37, H1-39, H1-40, H2-11, H2-12, H2-13, H2-14
 
 Checks before first power-on:

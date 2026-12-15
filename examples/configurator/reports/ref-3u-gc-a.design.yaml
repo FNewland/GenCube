@@ -224,7 +224,6 @@ adapters:
       H2-49, H2-51]
     harness_breakouts:
     - port_class: P3
-      connector: J-P3
       board_pins: [H2-1, H2-3]
       note: Proposed from the mission harness list.
     checks_required:

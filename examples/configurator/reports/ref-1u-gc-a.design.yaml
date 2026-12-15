@@ -198,7 +198,6 @@ adapters:
       H1-40, H1-45, H1-46, H2-3, H2-4, H2-8, H2-11, H2-12, H2-13, H2-14, H2-35, H2-36, H2-49, H2-51]
     harness_breakouts:
     - port_class: P1
-      connector: J-P1
       board_pins: [H2-49, H2-51]
       note: Proposed from the mission harness list.
     checks_required:

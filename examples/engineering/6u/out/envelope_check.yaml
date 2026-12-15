@@ -141,7 +141,7 @@ data:
       status: fail
       checks:
       - key: check.thermal.sink_hot
-        value: 37.759
+        value: 37.262
         unit: degC
         limit: null
         margin: null
@@ -149,11 +149,11 @@ data:
         status: ok
         confidence: assumed
         params:
-          raw: 22.8
+          raw: 22.3
           unc: 15.0
         note_key: null
       - key: check.thermal.sink_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: null
         margin: null
@@ -161,7 +161,7 @@ data:
         status: ok
         confidence: assumed
         params:
-          raw: -17.3
+          raw: -17.8
           unc: 15.0
         note_key: null
       - key: check.thermal.capacity
@@ -177,37 +177,37 @@ data:
           cls: T0
         note_key: null
       - key: check.thermal.part_hot
-        value: 43.092
+        value: 42.596
         unit: degC
         limit: 85.0
-        margin: 36.908
+        margin: 37.404
         margin_unit: K
         status: ok
         confidence: assumed
         params:
           part: eps
           cls: T0
-          t_low: 43.1
-          t_high: 39.5
-          t_opt: 38.1
+          t_low: 42.6
+          t_high: 39.0
+          t_opt: 37.6
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -35.0
-        margin: -2.2665
+        margin: -2.7682
         margin_unit: K
         status: low
         confidence: assumed
         params:
           part: eps
           cls: T0
-          t_low: 43.1
-          t_high: 39.5
-          t_opt: 38.1
+          t_low: 42.6
+          t_high: 39.0
+          t_opt: 37.6
         note_key: note.thermal.cold_unpowered
       - key: check.thermal.heater
-        value: 3.7266
+        value: 3.7768
         unit: W
         limit: null
         margin: null
@@ -217,13 +217,13 @@ data:
         params:
           part: batt
           cls: T3
-          raw: 2.23
+          raw: 2.28
         note_key: note.thermal.heater
       - key: check.thermal.part_hot
-        value: 37.759
+        value: 37.262
         unit: degC
         limit: 45.0
-        margin: 2.241
+        margin: 2.7377
         margin_unit: K
         status: ok
         confidence: assumed
@@ -244,34 +244,34 @@ data:
           cls: T0
         note_key: null
       - key: check.thermal.part_hot
-        value: 45.759
+        value: 45.262
         unit: degC
         limit: 85.0
-        margin: 34.241
+        margin: 34.738
         margin_unit: K
         status: ok
         confidence: assumed
         params:
           part: obc
           cls: T0
-          t_low: 45.8
-          t_high: 40.4
-          t_opt: 38.3
+          t_low: 45.3
+          t_high: 39.9
+          t_opt: 37.8
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -30.0
-        margin: -7.2665
+        margin: -7.7682
         margin_unit: K
         status: low
         confidence: assumed
         params:
           part: obc
           cls: T0
-          t_low: 45.8
-          t_high: 40.4
-          t_opt: 38.3
+          t_low: 45.3
+          t_high: 39.9
+          t_opt: 37.8
         note_key: note.thermal.cold_unpowered
       - key: check.thermal.capacity
         value: 0.552
@@ -286,34 +286,34 @@ data:
           cls: T0
         note_key: null
       - key: check.thermal.part_hot
-        value: 45.119
+        value: 44.622
         unit: degC
         limit: 60.0
-        margin: 9.881
+        margin: 10.378
         margin_unit: K
         status: ok
         confidence: assumed
         params:
           part: radio
           cls: T0
-          t_low: 45.1
-          t_high: 40.2
-          t_opt: 38.3
+          t_low: 44.6
+          t_high: 39.7
+          t_opt: 37.8
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -20.0
-        margin: -17.266
+        margin: -17.768
         margin_unit: K
         status: fail
         confidence: assumed
         params:
           part: radio
           cls: T0
-          t_low: 45.1
-          t_high: 40.2
-          t_opt: 38.3
+          t_low: 44.6
+          t_high: 39.7
+          t_opt: 37.8
         note_key: note.thermal.cold_unpowered
       - key: check.thermal.part
         value: null
@@ -340,34 +340,34 @@ data:
           cls: T2
         note_key: null
       - key: check.thermal.part_hot
-        value: 40.306
+        value: 39.809
         unit: degC
         limit: 70.0
-        margin: 24.694
+        margin: 25.191
         margin_unit: K
         status: ok
         confidence: assumed
         params:
           part: stx
           cls: T2
-          t_low: 40.3
-          t_high: 37.9
-          t_opt: 37.9
+          t_low: 39.8
+          t_high: 37.4
+          t_opt: 37.4
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -20.0
-        margin: -17.266
+        margin: -17.768
         margin_unit: K
         status: fail
         confidence: assumed
         params:
           part: stx
           cls: T2
-          t_low: 40.3
-          t_high: 37.9
-          t_opt: 37.9
+          t_low: 39.8
+          t_high: 37.4
+          t_opt: 37.4
         note_key: note.thermal.cold_unpowered
       - key: check.thermal.capacity
         value: 1.65
@@ -382,34 +382,34 @@ data:
           cls: T2
         note_key: null
       - key: check.thermal.part_hot
-        value: 40.872
+        value: 40.375
         unit: degC
         limit: 40.0
-        margin: -5.8722
+        margin: -5.3755
         margin_unit: K
         status: low
         confidence: assumed
         params:
           part: payload
           cls: T2
-          t_low: 40.9
-          t_high: 38.0
-          t_opt: 38.0
+          t_low: 40.4
+          t_high: 37.5
+          t_opt: 37.5
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -20.0
-        margin: -17.266
+        margin: -17.768
         margin_unit: K
         status: fail
         confidence: assumed
         params:
           part: payload
           cls: T2
-          t_low: 40.9
-          t_high: 38.0
-          t_opt: 38.0
+          t_low: 40.4
+          t_high: 37.5
+          t_opt: 37.5
         note_key: note.thermal.cold_unpowered
       - key: check.thermal.capacity
         value: 1.15
@@ -424,34 +424,34 @@ data:
           cls: T1
         note_key: null
       - key: check.thermal.part_hot
-        value: 43.184
+        value: 42.687
         unit: degC
         limit: 60.0
-        margin: 11.816
+        margin: 12.313
         margin_unit: K
         status: ok
         confidence: assumed
         params:
           part: wheels
           cls: T1
-          t_low: 43.2
-          t_high: 40.9
-          t_opt: 38.7
+          t_low: 42.7
+          t_high: 40.4
+          t_opt: 38.2
         note_key: null
       - key: check.thermal.part_cold
-        value: -32.266
+        value: -32.768
         unit: degC
         limit: -20.0
-        margin: -17.266
+        margin: -17.768
         margin_unit: K
         status: fail
         confidence: assumed
         params:
           part: wheels
           cls: T1
-          t_low: 43.2
-          t_high: 40.9
-          t_opt: 38.7
+          t_low: 42.7
+          t_high: 40.4
+          t_opt: 38.2
         note_key: note.thermal.cold_unpowered
       needed:
       - key: need.thermal_gradients
@@ -485,15 +485,15 @@ data:
         params:
           part: wheels
       values:
-        sink_hot_c: 22.759
-        sink_cold_c: -17.266
-        sink_hot_with_uncertainty_c: 37.759
-        sink_cold_with_uncertainty_c: -32.266
+        sink_hot_c: 22.262
+        sink_cold_c: -17.768
+        sink_hot_with_uncertainty_c: 37.262
+        sink_cold_with_uncertainty_c: -32.768
         dissipation_hot_w: 7.352
         dissipation_cold_w: 1.98
         uncertainty_k: 15.0
         heater_w:
-          batt: 3.7266
+          batt: 3.7768
     link:
       analysis: link
       inside_grid: false
@@ -637,18 +637,18 @@ data:
         params: {}
         note_key: note.lifetime.rule_text
       - key: check.lifetime.disposal
-        value: 50.17
+        value: 47.533
         unit: a
         limit: 5.0
-        margin: -45.17
+        margin: -42.533
         margin_unit: a
         status: fail
         confidence: assumed
         params:
-          low: 50.2
-          mean: 8.9
-          high: 3.2
-          bc: 64.1
+          low: 47.5
+          mean: 8.4
+          high: 3.0
+          bc: 60.3
         note_key: note.lifetime.disposal
       - key: check.lifetime.reliability
         value: 90.0
@@ -661,15 +661,15 @@ data:
         params: {}
         note_key: note.lifetime.reliability
       - key: check.lifetime.mission_life
-        value: 3.1803
+        value: 3.0132
         unit: a
         limit: 3.0
-        margin: 0.18032
+        margin: 0.013196
         margin_unit: a
         status: ok
         confidence: assumed
         params:
-          mean: 8.9
+          mean: 8.4
         note_key: note.lifetime.mission_life
       needed:
       - key: need.lifetime_rule_text
@@ -677,14 +677,14 @@ data:
       - key: need.lifetime_disposal
         params: {}
       values:
-        area_m2: 0.066868
+        area_m2: 0.071028
         cd: 2.2
         mass_kg: 9.4259
-        ballistic_kg_m2: 64.074
+        ballistic_kg_m2: 60.321
         lifetime_years:
-          low: 50.17
-          mean: 8.86
-          high: 3.1803
+          low: 47.533
+          mean: 8.3944
+          high: 3.0132
     radiation:
       analysis: radiation
       inside_grid: true

@@ -125,6 +125,7 @@ cli:
     band: "Band id: gc-a or gc-b."
     check: "Check a configured stack against the envelope and say where a tie or a tray must go."
     mission: "MissionProject file; its stack parts and their masses come from the catalogue."
+    stack: "Check only this stack of the mission. Without it, every stack is checked."
     masses: "Station masses in grams from the lower end, separated by commas; ? for an unknown mass."
     tie: "Height of an existing tie above the lower end adapter in millimetres; may be repeated."
     size: "Spacecraft size (1U, 2U, 3U, 6U, 12U)."

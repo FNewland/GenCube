@@ -125,6 +125,7 @@ cli:
     band: "Identifiant de bande : gc-a ou gc-b."
     check: "Vérifier un empilement configuré par rapport à l'enveloppe et dire où placer une attache ou un plateau."
     mission: "Fichier MissionProject ; les pièces d'empilement et leurs masses viennent du catalogue."
+    stack: "Ne vérifier que cet empilement de la mission. Sans cette option, tous les empilements sont vérifiés."
     masses: "Masses des stations en grammes depuis l'extrémité inférieure, séparées par des virgules ; ? pour une masse inconnue."
     tie: "Hauteur d'une attache existante au-dessus de l'adaptateur d'extrémité inférieur en millimètres ; peut être répété."
     size: "Taille du satellite (1U, 2U, 3U, 6U, 12U)."

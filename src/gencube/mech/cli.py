@@ -126,12 +126,19 @@ def cmd_check_stack(args, lang: str) -> int:
     from .mission import check_mission
 
     if args.mission:
-        result, info = check_mission(args.mission, root=args.root, ties_mm=args.tie, criterion=args.criterion)
+        from .mission import stack_names
+
         lang = lang or "en"
-    else:
-        masses = [None if m in ("?", "none") else float(m) for m in (args.masses or "").split(",") if m]
-        stations, length = layout(masses)
-        result, info = check_stack(stations, length, band_id=args.band or "gc-a", size=args.size, ties_mm=args.tie, criterion=args.criterion), {}
+        names = [args.stack] if args.stack else (stack_names(args.mission, root=args.root) or [None])
+        worst = 0
+        for name in names:  # every stack of the mission is checked, never only the first
+            result, info = check_mission(args.mission, root=args.root, ties_mm=args.tie, criterion=args.criterion, stack=name)
+            print_stack_result(result, info, lang)
+            worst = max(worst, 0 if result.ok and result.complete else 1)
+        return worst
+    masses = [None if m in ("?", "none") else float(m) for m in (args.masses or "").split(",") if m]
+    stations, length = layout(masses)
+    result, info = check_stack(stations, length, band_id=args.band or "gc-a", size=args.size, ties_mm=args.tie, criterion=args.criterion), {}
     print_stack_result(result, info, lang)
     return 0 if result.ok and result.complete else 1
 
@@ -245,6 +252,7 @@ def _add_commands(sub, lang: str) -> None:
     p.add_argument("--band", help=h("band"))
     p = sub.add_parser("check-stack", help=h("check"))
     p.add_argument("mission", nargs="?", help=h("mission"))
+    p.add_argument("--stack", help=h("stack"))
     p.add_argument("--masses", help=h("masses"))
     p.add_argument("--tie", type=float, action="append", help=h("tie"))
     p.add_argument("--band", help=h("band"))

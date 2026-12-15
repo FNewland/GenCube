@@ -439,7 +439,7 @@ class _Run:
             if cls is None or pin in proposal.remapped:
                 continue
             (by_class if cls in wanted else available).setdefault(cls, []).append(pin)
-        breakouts = [HarnessBreakout(port_class=cls, connector=f"J-{cls}", board_pins=pins, note="Proposed from the mission harness list.") for cls, pins in sorted(by_class.items(), key=lambda kv: int(kv[0][1:]))]
+        breakouts = [HarnessBreakout(port_class=cls, board_pins=pins, note="Proposed from the mission harness list.") for cls, pins in sorted(by_class.items(), key=lambda kv: int(kv[0][1:]))]
         inhibit_pins = [p for p in proposal.blocked_pins if part.stack.pins[p].function in (F.INH_RBF, F.INH_SEP, F.INH_KILL)]
         checks = list(build.checks_required)
         if proposal.blank != AdapterBlank.none:

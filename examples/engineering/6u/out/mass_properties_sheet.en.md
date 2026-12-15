@@ -11,7 +11,7 @@ Draft of the mass properties sheet. The predicted part is filled from the design
 | Quantity | Value | Basis |
 |---|---|---|
 | Size | 6U | mission file |
-| Outer box (X x Y x Z, Z along the rails) | 226.3 x 100 x 340.5 mm | CubeSat Design Specification Rev 14.1 (extracted) |
+| Outer box (X x Y x Z, Z along the rails) | 226.3 x 100 x 366 mm | CubeSat Design Specification Rev 14.1 (extracted) |
 | Basic mass | 7.889 kg | sum of the items |
 | Mass with contingency | 9.426 kg | margin policy |
 | Tolerance of the first prediction | 15 % | SpaceX Rideshare Payload User's Guide v11, Appendix G (research note 03 section 2.1) |

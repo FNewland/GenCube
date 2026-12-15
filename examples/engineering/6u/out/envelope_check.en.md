@@ -42,29 +42,29 @@ Still needed:
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Hot sink temperature with uncertainty | 37.76 degC |  |  | meets | assumed |
-| Cold sink temperature with uncertainty | -32.27 degC |  |  | meets | assumed |
+| Hot sink temperature with uncertainty | 37.26 degC |  |  | meets | assumed |
+| Cold sink temperature with uncertainty | -32.77 degC |  |  | meets | assumed |
 | eps (class T0): orbit-average dissipation against the class capacity | 0.40 W | 1.00 W | 0.60 W | meets | assumed |
-| eps (class T0): hot temperature at the low conductance | 43.09 degC | 85.00 degC | 36.91 K | meets | assumed |
-| eps (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 43.1 degC (low conductance), 39.5 degC (high), 38.1 degC (optimistic). | -32.27 degC | -35.00 degC | -2.27 K | marginal | assumed |
-| batt: heater power to hold the battery above its charge limit. Sized against the cold sink with uncertainty, at the heater duty limit; 2.23 W against the cold sink without uncertainty. | 3.73 W |  |  | meets | assumed |
-| batt (class T3): hot temperature at the low conductance | 37.76 degC | 45.00 degC | 2.24 K | meets | assumed |
+| eps (class T0): hot temperature at the low conductance | 42.60 degC | 85.00 degC | 37.40 K | meets | assumed |
+| eps (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 42.6 degC (low conductance), 39.0 degC (high), 37.6 degC (optimistic). | -32.77 degC | -35.00 degC | -2.77 K | marginal | assumed |
+| batt: heater power to hold the battery above its charge limit. Sized against the cold sink with uncertainty, at the heater duty limit; 2.28 W against the cold sink without uncertainty. | 3.78 W |  |  | meets | assumed |
+| batt (class T3): hot temperature at the low conductance | 37.26 degC | 45.00 degC | 2.74 K | meets | assumed |
 | obc (class T0): orbit-average dissipation against the class capacity | 0.60 W | 1.00 W | 0.40 W | meets | assumed |
-| obc (class T0): hot temperature at the low conductance | 45.76 degC | 85.00 degC | 34.24 K | meets | assumed |
-| obc (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 45.8 degC (low conductance), 40.4 degC (high), 38.3 degC (optimistic). | -32.27 degC | -30.00 degC | -7.27 K | marginal | assumed |
+| obc (class T0): hot temperature at the low conductance | 45.26 degC | 85.00 degC | 34.74 K | meets | assumed |
+| obc (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 45.3 degC (low conductance), 39.9 degC (high), 37.8 degC (optimistic). | -32.77 degC | -30.00 degC | -7.77 K | marginal | assumed |
 | radio (class T0): orbit-average dissipation against the class capacity | 0.55 W | 1.00 W | 0.45 W | meets | assumed |
-| radio (class T0): hot temperature at the low conductance | 45.12 degC | 60.00 degC | 9.88 K | meets | assumed |
-| radio (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 45.1 degC (low conductance), 40.2 degC (high), 38.3 degC (optimistic). | -32.27 degC | -20.00 degC | -17.27 K | does not meet | assumed |
+| radio (class T0): hot temperature at the low conductance | 44.62 degC | 60.00 degC | 10.38 K | meets | assumed |
+| radio (class T0): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 44.6 degC (low conductance), 39.7 degC (high), 37.8 degC (optimistic). | -32.77 degC | -20.00 degC | -17.77 K | does not meet | assumed |
 | adcs (class unknown). No thermal class is recorded for this part. |  |  |  | unknown | derived |
 | stx (class T2): orbit-average dissipation against the class capacity | 1.35 W | 12.00 W | 10.65 W | meets | assumed |
-| stx (class T2): hot temperature at the low conductance | 40.31 degC | 70.00 degC | 24.69 K | meets | assumed |
-| stx (class T2): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 40.3 degC (low conductance), 37.9 degC (high), 37.9 degC (optimistic). | -32.27 degC | -20.00 degC | -17.27 K | does not meet | assumed |
+| stx (class T2): hot temperature at the low conductance | 39.81 degC | 70.00 degC | 25.19 K | meets | assumed |
+| stx (class T2): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 39.8 degC (low conductance), 37.4 degC (high), 37.4 degC (optimistic). | -32.77 degC | -20.00 degC | -17.77 K | does not meet | assumed |
 | payload (class T2): orbit-average dissipation against the class capacity | 1.65 W | 12.00 W | 10.35 W | meets | assumed |
-| payload (class T2): hot temperature at the low conductance | 40.87 degC | 40.00 degC | -5.87 K | marginal | assumed |
-| payload (class T2): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 40.9 degC (low conductance), 38.0 degC (high), 38.0 degC (optimistic). | -32.27 degC | -20.00 degC | -17.27 K | does not meet | assumed |
+| payload (class T2): hot temperature at the low conductance | 40.38 degC | 40.00 degC | -5.38 K | marginal | assumed |
+| payload (class T2): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 40.4 degC (low conductance), 37.5 degC (high), 37.5 degC (optimistic). | -32.77 degC | -20.00 degC | -17.77 K | does not meet | assumed |
 | wheels (class T1): orbit-average dissipation against the class capacity | 1.15 W | 4.00 W | 2.85 W | meets | assumed |
-| wheels (class T1): hot temperature at the low conductance | 43.18 degC | 60.00 degC | 11.82 K | meets | assumed |
-| wheels (class T1): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 43.2 degC (low conductance), 40.9 degC (high), 38.7 degC (optimistic). | -32.27 degC | -20.00 degC | -17.27 K | does not meet | assumed |
+| wheels (class T1): hot temperature at the low conductance | 42.69 degC | 60.00 degC | 12.31 K | meets | assumed |
+| wheels (class T1): cold temperature. Cold figure taken at the sink, with no credit for the part's own heat. Hot range: 42.7 degC (low conductance), 40.4 degC (high), 38.2 degC (optimistic). | -32.77 degC | -20.00 degC | -17.77 K | does not meet | assumed |
 
 Still needed:
 
@@ -102,9 +102,9 @@ Still needed:
 |---|---|---|---|---|---|
 | Altitude against the limit above which active propulsion is required (D15). Rule as recorded in research note 02; check the text of the decision. | 550.00 km | 600.00 km | 50.00 km | meets | extracted, not yet checked against the document |
 | Smallest body dimension (D9). Rule as recorded in research note 02; check the text of the decision. | 10.00 cm | 10.00 cm | 0.00 cm | meets | extracted, not yet checked against the document |
-| Decay time in the low activity case against the disposal limit (D10). Decay time: 50.2 a (low activity), 8.9 a (mean), 3.2 a (high), for a ballistic coefficient of 64.1 kg/m2. | 50.17 a | 5.00 a | -45.17 a | does not meet | assumed |
+| Decay time in the low activity case against the disposal limit (D10). Decay time: 47.5 a (low activity), 8.4 a (mean), 3.0 a (high), for a ballistic coefficient of 60.3 kg/m2. | 47.53 a | 5.00 a | -42.53 a | does not meet | assumed |
 | Probability of successful disposal required (D11). Natural decay does not depend on the spacecraft working. The filing still has to argue the figure; this check only reports whether the decay time meets the limit. | 90.00 % |  |  | unknown | extracted, not yet checked against the document |
-| Decay time in the high activity case against the planned mission life. A spacecraft that decays early does not complete its mission. Decay time in the mean activity case: 8.9 a. | 3.18 a | 3.00 a | 0.18 a | meets | assumed |
+| Decay time in the high activity case against the planned mission life. A spacecraft that decays early does not complete its mission. Decay time in the mean activity case: 8.4 a. | 3.01 a | 3.00 a | 0.01 a | meets | assumed |
 
 Still needed:
 

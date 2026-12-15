@@ -381,7 +381,12 @@ def _verify(board: Board, build: AdapterBuild, part: PartRecord | None, result: 
             add("function_differs", WARNING, pin=pin, backbone=got, board=pf)
         elif verdict == "nc":
             add("mapped_to_unconnected", WARNING, pin=pin, backbone=got)
-        if got in RAILS and verdict in ("ok", "class") and assignment.voltage is not None:
+        if got in RAILS and verdict in ("ok", "class") and (
+            assignment.voltage is None or (assignment.voltage.min is None and assignment.voltage.max is None)
+        ):
+            # A supply connection whose board-side voltage is not recorded cannot be judged: never a silent pass.
+            add("board_voltage_unknown", INCOMPLETE, pin=pin, function=got)
+        elif got in RAILS and verdict in ("ok", "class"):
             rail = rails.get(SignalFunction(got))
             v = assignment.voltage
             if rail is None or rail.min is None or rail.max is None:

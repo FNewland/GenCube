@@ -27,5 +27,5 @@ data:
   depth_of_discharge: 0.023341
   dod_limit: 0.3
   heater_w:
-    batt: 3.7266
+    batt: 3.7768
   status: ok

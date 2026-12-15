@@ -25,7 +25,7 @@ Heater power sized by the thermal envelope against the cold sink. It is not part
 
 | Designator | Heater power |
 |---|---|
-| batt | 3.73 W |
+| batt | 3.78 W |
 
 The battery voltage class of profile GC-B is undecided. The figures are in watt-hours and hold for any class; the bus current has to be checked once the class is fixed.
 

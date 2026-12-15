@@ -78,7 +78,7 @@ Le contrôle ci-dessus porte sur les cartes telles que livrées, empilées sans 
 
 Reliées (fonction et broche de l'épine dorsale, puis broche de la carte si elle diffère) : CAN_A_L H1-1, CAN_A_H H1-3, I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32
 Laissées ouvertes : H1-45, H1-46, H1-47, H1-48, H1-49, H1-50, H1-52, H2-1, H2-3, H2-17, H2-18, H2-19, H2-20, H2-47, H2-48, H2-49, H2-51
-Sortie vers le harnais, classe de port P3, connecteur J-P3 : H2-1, H2-3
+Sortie vers le harnais, classe de port P3, connecteur - : H2-1, H2-3
 Broches ouvertes qui pourraient être sorties, par classe de port : P4: H2-17, H2-18, H2-19, H2-20
 
 Contrôles avant la première mise sous tension :

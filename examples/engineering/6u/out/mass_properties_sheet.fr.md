@@ -11,7 +11,7 @@ Projet de fiche de propriétés de masse. La partie prévue est remplie à parti
 | Grandeur | Valeur | Base |
 |---|---|---|
 | Taille | 6U | fichier de mission |
-| Enveloppe extérieure (X x Y x Z, Z selon les rails) | 226.3 x 100 x 340.5 mm | CubeSat Design Specification Rev 14.1 (extrait) |
+| Enveloppe extérieure (X x Y x Z, Z selon les rails) | 226.3 x 100 x 366 mm | CubeSat Design Specification Rev 14.1 (extrait) |
 | Masse de base | 7,889 kg | somme des éléments |
 | Masse avec provision | 9,426 kg | politique de marges |
 | Tolérance de la première prévision | 15 % | SpaceX Rideshare Payload User's Guide v11, Appendix G (research note 03 section 2.1) |

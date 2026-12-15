@@ -106,6 +106,7 @@ hw:
     mapped_to_unconnected: "Pin {pin}: {backbone} is taken to a pin the board states as not connected."
     mapped_pin_not_in_table: "Pin {pin} is mapped to {function} but is not in the part's pin table."
     rail_range_unknown: "Pin {pin}: the profile gives no range for {function}; the voltage is not checked."
+    board_voltage_unknown: "Pin {pin}: the part record gives no voltage for its connection to {function}; the connection is not checked. Define or upload the voltage range."
     voltage_range: "Pin {pin} ({function}): board {board}, backbone {backbone}."
     path_rating_missing: "Pin {pin}: a link in the supply path has no current rating."
     path_current: "Pin {pin}: the board states {need} A; the link path carries {have} A."

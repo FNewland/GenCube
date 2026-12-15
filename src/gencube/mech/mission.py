@@ -55,3 +55,13 @@ def check_mission(mission_file: str | Path, *, root: str | Path | None = None, u
     result = check_stack(stations, length, band_id=info["band"], size=info["size"], ties_mm=ties_mm, criterion=criterion)
     info["mission"] = mission.id
     return result, info
+
+
+def stack_names(mission_file: str | Path, *, root: str | Path | None = None) -> list[str]:
+    """Names of all stacks of a mission file, in alphabetical order."""
+    from gencube.core import Catalogue, MissionProject
+
+    mission = Catalogue(root=root, use_private=False).load_file(mission_file)
+    if not isinstance(mission, MissionProject):
+        raise ValueError(f"{mission_file} is not a gencube.mission file")
+    return sorted({p.stack for p in mission.parts if p.stack is not None})

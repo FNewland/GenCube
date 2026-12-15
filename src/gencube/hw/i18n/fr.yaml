@@ -106,6 +106,7 @@ hw:
     mapped_to_unconnected: "Broche {pin} : {backbone} est amené sur une broche que la carte déclare non connectée."
     mapped_pin_not_in_table: "La broche {pin} est reliée à {function} mais ne figure pas dans le brochage de la pièce."
     rail_range_unknown: "Broche {pin} : le profil ne donne pas de plage pour {function} ; la tension n'est pas vérifiée."
+    board_voltage_unknown: "Broche {pin} : la fiche de la pièce ne donne pas de tension pour sa connexion à {function} ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension."
     voltage_range: "Broche {pin} ({function}) : carte {board}, épine dorsale {backbone}."
     path_rating_missing: "Broche {pin} : une liaison du trajet d'alimentation n'a pas de courant nominal."
     path_current: "Broche {pin} : la carte indique {need} A ; le trajet par liaisons porte {have} A."

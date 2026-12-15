@@ -42,29 +42,29 @@ Reste à faire :
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Température du puits chaud avec incertitude | 37,76 degC |  |  | conforme | supposé |
-| Température du puits froid avec incertitude | -32,27 degC |  |  | conforme | supposé |
+| Température du puits chaud avec incertitude | 37,26 degC |  |  | conforme | supposé |
+| Température du puits froid avec incertitude | -32,77 degC |  |  | conforme | supposé |
 | eps (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 0,40 W | 1,00 W | 0,60 W | conforme | supposé |
-| eps (classe T0) : température chaude à la conductance basse | 43,09 degC | 85,00 degC | 36,91 K | conforme | supposé |
-| eps (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 43.1 degC (conductance basse), 39.5 degC (haute), 38.1 degC (optimiste). | -32,27 degC | -35,00 degC | -2,27 K | marginal | supposé |
-| batt : puissance de réchauffeur pour maintenir la batterie au-dessus de sa limite de charge. Dimensionné contre le puits froid avec incertitude, à la limite de rapport cyclique du réchauffeur ; 2.23 W contre le puits froid sans incertitude. | 3,73 W |  |  | conforme | supposé |
-| batt (classe T3) : température chaude à la conductance basse | 37,76 degC | 45,00 degC | 2,24 K | conforme | supposé |
+| eps (classe T0) : température chaude à la conductance basse | 42,60 degC | 85,00 degC | 37,40 K | conforme | supposé |
+| eps (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 42.6 degC (conductance basse), 39.0 degC (haute), 37.6 degC (optimiste). | -32,77 degC | -35,00 degC | -2,77 K | marginal | supposé |
+| batt : puissance de réchauffeur pour maintenir la batterie au-dessus de sa limite de charge. Dimensionné contre le puits froid avec incertitude, à la limite de rapport cyclique du réchauffeur ; 2.28 W contre le puits froid sans incertitude. | 3,78 W |  |  | conforme | supposé |
+| batt (classe T3) : température chaude à la conductance basse | 37,26 degC | 45,00 degC | 2,74 K | conforme | supposé |
 | obc (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 0,60 W | 1,00 W | 0,40 W | conforme | supposé |
-| obc (classe T0) : température chaude à la conductance basse | 45,76 degC | 85,00 degC | 34,24 K | conforme | supposé |
-| obc (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 45.8 degC (conductance basse), 40.4 degC (haute), 38.3 degC (optimiste). | -32,27 degC | -30,00 degC | -7,27 K | marginal | supposé |
+| obc (classe T0) : température chaude à la conductance basse | 45,26 degC | 85,00 degC | 34,74 K | conforme | supposé |
+| obc (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 45.3 degC (conductance basse), 39.9 degC (haute), 37.8 degC (optimiste). | -32,77 degC | -30,00 degC | -7,77 K | marginal | supposé |
 | radio (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 0,55 W | 1,00 W | 0,45 W | conforme | supposé |
-| radio (classe T0) : température chaude à la conductance basse | 45,12 degC | 60,00 degC | 9,88 K | conforme | supposé |
-| radio (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 45.1 degC (conductance basse), 40.2 degC (haute), 38.3 degC (optimiste). | -32,27 degC | -20,00 degC | -17,27 K | non conforme | supposé |
+| radio (classe T0) : température chaude à la conductance basse | 44,62 degC | 60,00 degC | 10,38 K | conforme | supposé |
+| radio (classe T0) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 44.6 degC (conductance basse), 39.7 degC (haute), 37.8 degC (optimiste). | -32,77 degC | -20,00 degC | -17,77 K | non conforme | supposé |
 | adcs (classe unknown). Aucune classe thermique n'est consignée pour cet équipement. |  |  |  | inconnu | calculé |
 | stx (classe T2) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 1,35 W | 12,00 W | 10,65 W | conforme | supposé |
-| stx (classe T2) : température chaude à la conductance basse | 40,31 degC | 70,00 degC | 24,69 K | conforme | supposé |
-| stx (classe T2) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 40.3 degC (conductance basse), 37.9 degC (haute), 37.9 degC (optimiste). | -32,27 degC | -20,00 degC | -17,27 K | non conforme | supposé |
+| stx (classe T2) : température chaude à la conductance basse | 39,81 degC | 70,00 degC | 25,19 K | conforme | supposé |
+| stx (classe T2) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 39.8 degC (conductance basse), 37.4 degC (haute), 37.4 degC (optimiste). | -32,77 degC | -20,00 degC | -17,77 K | non conforme | supposé |
 | payload (classe T2) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 1,65 W | 12,00 W | 10,35 W | conforme | supposé |
-| payload (classe T2) : température chaude à la conductance basse | 40,87 degC | 40,00 degC | -5,87 K | marginal | supposé |
-| payload (classe T2) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 40.9 degC (conductance basse), 38.0 degC (haute), 38.0 degC (optimiste). | -32,27 degC | -20,00 degC | -17,27 K | non conforme | supposé |
+| payload (classe T2) : température chaude à la conductance basse | 40,38 degC | 40,00 degC | -5,38 K | marginal | supposé |
+| payload (classe T2) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 40.4 degC (conductance basse), 37.5 degC (haute), 37.5 degC (optimiste). | -32,77 degC | -20,00 degC | -17,77 K | non conforme | supposé |
 | wheels (classe T1) : dissipation moyenne sur l'orbite comparée à la capacité de la classe | 1,15 W | 4,00 W | 2,85 W | conforme | supposé |
-| wheels (classe T1) : température chaude à la conductance basse | 43,18 degC | 60,00 degC | 11,82 K | conforme | supposé |
-| wheels (classe T1) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 43.2 degC (conductance basse), 40.9 degC (haute), 38.7 degC (optimiste). | -32,27 degC | -20,00 degC | -17,27 K | non conforme | supposé |
+| wheels (classe T1) : température chaude à la conductance basse | 42,69 degC | 60,00 degC | 12,31 K | conforme | supposé |
+| wheels (classe T1) : température froide. Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 42.7 degC (conductance basse), 40.4 degC (haute), 38.2 degC (optimiste). | -32,77 degC | -20,00 degC | -17,77 K | non conforme | supposé |
 
 Reste à faire :
 
@@ -102,9 +102,9 @@ Reste à faire :
 |---|---|---|---|---|---|
 | Altitude comparée à la limite au-dessus de laquelle une propulsion active est exigée (D15). Règle telle que consignée dans la note de recherche 02 ; vérifier le texte de la décision. | 550,00 km | 600,00 km | 50,00 km | conforme | extrait, pas encore vérifié dans le document |
 | Plus petite dimension du corps (D9). Règle telle que consignée dans la note de recherche 02 ; vérifier le texte de la décision. | 10,00 cm | 10,00 cm | 0,00 cm | conforme | extrait, pas encore vérifié dans le document |
-| Temps de décroissance dans le cas d'activité faible, comparé à la limite de retrait de service (D10). Temps de décroissance : 50.2 a (activité faible), 8.9 a (moyenne), 3.2 a (forte), pour un coefficient balistique de 64.1 kg/m2. | 50,17 a | 5,00 a | -45,17 a | non conforme | supposé |
+| Temps de décroissance dans le cas d'activité faible, comparé à la limite de retrait de service (D10). Temps de décroissance : 47.5 a (activité faible), 8.4 a (moyenne), 3.0 a (forte), pour un coefficient balistique de 60.3 kg/m2. | 47,53 a | 5,00 a | -42,53 a | non conforme | supposé |
 | Probabilité de réussite du retrait de service exigée (D11). La décroissance naturelle ne dépend pas du fonctionnement du satellite. Le dépôt doit tout de même justifier la valeur ; cette vérification indique seulement si le temps de décroissance respecte la limite. | 90,00 % |  |  | inconnu | extrait, pas encore vérifié dans le document |
-| Temps de décroissance dans le cas d'activité forte, comparé à la durée de mission prévue. Un satellite qui retombe tôt n'achève pas sa mission. Temps de décroissance dans le cas d'activité moyenne : 8.9 a. | 3,18 a | 3,00 a | 0,18 a | conforme | supposé |
+| Temps de décroissance dans le cas d'activité forte, comparé à la durée de mission prévue. Un satellite qui retombe tôt n'achève pas sa mission. Temps de décroissance dans le cas d'activité moyenne : 8.4 a. | 3,01 a | 3,00 a | 0,01 a | conforme | supposé |
 
 Reste à faire :
 
