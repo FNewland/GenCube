@@ -186,8 +186,9 @@ sections:
 
         A parameter that is not decided yet is recorded as such: `board_pitch` in both profiles, `battery_voltage_class`
         and the VBAT range in GC-B, and the connector and pins of the GC-B link (`link_signals[].pins_decided`). The
-        per-pin current is an assumption with its source. The 5 V and 3.3 V rails have no tolerance yet, so the stack
-        check compares voltage ranges on VBAT only.
+        per-pin current (2.0 A) is an assumption with its source. The 5 V and 3.3 V rails carry an assumed tolerance of
+        5 % either way (4.75 to 5.25 V and 3.135 to 3.465 V), so the stack check compares voltage ranges on all three
+        rails; a board that feeds a rail must stay inside the range, and a board that draws from it must accept all of it.
       fr: |
         Un profil d'épine dorsale fixe les broches d'empilement qui passent d'une carte à l'autre et ce qu'elles portent.
         Il existe deux profils, tous deux fixés par décision du responsable : `GC-A` (un empilement PC/104, de 1U à 3U)
@@ -196,9 +197,10 @@ sections:
 
         Un paramètre qui n'est pas encore décidé est enregistré comme tel : `board_pitch` dans les deux profils,
         `battery_voltage_class` et la plage VBAT dans GC-B, ainsi que le connecteur et les broches de la liaison GC-B
-        (`link_signals[].pins_decided`). Le courant par broche est une hypothèse accompagnée de sa source. Les rails
-        5 V et 3,3 V n'ont pas encore de tolérance ; le contrôle d'empilement ne compare donc les plages de tension
-        que sur VBAT.
+        (`link_signals[].pins_decided`). Le courant par broche (2,0 A) est une hypothèse accompagnée de sa source. Les rails
+        5 V et 3,3 V portent une tolérance supposée de 5 % de part et d'autre (4,75 à 5,25 V et 3,135 à 3,465 V) ; le
+        contrôle d'empilement compare donc les plages de tension sur les trois rails : une carte qui alimente un rail
+        doit rester dans la plage, et une carte qui s'y alimente doit l'accepter en entier.
     example_note:
       en: "Extract of `data/profiles/gc-a.yaml`."
       fr: "Extrait de `data/profiles/gc-a.yaml`."
@@ -461,13 +463,19 @@ sections:
         | `single` | one board uses it |
         | `agree` | the boards that use it carry the same function |
         | `agree_class` | same kind of signal, other bus instance (I2C A and B, CAN A and B, ground and analogue ground) |
-        | `conflict` | power against ground or signal, ground against signal, two supplies that do not match, two outputs on one pin, two different signals; or a board whose VBAT range does not fit the profile rail |
+        | `conflict` | power against ground or signal, ground against signal, two supplies that do not match, two outputs on one pin, two different signals; or a board whose voltage range on VBAT, 5 V or 3.3 V does not fit the profile rail |
         | `core_violation` | a board uses a core pin of the profile for another function |
 
         On a core pin each board is judged against the profile, and between boards only a second driver is reported.
         The check then reports I2C address clashes and CAN node id clashes per bus instance, pull-up sets and terminators
         counted against the profile rules, a bus the profile does not carry, and grounding hazards (more than one
         hard-tied board, a hard-tied board that is not the power system, an unknown class, an RF unit to record).
+
+        A pin recorded as `CAN_A_UNSPEC` (the source names the CAN bus and does not say which line) is reported on a
+        CAN core pin as "needs confirmation", a warning, and the pin is listed in `confirm_pins` of the board's
+        proposal. It is never counted as a conflict. I2C-B keeps H1-21 (SCL) and H1-23 (SDA) by owner ruling: a board
+        that uses either pin for something else gets the core violation and a second line saying that the board goes on
+        an adapter that leaves the pin open.
 
         Per board it proposes the blank and three pin lists: `mapped_pins` pass straight through (core pins used as the
         profile defines them); `blocked_pins` are left open (every other pin the board uses); `hazard_pins` are the
@@ -490,7 +498,7 @@ sections:
         | `single` | une seule carte l'emploie |
         | `agree` | les cartes qui l'emploient portent la même fonction |
         | `agree_class` | même type de signal, autre instance de bus (I2C A et B, CAN A et B, masse et masse analogique) |
-        | `conflict` | alimentation contre masse ou signal, masse contre signal, deux alimentations incompatibles, deux sorties sur une broche, deux signaux différents ; ou une carte dont la plage VBAT ne convient pas au rail du profil |
+        | `conflict` | alimentation contre masse ou signal, masse contre signal, deux alimentations incompatibles, deux sorties sur une broche, deux signaux différents ; ou une carte dont la plage de tension sur VBAT, 5 V ou 3,3 V ne convient pas au rail du profil |
         | `core_violation` | une carte emploie une broche du noyau du profil pour une autre fonction |
 
         Sur une broche du noyau, chaque carte est jugée par rapport au profil ; entre cartes, seule la présence d'un
@@ -499,6 +507,13 @@ sections:
         profil, un bus que le profil ne porte pas, et les risques de mise à la masse (plus d'une carte reliée
         directement, une carte reliée directement qui n'est pas le système d'alimentation, une classe inconnue, un
         équipement RF à inscrire).
+
+        Une broche enregistrée comme `CAN_A_UNSPEC` (la source nomme le bus CAN sans préciser la ligne) est signalée
+        sur une broche CAN du noyau comme « à confirmer », avec un avertissement, et la broche figure dans
+        `confirm_pins` de la proposition de la carte. Elle ne compte jamais comme un conflit. I2C-B garde H1-21 (SCL)
+        et H1-23 (SDA) par décision du responsable : une carte qui emploie l'une de ces broches pour autre chose reçoit
+        la violation du noyau et une seconde ligne indiquant qu'elle se monte sur un adaptateur qui laisse la broche
+        ouverte.
 
         Pour chaque carte, il propose la carte vierge et trois listes de broches : `mapped_pins` passent tout droit
         (broches du noyau employées comme le profil les définit) ; `blocked_pins` restent ouvertes (toute autre broche

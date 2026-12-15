@@ -32,11 +32,13 @@ electrical:
     unit: A
     confidence: assumed
     source: {title: "GenCube research note 10, section B1.3", note: "Connector catalogue rating falls to 2.3 A per pin with all pins powered; vendors limit to 2 to 3 A per pin and parallel two pins per rail."}
-    note: "Working assumption until the adapter blanks are tested."
+    note: "Working assumption of 2.0 A per pin, not yet ruled on by the owner, kept until the adapter blanks are tested. A rail on two pins is therefore budgeted at 4.0 A."
   rails:
     VBAT: {min: 6.0, max: 8.4, unit: V, note: "two cells in series (owner ruling)"}
-    P5V: {min: null, max: null, unit: V, confidence: unknown, note: "5 V nominal; tolerance not yet set"}
-    P3V3: {min: null, max: null, unit: V, confidence: unknown, note: "3.3 V nominal; tolerance not yet set"}
+    # Tolerances of the regulated rails are working assumptions (5 V and 3.3 V, each plus or minus 5 %), stated so
+    # that the voltage check covers these rails. Replace them with measured values of the chosen power system.
+    P5V: {min: 4.75, max: 5.25, unit: V, confidence: assumed, source: {title: "GenCube working assumption, 15 December 2026"}, note: "5 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included"}
+    P3V3: {min: 3.135, max: 3.465, unit: V, confidence: assumed, source: {title: "GenCube working assumption, 15 December 2026"}, note: "3.3 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included"}
 bus_rules:
   can_terminators_per_bus: 2
   i2c_pullup_sets_per_bus: 1

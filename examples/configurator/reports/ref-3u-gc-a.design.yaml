@@ -620,8 +620,8 @@ budgets:
         record gives. Generation and battery sizing belong to the power analysis.', fr: 'Puissance consommée par mode, d''après
         la table des modes de la mission et, là où elle ne dit rien, d''après la charge donnée par la fiche de chaque pièce.
         La production et le dimensionnement de la batterie relèvent de l''analyse de puissance.'}
-    pin_current_assumption: {value: 2.0, unit: A, confidence: assumed, note: 'Working assumption of 2.0 A per pin, kept by
-        owner ruling until the adapter blanks are tested. A rail on two pins is therefore budgeted at 4.0 A.'}
+    pin_current_assumption: {value: 2.0, unit: A, confidence: assumed, note: 'Working assumption of 2.0 A per pin, not yet
+        ruled on by the owner, kept until the adapter blanks are tested. A rail on two pins is therefore budgeted at 4.0 A.'}
 payload_contract:
   contract: 3u-gc-a
   found: true

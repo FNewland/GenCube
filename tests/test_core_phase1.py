@@ -104,7 +104,7 @@ def test_pin_current_stays_an_assumption_with_its_source(public_cat):
     for profile_id in ("GC-A", "GC-B"):
         current = public_cat.profile(profile_id).electrical.pin_current_max
         assert current.value == 2.0 and current.unit == "A" and current.confidence == "assumed"
-        assert "research note 10" in current.source.title and "2.3 A" in current.source.note and "owner ruling" in current.note
+        assert "research note 10" in current.source.title and "2.3 A" in current.source.note and "not yet ruled on by the owner" in current.note
 
 
 def test_every_commercial_part_has_a_public_headline_without_vendor_tables(public_cat):
