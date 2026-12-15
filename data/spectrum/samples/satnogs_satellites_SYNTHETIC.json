@@ -1,0 +1,6 @@
+[
+  {"sat_id": "SYNT-0001", "norad_cat_id": 99901, "name": "SYNTHETIC-SAT-A", "status": "alive"},
+  {"sat_id": "SYNT-0002", "norad_cat_id": 99902, "name": "SYNTHETIC-SAT-B", "status": "alive"},
+  {"sat_id": "SYNT-0003", "norad_cat_id": 99903, "name": "SYNTHETIC-SAT-C", "status": "re-entered"},
+  {"sat_id": "SYNT-0004", "norad_cat_id": 99904, "name": "SYNTHETIC-SAT-D", "status": "alive"}
+]

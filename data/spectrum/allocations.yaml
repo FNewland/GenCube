@@ -1,0 +1,547 @@
+# Allocations in the bands CubeSats use: service, direction, status and footnotes.
+# Descriptive only; each row carries its confidence. Not guaranteed; check with the authority concerned; not legal advice.
+schema: gencube.allocations/1
+recorded: '2026-12-15'
+provenance:
+  source:
+    title: Radio Regulations (edition of 2024), Article 5
+    url: https://www.itu.int/pub/R-REG-RR-2024
+    note: Rows marked confirmed rest on the IARU information paper or on Resolution 32 as read for GenCube research note 02. Rows marked assumed were written from general knowledge of Article 5 and must
+      be checked against the table. Recorded from general knowledge of Article 5; the table was not read at build time. Check the row and its footnotes in the Radio Regulations before use.
+  confidence: assumed
+sources:
+  Radio Regulations (edition of 2024), Article 5:
+    url: https://www.itu.int/pub/R-REG-RR-2024
+    terms: Free download for personal use.
+  IARU information paper on amateur-satellite frequency use:
+    url: https://www.iaru.org/wp-content/uploads/2019/12/short_info_paper.pdf
+  Resolution 32 (WRC-19):
+    url: https://www.itu.int/en/ITU-R/space/Documents/RES32%28WRC-19%29.pdf
+  Canadian Table of Frequency Allocations (2026):
+    url: https://www.ised-isde.canada.ca/site/spectrum-management-telecommunications/en/spectrum-allocation/canadian-table-frequency-allocations-sf10759
+    read: '2026-12-15'
+    note: Page titled 2026 edition, date modified 2026-10-15, based on the Final Acts up to WRC-23. The allocation rows could not be retrieved at build time.
+canada:
+  status: unknown
+  confidence: unknown
+  note:
+    en: 'The Canadian allocation and Canadian footnotes of each row are unknown: the rows of the Canadian Table of Frequency Allocations (2026) could not be read at build time. Look each band up in the
+      table or in ISED''s Spectrum Allocation Tool before filing.'
+    fr: 'L''attribution canadienne et les renvois canadiens de chaque ligne sont inconnus : les lignes du Tableau canadien d''attribution des bandes de fréquences (2026) n''ont pas pu être lues lors de
+      la construction. Consulter chaque bande dans le tableau ou dans l''outil d''attribution du spectre d''ISDE avant tout dépôt.'
+region: ITU Region 2 (the Americas); a row may differ in Regions 1 and 3.
+services:
+  space_operation:
+    en: space operation
+    fr: exploitation spatiale
+  space_research:
+    en: space research
+    fr: recherche spatiale
+  earth_exploration_satellite:
+    en: Earth exploration-satellite
+    fr: exploration de la Terre par satellite
+  amateur_satellite:
+    en: amateur-satellite
+    fr: amateur par satellite
+rows:
+- id: vhf-137-138-so
+  band: VHF
+  low_mhz: 137.0
+  high_mhz: 138.0
+  service: space_operation
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.208'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: Shared with meteorological-satellite and mobile-satellite downlinks.
+    fr: Partagée avec des liaisons descendantes de météorologie par satellite et du service mobile par satellite.
+- id: vhf-137-138-sr
+  band: VHF
+  low_mhz: 137.0
+  high_mhz: 138.0
+  service: space_research
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.208'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: vhf-137025-138-sdm
+  band: VHF
+  low_mhz: 137.025
+  high_mhz: 138.0
+  service: space_operation
+  direction: space_to_earth
+  status: footnote
+  footnotes:
+  - 5.203C
+  - Resolution 660 (WRC-19)
+  routes:
+  - sdm
+  uses:
+  - ttc_down
+  confidence: confirmed
+  source: Resolution 32 (WRC-19)
+  note:
+    en: For short-duration missions filed under Resolution 32 only. Whether ISED files Canadian missions under that regime is not known.
+    fr: Réservée aux missions de courte durée déposées au titre de la Résolution 32. On ignore si ISDE dépose des missions canadiennes sous ce régime.
+- id: vhf-144-146-amsat
+  band: VHF
+  low_mhz: 144.0
+  high_mhz: 146.0
+  service: amateur_satellite
+  direction: both
+  status: primary
+  footnotes: []
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: Satellite use is by convention in 145.8-146 MHz; that sub-band is band-plan practice and was not confirmed. The IARU publishes a separate paper on restricted coordination in this band.
+    fr: L'usage par satellite se fait par convention dans 145,8-146 MHz ; cette sous-bande relève du plan de bande et n'a pas été confirmée. L'IARU publie un document distinct sur la coordination restreinte
+      dans cette bande.
+  conventional_sub_band_mhz:
+  - 145.8
+  - 146.0
+- id: vhf-148-1499-so
+  band: VHF
+  low_mhz: 148.0
+  high_mhz: 149.9
+  service: space_operation
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - '5.218'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: Use is under a footnote that sets a bandwidth limit for each transmission and calls for agreement under No. 9.21; read the footnote for the figure.
+    fr: L'utilisation relève d'un renvoi qui fixe une limite de largeur de bande par émission et exige un accord au titre du numéro 9.21 ; lire le renvoi pour la valeur.
+- id: vhf-148-1499-sdm
+  band: VHF
+  low_mhz: 148.0
+  high_mhz: 149.9
+  service: space_operation
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - 5.218A
+  - Resolution 660 (WRC-19)
+  routes:
+  - sdm
+  uses:
+  - ttc_up
+  confidence: confirmed
+  source: Resolution 32 (WRC-19)
+  note:
+    en: For short-duration missions filed under Resolution 32 only.
+    fr: Réservée aux missions de courte durée déposées au titre de la Résolution 32.
+- id: uhf-40015-401-sr
+  band: UHF
+  low_mhz: 400.15
+  high_mhz: 401.0
+  service: space_research
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.263'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: Shared with meteorological aids, meteorological-satellite and mobile-satellite services.
+    fr: Partagée avec les auxiliaires de la météorologie, la météorologie par satellite et le service mobile par satellite.
+- id: uhf-40015-401-so
+  band: UHF
+  low_mhz: 400.15
+  high_mhz: 401.0
+  service: space_operation
+  direction: space_to_earth
+  status: secondary
+  footnotes: []
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: uhf-401-402-so
+  band: UHF
+  low_mhz: 401.0
+  high_mhz: 402.0
+  service: space_operation
+  direction: space_to_earth
+  status: primary
+  footnotes: []
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: Shared with meteorological aids and with Earth-to-space links of the Earth exploration-satellite and meteorological-satellite services.
+    fr: Partagée avec les auxiliaires de la météorologie et avec des liaisons Terre vers espace de l'exploration de la Terre par satellite et de la météorologie par satellite.
+- id: uhf-401-403-eess
+  band: UHF
+  low_mhz: 401.0
+  high_mhz: 403.0
+  service: earth_exploration_satellite
+  direction: earth_to_space
+  status: primary
+  footnotes: []
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: uhf-435-438-amsat
+  band: UHF
+  low_mhz: 435.0
+  high_mhz: 438.0
+  service: amateur_satellite
+  direction: both
+  status: secondary
+  footnotes:
+  - '5.282'
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: 'Secondary: no protection from, and no harmful interference to, the primary services of the band. The footnote number is recorded from general knowledge.'
+    fr: 'À titre secondaire : aucune protection vis-à-vis des services primaires de la bande et aucun brouillage préjudiciable à leur égard. Le numéro du renvoi est consigné d''après la connaissance générale.'
+- id: uhf-44975-45025-so
+  band: UHF
+  low_mhz: 449.75
+  high_mhz: 450.25
+  service: space_operation
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - '5.286'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: Use is under a footnote and subject to agreement under No. 9.21.
+    fr: L'utilisation relève d'un renvoi et d'un accord au titre du numéro 9.21.
+- id: uhf-44975-45025-sr
+  band: UHF
+  low_mhz: 449.75
+  high_mhz: 450.25
+  service: space_research
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - '5.286'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: l-1260-1270-amsat
+  band: L
+  low_mhz: 1260.0
+  high_mhz: 1270.0
+  service: amateur_satellite
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - '5.282'
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: Uplink only.
+    fr: Liaison montante seulement.
+- id: s-2025-2110-so
+  band: S
+  low_mhz: 2025.0
+  high_mhz: 2110.0
+  service: space_operation
+  direction: earth_to_space
+  status: primary
+  footnotes:
+  - '5.391'
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2200-2290-so
+  band: S
+  low_mhz: 2200.0
+  high_mhz: 2290.0
+  service: space_operation
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2025-2110-eess
+  band: S
+  low_mhz: 2025.0
+  high_mhz: 2110.0
+  service: earth_exploration_satellite
+  direction: earth_to_space
+  status: primary
+  footnotes:
+  - '5.391'
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2200-2290-eess
+  band: S
+  low_mhz: 2200.0
+  high_mhz: 2290.0
+  service: earth_exploration_satellite
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2025-2110-sr
+  band: S
+  low_mhz: 2025.0
+  high_mhz: 2110.0
+  service: space_research
+  direction: earth_to_space
+  status: primary
+  footnotes:
+  - '5.391'
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2200-2290-sr
+  band: S
+  low_mhz: 2200.0
+  high_mhz: 2290.0
+  service: space_research
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - '5.392'
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_down
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: ISED consulted in 2026 on a licensing framework for this band; the final framework is pending (see pending_law.yaml).
+    fr: ISDE a tenu en 2026 une consultation sur un cadre de délivrance de licences pour cette bande ; le cadre définitif est en attente (voir pending_law.yaml).
+  pending: s-band-framework
+- id: s-2400-2450-amsat
+  band: S
+  low_mhz: 2400.0
+  high_mhz: 2450.0
+  service: amateur_satellite
+  direction: both
+  status: footnote
+  footnotes:
+  - '5.282'
+  - '5.150'
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: The band is also designated for industrial, scientific and medical applications; the footnote numbers and status are recorded from general knowledge.
+    fr: La bande est aussi désignée pour les applications industrielles, scientifiques et médicales ; les numéros de renvoi et le statut sont consignés d'après la connaissance générale.
+- id: c-5650-5670-amsat
+  band: C
+  low_mhz: 5650.0
+  high_mhz: 5670.0
+  service: amateur_satellite
+  direction: earth_to_space
+  status: footnote
+  footnotes:
+  - '5.282'
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: Uplink only.
+    fr: Liaison montante seulement.
+- id: c-5830-5850-amsat
+  band: C
+  low_mhz: 5830.0
+  high_mhz: 5850.0
+  service: amateur_satellite
+  direction: space_to_earth
+  status: secondary
+  footnotes: []
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+  note:
+    en: Downlink only.
+    fr: Liaison descendante seulement.
+- id: x-7190-7250-eess
+  band: X
+  low_mhz: 7190.0
+  high_mhz: 7250.0
+  service: earth_exploration_satellite
+  direction: earth_to_space
+  status: primary
+  footnotes:
+  - 5.460A
+  - 5.460B
+  routes:
+  - standard
+  - developmental
+  uses:
+  - ttc_up
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: x-8025-8400-eess
+  band: X
+  low_mhz: 8025.0
+  high_mhz: 8400.0
+  service: earth_exploration_satellite
+  direction: space_to_earth
+  status: primary
+  footnotes:
+  - 5.462A
+  routes:
+  - standard
+  - developmental
+  uses:
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+  note:
+    en: The usual band for Earth observation payload data.
+    fr: Bande habituelle des données de charge utile d'observation de la Terre.
+- id: x-8450-8500-sr
+  band: X
+  low_mhz: 8450.0
+  high_mhz: 8500.0
+  service: space_research
+  direction: space_to_earth
+  status: primary
+  footnotes: []
+  routes:
+  - standard
+  - developmental
+  uses:
+  - payload_down
+  confidence: assumed
+  source: Radio Regulations (edition of 2024), Article 5
+- id: x-10450-10500-amsat
+  band: X
+  low_mhz: 10450.0
+  high_mhz: 10500.0
+  service: amateur_satellite
+  direction: both
+  status: secondary
+  footnotes: []
+  routes:
+  - amateur
+  uses:
+  - amateur
+  confidence: confirmed
+  source: IARU information paper on amateur-satellite frequency use
+assumed_rows:
+  en: Recorded from general knowledge of Article 5; the table was not read at build time. Check the row and its footnotes in the Radio Regulations before use.
+  fr: Consigné d'après la connaissance générale de l'article 5 ; le tableau n'a pas été lu lors de la construction. Vérifier la ligne et ses renvois dans le Règlement des radiocommunications avant usage.

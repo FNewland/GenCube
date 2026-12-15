@@ -1,0 +1,136 @@
+# ITU filing inputs prepared by the operator and sent by ISED: advance publication information (API),
+# then notification; with the Resolution 32 (WRC-19) short-duration mission case as a variant.
+# Descriptive only: a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: itu-filing
+order: 2
+title:
+  en: "ITU filing inputs: advance publication and notification (sent by ISED)"
+  fr: "Données du dépôt UIT : publication anticipée et notification (transmises par ISDE)"
+authority:
+  en: "ITU Radiocommunication Bureau, through ISED as the notifying administration"
+  fr: "Bureau des radiocommunications de l'UIT, par l'intermédiaire d'ISDE en qualité d'administration notificatrice"
+applies:
+  when: always
+  note:
+    en: "A non-geostationary network in bands not subject to coordination files an API under No. 9.1, then a notification under Article 11. Only the administration can file."
+    fr: "Un réseau non géostationnaire dans des bandes non soumises à coordination dépose une API au titre du numéro 9.1, puis une notification au titre de l'article 11. Seule l'administration peut déposer."
+submission:
+  en: "The data are captured in the BR software (SpaceCap for the notice database, GIMS for diagrams), validated, and sent through ITU e-Submission by way of ISED. The deliverable is a database in the BR format, so this document is a data sheet for entry in SpaceCap. Software versions should be checked on the BR page before use."
+  fr: "Les données sont saisies dans les logiciels du BR (SpaceCap pour la base de la fiche, GIMS pour les diagrammes), validées, puis envoyées par e-Submission de l'UIT par l'intermédiaire d'ISDE. Le livrable est une base de données au format du BR ; ce document est donc une fiche de données à saisir dans SpaceCap. Vérifier les versions des logiciels sur la page du BR avant usage."
+provenance:
+  source:
+    title: "ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination; Radio Regulations Appendix 4"
+    rev: "2022"
+    url: "https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf"
+    note: "Element list taken from GenCube research note 02 (15 December 2026), sections B.1 and B.2. Appendix 4 item numbers are given only where the note records them."
+  confidence: confirmed
+variants:
+  standard:
+    title: {en: "Standard route: API, then notification", fr: "Filière ordinaire : API, puis notification"}
+    rules:
+      - {en: "API to be sent not earlier than seven years and preferably not later than two years before bringing into use.", fr: "API à envoyer au plus tôt sept ans et de préférence au plus tard deux ans avant la mise en service."}
+      - {en: "Other administrations have four months to comment after publication (No. 9.3).", fr: "Les autres administrations disposent de quatre mois pour formuler des observations après la publication (numéro 9.3)."}
+      - {en: "Notification within seven years of API receipt. Sent together with the API, it is dated no earlier than four months after API publication.", fr: "Notification dans les sept ans suivant la réception de l'API. Envoyée avec l'API, elle porte une date postérieure d'au moins quatre mois à la publication de l'API."}
+      - {en: "A BR enquiry must be answered within 30 days, or the filing takes a new receipt date.", fr: "Une demande du BR doit recevoir réponse dans les 30 jours, faute de quoi le dépôt reçoit une nouvelle date de réception."}
+  res32_sdm:
+    title: {en: "Resolution 32 (WRC-19) short-duration mission", fr: "Mission de courte durée, Résolution 32 (CMR-19)"}
+    source: {title: "Resolution 32 (WRC-19)", url: "https://www.itu.int/en/ITU-R/space/Documents/RES32%28WRC-19%29.pdf"}
+    open_point:
+      en: "CPC-2-6-02 does not mention Resolution 32. Whether ISED files a Canadian CubeSat as a short-duration mission is not known; ask satcoord-coordsat@ised-isde.gc.ca."
+      fr: "La CPC-2-6-02 ne mentionne pas la Résolution 32. On ignore si ISDE dépose un CubeSat canadien comme mission de courte durée ; s'adresser à satcoord-coordsat@ised-isde.gc.ca."
+    limits: {max_satellites: 10, max_validity_years: 3, typical_mass_kg: 100}
+    rules:
+      - {en: "Assignments not subject to Article 9 Section II; at most 10 satellites; validity at most three years from bringing into use, with no extension.", fr: "Assignations non soumises à la section II de l'article 9 ; 10 satellites au plus ; validité de trois ans au plus à compter de la mise en service, sans prolongation."}
+      - {en: "The satellite must be able to cease emissions at once. The regime is closed to safety-of-life services.", fr: "Le satellite doit pouvoir cesser d'émettre immédiatement. Le régime est fermé aux services de sécurité de la vie humaine."}
+      - {en: "The notification cannot go with the API. It is sent after launch and no later than two months after bringing into use, which is the launch date.", fr: "La notification ne peut pas accompagner l'API. Elle est envoyée après le lancement et au plus tard deux mois après la mise en service, qui est la date du lancement."}
+      - {en: "Bands for short-duration space operation: 137.025-138 MHz (space-to-Earth) and 148-149.9 MHz (Earth-to-space), under Nos. 5.203C and 5.218A and Resolution 660 (WRC-19).", fr: "Bandes d'exploitation spatiale pour les missions de courte durée : 137,025-138 MHz (espace vers Terre) et 148-149,9 MHz (Terre vers espace), selon les numéros 5.203C et 5.218A et la Résolution 660 (CMR-19)."}
+groups:
+  - id: notice
+    title: {en: "Notice level", fr: "Niveau de la fiche"}
+    clause: "Appendix 4, notice-level items"
+    fields:
+      - {id: network_name, label: {en: "Satellite network name (ITU-registered name)", fr: "Nom du réseau à satellite (nom enregistré à l'UIT)"}, type: text, scope: mission, from: computed.itu.network_name}
+      - {id: notifying_administration, label: {en: "Notifying administration", fr: "Administration notificatrice"}, type: text, scope: generic, from: computed.itu.notifying_administration}
+      - {id: operating_agency, label: {en: "Operating agency code", fr: "Code de l'organisme d'exploitation"}, type: text, scope: organisation, from: organisation.licensee.itu_operating_agency}
+      - {id: esubmission_id, label: {en: "ITU e-Submission user ID (obtained through ISED)", fr: "Identifiant e-Submission de l'UIT (obtenu par l'intermédiaire d'ISDE)"}, type: text, scope: organisation, from: organisation.licensee.itu_esubmission_id, source: {title: "CPC-2-6-02 issue 7", clause: "s.5.2"}}
+      - {id: sdm_flag, label: {en: "Short-duration mission flag", fr: "Indicateur de mission de courte durée"}, type: boolean, scope: mission, from: computed.itu.sdm, clause: "Appendix 4, A.1.g"}
+      - {id: constellation_flag, label: {en: "Constellation flag", fr: "Indicateur de constellation"}, type: boolean, scope: mission, from: computed.itu.constellation}
+      - {id: date_bringing_into_use, label: {en: "Date of bringing into use (notification)", fr: "Date de mise en service (notification)"}, type: date, scope: mission, from: inputs.schedule.entry_into_service}
+      - {id: period_of_validity, label: {en: "Period of validity (notification), years", fr: "Période de validité (notification), années"}, type: number, scope: mission, from: mission.orbit.lifetime_years}
+  - id: orbit
+    title: {en: "Orbit", fr: "Orbite"}
+    clause: "Appendix 4, A.4.b"
+    fields:
+      - {id: reference_body, label: {en: "Reference body", fr: "Corps de référence"}, type: text, scope: generic, from: computed.itu.reference_body}
+      - {id: number_of_planes, label: {en: "Number of orbital planes", fr: "Nombre de plans orbitaux"}, type: number, scope: mission, from: inputs.orbit.planes}
+      - {id: inclination, label: {en: "Inclination (degrees)", fr: "Inclinaison (degrés)"}, type: number, scope: mission, from: computed.orbit.inclination_deg}
+      - {id: apogee, label: {en: "Apogee altitude (km)", fr: "Altitude de l'apogée (km)"}, type: number, scope: mission, from: computed.orbit.apogee_km}
+      - {id: perigee, label: {en: "Perigee altitude (km)", fr: "Altitude du périgée (km)"}, type: number, scope: mission, from: computed.orbit.perigee_km}
+      - {id: satellites_per_plane, label: {en: "Satellites per plane", fr: "Satellites par plan"}, type: number, scope: mission, from: inputs.orbit.satellites_per_plane}
+      - {id: sun_synchronous, label: {en: "Sun-synchronous flag", fr: "Indicateur d'héliosynchronisme"}, type: boolean, scope: mission, from: computed.orbit.sun_synchronous}
+      - {id: initial_phase, label: {en: "Initial phase angle (constellations)", fr: "Angle de phase initial (constellations)"}, type: number, scope: mission, from: inputs.orbit.initial_phase_deg, when: constellation}
+      - {id: argument_of_perigee, label: {en: "Argument of perigee (when apogee differs from perigee)", fr: "Argument du périgée (lorsque l'apogée diffère du périgée)"}, type: number, scope: mission, from: inputs.orbit.argument_of_perigee_deg, when: elliptical}
+      - {id: ascending_node, label: {en: "Longitude of the ascending node (constellations)", fr: "Longitude du nœud ascendant (constellations)"}, type: number, scope: mission, from: inputs.orbit.raan_deg, when: constellation}
+  - id: beams
+    title: {en: "Beams", fr: "Faisceaux"}
+    clause: "Appendix 4, beam items"
+    fields:
+      - {id: beam_designation, label: {en: "Transmit or receive beam designation, per link", fr: "Désignation du faisceau d'émission ou de réception, par liaison"}, type: list, scope: generic, from: "inputs.links[].beam"}
+      - {id: antenna_gain, label: {en: "Satellite antenna gain, per link (dBi)", fr: "Gain de l'antenne du satellite, par liaison (dBi)"}, type: list, scope: generic, from: "inputs.links[].antenna_gain_dbi"}
+      - {id: radiation_pattern, label: {en: "Co-polar radiation pattern: Antenna Pattern Library ID, or a GIMS diagram with gain from 0 to 180 degrees off axis", fr: "Diagramme de rayonnement copolaire : identifiant de la bibliothèque de diagrammes d'antenne, ou diagramme GIMS avec le gain de 0 à 180 degrés hors axe"}, type: list, scope: generic, from: "inputs.links[].antenna_pattern"}
+  - id: frequency_groups
+    title: {en: "Frequency assignment groups", fr: "Groupes d'assignations de fréquence"}
+    clause: "Appendix 4, group items"
+    fields:
+      - {id: frequency_range_low, label: {en: "Frequency range, lower limit (MHz), per link (API)", fr: "Gamme de fréquences, limite inférieure (MHz), par liaison (API)"}, type: list, scope: mission, from: "computed.links[].range_low_mhz", spectrum: frequency, note: {en: "The BR advises filing a reasonably wide band in the API: a frequency outside the filed band needs a new or modified API.", fr: "Le BR conseille de déposer une bande assez large dans l'API : une fréquence hors de la bande déposée exige une API nouvelle ou modifiée."}}
+      - {id: frequency_range_high, label: {en: "Frequency range, upper limit (MHz), per link (API)", fr: "Gamme de fréquences, limite supérieure (MHz), par liaison (API)"}, type: list, scope: mission, from: "computed.links[].range_high_mhz", spectrum: frequency}
+      - {id: assigned_frequency, label: {en: "Assigned frequency (MHz), per link (notification)", fr: "Fréquence assignée (MHz), par liaison (notification)"}, type: list, scope: mission, from: "mission.radio_plan[].frequency_mhz", spectrum: frequency}
+      - {id: assigned_bandwidth, label: {en: "Assigned bandwidth (kHz), per link (notification)", fr: "Largeur de bande assignée (kHz), par liaison (notification)"}, type: list, scope: mission, from: "computed.links[].bandwidth_khz", spectrum: bandwidth}
+      - {id: class_of_station, label: {en: "Class of station, per link", fr: "Classe de station, par liaison"}, type: list, scope: mission, from: "inputs.links[].class_of_station", spectrum: service}
+      - {id: nature_of_service, label: {en: "Nature of service, per link", fr: "Nature du service, par liaison"}, type: list, scope: mission, from: "inputs.links[].nature_of_service", spectrum: service}
+      - {id: polarisation, label: {en: "Polarisation, per link", fr: "Polarisation, par liaison"}, type: list, scope: generic, from: "inputs.links[].polarisation"}
+  - id: emissions
+    title: {en: "Emissions", fr: "Émissions"}
+    clause: "Appendix 4, emission items"
+    fields:
+      - {id: emission_designator, label: {en: "Emission designator, per link", fr: "Désignation d'émission, par liaison"}, type: list, scope: generic, from: "computed.links[].emission_designator", spectrum: emission}
+      - {id: carrier_frequency, label: {en: "Carrier frequency (MHz), per link", fr: "Fréquence porteuse (MHz), par liaison"}, type: list, scope: mission, from: "mission.radio_plan[].frequency_mhz", spectrum: frequency}
+      - {id: peak_power, label: {en: "Maximum total peak power (W), per link", fr: "Puissance de crête totale maximale (W), par liaison"}, type: list, scope: generic, from: "inputs.links[].tx_power_w"}
+      - {id: power_density, label: {en: "Maximum power density (dBW/Hz), per link", fr: "Densité de puissance maximale (dBW/Hz), par liaison"}, type: list, scope: generic, from: "inputs.links[].power_density_dbw_hz"}
+  - id: service_area
+    title: {en: "Service area", fr: "Zone de service"}
+    clause: "Appendix 4, service area"
+    fields:
+      - {id: service_area, label: {en: "Service area (captured as a GIMS diagram and linked by number)", fr: "Zone de service (saisie comme diagramme GIMS et liée par numéro)"}, type: text, scope: generic, from: inputs.platform.service_area}
+  - id: earth_stations
+    title: {en: "Associated earth stations", fr: "Stations terriennes associées"}
+    clause: "Appendix 4, associated earth station items"
+    fields:
+      - {id: es_name, label: {en: "Earth station name", fr: "Nom de la station terrienne"}, type: list, scope: generic, from: "organisation.earth_stations[].name"}
+      - {id: es_country, label: {en: "Country", fr: "Pays"}, type: list, scope: generic, from: "organisation.earth_stations[].country"}
+      - {id: es_latitude, label: {en: "Latitude (must lie in the stated country)", fr: "Latitude (doit se trouver dans le pays indiqué)"}, type: list, scope: generic, from: "organisation.earth_stations[].latitude_deg"}
+      - {id: es_longitude, label: {en: "Longitude", fr: "Longitude"}, type: list, scope: generic, from: "organisation.earth_stations[].longitude_deg"}
+      - {id: es_antenna_gain, label: {en: "Antenna gain (dBi)", fr: "Gain d'antenne (dBi)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.tx_gain_dbi"}
+      - {id: es_pattern, label: {en: "Antenna pattern", fr: "Diagramme d'antenne"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.pattern"}
+      - {id: es_noise_temperature, label: {en: "Receiving system noise temperature (K)", fr: "Température de bruit du système de réception (K)"}, type: list, scope: generic, from: "organisation.earth_stations[].radio.noise_temperature_k"}
+  - id: space_stations
+    title: {en: "Associated space stations", fr: "Stations spatiales associées"}
+    clause: "Appendix 4, associated space station items"
+    fields:
+      - {id: intersatellite_network, label: {en: "ITU network name of the other end of an inter-satellite link", fr: "Nom de réseau UIT de l'autre extrémité d'une liaison inter-satellites"}, type: text, scope: mission, from: inputs.itu.intersatellite_network, when: intersatellite_link}
+  - id: sensors
+    title: {en: "Sensors (Earth exploration-satellite service)", fr: "Capteurs (service d'exploration de la Terre par satellite)"}
+    clause: "Appendix 4, sensor items"
+    fields:
+      - {id: active_sensor, label: {en: "Active sensor: transmit power, pulse length, pulse repetition frequency, receiver noise bandwidth, noise temperature", fr: "Capteur actif : puissance d'émission, durée d'impulsion, fréquence de répétition, largeur de bande de bruit du récepteur, température de bruit"}, type: long_text, scope: generic, from: inputs.payload_sensor.active_characteristics, when: active_sensor}
+      - {id: passive_sensor, label: {en: "Passive sensor: observed bandwidth and sensitivity", fr: "Capteur passif : largeur de bande observée et sensibilité"}, type: long_text, scope: generic, from: inputs.payload_sensor.passive_characteristics, when: passive_radio_sensor}
+  - id: sdm
+    title: {en: "Short-duration mission commitments", fr: "Engagements de mission de courte durée"}
+    clause: "Resolution 32 (WRC-19); Appendix 4, A.24.a"
+    variant: res32_sdm
+    fields:
+      - {id: sdm_commitment, label: {en: "Commitment under item A.24.a (notification)", fr: "Engagement au titre du point A.24.a (notification)"}, type: signature, scope: mission, from: null}
+      - {id: sdm_satellite_count, label: {en: "Number of satellites (at most 10)", fr: "Nombre de satellites (10 au plus)"}, type: number, scope: mission, from: inputs.satellites.count}
+      - {id: sdm_validity, label: {en: "Period of validity (at most three years from launch)", fr: "Période de validité (trois ans au plus à compter du lancement)"}, type: number, scope: mission, from: mission.orbit.lifetime_years}
+      - {id: sdm_cease_emissions, label: {en: "Means of ceasing emissions at once", fr: "Moyen de cesser immédiatement les émissions"}, type: long_text, scope: generic, from: inputs.platform.transmitter_shutoff}

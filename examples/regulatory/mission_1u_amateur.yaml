@@ -1,0 +1,35 @@
+# Example 1U educational amateur mission for the regulatory pack. Not a flight design.
+# Frequencies are illustrative requests chosen for the example; the IARU panel settles the real ones.
+schema: gencube.mission/1
+id: example-1u-amateur
+identity:
+  name: "Example 1U amateur radio mission"
+  short_name: EX1AM
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 1U educational spacecraft carrying a digital repeater for radio amateurs. Example file."
+    fr: "Un satellite éducatif 1U emportant un répéteur numérique pour les radioamateurs. Fichier d'exemple."
+language: fr
+size: "1U"
+profile: GC-A
+organisation: example-university
+orbit:
+  type: sso
+  altitude_km: {value: 525, unit: km, confidence: assumed}
+  inclination_deg: {value: 97.5, unit: deg, confidence: assumed}
+  lifetime_years: {value: 1, unit: years, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  date: "2027-Q2"
+parts:
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 1}
+ground_stations:
+  - {name: "Example station", bands: [VHF, UHF]}
+radio_plan:
+  - {id: up, radio: radio, direction: uplink, band: VHF, service: "amateur-satellite", frequency_mhz: {value: 145.9, unit: MHz, confidence: assumed}, status: placeholder}
+  - {id: down, radio: radio, direction: downlink, band: UHF, service: "amateur-satellite", frequency_mhz: {value: 436.5, unit: MHz, confidence: assumed}, status: placeholder}
+regulatory:
+  route: canada_v1
+  amateur_satellite_service: true
+  remote_sensing: false

@@ -1,0 +1,49 @@
+# Law and policy that is pending. Nothing here is in force; none of it is applied by the pack.
+# Descriptive only; not guaranteed; check with the authority concerned; not legal advice.
+schema: gencube.pending_law/1
+recorded: "2026-12-15"
+provenance:
+  source: {title: "GenCube research note 02, Canada licensing and ITU", rev: "15 December 2026"}
+  confidence: second_hand
+items:
+  - id: bill-c-28
+    status: pending
+    title: {en: "Bill C-28, Canadian Space Launch Act", fr: "Projet de loi C-28, Loi canadienne sur les lancements spatiaux"}
+    stage: {en: "First reading 21 April 2026; second reading passed 26 November 2026; referred to the Standing Committee on Transport, Infrastructure and Communities. No later stage recorded.", fr: "Première lecture le 21 avril 2026 ; deuxième lecture adoptée le 26 novembre 2026 ; renvoi au Comité permanent des transports, de l'infrastructure et des collectivités. Aucune étape ultérieure consignée."}
+    effect: {en: "Covers launches from Canada and re-entries into Canada, and launch-site certificates. It addresses launch and re-entry, not satellite operation. Whether it places duties on a Canadian payload owner launching abroad was not addressed in the sources read.", fr: "Vise les lancements depuis le Canada, les rentrées au Canada et les certificats de site de lancement. Il traite du lancement et de la rentrée, et non de l'exploitation de satellites. Les sources consultées ne disent pas s'il impose des obligations au propriétaire canadien d'une charge utile lancée à l'étranger."}
+    affects: []
+    confidence: confirmed
+    url: "https://www.parl.ca/legisinfo/en/bill/45-1/c-28"
+  - id: space-act-consultation
+    status: pending
+    title: {en: "ISED consultation on a potential Space Act", fr: "Consultation d'ISDE sur une éventuelle loi sur l'espace"}
+    stage: {en: "Published 20 to 22 October 2026; comments due 21 December 2026. Known through law-firm and trade-press summaries; the ISED page and document number were not located.", fr: "Publiée du 20 au 22 octobre 2026 ; observations attendues au plus tard le 21 décembre 2026. Connue par des résumés de cabinets d'avocats et de la presse spécialisée ; la page d'ISDE et le numéro du document n'ont pas été trouvés."}
+    effect: {en: "Mission-based licensing; debris, collision avoidance and disposal could move out of spectrum licence conditions; insurance, indemnification and liability limits are among the topics. Described as leaving existing processes in place for now.", fr: "Licences par mission ; les débris, l'évitement des collisions et l'élimination pourraient sortir des conditions de licence de spectre ; l'assurance, l'indemnisation et les limites de responsabilité figurent parmi les sujets. Décrite comme laissant en place les processus actuels pour l'instant."}
+    affects: [ised-space-station, debris-assessment, rsssa-licence]
+    confidence: second_hand
+    url: "https://www.blakes.com/insights/prepare-for-launch-ised-consults-on-a-potential-space-act/"
+  - id: s-band-framework
+    status: pending
+    title: {en: "ISED licensing framework for 2025-2110 MHz and 2200-2290 MHz", fr: "Cadre de délivrance de licences d'ISDE pour 2025-2110 MHz et 2200-2290 MHz"}
+    stage: {en: "Consultation closed 4 November 2026; final framework targeted for spring 2027.", fr: "Consultation close le 4 novembre 2026 ; cadre définitif visé pour le printemps 2027."}
+    effect: {en: "Covers launch vehicles and in-orbit servicing in the S-band. Relevant to a mission that uses S-band telemetry, tracking and command.", fr: "Vise les lanceurs et l'entretien en orbite dans la bande S. Pertinent pour une mission utilisant la bande S pour la télémesure, la poursuite et la télécommande."}
+    affects: [ised-space-station, ised-earth-station]
+    bands_mhz: [[2025, 2110], [2200, 2290]]
+    confidence: second_hand
+    url: "https://spaceq.ca/ised-opens-consultation-for-streamlined-spectrum-licensing-for-space-launches-and-in-orbit-servicing/"
+  - id: rsssa-regulations-review
+    status: pending
+    title: {en: "Review of the Remote Sensing Space Systems Regulations", fr: "Examen du Règlement sur les systèmes de télédétection spatiale"}
+    stage: {en: "Global Affairs Canada lists the Regulations as under review, intended result amendment, timing 'medium term' (page modified 29 May 2025). Next statutory review due in 2027. No amendment made as of the dates read.", fr: "Affaires mondiales Canada indique que le Règlement est en cours d'examen, résultat visé : modification, échéance « moyen terme » (page modifiée le 29 mai 2025). Prochain examen prévu par la loi en 2027. Aucune modification apportée aux dates consultées."}
+    effect: {en: "Could change the application contents and the reduced application track (guide Annex D is marked as under review).", fr: "Pourrait modifier le contenu de la demande et la voie de demande réduite (l'annexe D du guide est indiquée comme en révision)."}
+    affects: [rsssa-licence]
+    confidence: confirmed
+    url: "https://international.canada.ca/en/global-affairs/corporate/transparency/acts-regulations/regulatory-reviews/sor-2007-66"
+  - id: small-satellite-process
+    status: pending
+    title: {en: "Streamlined small-satellite licensing process", fr: "Processus simplifié de délivrance de licences pour les petits satellites"}
+    stage: {en: "Decision SMSE-009-26 says a streamlined small-satellite process was outside that consultation's scope and may be consulted on later. No procedure in force.", fr: "La décision SMSE-009-26 indique qu'un processus simplifié pour les petits satellites sortait du cadre de cette consultation et pourrait faire l'objet d'une consultation ultérieure. Aucune procédure en vigueur."}
+    effect: {en: "Would change the route recommendation.", fr: "Modifierait la recommandation de filière."}
+    affects: [ised-space-station]
+    confidence: confirmed
+    url: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486"

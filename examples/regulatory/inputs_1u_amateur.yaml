@@ -1,0 +1,21 @@
+# Example regulatory inputs for example-1u-amateur. Every figure is an invented example value.
+schema: gencube.regulatory_inputs/1
+mission: example-1u-amateur
+purpose:
+  categories: [amateur, educational]
+  amateur_component: {en: "A digital store-and-forward repeater open to all radio amateurs.", fr: "Un répéteur numérique à enregistrement et retransmission ouvert à tous les radioamateurs."}
+  amateur_licensee_responsible: true
+  pecuniary_interest: false
+  revenue: false
+  time_limited: true
+  signals_unencrypted: true
+  formats_published_url: "https://example.invalid/telemetry"
+satellites: {count: 1}
+platform: {mass_kg: 1.2, propulsion: false}
+links:
+  up: {modulation: 2FSK, data_rate_bps: 1200, deviation_hz: 600}
+  down: {modulation: GMSK, data_rate_bps: 9600, tx_power_w: 0.5, antenna_gain_dbi: 0.0}
+debris:
+  post_mission_lifetime_years: 6.0
+  disposal_reliability: 0.99
+export: {destination_country: "United States"}

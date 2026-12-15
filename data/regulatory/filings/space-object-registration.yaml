@@ -1,0 +1,49 @@
+# Registration of the space object (Canadian Space Agency, forwarded to the United Nations).
+# Descriptive only: a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: space-object-registration
+order: 9
+title:
+  en: "Space object registration (Canadian Space Agency, for the United Nations Register)"
+  fr: "Immatriculation de l'objet spatial (Agence spatiale canadienne, pour le registre des Nations Unies)"
+authority:
+  en: "Canadian Space Agency, which forwards to the United Nations Office for Outer Space Affairs"
+  fr: "Agence spatiale canadienne, qui transmet au Bureau des affaires spatiales des Nations Unies"
+applies:
+  when: always
+  note:
+    en: "CPC-2-6-02 s.8.8 directs licensees to register by email with the Canadian Space Agency. Registration follows launch."
+    fr: "La CPC-2-6-02, art. 8.8, demande aux titulaires de procéder à l'immatriculation par courriel auprès de l'Agence spatiale canadienne. L'immatriculation suit le lancement."
+submission:
+  en: "By email to asc.enregistrementobjetsspatiaux-spaceobjectsregistration.csa@canada.ca. No public Canadian form or field list was found. The fields below follow the United Nations model form UNOOSA/REG/FRM/1 and the Registration Convention; ask the Agency what it wants before sending."
+  fr: "Par courriel à asc.enregistrementobjetsspatiaux-spaceobjectsregistration.csa@canada.ca. Aucun formulaire canadien public ni liste de champs n'a été trouvé. Les champs ci-dessous suivent le formulaire type des Nations Unies UNOOSA/REG/FRM/1 et la Convention sur l'immatriculation ; demander à l'Agence ce qu'elle attend avant l'envoi."
+provenance:
+  source:
+    title: "Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution 62/101; model form UNOOSA/REG/FRM/1"
+    url: "https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html"
+    note: "GenCube research note 02 (15 December 2026), section E.1. The Article IV list was recorded there from general knowledge and not re-read; the Canadian field list is unknown."
+  confidence: second_hand
+contacts:
+  - {purpose: {en: "Registration", fr: "Immatriculation"}, email: "asc.enregistrementobjetsspatiaux-spaceobjectsregistration.csa@canada.ca"}
+groups:
+  - id: convention
+    title: {en: "Registration Convention data (form Part A)", fr: "Données de la Convention sur l'immatriculation (partie A du formulaire)"}
+    clause: "Registration Convention, Article IV"
+    fields:
+      - {id: launching_state, label: {en: "Launching State or States", fr: "État ou États de lancement"}, type: text, scope: mission, from: inputs.launch.launching_states}
+      - {id: designator, label: {en: "Designator or registration number", fr: "Indicatif ou numéro d'immatriculation"}, type: text, scope: mission, from: inputs.launch.international_designator, note: {en: "Known after launch.", fr: "Connu après le lancement."}}
+      - {id: name, label: {en: "Name of the space object", fr: "Nom de l'objet spatial"}, type: text, scope: mission, from: mission.identity.name}
+      - {id: launch_date, label: {en: "Date of launch", fr: "Date du lancement"}, type: date, scope: mission, from: mission.launch.date}
+      - {id: launch_territory, label: {en: "Territory or location of launch", fr: "Territoire ou lieu du lancement"}, type: text, scope: mission, from: inputs.launch.site}
+      - {id: nodal_period, label: {en: "Nodal period (minutes)", fr: "Période nodale (minutes)"}, type: number, scope: mission, from: computed.orbit.period_min}
+      - {id: inclination, label: {en: "Inclination (degrees)", fr: "Inclinaison (degrés)"}, type: number, scope: mission, from: computed.orbit.inclination_deg}
+      - {id: apogee, label: {en: "Apogee (km)", fr: "Apogée (km)"}, type: number, scope: mission, from: computed.orbit.apogee_km}
+      - {id: perigee, label: {en: "Perigee (km)", fr: "Périgée (km)"}, type: number, scope: mission, from: computed.orbit.perigee_km}
+      - {id: general_function, label: {en: "General function of the space object", fr: "Fonction générale de l'objet spatial"}, type: long_text, scope: mission, from: mission.identity.description}
+  - id: additional
+    title: {en: "Additional information (resolution 62/101, form Part B)", fr: "Renseignements supplémentaires (résolution 62/101, partie B du formulaire)"}
+    clause: "UN General Assembly resolution 62/101"
+    fields:
+      - {id: operator, label: {en: "Owner or operator", fr: "Propriétaire ou exploitant"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: launch_vehicle, label: {en: "Launch vehicle", fr: "Lanceur"}, type: text, scope: mission, from: inputs.launch.vehicle}
+      - {id: change_of_status, label: {en: "Change of status (end of operations, decay)", fr: "Changement de statut (fin d'exploitation, rentrée)"}, type: text, scope: mission, from: null, optional: true}

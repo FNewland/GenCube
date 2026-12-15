@@ -1,0 +1,120 @@
+# Remote Sensing Space Systems Act operating licence application (Schedule 1 of SOR/2007-66).
+# Descriptive only: a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: rsssa-licence
+order: 6
+title:
+  en: "Remote sensing space system operating licence application (RSSSA, Global Affairs Canada)"
+  fr: "Demande de licence d'exploitation de système de télédétection spatiale (LSTS, Affaires mondiales Canada)"
+authority:
+  en: "Global Affairs Canada, Space Regulatory Section"
+  fr: "Affaires mondiales Canada, Section de la réglementation spatiale"
+applies:
+  when: remote_sensing
+  note:
+    en: "When the satellite can sense the surface of the Earth with electromagnetic waves. The Act, the Regulations and the guide give no resolution, mass or CubeSat threshold. Global Affairs Canada decides case by case whether a given sensor is in scope, and the pre-application consultation settles it."
+    fr: "Lorsque le satellite peut capter la surface de la Terre au moyen d'ondes électromagnétiques. La Loi, le Règlement et le guide ne fixent aucun seuil de résolution, de masse ou propre aux CubeSats. Affaires mondiales Canada décide au cas par cas si un capteur donné est visé, et la consultation préalable tranche la question."
+submission:
+  en: "The application is a document package; there is no application form. Contact a licensing officer first (RSSSA-LSTS@international.gc.ca). Global Affairs Canada then sets the track: a complete application (guide Annex C) or a reduced multi-stage application (guide Annex D, marked as under review in the copy read)."
+  fr: "La demande est un dossier de documents ; il n'existe pas de formulaire de demande. Communiquer d'abord avec un agent des licences (RSSSA-LSTS@international.gc.ca). Affaires mondiales Canada fixe ensuite la voie : demande complète (annexe C du guide) ou demande réduite en plusieurs étapes (annexe D du guide, indiquée comme en révision dans l'exemplaire lu)."
+provenance:
+  source:
+    title: "Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1"
+    rev: "Not amended since 2007"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html"
+    note: "Item list paraphrased in GenCube research note 02 (15 December 2026), section D.3. Supporting documents from the operating licence application guide, version 2.1, 16 October 2023, Annex A."
+  confidence: confirmed
+contacts:
+  - {purpose: {en: "Licensing officer", fr: "Agent des licences"}, email: "RSSSA-LSTS@international.gc.ca"}
+groups:
+  - id: applicant
+    title: {en: "Applicant (items 1 to 6, 8)", fr: "Demandeur (points 1 à 6, 8)"}
+    fields:
+      - {id: item_1_name, label: {en: "Item 1: applicant name", fr: "Point 1 : nom du demandeur"}, type: text, scope: organisation, from: organisation.legal_name, clause: "Schedule 1, item 1"}
+      - {id: item_1_contact, label: {en: "Item 1: applicant contact information", fr: "Point 1 : coordonnées du demandeur"}, type: text, scope: organisation, from: organisation.address, clause: "Schedule 1, item 1"}
+      - {id: item_2_contact_person, label: {en: "Item 2: proposed contact person", fr: "Point 2 : personne-ressource proposée"}, type: text, scope: organisation, from: organisation.contacts.rsssa.name, clause: "Schedule 1, item 2"}
+      - {id: item_3_security_forms, label: {en: "Item 3: security forms for the contact person (TBS/SCT 330-23, 330-47, 330-60 and RCMP form C216-C)", fr: "Point 3 : formulaires de sécurité de la personne-ressource (TBS/SCT 330-23, 330-47, 330-60 et formulaire C216-C de la GRC)"}, type: attachment, scope: organisation, from: null, clause: "Schedule 1, item 3", note: {en: "Personal forms. The person completes them; GenCube stores none of their content.", fr: "Formulaires personnels. La personne les remplit ; GenCube n'en conserve aucun contenu."}}
+      - {id: item_4_incorporation, label: {en: "Item 4: incorporation or registration documents (non-government applicants)", fr: "Point 4 : documents de constitution ou d'enregistrement (demandeurs non gouvernementaux)"}, type: attachment, scope: organisation, from: organisation.incorporation.number, clause: "Schedule 1, item 4"}
+      - {id: item_4_ceo, label: {en: "Item 4: chief executive officer and directors", fr: "Point 4 : chef de la direction et administrateurs"}, type: list, scope: organisation, from: organisation.ownership.directors, clause: "Schedule 1, item 4"}
+      - {id: item_4_officers, label: {en: "Item 4: officers responsible for operations", fr: "Point 4 : dirigeants responsables de l'exploitation"}, type: list, scope: organisation, from: organisation.ownership.operations_officers, clause: "Schedule 1, item 4"}
+      - {id: item_4_owners, label: {en: "Item 4: owners of 10% or more, and controlling persons", fr: "Point 4 : propriétaires de 10 % ou plus et personnes exerçant le contrôle"}, type: list, scope: organisation, from: organisation.ownership.owners_10_percent, clause: "Schedule 1, item 4"}
+      - {id: item_5_secured_creditors, label: {en: "Item 5: secured creditors", fr: "Point 5 : créanciers garantis"}, type: list, scope: organisation, from: organisation.ownership.secured_creditors, clause: "Schedule 1, item 5"}
+      - {id: item_6_creditors, label: {en: "Item 6: creditors owed more than 5% of total debt", fr: "Point 6 : créanciers détenant plus de 5 % de la dette totale"}, type: list, scope: organisation, from: organisation.ownership.creditors_over_5_percent, clause: "Schedule 1, item 6"}
+      - {id: item_8_records, label: {en: "Item 8: address where records are kept", fr: "Point 8 : adresse où les registres sont conservés"}, type: text, scope: organisation, from: organisation.records_address, clause: "Schedule 1, item 8"}
+  - id: data_policy
+    title: {en: "Data communication (item 7)", fr: "Communication des données (point 7)"}
+    fields:
+      - {id: item_7_data_plan, label: {en: "Item 7: plans for communicating raw data and products, including access for sensed states and any preferred or exclusive access", fr: "Point 7 : plans de communication des données brutes et des produits, y compris l'accès des États observés et tout accès préférentiel ou exclusif"}, type: long_text, scope: mission, from: inputs.data_policy.communication_plan, clause: "Schedule 1, item 7"}
+  - id: system
+    title: {en: "System, launch and orbit (items 9 to 11)", fr: "Système, lancement et orbite (points 9 à 11)"}
+    fields:
+      - {id: item_9_system_name, label: {en: "Item 9: system name", fr: "Point 9 : nom du système"}, type: text, scope: mission, from: mission.identity.name, clause: "Schedule 1, item 9"}
+      - {id: item_9_description, label: {en: "Item 9: system description", fr: "Point 9 : description du système"}, type: long_text, scope: mission, from: mission.identity.description, clause: "Schedule 1, item 9"}
+      - {id: item_9_satellites, label: {en: "Item 9: number of satellites", fr: "Point 9 : nombre de satellites"}, type: number, scope: mission, from: inputs.satellites.count, clause: "Schedule 1, item 9"}
+      - {id: item_9_dates, label: {en: "Item 9: operational dates", fr: "Point 9 : dates d'exploitation"}, type: date, scope: mission, from: inputs.schedule.entry_into_service, clause: "Schedule 1, item 9"}
+      - {id: item_9_life, label: {en: "Item 9: mission life (years)", fr: "Point 9 : durée de la mission (années)"}, type: number, scope: mission, from: mission.orbit.lifetime_years, clause: "Schedule 1, item 9"}
+      - {id: item_10_launch_date, label: {en: "Item 10: launch date", fr: "Point 10 : date du lancement"}, type: date, scope: mission, from: mission.launch.date, clause: "Schedule 1, item 10"}
+      - {id: item_10_vehicle, label: {en: "Item 10: launch vehicle", fr: "Point 10 : lanceur"}, type: text, scope: mission, from: inputs.launch.vehicle, clause: "Schedule 1, item 10"}
+      - {id: item_10_site, label: {en: "Item 10: launch site", fr: "Point 10 : site de lancement"}, type: text, scope: mission, from: inputs.launch.site, clause: "Schedule 1, item 10"}
+      - {id: item_11_elements, label: {en: "Item 11: nominal orbit, apogee and perigee altitudes (km)", fr: "Point 11 : orbite nominale, altitudes de l'apogée et du périgée (km)"}, type: text, scope: mission, from: computed.orbit.apogee_perigee, clause: "Schedule 1, item 11"}
+      - {id: item_11_inclination, label: {en: "Item 11: inclination (degrees)", fr: "Point 11 : inclinaison (degrés)"}, type: number, scope: mission, from: computed.orbit.inclination_deg, clause: "Schedule 1, item 11"}
+      - {id: item_11_tolerances, label: {en: "Item 11: orbit tolerances", fr: "Point 11 : tolérances de l'orbite"}, type: text, scope: mission, from: inputs.orbit.tolerances, clause: "Schedule 1, item 11"}
+      - {id: item_11_period, label: {en: "Item 11: orbital period (minutes)", fr: "Point 11 : période orbitale (minutes)"}, type: number, scope: mission, from: computed.orbit.period_min, clause: "Schedule 1, item 11"}
+      - {id: item_11_repeat, label: {en: "Item 11: repeat cycle", fr: "Point 11 : cycle de répétition"}, type: text, scope: mission, from: inputs.orbit.repeat_cycle, clause: "Schedule 1, item 11"}
+      - {id: item_11_crossing, label: {en: "Item 11: equator crossing time (sun-synchronous orbit)", fr: "Point 11 : heure de passage à l'équateur (orbite héliosynchrone)"}, type: text, scope: mission, from: mission.orbit.ltan, clause: "Schedule 1, item 11", when: sun_synchronous}
+  - id: disposal
+    title: {en: "Satellite disposal (item 12)", fr: "Élimination du satellite (point 12)"}
+    fields:
+      - {id: item_12_strategy, label: {en: "Item 12: debris hazard and mitigation strategy", fr: "Point 12 : risque lié aux débris et stratégie de réduction"}, type: long_text, scope: generic, from: inputs.debris.mitigation_strategy, clause: "Schedule 1, item 12"}
+      - {id: item_12_method, label: {en: "Item 12: disposal method", fr: "Point 12 : méthode d'élimination"}, type: long_text, scope: generic, from: inputs.debris.disposal_method, clause: "Schedule 1, item 12"}
+      - {id: item_12_reliability, label: {en: "Item 12: reliability of the disposal method", fr: "Point 12 : fiabilité de la méthode d'élimination"}, type: number, scope: generic, from: inputs.debris.disposal_reliability, clause: "Schedule 1, item 12"}
+      - {id: item_12_duration, label: {en: "Item 12: duration of disposal (years)", fr: "Point 12 : durée de l'élimination (années)"}, type: number, scope: mission, from: inputs.debris.post_mission_lifetime_years, clause: "Schedule 1, item 12"}
+      - {id: item_12_casualty, label: {en: "Item 12: probability of loss of life", fr: "Point 12 : probabilité de perte de vie"}, type: number, scope: mission, from: inputs.debris.casualty_probability, clause: "Schedule 1, item 12"}
+      - {id: item_12_surviving, label: {en: "Item 12: debris expected to reach the Earth, and impact area", fr: "Point 12 : débris susceptibles d'atteindre la Terre et zone d'impact"}, type: long_text, scope: mission, from: inputs.debris.surviving_debris, clause: "Schedule 1, item 12"}
+      - {id: item_12_hazardous, label: {en: "Item 12: hazardous materials", fr: "Point 12 : matières dangereuses"}, type: long_text, scope: generic, from: inputs.platform.hazardous_materials, clause: "Schedule 1, item 12"}
+      - {id: item_12_disposal_orbits, label: {en: "Item 12: disposal orbits", fr: "Point 12 : orbites d'élimination"}, type: text, scope: mission, from: inputs.debris.disposal_orbit, clause: "Schedule 1, item 12"}
+      - {id: item_12_operational_debris, label: {en: "Item 12: debris from normal operations, break-ups and collisions", fr: "Point 12 : débris issus de l'exploitation normale, des fragmentations et des collisions"}, type: long_text, scope: generic, from: inputs.debris.operational_debris, clause: "Schedule 1, item 12"}
+  - id: technical
+    title: {en: "Satellite technical description (item 13)", fr: "Description technique du satellite (point 13)"}
+    fields:
+      - {id: item_13_drawing, label: {en: "Item 13: satellite drawing", fr: "Point 13 : dessin du satellite"}, type: attachment, scope: generic, from: inputs.platform.drawing_reference, clause: "Schedule 1, item 13"}
+      - {id: item_13_data_handling, label: {en: "Item 13: data handling", fr: "Point 13 : traitement des données"}, type: long_text, scope: generic, from: inputs.platform.data_handling, clause: "Schedule 1, item 13"}
+      - {id: item_13_attitude, label: {en: "Item 13: navigation and attitude control", fr: "Point 13 : navigation et commande d'attitude"}, type: long_text, scope: generic, from: inputs.platform.attitude_control, clause: "Schedule 1, item 13"}
+      - {id: item_13_propulsion, label: {en: "Item 13: propulsion, including disposal propellant", fr: "Point 13 : propulsion, y compris l'ergol réservé à l'élimination"}, type: long_text, scope: generic, from: inputs.platform.propulsion_description, clause: "Schedule 1, item 13"}
+      - {id: item_13_sensor_modes, label: {en: "Item 13: sensor modes", fr: "Point 13 : modes du capteur"}, type: text, scope: generic, from: inputs.payload_sensor.modes, clause: "Schedule 1, item 13"}
+      - {id: item_13_resolution, label: {en: "Item 13: sensor resolution at the mission altitude (m)", fr: "Point 13 : résolution du capteur à l'altitude de la mission (m)"}, type: number, scope: mission, from: inputs.payload_sensor.resolution_m, clause: "Schedule 1, item 13"}
+      - {id: item_13_bands, label: {en: "Item 13: spectral bands and polarisation", fr: "Point 13 : bandes spectrales et polarisation"}, type: text, scope: generic, from: inputs.payload_sensor.spectral_bands, clause: "Schedule 1, item 13"}
+      - {id: item_13_fov, label: {en: "Item 13: field of view (degrees)", fr: "Point 13 : champ de vision (degrés)"}, type: number, scope: generic, from: inputs.payload_sensor.field_of_view_deg, clause: "Schedule 1, item 13"}
+      - {id: item_13_geolocation, label: {en: "Item 13: geolocation accuracy and calibration", fr: "Point 13 : précision de géolocalisation et étalonnage"}, type: text, scope: generic, from: inputs.payload_sensor.geolocation_accuracy, clause: "Schedule 1, item 13"}
+      - {id: item_13_delivery_time, label: {en: "Item 13: minimum time from acquisition to delivery", fr: "Point 13 : délai minimal entre l'acquisition et la livraison"}, type: text, scope: mission, from: inputs.data_policy.minimum_delivery_time, clause: "Schedule 1, item 13"}
+  - id: command_protection
+    title: {en: "Command protection plan (items 14 to 21)", fr: "Plan de protection des commandes (points 14 à 21)"}
+    fields:
+      - {id: items_14_21_plan, label: {en: "Items 14 to 21: command protection plan (strategy; facilities and locations; block diagrams with station coordinates and masks; uplink architecture, protocols, encryption and key management; command formats and prioritisation; step-by-step flow; personnel, physical and information security; priority-access and interruption measures)", fr: "Points 14 à 21 : plan de protection des commandes (stratégie ; installations et emplacements ; schémas fonctionnels avec coordonnées et masques des stations ; architecture de la liaison montante, protocoles, chiffrement et gestion des clés ; formats et priorités des commandes ; déroulement pas à pas ; sécurité du personnel, des lieux et de l'information ; mesures d'accès prioritaire et d'interruption)"}, type: long_text, scope: generic, from: organisation.security.command_protection_plan_reference, clause: "Schedule 1, items 14 to 21", note: {en: "Written by the team. Keys and cipher detail never enter GenCube files.", fr: "Rédigé par l'équipe. Les clés et le détail du chiffrement n'entrent jamais dans les fichiers GenCube."}}
+      - {id: item_15_facilities, label: {en: "Item 15: command facilities and their locations", fr: "Point 15 : installations de commande et leurs emplacements"}, type: list, scope: organisation, from: "organisation.earth_stations[].name", clause: "Schedule 1, item 15"}
+      - {id: item_16_ttc_coordinates, label: {en: "Item 16: telemetry, tracking and command station latitudes", fr: "Point 16 : latitudes des stations de télémesure, de poursuite et de télécommande"}, type: list, scope: organisation, from: "organisation.earth_stations[].latitude_deg", clause: "Schedule 1, item 16"}
+      - {id: item_17_uplink, label: {en: "Item 17: uplink frequencies (MHz)", fr: "Point 17 : fréquences de liaison montante (MHz)"}, type: list, scope: mission, from: "computed.uplinks[].frequency_mhz", clause: "Schedule 1, item 17", spectrum: frequency}
+  - id: data_protection
+    title: {en: "Data protection plan (items 22 to 30)", fr: "Plan de protection des données (points 22 à 30)"}
+    fields:
+      - {id: items_22_29_plan, label: {en: "Items 22 to 29: data protection plan (strategy; facilities; block diagrams with ground station coordinates and masks; downlink architecture, encryption and key management; raw data and product formats and processing that alters image quality; flow diagram; protective measures; measures to honour licence restrictions)", fr: "Points 22 à 29 : plan de protection des données (stratégie ; installations ; schémas fonctionnels avec coordonnées et masques des stations au sol ; architecture de la liaison descendante, chiffrement et gestion des clés ; formats des données brutes et des produits et traitements modifiant la qualité de l'image ; diagramme de flux ; mesures de protection ; mesures de respect des restrictions de la licence)"}, type: long_text, scope: generic, from: organisation.security.data_protection_plan_reference, clause: "Schedule 1, items 22 to 29"}
+      - {id: item_25_downlink, label: {en: "Item 25: downlink frequencies (MHz)", fr: "Point 25 : fréquences de liaison descendante (MHz)"}, type: list, scope: mission, from: "computed.downlinks[].frequency_mhz", clause: "Schedule 1, item 25", spectrum: frequency}
+      - {id: item_30_combined, label: {en: "Item 30: one combined command and data protection plan (option)", fr: "Point 30 : plan unique de protection des commandes et des données (option)"}, type: boolean, scope: organisation, from: organisation.security.combined_plan, clause: "Schedule 1, item 30", optional: true}
+  - id: participants
+    title: {en: "Affiliated entities and system participants (items 31, 32)", fr: "Entités affiliées et participants au système (points 31, 32)"}
+    fields:
+      - {id: item_31_affiliates, label: {en: "Item 31: affiliated entities and their roles", fr: "Point 31 : entités affiliées et leurs rôles"}, type: list, scope: mission, from: organisation.ownership.affiliated_entities, clause: "Schedule 1, item 31"}
+      - {id: item_32_participants, label: {en: "Item 32: system participants (for example a third-party ground station operator), with facilities and a copy of each agreement", fr: "Point 32 : participants au système (par exemple un exploitant tiers de station au sol), avec leurs installations et une copie de chaque entente"}, type: list, scope: mission, from: inputs.data_policy.system_participants, clause: "Schedule 1, item 32"}
+  - id: supporting
+    title: {en: "Supporting documents (guide, Annex A)", fr: "Documents à l'appui (guide, annexe A)"}
+    source: {title: "RSSSA operating licence application guide", rev: "Version 2.1, 16 October 2023", url: "https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf"}
+    clause: "Guide, Annex A"
+    fields:
+      - {id: disposal_plan, label: {en: "System disposal plan with guarantee arrangements (Act, section 9)", fr: "Plan d'élimination du système avec les arrangements de garantie (Loi, article 9)"}, type: attachment, scope: mission, from: null}
+      - {id: ised_licence, label: {en: "ISED radiocommunication licence (reference)", fr: "Licence de radiocommunication d'ISDE (référence)"}, type: text, scope: mission, from: inputs.filings.ised_space_station.reference}
+      - {id: itu_registration, label: {en: "ITU registration (reference)", fr: "Enregistrement UIT (référence)"}, type: text, scope: mission, from: inputs.filings.itu_api.reference}
+      - {id: encryption_methodology, label: {en: "Encryption methodology", fr: "Méthode de chiffrement"}, type: attachment, scope: generic, from: null}
+      - {id: network_plan, label: {en: "Network plan and equipment list", fr: "Plan du réseau et liste des équipements"}, type: attachment, scope: generic, from: null}
+      - {id: station_drawings, label: {en: "Ground station drawings, municipal permits, environmental approval", fr: "Dessins des stations au sol, permis municipaux, approbation environnementale"}, type: attachment, scope: generic, from: null}
+      - {id: eula, label: {en: "End-user licence agreement", fr: "Contrat de licence d'utilisateur final"}, type: attachment, scope: mission, from: null}
+      - {id: data_disposal_plan, label: {en: "Data disposal plan", fr: "Plan de disposition des données"}, type: attachment, scope: generic, from: null}

@@ -1,0 +1,100 @@
+# ISED earth station spectrum licence and site approval (CPC-2-6-01).
+# Descriptive only: a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: ised-earth-station
+order: 4
+title:
+  en: "Earth station spectrum licence and site approval (ISED, CPC-2-6-01)"
+  fr: "Licence de spectre de station terrienne et approbation de site (ISDE, CPC-2-6-01)"
+authority:
+  en: "Innovation, Science and Economic Development Canada (ISED)"
+  fr: "Innovation, Sciences et Développement économique Canada (ISDE)"
+applies:
+  when: canadian_station
+  note:
+    en: "One application for each Canadian station that does telemetry, telecommand or control, amateur bands included. A station abroad is licensed by its host country."
+    fr: "Une demande pour chaque station canadienne assurant la télémesure, la télécommande ou le contrôle, y compris dans les bandes d'amateur. Une station à l'étranger est autorisée par le pays hôte."
+submission:
+  en: "Filed online in ISED's Spectrum Management System, no earlier than two years before the in-service date. Licences expire on 31 March and renew for 12 months."
+  fr: "Déposée en ligne dans le Système de gestion du spectre d'ISDE, au plus tôt deux ans avant la date de mise en service. Les licences expirent le 31 mars et se renouvellent pour 12 mois."
+provenance:
+  source:
+    title: "CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval"
+    rev: "Issue 6, September 2023"
+    url: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289"
+    note: "Field list taken from GenCube research note 02 (15 December 2026), section A.5 (Annex A of the CPC)."
+  confidence: confirmed
+repeat: stations
+groups:
+  - id: licence
+    title: {en: "Licence", fr: "Licence"}
+    clause: "Annex A, Licence"
+    fields:
+      - {id: applicant_name, label: {en: "Applicant (legal name)", fr: "Demandeur (dénomination sociale)"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: contact_name, label: {en: "Contact person", fr: "Personne-ressource"}, type: text, scope: organisation, from: organisation.contacts.regulatory.name}
+      - {id: contact_email, label: {en: "Contact email", fr: "Courriel de la personne-ressource"}, type: text, scope: organisation, from: organisation.contacts.regulatory.email}
+      - {id: incorporation_certificate, label: {en: "Certificate of incorporation", fr: "Certificat de constitution"}, type: attachment, scope: organisation, from: organisation.incorporation.number}
+      - {id: operator_agreement, label: {en: "Confirmation from the satellite operator of an agreement to communicate", fr: "Confirmation, par l'exploitant du satellite, d'une entente de communication"}, type: attachment, scope: mission, from: null}
+      - {id: developmental, label: {en: "Developmental licence or not", fr: "Licence de développement ou non"}, type: boolean, scope: mission, from: computed.route.developmental}
+      - {id: start_date, label: {en: "Start date", fr: "Date de début"}, type: date, scope: mission, from: inputs.schedule.earth_station_start}
+      - {id: term, label: {en: "Term requested", fr: "Durée demandée"}, type: text, scope: mission, from: inputs.schedule.earth_station_term}
+      - {id: satellite_name, label: {en: "Satellite or constellation name", fr: "Nom du satellite ou de la constellation"}, type: text, scope: mission, from: mission.identity.name}
+      - {id: frequency_lower, label: {en: "Lower frequency limit of each link (MHz)", fr: "Limite inférieure de fréquence de chaque liaison (MHz)"}, type: list, scope: mission, from: "computed.links[].frequency_low_mhz", spectrum: frequency}
+      - {id: frequency_upper, label: {en: "Upper frequency limit of each link (MHz)", fr: "Limite supérieure de fréquence de chaque liaison (MHz)"}, type: list, scope: mission, from: "computed.links[].frequency_high_mhz", spectrum: frequency}
+  - id: site
+    title: {en: "Site", fr: "Site"}
+    clause: "Annex A, Site"
+    fields:
+      - {id: station_name, label: {en: "Station name", fr: "Nom de la station"}, type: list, scope: generic, from: "organisation.earth_stations[].name"}
+      - {id: municipality, label: {en: "Municipality", fr: "Municipalité"}, type: list, scope: generic, from: "organisation.earth_stations[].municipality"}
+      - {id: address, label: {en: "Address or site name", fr: "Adresse ou nom du site"}, type: list, scope: generic, from: "organisation.earth_stations[].address"}
+      - {id: itu_class, label: {en: "ITU class of station", fr: "Classe de station UIT"}, type: list, scope: generic, from: "organisation.earth_stations[].itu_class_of_station"}
+      - {id: latitude, label: {en: "Latitude, WGS84, to 0.1 second", fr: "Latitude, WGS84, à 0,1 seconde près"}, type: list, scope: generic, from: "organisation.earth_stations[].latitude_deg"}
+      - {id: longitude, label: {en: "Longitude, WGS84, to 0.1 second", fr: "Longitude, WGS84, à 0,1 seconde près"}, type: list, scope: generic, from: "organisation.earth_stations[].longitude_deg"}
+      - {id: ground_elevation, label: {en: "Ground elevation (m)", fr: "Altitude du sol (m)"}, type: list, scope: generic, from: "organisation.earth_stations[].ground_elevation_m"}
+      - {id: operating_radius, label: {en: "Operating radius, for a transportable station (km)", fr: "Rayon d'exploitation, pour une station transportable (km)"}, type: list, scope: generic, from: "organisation.earth_stations[].operating_radius_km", when: transportable_station}
+      - {id: associated_space_station, label: {en: "Associated space station", fr: "Station spatiale associée"}, type: text, scope: mission, from: mission.identity.name}
+  - id: antenna
+    title: {en: "Antenna", fr: "Antenne"}
+    clause: "Annex A, Antenna"
+    fields:
+      - {id: centre_height, label: {en: "Antenna centre height (m)", fr: "Hauteur du centre de l'antenne (m)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.centre_height_m"}
+      - {id: azimuth_range, label: {en: "Azimuth range (degrees)", fr: "Plage d'azimut (degrés)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.azimuth_range_deg"}
+      - {id: elevation_range, label: {en: "Elevation range (degrees); upper limits for a non-geostationary system", fr: "Plage d'élévation (degrés) ; limites supérieures pour un système non géostationnaire"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.elevation_range_deg"}
+      - {id: diameter, label: {en: "Antenna diameter (m)", fr: "Diamètre de l'antenne (m)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.diameter_m"}
+      - {id: tx_gain, label: {en: "Transmit gain (dBi)", fr: "Gain d'émission (dBi)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.tx_gain_dbi"}
+      - {id: rx_gain, label: {en: "Receive gain (dBi)", fr: "Gain de réception (dBi)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.rx_gain_dbi"}
+      - {id: beamwidth, label: {en: "Half-power beamwidth (degrees)", fr: "Ouverture du faisceau à mi-puissance (degrés)"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.beamwidth_deg"}
+      - {id: pattern, label: {en: "ITU reference pattern or measured diagram", fr: "Diagramme de référence UIT ou diagramme mesuré"}, type: list, scope: generic, from: "organisation.earth_stations[].antenna.pattern"}
+  - id: radio
+    title: {en: "Transmitter and receiver", fr: "Émetteur et récepteur"}
+    clause: "Annex A, Transmitter/receiver"
+    fields:
+      - {id: carrier_frequency, label: {en: "Carrier frequency of each link (MHz)", fr: "Fréquence porteuse de chaque liaison (MHz)"}, type: list, scope: mission, from: "mission.radio_plan[].frequency_mhz", spectrum: frequency}
+      - {id: polarisation, label: {en: "Polarisation of each link", fr: "Polarisation de chaque liaison"}, type: list, scope: generic, from: "inputs.links[].polarisation"}
+      - {id: occupied_bandwidth, label: {en: "Occupied bandwidth of each link (kHz)", fr: "Largeur de bande occupée de chaque liaison (kHz)"}, type: list, scope: generic, from: "computed.links[].bandwidth_khz", spectrum: bandwidth}
+      - {id: emission_designator, label: {en: "Emission designator of each link", fr: "Désignation d'émission de chaque liaison"}, type: list, scope: generic, from: "computed.links[].emission_designator", spectrum: emission}
+      - {id: modulation, label: {en: "Modulation of each link", fr: "Modulation de chaque liaison"}, type: list, scope: generic, from: "inputs.links[].modulation"}
+      - {id: bit_rate, label: {en: "Bit rate of each link (bit/s)", fr: "Débit binaire de chaque liaison (bit/s)"}, type: list, scope: generic, from: "inputs.links[].data_rate_bps"}
+      - {id: station_tx_power, label: {en: "Station transmitter power (W)", fr: "Puissance de l'émetteur de la station (W)"}, type: list, scope: generic, from: "organisation.earth_stations[].radio.tx_power_w"}
+      - {id: station_power_density, label: {en: "Station power density limit", fr: "Limite de densité de puissance de la station"}, type: list, scope: generic, from: "organisation.earth_stations[].radio.power_density_dbw_hz"}
+      - {id: noise_temperature, label: {en: "Receiver system noise temperature (K)", fr: "Température de bruit du système de réception (K)"}, type: list, scope: generic, from: "organisation.earth_stations[].radio.noise_temperature_k"}
+      - {id: c_n, label: {en: "Carrier-to-noise ratio (dB)", fr: "Rapport porteuse sur bruit (dB)"}, type: list, scope: generic, from: "organisation.earth_stations[].radio.c_n_db"}
+  - id: coordination
+    title: {en: "Coordination", fr: "Coordination"}
+    clause: "Annex A, Coordination"
+    fields:
+      - {id: nature_of_service, label: {en: "Nature of service", fr: "Nature du service"}, type: list, scope: generic, from: "organisation.earth_stations[].nature_of_service"}
+      - {id: coordination_area, label: {en: "Coordination area diagrams, if available", fr: "Diagrammes de la zone de coordination, s'ils existent"}, type: attachment, scope: generic, from: null}
+  - id: attestations
+    title: {en: "Attestations", fr: "Attestations"}
+    clause: "Annex A, Attestations"
+    fields:
+      - {id: srsp_101, label: {en: "Attestation: SRSP-101", fr: "Attestation : PNRH-101"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.srsp_101"}
+      - {id: srsp_102, label: {en: "Attestation: SRSP-102", fr: "Attestation : PNRH-102"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.srsp_102"}
+      - {id: safety_code_6, label: {en: "Attestation: Safety Code 6 (radio-frequency exposure)", fr: "Attestation : Code de sécurité 6 (exposition aux radiofréquences)"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.safety_code_6"}
+      - {id: land_use, label: {en: "Attestation: CPC-2-0-03 land-use consultation, with land-use approval before site approval", fr: "Attestation : consultation sur l'utilisation du sol selon la CPC-2-0-03, avec l'approbation d'utilisation du sol avant l'approbation du site"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.cpc_2_0_03_land_use"}
+      - {id: engineer_certification, label: {en: "Technical data certified by a provincially licensed engineer", fr: "Données techniques certifiées par un ingénieur titulaire d'un permis provincial"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.engineer_certification"}
+      - {id: emc_study, label: {en: "Electromagnetic compatibility study", fr: "Étude de compatibilité électromagnétique"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.emc_study"}
+      - {id: impact_assessment, label: {en: "Attestation: Impact Assessment Act", fr: "Attestation : Loi sur l'évaluation d'impact"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.impact_assessment"}
+      - {id: aeronautical, label: {en: "Attestation: Transport Canada and NAV CANADA", fr: "Attestation : Transports Canada et NAV CANADA"}, type: list, scope: generic, from: "organisation.earth_stations[].attestations.transport_canada_nav_canada"}

@@ -1,0 +1,99 @@
+# IARU amateur satellite frequency coordination request.
+# Descriptive only: a draft for the IARU panel and the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: iaru-coordination
+order: 5
+title:
+  en: "IARU amateur satellite frequency coordination request"
+  fr: "Demande de coordination de fréquences de satellite d'amateur auprès de l'IARU"
+authority:
+  en: "International Amateur Radio Union (IARU), Satellite Frequency Coordination Panel. The IARU is not a regulator: the national administration authorises the station."
+  fr: "Union internationale des radioamateurs (IARU), groupe de coordination des fréquences de satellite. L'IARU n'est pas une autorité de réglementation : l'administration nationale autorise la station."
+applies:
+  when: amateur_bands
+  note:
+    en: "Only when the mission uses amateur-satellite bands."
+    fr: "Uniquement lorsque la mission utilise des bandes du service d'amateur par satellite."
+submission:
+  en: "The request form (version 40, in force since 15 May 2020; earlier versions are refused) is sent to satcoord@iaru.org. This document lists the values to carry into that form. Send it early, ideally just after preliminary design review."
+  fr: "Le formulaire de demande (version 40, en vigueur depuis le 15 mai 2020 ; les versions antérieures sont refusées) est envoyé à satcoord@iaru.org. Ce document énumère les valeurs à reporter dans ce formulaire. L'envoyer tôt, idéalement juste après la revue de conception préliminaire."
+provenance:
+  source:
+    title: "IARU Amateur Satellite Coordination Request, instructions"
+    rev: "Form version 40, 15 May 2020"
+    url: "https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf"
+    note: "Field list taken from GenCube research note 02 (15 December 2026), section C.1. Section numbers are those of the form as recorded there; sections 7 to 10 were not recorded."
+  confidence: confirmed
+groups:
+  - id: document_control
+    title: {en: "0. Document control", fr: "0. Gestion du document"}
+    clause: "Form section 0"
+    fields:
+      - {id: date, label: {en: "Date of the request", fr: "Date de la demande"}, type: date, scope: mission, from: computed.today}
+      - {id: version, label: {en: "Version of this request", fr: "Version de cette demande"}, type: text, scope: mission, from: mission.identity.version}
+  - id: spacecraft
+    title: {en: "1. Spacecraft", fr: "1. Engin spatial"}
+    clause: "Form section 1"
+    fields:
+      - {id: name, label: {en: "Spacecraft name, as in the API", fr: "Nom de l'engin spatial, tel qu'il figure dans l'API"}, type: text, scope: mission, from: computed.itu.network_name}
+      - {id: administration, label: {en: "Notifying administration", fr: "Administration notificatrice"}, type: text, scope: generic, from: computed.itu.notifying_administration}
+      - {id: api_reference, label: {en: "API/A number, or the date the API was sent to the administration", fr: "Numéro API/A, ou date d'envoi de l'API à l'administration"}, type: text, scope: mission, from: inputs.filings.itu_api.reference}
+  - id: licensee
+    title: {en: "2. Licensee", fr: "2. Titulaire"}
+    clause: "Form section 2"
+    fields:
+      - {id: licensee_name, label: {en: "Prospective space station licensee (a licensed radio amateur responsible for the transmitter)", fr: "Futur titulaire de la station spatiale (radioamateur certifié responsable de l'émetteur)"}, type: text, scope: organisation, from: organisation.amateur.licensee_name}
+      - {id: licensee_call_sign, label: {en: "Call sign of the licensee", fr: "Indicatif d'appel du titulaire"}, type: text, scope: organisation, from: organisation.amateur.call_sign}
+      - {id: licensee_email, label: {en: "Licensee email", fr: "Courriel du titulaire"}, type: text, scope: organisation, from: organisation.amateur.email}
+  - id: organisations
+    title: {en: "3. Organisations", fr: "3. Organisations"}
+    clause: "Form section 3"
+    fields:
+      - {id: organisation_name, label: {en: "Organisation (club, university, school)", fr: "Organisation (club, université, école)"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: national_society, label: {en: "National amateur radio society consulted", fr: "Association nationale de radioamateurs consultée"}, type: text, scope: organisation, from: organisation.amateur.national_society, note: {en: "In Canada the IARU member society is Radio Amateurs of Canada.", fr: "Au Canada, l'association membre de l'IARU est Radio Amateurs du Canada."}}
+      - {id: amsat_organisation, label: {en: "AMSAT organisation consulted", fr: "Organisation AMSAT consultée"}, type: text, scope: organisation, from: organisation.amateur.amsat_organisation}
+  - id: mission_spectrum
+    title: {en: "4. Mission and spectrum", fr: "4. Mission et spectre"}
+    clause: "Form section 4"
+    fields:
+      - {id: mission_type, label: {en: "Mission type (amateur, educational or both)", fr: "Type de mission (amateur, éducative ou les deux)"}, type: text, scope: mission, from: inputs.purpose.categories}
+      - {id: amateur_component, label: {en: "Description of the amateur component", fr: "Description du volet amateur"}, type: long_text, scope: mission, from: inputs.purpose.amateur_component}
+      - {id: bands, label: {en: "Bands, per link", fr: "Bandes, par liaison"}, type: list, scope: mission, from: "mission.radio_plan[].band", spectrum: band}
+      - {id: frequencies, label: {en: "Proposed transmit frequencies (MHz), per link", fr: "Fréquences d'émission proposées (MHz), par liaison"}, type: list, scope: mission, from: "mission.radio_plan[].frequency_mhz", spectrum: frequency, note: {en: "Proposed by the applicant and settled by the panel.", fr: "Proposées par le demandeur et arrêtées par le groupe."}}
+      - {id: tuning_range, label: {en: "Tuning range and step, per link", fr: "Plage et pas d'accord, par liaison"}, type: list, scope: generic, from: "inputs.links[].tuning_range"}
+      - {id: eirp, label: {en: "EIRP (W), per link", fr: "PIRE (W), par liaison"}, type: list, scope: generic, from: "computed.links[].eirp_w"}
+      - {id: emission_designator, label: {en: "Emission designator, per link", fr: "Désignation d'émission, par liaison"}, type: list, scope: generic, from: "computed.links[].emission_designator", spectrum: emission}
+      - {id: emission_description, label: {en: "Plain description of the emission, per link", fr: "Description en clair de l'émission, par liaison"}, type: list, scope: generic, from: "computed.links[].emission_description"}
+      - {id: service_area, label: {en: "Service area", fr: "Zone de service"}, type: text, scope: generic, from: inputs.platform.service_area}
+      - {id: noise_temperature, label: {en: "Satellite receiver system noise temperature (K)", fr: "Température de bruit du système de réception du satellite (K)"}, type: list, scope: generic, from: "inputs.links[].noise_temperature_k"}
+      - {id: antenna_gain, label: {en: "Satellite antenna gain (dBi), per link", fr: "Gain de l'antenne du satellite (dBi), par liaison"}, type: list, scope: generic, from: "inputs.links[].antenna_gain_dbi"}
+      - {id: antenna_pattern, label: {en: "Satellite antenna pattern, per link", fr: "Diagramme de l'antenne du satellite, par liaison"}, type: list, scope: generic, from: "inputs.links[].antenna_pattern"}
+      - {id: physical_structure, label: {en: "Physical structure", fr: "Structure physique"}, type: long_text, scope: generic, from: computed.platform.structure_description}
+      - {id: functional_description, label: {en: "Functional description", fr: "Description fonctionnelle"}, type: long_text, scope: generic, from: inputs.platform.description}
+      - {id: power_budget, label: {en: "Power budget", fr: "Bilan de puissance"}, type: attachment, scope: generic, from: inputs.analysis.power_budget_reference}
+  - id: telecommand
+    title: {en: "5. Telecommand", fr: "5. Télécommande"}
+    clause: "Form section 5"
+    fields:
+      - {id: tc_frequencies, label: {en: "Telecommand frequencies (MHz)", fr: "Fréquences de télécommande (MHz)"}, type: list, scope: mission, from: "computed.uplinks[].frequency_mhz", spectrum: frequency}
+      - {id: tc_emission, label: {en: "Telecommand emission designator", fr: "Désignation d'émission de la télécommande"}, type: list, scope: generic, from: "computed.uplinks[].emission_designator", spectrum: emission}
+      - {id: tc_cipher, label: {en: "Description of the telecommand cipher", fr: "Description du chiffrement de la télécommande"}, type: long_text, scope: generic, from: inputs.platform.command_cipher, note: {en: "Amateur signals are unencrypted except telecommand.", fr: "Les signaux d'amateur ne sont pas chiffrés, sauf la télécommande."}}
+      - {id: tc_link_budget, label: {en: "Telecommand link budget", fr: "Bilan de liaison de la télécommande"}, type: attachment, scope: mission, from: inputs.analysis.link_budget_reference}
+      - {id: transmitter_shutoff, label: {en: "Positive transmitter shut-off", fr: "Arrêt positif de l'émetteur"}, type: long_text, scope: generic, from: inputs.platform.transmitter_shutoff}
+      - {id: tc_stations, label: {en: "Telecommand stations, with call sign and location", fr: "Stations de télécommande, avec indicatif d'appel et emplacement"}, type: list, scope: organisation, from: "organisation.earth_stations[].name"}
+      - {id: tc_station_call_signs, label: {en: "Call sign of each telecommand station", fr: "Indicatif d'appel de chaque station de télécommande"}, type: list, scope: organisation, from: "organisation.earth_stations[].call_sign"}
+      - {id: turn_off_procedure, label: {en: "Turn-off procedure (optional)", fr: "Procédure d'arrêt (facultative)"}, type: long_text, scope: generic, from: null, optional: true}
+  - id: telemetry
+    title: {en: "6. Telemetry", fr: "6. Télémesure"}
+    clause: "Form section 6"
+    fields:
+      - {id: tm_frequencies, label: {en: "Telemetry frequencies (MHz)", fr: "Fréquences de télémesure (MHz)"}, type: list, scope: mission, from: "computed.downlinks[].frequency_mhz", spectrum: frequency}
+      - {id: tm_emission, label: {en: "Telemetry emission designator", fr: "Désignation d'émission de la télémesure"}, type: list, scope: generic, from: "computed.downlinks[].emission_designator", spectrum: emission}
+      - {id: tm_link_budget, label: {en: "Telemetry link budget", fr: "Bilan de liaison de la télémesure"}, type: attachment, scope: mission, from: inputs.analysis.link_budget_reference}
+      - {id: tm_format_url, label: {en: "URL of the published telemetry formats and equations", fr: "URL des formats et des équations de télémesure publiés"}, type: text, scope: generic, from: inputs.purpose.formats_published_url, note: {en: "Modulation and telemetry formats are published before launch.", fr: "La modulation et les formats de télémesure sont publiés avant le lancement."}}
+  - id: declaration
+    title: {en: "11, 12. Declaration and signature", fr: "11, 12. Déclaration et signature"}
+    clause: "Form sections 11 and 12"
+    fields:
+      - {id: rr_declaration, label: {en: "Declaration of consistency with the Radio Regulations", fr: "Déclaration de conformité au Règlement des radiocommunications"}, type: signature, scope: mission, from: null}
+      - {id: licensee_signature, label: {en: "Licensee signature and date", fr: "Signature du titulaire et date"}, type: signature, scope: mission, from: null}

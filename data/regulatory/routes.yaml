@@ -1,0 +1,34 @@
+# Licensing routes for the spectrum licence and what the research records about each.
+# Descriptive only; ISED decides the route; not guaranteed; not legal advice.
+schema: gencube.regulatory_routes/1
+recorded: "2026-12-15"
+provenance:
+  source: {title: "GenCube research note 02, sections A.1, C.2 and C.3", rev: "15 December 2026"}
+  confidence: confirmed
+open_point:
+  en: "ISED's treatment of a university CubeSat is not settled. The published procedure has no small-satellite track, and how ISED applies the rule that developmental licences are not available for telemetry, tracking and command spectrum to a CubeSat whose only links are of that kind is unknown. One public example (VIOLET, University of New Brunswick) lists a licence described as developmental/amateur radio while stating that the satellite is not an amateur radio satellite. Ask ISED before committing to a route."
+  fr: "Le traitement par ISDE d'un CubeSat universitaire n'est pas établi. La procédure publiée ne prévoit aucune voie pour les petits satellites, et l'on ignore comment ISDE applique à un CubeSat dont toutes les liaisons sont de télémesure, de poursuite et de télécommande la règle selon laquelle les licences de développement ne sont pas offertes pour ce spectre. Un exemple public (VIOLET, Université du Nouveau-Brunswick) mentionne une licence décrite comme de développement/radioamateur tout en précisant que le satellite n'est pas un satellite de radioamateur. Consulter ISDE avant de s'engager dans une filière."
+open_point_source: {title: "Decision SMSE-008-22, D17, paras 172-173; UNB VIOLET radio page", url: "https://www.unb.ca/initiatives/cubesat/radio.html"}
+routes:
+  amateur:
+    title: {en: "Amateur-satellite service with IARU coordination", fr: "Service d'amateur par satellite avec coordination IARU"}
+    ised_category: standard
+    source: {title: "IARU information paper; SMSE-008-22 D17", url: "https://www.iaru.org/wp-content/uploads/2019/12/short_info_paper.pdf"}
+    note: {en: "A space station spectrum licence is still needed (flat amateur fee line), the earth station is licensed even in amateur bands, and an API is still filed. Telemetry, tracking and command frequencies for amateur satellites get standard licences, normally at the minimum fee.", fr: "Une licence de spectre de station spatiale reste nécessaire (ligne de droit forfaitaire pour le service d'amateur), la station terrienne est autorisée même dans les bandes d'amateur, et une API est tout de même déposée. Les fréquences de télémesure, de poursuite et de télécommande des satellites d'amateur reçoivent des licences standard, normalement au droit minimal."}
+  developmental:
+    title: {en: "Developmental licence", fr: "Licence de développement"}
+    ised_category: developmental
+    source: {title: "CPC-2-6-02 issue 7, s.7.4"}
+    note: {en: "For time-limited research and development, experimentation or technology demonstration; no revenue; no-interference, no-protection basis. The 2022 decision says developmental licences are not available for telemetry, tracking and command spectrum.", fr: "Pour la recherche-développement, l'expérimentation ou la démonstration technologique de durée limitée ; sans revenu ; sans brouillage et sans protection. La décision de 2022 indique que les licences de développement ne sont pas offertes pour le spectre de télémesure, de poursuite et de télécommande."}
+  standard:
+    title: {en: "Standard space station spectrum licence", fr: "Licence de spectre de station spatiale standard"}
+    ised_category: standard
+    source: {title: "CPC-2-6-02 issue 7, s.7.1.2"}
+    note: {en: "Per frequency band; term set case by case for non-commercial systems; milestones set per project for non-commercial satellites.", fr: "Par bande de fréquences ; durée fixée au cas par cas pour les systèmes non commerciaux ; jalons fixés par projet pour les satellites non commerciaux."}
+  temporary:
+    title: {en: "Temporary licence", fr: "Licence temporaire"}
+    ised_category: temporary
+    source: {title: "CPC-2-6-02 issue 7, s.7.3"}
+    note: {en: "Under one year, non-renewable. Listed for completeness; GenCube does not recommend it on its own.", fr: "Moins d'un an, non renouvelable. Mentionnée pour mémoire ; GenCube ne la recommande pas de lui-même."}
+# Bands the IARU paper lists for the amateur-satellite service (MHz).
+amateur_bands_mhz: [[144, 146], [435, 438], [1260, 1270], [2400, 2450], [5650, 5670], [5830, 5850], [10450, 10500]]

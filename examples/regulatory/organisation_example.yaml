@@ -1,0 +1,61 @@
+# Example organisation profile. Every person, address, number and call sign here is invented.
+# A real profile is kept in the private store (<private>/organisations/<id>.yaml), never in the repository.
+schema: gencube.organisation/1
+id: example-university
+synthetic: true
+legal_name: "Example Northern University"
+short_name: ENU
+type: university
+address: "1 Example Crescent, Exampleville, Ontario, Canada"
+records_address: "1 Example Crescent, Exampleville, Ontario, Canada"
+eligibility_statement:
+  en: "Example Northern University is a corporation incorporated under the laws of Ontario. (Invented example text; the team writes the real statement.)"
+  fr: "Example Northern University est une société constituée en vertu des lois de l'Ontario. (Texte d'exemple inventé ; l'équipe rédige la déclaration réelle.)"
+incorporation: {name: "Example Northern University", date: "1990-01-01", jurisdiction: "Ontario", number: "EX-000000"}
+contacts:
+  primary: {name: "Alex Sample", role: "Project manager", email: "alex.sample@example.invalid", phone: "+1 555 0100"}
+  regulatory: {name: "Jordan Placeholder", role: "Regulatory lead", email: "jordan.placeholder@example.invalid", phone: "+1 555 0101"}
+  operations_24_7: {name: "Operations desk (invented)", email: "ops@example.invalid", phone: "+1 555 0102"}
+  rsssa: {name: "Jordan Placeholder", role: "Regulatory lead", email: "jordan.placeholder@example.invalid"}
+  signing_officer: {name: "Morgan Madeup", role: "Vice-president, research"}
+  export: {name: "Riley Fictional", role: "Export control officer", email: "riley.fictional@example.invalid"}
+licensee: {name: "Example Northern University"}
+control_centre:
+  name: "ENU mission control"
+  address: "Room 000, 1 Example Crescent, Exampleville, Ontario"
+  municipality: "Exampleville"
+  province: "Ontario"
+  country: "Canada"
+  canadian_staff_statement:
+    en: "Staff employed in Canada by the university hold the command authority. (Invented example text.)"
+    fr: "Du personnel employé au Canada par l'université détient l'autorité de commande. (Texte d'exemple inventé.)"
+  third_party: false
+earth_stations:
+  enu-roof:
+    name: "Example station"
+    operator: "Example Northern University"
+    country: "Canada"
+    municipality: "Exampleville"
+    address: "Roof of the example building"
+    latitude_deg: 45.0
+    longitude_deg: -75.0
+    ground_elevation_m: 100
+    transportable: false
+    call_sign: "VE0XXX"
+    antenna: {centre_height_m: 15, diameter_m: 3.0, tx_gain_dbi: 14.0, rx_gain_dbi: 34.0, beamwidth_deg: 3.0, azimuth_range_deg: [0, 360], elevation_range_deg: [5, 90]}
+    radio: {tx_power_w: 25, noise_temperature_k: 300}
+    attestations: {safety_code_6: pending, cpc_2_0_03_land_use: pending}
+amateur:
+  licensee_name: "Casey Invented"
+  call_sign: "VE0XXX"
+  email: "casey.invented@example.invalid"
+  national_society: "Radio Amateurs of Canada"
+ownership:
+  directors: ["Morgan Madeup (invented)"]
+  operations_officers: ["Alex Sample (invented)"]
+ssa: {}
+conjunction_procedures:
+  en: "Alerts are screened each working day; the operations desk answers within the time the service asks. (Invented example text.)"
+  fr: "Les alertes sont examinées chaque jour ouvrable ; le pupitre des opérations répond dans le délai fixé par le service. (Texte d'exemple inventé.)"
+notes:
+  - "Synthetic example. Do not file anything from this profile."

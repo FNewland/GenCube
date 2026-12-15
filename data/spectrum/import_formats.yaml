@@ -1,0 +1,77 @@
+# File formats the importers read. The user downloads each file; GenCube fetches nothing.
+# Each format states how far its layout was confirmed. A header-mapped format accepts any of the listed column names.
+schema: gencube.import_formats/1
+recorded: "2026-12-15"
+sources:
+  satnogs:
+    title: "SatNOGS DB transmitter and satellite export"
+    where: "https://db.satnogs.org/api/transmitters/?format=json and https://db.satnogs.org/api/satellites/?format=json"
+    licence: "CC BY-SA 4.0 (attribution and share-alike apply to derived datasets)"
+    licence_confidence: confirmed
+    redistribute: with_attribution_share_alike
+    format: "JSON list. Transmitter keys used: uplink_low, uplink_high, downlink_low, downlink_high, mode, baud, status, alive, service, norad_cat_id, sat_id, description, iaru_coordination, itu_notification."
+    format_confidence: confirmed
+    note: "Field names confirmed in GenCube research note 02; the API documentation page read on 2026-12-15 states the CC BY-SA licence and links to a live schema that could not be read. Frequencies are taken to be in hertz: recorded from general knowledge of the export, confidence assumed."
+    frequency_unit: Hz
+    frequency_unit_confidence: assumed
+  ised:
+    title: "ISED Spectrum Management System data extracts"
+    where: "https://ised-isde.canada.ca/site/spectrum-management-system/en/download-sms-data (TAFL_LTAF_Satellite.zip for earth station approvals; Site_Data_Extract_ES.zip for satellite spectrum licence site data)"
+    licence: "Listed on the Open Government Portal under the Open Government Licence - Canada (research note 02); the download page itself states no licence."
+    licence_confidence: second_hand
+    redistribute: check_licence
+    formats:
+      tafl:
+        description: "Radio authorization extract (TAFL), comma-separated, columns in the order of the field description document."
+        confidence: confirmed
+        note: "Column order read from tafl_description_ltaf.pdf on 2026-12-15 (60 fields). The document does not say whether the file has a header row; the importer skips a first row whose frequency cell is not a number."
+        frequency_unit: MHz
+        columns: {frequency_mhz: 0, occupied_bandwidth_khz: 9, emission_designator: 10, station_location: 30, call_sign: 32, itu_class: 34, provinces: 38, latitude: 39, longitude: 40, satellite_name: 45, authorization_number: 46, service: 47, licence_type: 49, authorization_status: 50, in_service_date: 51}
+      header:
+        description: "Any extract with a header row, for the satellite spectrum licence site data whose field description was not read."
+        confidence: unknown
+        note: "The layout of Site_Data_Extract_ES.zip was not read at build time. The importer matches header names against the aliases below; pass --column name=header to map a file whose headers differ."
+        aliases:
+          frequency_mhz: ["frequency [mhz]", "frequency", "frequency_mhz", "freq_mhz", "centre frequency [mhz]"]
+          low_mhz: ["lower frequency [mhz]", "lower frequency", "frequency lower limit", "low_mhz", "freq_low_mhz"]
+          high_mhz: ["upper frequency [mhz]", "upper frequency", "frequency upper limit", "high_mhz", "freq_high_mhz"]
+          occupied_bandwidth_khz: ["occupied bandwidth [khz]", "occupied bandwidth", "bandwidth_khz"]
+          emission_designator: ["designation of emission", "emission designator", "emission"]
+          name: ["satellite name", "station location", "site name", "name"]
+          reference: ["authorization number", "licence number", "reference identifier"]
+          status: ["authorization status", "status"]
+          service: ["service"]
+  itu:
+    title: "ITU Space Explorer export, or tables of the BR IFIC space-services database exported to CSV"
+    where: "https://www.itu.int/itur/space/apps/public/spaceexplorer/networksexplorer/list-view ; BR IFIC by subscription or TIES access"
+    licence: "ITU terms: download and use for personal, educational or non-commercial purposes with acknowledgement; redistribution, derivative works and commercial use need prior written permission from the ITU. A service's own terms take precedence."
+    licence_confidence: confirmed
+    redistribute: never
+    note: "ITU data are never redistributed by GenCube. Imported records stay in the private store, and the search output states their source. No public interface for automated access was found. The BR IFIC database is a Microsoft Access file; export its tables to CSV with a tool of your own (for example mdbtools) before importing."
+    formats:
+      header:
+        description: "CSV with a header row."
+        confidence: assumed
+        note: "The column names of a Space Explorer export and of the BR IFIC tables were not read at build time. The aliases below are working guesses; pass --column name=header when a file differs."
+        aliases:
+          name: ["satellite name", "sat_name", "network name", "satellite network", "name"]
+          administration: ["adm", "administration", "notifying administration"]
+          low_mhz: ["freq_min", "frequency min (mhz)", "lower frequency", "freq_from", "low_mhz"]
+          high_mhz: ["freq_max", "frequency max (mhz)", "upper frequency", "freq_to", "high_mhz"]
+          frequency_mhz: ["freq_assgn", "assigned frequency", "frequency", "frequency_mhz"]
+          occupied_bandwidth_khz: ["bdwdth", "bandwidth", "bandwidth (khz)", "bandwidth_khz"]
+          emission_designator: ["design_emi", "emission designator", "emission"]
+          direction: ["emi_rcp", "direction", "e/r"]
+          reference: ["ntc_id", "notice id", "special section", "reference"]
+          status: ["ntc_type", "status", "regulatory status"]
+  iaru:
+    title: "IARU satellite frequency coordination status pages, saved by the user"
+    where: "https://iaru.amsat-uk.org/ (formal.php in process, finished.php coordinated, declined.php, informal.php)"
+    licence: "No terms stated. The pages have no export; automated collection would need permission from satcoord@iaru.org."
+    licence_confidence: confirmed
+    redistribute: never
+    note: "Layout read on 2026-12-15: a list page gives the satellite name, the supporting organisation and a link to a detail page; frequencies are on the detail pages. The importer reads a saved list page (names and status, no frequencies), saved detail pages (frequencies found by pattern, so check each), or a CSV the user typed with the columns name, status, uplink_mhz, downlink_mhz."
+    formats:
+      list_html: {description: "Saved list page.", confidence: confirmed}
+      detail_html: {description: "Saved detail page or pages.", confidence: assumed}
+      csv: {description: "User-typed CSV: name,status,uplink_mhz,downlink_mhz.", confidence: confirmed}

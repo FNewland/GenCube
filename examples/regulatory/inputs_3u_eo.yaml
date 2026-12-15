@@ -1,0 +1,36 @@
+# Example regulatory inputs for example-3u-eo. Every figure is an invented example value, not an analysis result.
+schema: gencube.regulatory_inputs/1
+mission: example-3u-eo
+purpose:
+  categories: [research, earth_observation]
+  pecuniary_interest: false
+  revenue: false
+  time_limited: true
+  payload_data_use: research
+satellites: {count: 1}
+schedule: {entry_into_service: "2029-07-15"}
+orbit: {planes: 1, satellites_per_plane: 1}
+platform:
+  description:
+    en: "3U CubeSat with a PC/104 stack: power system, computer with attitude control, UHF and S-band radio, camera payload."
+    fr: "CubeSat 3U à pile PC/104 : système d'alimentation, ordinateur avec commande d'attitude, radio UHF et bande S, caméra en charge utile."
+  mass_kg: 4.0
+  propulsion: false
+  transmitter_shutoff: {en: "A ground command disables the transmitter; a watchdog re-enables it only after a set silence period.", fr: "Une commande du sol désactive l'émetteur ; un chien de garde ne le réactive qu'après une période de silence fixée."}
+links:
+  tc-up: {modulation: GMSK, data_rate_bps: 9600, polarisation: "RHCP", information: telecommand}
+  tm-down: {modulation: GMSK, data_rate_bps: 9600, tx_power_w: 1.0, antenna_gain_dbi: 0.0, polarisation: "linear", information: telemetry}
+  data-down: {modulation: QPSK, data_rate_bps: 1000000, coding_rate: 0.5, tx_power_w: 2.0, antenna_gain_dbi: 6.0, polarisation: "RHCP", information: data}
+debris:
+  orbital_lifetime_years: 4.5
+  post_mission_lifetime_years: 2.5
+  disposal_method: {en: "Natural decay from 500 km; no disposal device.", fr: "Rentrée naturelle depuis 500 km ; aucun dispositif d'élimination."}
+  disposal_reliability: 0.95
+  collision_probability_large: 0.00002
+  collision_probability_small: 0.004
+  tool: {name: "Example tool", version: "0.0"}
+  above_crewed_altitudes: true
+payload_sensor: {type: optical_passive, resolution_m: 30, spectral_bands: "RGB", field_of_view_deg: 10}
+launch: {vehicle: "to be confirmed"}
+filings:
+  itu_api: {status: not_started}

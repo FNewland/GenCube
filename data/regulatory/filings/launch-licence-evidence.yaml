@@ -1,0 +1,53 @@
+# Launch provider licence-evidence letter.
+# Descriptive only: a draft for the launch provider and the authorities to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: launch-licence-evidence
+order: 8
+title:
+  en: "Licence-evidence letter for the launch provider"
+  fr: "Lettre d'attestation des licences pour le fournisseur de lancement"
+authority:
+  en: "Launch provider or rideshare aggregator (not a regulator)"
+  fr: "Fournisseur de lancement ou regroupeur de lancements partagés (ce n'est pas une autorité de réglementation)"
+applies:
+  when: always
+  note:
+    en: "Launch providers ask for evidence of the radio licence, the ITU filing, IARU coordination where amateur bands are used, and the remote sensing licence where an imager is carried. The provider's own template governs."
+    fr: "Les fournisseurs de lancement demandent la preuve de la licence radio, du dépôt UIT, de la coordination IARU lorsque des bandes d'amateur sont utilisées, et de la licence de télédétection lorsqu'un imageur est embarqué. Le gabarit du fournisseur fait foi."
+submission:
+  en: "Signed per launch and sent to the provider with copies of the on-orbit licences. Recorded due dates: SpaceX rideshare, two months before launch and before shipment; Nanoracks (ISS), licences in place 3.5 months before launch; CubeSat 101 advises applying within about 30 days of manifest."
+  fr: "Signée pour chaque lancement et envoyée au fournisseur avec les copies des licences d'exploitation en orbite. Échéances relevées : lancement partagé SpaceX, deux mois avant le lancement et avant l'expédition ; Nanoracks (ISS), licences obtenues 3,5 mois avant le lancement ; CubeSat 101 conseille de déposer les demandes dans les 30 jours environ suivant l'inscription au manifeste."
+provenance:
+  source:
+    title: "SpaceX Rideshare Payload User's Guide, Appendix F (payload licensing certification letter) and Appendix G, Table G-3; CubeSat Design Specification 2.4.1"
+    note: "GenCube research note 03 (15 December 2026): deliverables table and the generic/mission table. The wording of the Appendix F template was not recorded; the fields below are the evidence items the note lists."
+  confidence: second_hand
+groups:
+  - id: parties
+    title: {en: "Parties", fr: "Parties"}
+    clause: "Research note 03, deliverables"
+    fields:
+      - {id: operator, label: {en: "Satellite operator", fr: "Exploitant du satellite"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: signing_officer, label: {en: "Signing officer", fr: "Signataire"}, type: text, scope: organisation, from: organisation.contacts.signing_officer.name}
+      - {id: satellite_name, label: {en: "Satellite name", fr: "Nom du satellite"}, type: text, scope: mission, from: mission.identity.name}
+      - {id: launch_provider, label: {en: "Launch provider or aggregator", fr: "Fournisseur de lancement ou regroupeur"}, type: text, scope: mission, from: mission.launch.provider}
+      - {id: launch_date, label: {en: "Planned launch date", fr: "Date de lancement prévue"}, type: date, scope: mission, from: mission.launch.date}
+  - id: evidence
+    title: {en: "Licence evidence", fr: "Preuves de licence"}
+    clause: "CDS 2.4.1; SpaceX Appendix F; research note 03"
+    fields:
+      - {id: ised_space_licence, label: {en: "National radio licence for the satellite (ISED): reference and date", fr: "Licence radio nationale du satellite (ISDE) : référence et date"}, type: text, scope: mission, from: inputs.filings.ised_space_station.reference}
+      - {id: ised_space_status, label: {en: "Status of the ISED licence", fr: "État de la licence d'ISDE"}, type: text, scope: mission, from: inputs.filings.ised_space_station.status}
+      - {id: itu_filing, label: {en: "ITU filing: reference and status", fr: "Dépôt UIT : référence et état"}, type: text, scope: mission, from: inputs.filings.itu_api.reference}
+      - {id: iaru_letter, label: {en: "IARU coordination letter: reference and date", fr: "Lettre de coordination de l'IARU : référence et date"}, type: text, scope: mission, from: inputs.filings.iaru_coordination.reference, when: amateur_bands}
+      - {id: rsssa_licence, label: {en: "Remote sensing licence: reference and date", fr: "Licence de télédétection : référence et date"}, type: text, scope: mission, from: inputs.filings.rsssa_licence.reference, when: remote_sensing}
+      - {id: earth_station_licence, label: {en: "Earth station licence: reference", fr: "Licence de station terrienne : référence"}, type: text, scope: mission, from: inputs.filings.ised_earth_station.reference, when: canadian_station}
+      - {id: frequencies, label: {en: "Transmit frequencies (MHz), per link", fr: "Fréquences d'émission (MHz), par liaison"}, type: list, scope: mission, from: "computed.downlinks[].frequency_mhz", spectrum: frequency}
+      - {id: transmitter_survey, label: {en: "Transmitter survey: power (W), per link", fr: "Relevé des émetteurs : puissance (W), par liaison"}, type: list, scope: generic, from: "inputs.links[].tx_power_w"}
+      - {id: ssa_registration, label: {en: "Space situational awareness registration", fr: "Inscription à un service de connaissance de la situation spatiale"}, type: text, scope: organisation, from: organisation.ssa.registration_reference}
+      - {id: debris_assessment, label: {en: "Debris assessment reference", fr: "Référence de l'évaluation des débris"}, type: text, scope: mission, from: inputs.debris.report_reference}
+  - id: signature
+    title: {en: "Signature", fr: "Signature"}
+    clause: "SpaceX Appendix F"
+    fields:
+      - {id: signature, label: {en: "Signature and date, per launch", fr: "Signature et date, pour chaque lancement"}, type: signature, scope: mission, from: null}

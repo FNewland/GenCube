@@ -1,0 +1,49 @@
+# Export permit screening inputs (Global Affairs Canada). The task list of version 1 does not name this filing;
+# it is kept because shipment to a launch site abroad may need a permit.
+# Descriptive only: flags, not determinations; a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: export-permit
+order: 7
+title:
+  en: "Export permit screening inputs (Global Affairs Canada)"
+  fr: "Éléments d'examen pour une licence d'exportation (Affaires mondiales Canada)"
+authority:
+  en: "Global Affairs Canada, Export Controls Division"
+  fr: "Affaires mondiales Canada, Direction des contrôles à l'exportation"
+applies:
+  when: export
+  note:
+    en: "When the spacecraft, parts or technology are on the Export Control List and leave Canada. Item 5504 of Group 5 names spacecraft payloads and ground control stations for all destinations other than the United States; item 5400 covers United States-origin goods. The technical thresholds were not retrieved, so classification of a given platform is unknown until Global Affairs Canada or the team's export officer settles it."
+    fr: "Lorsque l'engin spatial, des pièces ou de la technologie figurent sur la Liste des marchandises et technologies d'exportation contrôlée et quittent le Canada. L'article 5504 du groupe 5 nomme les charges utiles d'engins spatiaux et les stations de contrôle au sol pour toutes les destinations autres que les États-Unis ; l'article 5400 vise les marchandises d'origine américaine. Les seuils techniques n'ont pas été consultés ; le classement d'une plateforme donnée reste donc inconnu tant qu'Affaires mondiales Canada ou le responsable des exportations de l'équipe ne l'a pas établi."
+submission:
+  en: "Permit applications go to Global Affairs Canada's online system. No form number is recorded here."
+  fr: "Les demandes de licence sont présentées dans le système en ligne d'Affaires mondiales Canada. Aucun numéro de formulaire n'est consigné ici."
+provenance:
+  source:
+    title: "Export Control List, SOR/89-202, Group 5 items 5400 and 5504; GAC export permit process page"
+    url: "https://www.international.gc.ca/controls-controles/about-a_propos/expor/process-procedures.aspx?lang=eng"
+    note: "GenCube research note 02 section E.3 and note 04 section 5 (15 December 2026). Field groups from note 02 section F."
+  confidence: second_hand
+groups:
+  - id: exporter
+    title: {en: "Exporter", fr: "Exportateur"}
+    clause: "Research note 02, section F"
+    fields:
+      - {id: exporter, label: {en: "Exporter identity", fr: "Identité de l'exportateur"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: export_contact, label: {en: "Export contact", fr: "Personne-ressource pour l'exportation"}, type: text, scope: organisation, from: organisation.contacts.export.name}
+      - {id: cgp_registration, label: {en: "Controlled Goods Program registration (if item 5504 goods are handled in Canada)", fr: "Inscription au Programme des marchandises contrôlées (si des marchandises de l'article 5504 sont manipulées au Canada)"}, type: text, scope: organisation, from: organisation.export.controlled_goods_registration}
+  - id: items
+    title: {en: "Items", fr: "Articles"}
+    clause: "Research note 02, section F"
+    fields:
+      - {id: flagged_parts, label: {en: "Selected parts whose record carries an export-control flag", fr: "Pièces retenues dont la fiche porte un indicateur de contrôle à l'exportation"}, type: list, scope: generic, from: computed.export.flagged_parts}
+      - {id: unknown_parts, label: {en: "Selected parts with unknown export-control status", fr: "Pièces retenues dont le statut de contrôle à l'exportation est inconnu"}, type: list, scope: generic, from: computed.export.unknown_parts}
+      - {id: classification, label: {en: "Export Control List classification per item, and United States-origin content", fr: "Classement de chaque article selon la Liste et contenu d'origine américaine"}, type: long_text, scope: generic, from: null}
+  - id: transaction
+    title: {en: "Destination and end use", fr: "Destination et utilisation finale"}
+    clause: "Research note 02, section F"
+    fields:
+      - {id: destination, label: {en: "Destination country (launch site or integrator)", fr: "Pays de destination (site de lancement ou intégrateur)"}, type: text, scope: mission, from: inputs.export.destination_country}
+      - {id: consignee, label: {en: "Consignee", fr: "Destinataire"}, type: text, scope: mission, from: inputs.export.consignee}
+      - {id: end_use, label: {en: "End-use statement", fr: "Déclaration d'utilisation finale"}, type: long_text, scope: mission, from: inputs.export.end_use}
+      - {id: shipping_date, label: {en: "Shipping date", fr: "Date d'expédition"}, type: date, scope: mission, from: inputs.export.shipping_date}

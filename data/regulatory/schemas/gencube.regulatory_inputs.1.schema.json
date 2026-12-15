@@ -1,0 +1,1628 @@
+{
+ "$defs": {
+  "Analysis": {
+   "additionalProperties": false,
+   "properties": {
+    "link_budget_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Link Budget Reference"
+    },
+    "power_budget_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Power Budget Reference"
+    }
+   },
+   "title": "Analysis",
+   "type": "object"
+  },
+  "DataPolicy": {
+   "additionalProperties": false,
+   "properties": {
+    "communication_plan": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Communication Plan"
+    },
+    "minimum_delivery_time": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Minimum Delivery Time"
+    },
+    "system_participants": {
+     "items": {
+      "type": "string"
+     },
+     "title": "System Participants",
+     "type": "array"
+    }
+   },
+   "title": "DataPolicy",
+   "type": "object"
+  },
+  "Debris": {
+   "additionalProperties": false,
+   "properties": {
+    "orbital_lifetime_years": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Orbital lifetime from deployment, from the design analysis.",
+     "title": "Orbital Lifetime Years"
+    },
+    "post_mission_lifetime_years": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Time in orbit after the end of operational life.",
+     "title": "Post Mission Lifetime Years"
+    },
+    "disposal_method": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Disposal Method"
+    },
+    "disposal_reliability": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Probability of successful disposal, 0 to 1.",
+     "title": "Disposal Reliability"
+    },
+    "disposal_orbit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Disposal Orbit"
+    },
+    "mitigation_strategy": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Mitigation Strategy"
+    },
+    "operational_debris": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Operational Debris"
+    },
+    "collision_probability_large": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Collision Probability Large"
+    },
+    "collision_probability_small": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Collision Probability Small"
+    },
+    "objects_within_30km": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Objects Within 30Km"
+    },
+    "tool": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Tool"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "avoidance_method": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Avoidance Method"
+    },
+    "avoidance_capability": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Avoidance Capability"
+    },
+    "above_crewed_altitudes": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Above Crewed Altitudes"
+    },
+    "alternative_measures": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Alternative Measures"
+    },
+    "casualty_probability": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Casualty Probability"
+    },
+    "surviving_debris": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Surviving Debris"
+    },
+    "report_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Report Reference"
+    }
+   },
+   "title": "Debris",
+   "type": "object"
+  },
+  "ExportInputs": {
+   "additionalProperties": false,
+   "properties": {
+    "destination_country": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Destination Country"
+    },
+    "consignee": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Consignee"
+    },
+    "end_use": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "End Use"
+    },
+    "shipping_date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Shipping Date"
+    }
+   },
+   "title": "ExportInputs",
+   "type": "object"
+  },
+  "FilingState": {
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "anyOf": [
+      {
+       "enum": [
+        "not_started",
+        "drafted",
+        "submitted",
+        "published",
+        "granted",
+        "refused"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Status"
+    },
+    "reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reference"
+    },
+    "date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Date"
+    }
+   },
+   "title": "FilingState",
+   "type": "object"
+  },
+  "Itu": {
+   "additionalProperties": false,
+   "properties": {
+    "sdm": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "True to prepare the Resolution 32 short-duration variant.",
+     "title": "Sdm"
+    },
+    "intersatellite_network": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Intersatellite Network"
+    }
+   },
+   "title": "Itu",
+   "type": "object"
+  },
+  "LaunchDetail": {
+   "additionalProperties": false,
+   "properties": {
+    "vehicle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Vehicle"
+    },
+    "site": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Site"
+    },
+    "launching_states": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Launching States"
+    },
+    "international_designator": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "International Designator"
+    }
+   },
+   "title": "LaunchDetail",
+   "type": "object"
+  },
+  "LinkDetail": {
+   "additionalProperties": false,
+   "properties": {
+    "modulation": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Modulation name known to the emission calculator (GMSK, 2FSK, BPSK, QPSK...).",
+     "title": "Modulation"
+    },
+    "data_rate_bps": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Data Rate Bps"
+    },
+    "deviation_hz": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Peak frequency deviation for FSK.",
+     "title": "Deviation Hz"
+    },
+    "coding_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Code rate of the channel coding, 0 to 1.",
+     "title": "Coding Rate"
+    },
+    "information": {
+     "anyOf": [
+      {
+       "enum": [
+        "data",
+        "telemetry",
+        "telecommand",
+        "mixed"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Information"
+    },
+    "emission_designator": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Overrides the computed designator.",
+     "title": "Emission Designator"
+    },
+    "tx_power_w": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tx Power W"
+    },
+    "eirp_dbw": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Eirp Dbw"
+    },
+    "antenna_gain_dbi": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Antenna Gain Dbi"
+    },
+    "antenna_pattern": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Antenna Pattern"
+    },
+    "polarisation": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Polarisation"
+    },
+    "noise_temperature_k": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Noise Temperature K"
+    },
+    "power_density_dbw_hz": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Power Density Dbw Hz"
+    },
+    "tuning_range": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tuning Range"
+    },
+    "beam": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Beam"
+    },
+    "class_of_station": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Class Of Station"
+    },
+    "nature_of_service": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Nature Of Service"
+    },
+    "api_range_mhz": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Frequency range to file in the API, [low, high].",
+     "title": "Api Range Mhz"
+    }
+   },
+   "title": "LinkDetail",
+   "type": "object"
+  },
+  "OrbitDetail": {
+   "additionalProperties": false,
+   "properties": {
+    "apogee_km": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Apogee Km"
+    },
+    "perigee_km": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Perigee Km"
+    },
+    "inclination_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Inclination Deg"
+    },
+    "raan_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Raan Deg"
+    },
+    "argument_of_perigee_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Argument Of Perigee Deg"
+    },
+    "initial_phase_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Initial Phase Deg"
+    },
+    "planes": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Planes"
+    },
+    "satellites_per_plane": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Satellites Per Plane"
+    },
+    "tolerances": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tolerances"
+    },
+    "repeat_cycle": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Repeat Cycle"
+    }
+   },
+   "title": "OrbitDetail",
+   "type": "object"
+  },
+  "PayloadSensor": {
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "anyOf": [
+      {
+       "enum": [
+        "optical_passive",
+        "radio_passive",
+        "active",
+        "none"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Type"
+    },
+    "modes": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Modes"
+    },
+    "resolution_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resolution M"
+    },
+    "spectral_bands": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Spectral Bands"
+    },
+    "field_of_view_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Field Of View Deg"
+    },
+    "geolocation_accuracy": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Geolocation Accuracy"
+    },
+    "active_characteristics": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Active Characteristics"
+    },
+    "passive_characteristics": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Passive Characteristics"
+    }
+   },
+   "title": "PayloadSensor",
+   "type": "object"
+  },
+  "Platform": {
+   "additionalProperties": false,
+   "properties": {
+    "description": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Functional description of the spacecraft.",
+     "title": "Description"
+    },
+    "mass_kg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Mass Kg"
+    },
+    "area_to_mass_m2_per_kg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Area To Mass M2 Per Kg"
+    },
+    "smallest_dimension_cm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Overrides the value taken from the size class.",
+     "title": "Smallest Dimension Cm"
+    },
+    "propulsion": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Propulsion"
+    },
+    "propulsion_description": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Propulsion Description"
+    },
+    "transmitter_shutoff": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "How the transmitter is shut off on command.",
+     "title": "Transmitter Shutoff"
+    },
+    "command_cipher": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Plain description of the telecommand cipher. No keys, no implementation detail.",
+     "title": "Command Cipher"
+    },
+    "attitude_control": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Attitude Control"
+    },
+    "data_handling": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Data Handling"
+    },
+    "hazardous_materials": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hazardous Materials"
+    },
+    "drawing_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Drawing Reference"
+    },
+    "service_area": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Service Area"
+    },
+    "capacity_statement": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Capacity Statement"
+    },
+    "coverage_statement": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Coverage Statement"
+    }
+   },
+   "title": "Platform",
+   "type": "object"
+  },
+  "Purpose": {
+   "additionalProperties": false,
+   "properties": {
+    "categories": {
+     "description": "What the mission is for.",
+     "items": {
+      "enum": [
+       "amateur",
+       "educational",
+       "research",
+       "technology_demonstration",
+       "earth_observation",
+       "commercial",
+       "operational"
+      ],
+      "type": "string"
+     },
+     "title": "Categories",
+     "type": "array"
+    },
+    "amateur_component": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "The amateur component, when there is one.",
+     "title": "Amateur Component"
+    },
+    "amateur_licensee_responsible": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "A licensed radio amateur is responsible for the satellite's communications.",
+     "title": "Amateur Licensee Responsible"
+    },
+    "pecuniary_interest": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "True when the mission has a financial interest.",
+     "title": "Pecuniary Interest"
+    },
+    "revenue": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "True when the mission earns revenue.",
+     "title": "Revenue"
+    },
+    "time_limited": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "True for a time-limited experiment or demonstration.",
+     "title": "Time Limited"
+    },
+    "signals_unencrypted": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Signals are unencrypted except telecommand.",
+     "title": "Signals Unencrypted"
+    },
+    "formats_published_url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Where modulation and telemetry formats are published.",
+     "title": "Formats Published Url"
+    },
+    "administration_direction": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "The administration has directed in writing that the satellite use an amateur band under a non-amateur licence.",
+     "title": "Administration Direction"
+    },
+    "payload_data_use": {
+     "anyOf": [
+      {
+       "enum": [
+        "amateur_outreach",
+        "research",
+        "commercial",
+        "none"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "What the payload data are used for.",
+     "title": "Payload Data Use"
+    }
+   },
+   "title": "Purpose",
+   "type": "object"
+  },
+  "Satellites": {
+   "additionalProperties": false,
+   "properties": {
+    "count": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Number of satellites.",
+     "title": "Count"
+    },
+    "itu_name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name to register at the ITU; the mission short name when absent.",
+     "title": "Itu Name"
+    }
+   },
+   "title": "Satellites",
+   "type": "object"
+  },
+  "Schedule": {
+   "additionalProperties": false,
+   "properties": {
+    "entry_into_service": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Entry-into-service date.",
+     "title": "Entry Into Service"
+    },
+    "earth_station_start": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Earth Station Start"
+    },
+    "earth_station_term": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Earth Station Term"
+    }
+   },
+   "title": "Schedule",
+   "type": "object"
+  },
+  "Tool": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "version": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Version"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "title": "Tool",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "gencube.regulatory_inputs/1",
+   "default": "gencube.regulatory_inputs/1",
+   "title": "Schema",
+   "type": "string"
+  },
+  "mission": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "Id of the mission these inputs belong to.",
+   "title": "Mission"
+  },
+  "purpose": {
+   "$ref": "#/$defs/Purpose"
+  },
+  "satellites": {
+   "$ref": "#/$defs/Satellites"
+  },
+  "schedule": {
+   "$ref": "#/$defs/Schedule"
+  },
+  "orbit": {
+   "$ref": "#/$defs/OrbitDetail"
+  },
+  "platform": {
+   "$ref": "#/$defs/Platform"
+  },
+  "links": {
+   "additionalProperties": {
+    "$ref": "#/$defs/LinkDetail"
+   },
+   "description": "Radio parameters by link id of the mission's radio_plan.",
+   "title": "Links",
+   "type": "object"
+  },
+  "debris": {
+   "$ref": "#/$defs/Debris"
+  },
+  "payload_sensor": {
+   "$ref": "#/$defs/PayloadSensor"
+  },
+  "launch": {
+   "$ref": "#/$defs/LaunchDetail"
+  },
+  "itu": {
+   "$ref": "#/$defs/Itu"
+  },
+  "filings": {
+   "additionalProperties": {
+    "$ref": "#/$defs/FilingState"
+   },
+   "description": "State of each filing, keyed by filing id with hyphens written as underscores.",
+   "title": "Filings",
+   "type": "object"
+  },
+  "data_policy": {
+   "$ref": "#/$defs/DataPolicy"
+  },
+  "analysis": {
+   "$ref": "#/$defs/Analysis"
+  },
+  "export": {
+   "$ref": "#/$defs/ExportInputs"
+  },
+  "notes": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Notes",
+   "type": "array"
+  }
+ },
+ "title": "RegulatoryInputs",
+ "type": "object",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gencube.regulatory_inputs.1"
+}

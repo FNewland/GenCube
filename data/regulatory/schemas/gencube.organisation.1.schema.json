@@ -1,0 +1,1266 @@
+{
+ "$defs": {
+  "Amateur": {
+   "additionalProperties": false,
+   "properties": {
+    "licensee_name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Licensed radio amateur responsible for the satellite's transmitter.",
+     "title": "Licensee Name"
+    },
+    "call_sign": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Call Sign"
+    },
+    "email": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Email"
+    },
+    "certificate_qualification": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Operator certificate qualification; the level ISED requires is not confirmed.",
+     "title": "Certificate Qualification"
+    },
+    "national_society": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "National amateur radio society consulted.",
+     "title": "National Society"
+    },
+    "amsat_organisation": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "AMSAT organisation consulted.",
+     "title": "Amsat Organisation"
+    }
+   },
+   "title": "Amateur",
+   "type": "object"
+  },
+  "Antenna": {
+   "additionalProperties": false,
+   "properties": {
+    "centre_height_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Centre Height M"
+    },
+    "diameter_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Diameter M"
+    },
+    "tx_gain_dbi": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tx Gain Dbi"
+    },
+    "rx_gain_dbi": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rx Gain Dbi"
+    },
+    "beamwidth_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Beamwidth Deg"
+    },
+    "pattern": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ITU reference pattern or the name of a measured diagram.",
+     "title": "Pattern"
+    },
+    "azimuth_range_deg": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Azimuth Range Deg"
+    },
+    "elevation_range_deg": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Elevation Range Deg"
+    }
+   },
+   "title": "Antenna",
+   "type": "object"
+  },
+  "Attestations": {
+   "additionalProperties": false,
+   "properties": {
+    "srsp_101": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Srsp 101"
+    },
+    "srsp_102": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Srsp 102"
+    },
+    "safety_code_6": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Safety Code 6"
+    },
+    "cpc_2_0_03_land_use": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Cpc 2 0 03 Land Use"
+    },
+    "engineer_certification": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Engineer Certification"
+    },
+    "emc_study": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Emc Study"
+    },
+    "impact_assessment": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Impact Assessment"
+    },
+    "transport_canada_nav_canada": {
+     "anyOf": [
+      {
+       "enum": [
+        "yes",
+        "no",
+        "not_applicable",
+        "pending"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Transport Canada Nav Canada"
+    }
+   },
+   "title": "Attestations",
+   "type": "object"
+  },
+  "Contact": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name of the person or desk.",
+     "title": "Name"
+    },
+    "role": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Role or title.",
+     "title": "Role"
+    },
+    "email": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Email address.",
+     "title": "Email"
+    },
+    "phone": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Telephone number.",
+     "title": "Phone"
+    },
+    "address": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Postal address when it differs from the organisation's.",
+     "title": "Address"
+    }
+   },
+   "title": "Contact",
+   "type": "object"
+  },
+  "Contacts": {
+   "additionalProperties": false,
+   "properties": {
+    "primary": {
+     "$ref": "#/$defs/Contact",
+     "description": "General contact."
+    },
+    "regulatory": {
+     "$ref": "#/$defs/Contact",
+     "description": "Contact named on ISED and ITU filings."
+    },
+    "operations_24_7": {
+     "$ref": "#/$defs/Contact",
+     "description": "Contact reachable at all times for conjunction alerts."
+    },
+    "rsssa": {
+     "$ref": "#/$defs/Contact",
+     "description": "Contact person proposed in the remote sensing application."
+    },
+    "signing_officer": {
+     "$ref": "#/$defs/Contact",
+     "description": "Officer who signs affidavits and letters."
+    },
+    "export": {
+     "$ref": "#/$defs/Contact",
+     "description": "Export-control contact."
+    }
+   },
+   "title": "Contacts",
+   "type": "object"
+  },
+  "ControlCentre": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name of the control centre.",
+     "title": "Name"
+    },
+    "address": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Address.",
+     "title": "Address"
+    },
+    "municipality": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Municipality"
+    },
+    "province": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Province"
+    },
+    "country": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Country; ISED expects the network operations centre in Canada.",
+     "title": "Country"
+    },
+    "latitude_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Latitude Deg"
+    },
+    "longitude_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Longitude Deg"
+    },
+    "canadian_staff_statement": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Statement that Canadian staff can command the satellite.",
+     "title": "Canadian Staff Statement"
+    },
+    "third_party": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "True when a third party runs the facility.",
+     "title": "Third Party"
+    },
+    "third_party_agreement": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Reference of the letter and contract for a third-party facility.",
+     "title": "Third Party Agreement"
+    }
+   },
+   "title": "ControlCentre",
+   "type": "object"
+  },
+  "EarthStation": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "description": "Station name; matches the name in the mission file's ground_stations.",
+     "title": "Name",
+     "type": "string"
+    },
+    "operator": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Operator"
+    },
+    "country": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Country of the site.",
+     "title": "Country"
+    },
+    "municipality": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Municipality"
+    },
+    "address": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Address or site name.",
+     "title": "Address"
+    },
+    "latitude_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "WGS84 latitude.",
+     "title": "Latitude Deg"
+    },
+    "longitude_deg": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "WGS84 longitude.",
+     "title": "Longitude Deg"
+    },
+    "ground_elevation_m": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ground Elevation M"
+    },
+    "transportable": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Transportable"
+    },
+    "operating_radius_km": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Operating Radius Km"
+    },
+    "itu_class_of_station": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Itu Class Of Station"
+    },
+    "nature_of_service": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Nature Of Service"
+    },
+    "call_sign": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Call Sign"
+    },
+    "licence_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Licence held for the site, when one exists.",
+     "title": "Licence Reference"
+    },
+    "antenna": {
+     "$ref": "#/$defs/Antenna"
+    },
+    "radio": {
+     "$ref": "#/$defs/StationRadio"
+    },
+    "attestations": {
+     "$ref": "#/$defs/Attestations"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "title": "EarthStation",
+   "type": "object"
+  },
+  "Export": {
+   "additionalProperties": false,
+   "properties": {
+    "controlled_goods_registration": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Controlled Goods Program registration, when one exists.",
+     "title": "Controlled Goods Registration"
+    }
+   },
+   "title": "Export",
+   "type": "object"
+  },
+  "Incorporation": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Name of incorporation.",
+     "title": "Name"
+    },
+    "date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Date of incorporation, YYYY-MM-DD.",
+     "title": "Date"
+    },
+    "jurisdiction": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Jurisdiction of incorporation.",
+     "title": "Jurisdiction"
+    },
+    "number": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Incorporation or registration number.",
+     "title": "Number"
+    }
+   },
+   "title": "Incorporation",
+   "type": "object"
+  },
+  "Licensee": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Entity that holds the licences.",
+     "title": "Name"
+    },
+    "ised_account": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Account in ISED's Spectrum Management System.",
+     "title": "Ised Account"
+    },
+    "itu_operating_agency": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ITU operating agency code, when one exists.",
+     "title": "Itu Operating Agency"
+    },
+    "itu_esubmission_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "ITU e-Submission user ID obtained through ISED.",
+     "title": "Itu Esubmission Id"
+    }
+   },
+   "title": "Licensee",
+   "type": "object"
+  },
+  "Ownership": {
+   "additionalProperties": false,
+   "properties": {
+    "directors": {
+     "description": "Chief executive officer and directors.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Directors",
+     "type": "array"
+    },
+    "operations_officers": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Operations Officers",
+     "type": "array"
+    },
+    "owners_10_percent": {
+     "description": "Owners of 10% or more, and controlling persons.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Owners 10 Percent",
+     "type": "array"
+    },
+    "secured_creditors": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Secured Creditors",
+     "type": "array"
+    },
+    "creditors_over_5_percent": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Creditors Over 5 Percent",
+     "type": "array"
+    },
+    "affiliated_entities": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Affiliated Entities",
+     "type": "array"
+    }
+   },
+   "title": "Ownership",
+   "type": "object"
+  },
+  "Security": {
+   "additionalProperties": false,
+   "properties": {
+    "command_protection_plan_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Reference of the command protection plan; the plan itself stays out of GenCube.",
+     "title": "Command Protection Plan Reference"
+    },
+    "data_protection_plan_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Data Protection Plan Reference"
+    },
+    "combined_plan": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Combined Plan"
+    }
+   },
+   "title": "Security",
+   "type": "object"
+  },
+  "Ssa": {
+   "additionalProperties": false,
+   "properties": {
+    "provider": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Space situational awareness service the operator registers with.",
+     "title": "Provider"
+    },
+    "registration_reference": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Registration Reference"
+    }
+   },
+   "title": "Ssa",
+   "type": "object"
+  },
+  "StationRadio": {
+   "additionalProperties": false,
+   "properties": {
+    "tx_power_w": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tx Power W"
+    },
+    "power_density_dbw_hz": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Power Density Dbw Hz"
+    },
+    "noise_temperature_k": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Noise Temperature K"
+    },
+    "c_n_db": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "C N Db"
+    }
+   },
+   "title": "StationRadio",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "gencube.organisation/1",
+   "default": "gencube.organisation/1",
+   "title": "Schema",
+   "type": "string"
+  },
+  "id": {
+   "description": "Id named by the mission file's organisation key.",
+   "pattern": "^[a-z0-9][a-z0-9.\\-]*$",
+   "title": "Id",
+   "type": "string"
+  },
+  "synthetic": {
+   "default": false,
+   "description": "True for an example with invented people and values.",
+   "title": "Synthetic",
+   "type": "boolean"
+  },
+  "legal_name": {
+   "description": "Legal name of the organisation.",
+   "title": "Legal Name",
+   "type": "string"
+  },
+  "short_name": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Short Name"
+  },
+  "type": {
+   "anyOf": [
+    {
+     "enum": [
+      "university",
+      "college",
+      "company",
+      "government",
+      "club",
+      "other"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Type"
+  },
+  "address": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Address"
+  },
+  "records_address": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "Address where records are kept.",
+   "title": "Records Address"
+  },
+  "eligibility_statement": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "Statement of eligibility under section 9 of the Radiocommunication Regulations.",
+   "title": "Eligibility Statement"
+  },
+  "incorporation": {
+   "$ref": "#/$defs/Incorporation"
+  },
+  "contacts": {
+   "$ref": "#/$defs/Contacts"
+  },
+  "licensee": {
+   "$ref": "#/$defs/Licensee"
+  },
+  "control_centre": {
+   "$ref": "#/$defs/ControlCentre"
+  },
+  "earth_stations": {
+   "additionalProperties": {
+    "$ref": "#/$defs/EarthStation"
+   },
+   "description": "Earth station sites by id.",
+   "title": "Earth Stations",
+   "type": "object"
+  },
+  "amateur": {
+   "$ref": "#/$defs/Amateur"
+  },
+  "ownership": {
+   "$ref": "#/$defs/Ownership"
+  },
+  "ssa": {
+   "$ref": "#/$defs/Ssa"
+  },
+  "conjunction_procedures": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "type": "object"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "description": "Conjunction procedures and action thresholds.",
+   "title": "Conjunction Procedures"
+  },
+  "security": {
+   "$ref": "#/$defs/Security"
+  },
+  "export": {
+   "$ref": "#/$defs/Export"
+  },
+  "notes": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Notes",
+   "type": "array"
+  }
+ },
+ "required": [
+  "id",
+  "legal_name"
+ ],
+ "title": "Organisation",
+ "type": "object",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gencube.organisation.1"
+}

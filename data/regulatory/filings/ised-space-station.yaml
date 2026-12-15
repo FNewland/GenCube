@@ -1,0 +1,136 @@
+# ISED space station spectrum licence application (CPC-2-6-02).
+# Descriptive only: a draft for the authority to assess; not guaranteed; not legal advice.
+schema: gencube.filing/1
+id: ised-space-station
+order: 3
+title:
+  en: "Space station spectrum licence application (ISED, CPC-2-6-02)"
+  fr: "Demande de licence de spectre de station spatiale (ISDE, CPC-2-6-02)"
+authority:
+  en: "Innovation, Science and Economic Development Canada (ISED)"
+  fr: "Innovation, Sciences et Développement économique Canada (ISDE)"
+applies:
+  when: always
+  note:
+    en: "Needed before any Canadian satellite operates, in every satellite service, amateur included."
+    fr: "Requise avant l'exploitation de tout satellite canadien, dans tous les services par satellite, y compris le service d'amateur."
+submission:
+  en: "Filed online in ISED's Spectrum Management System. ISED uses no numbered paper form for this application."
+  fr: "Déposée en ligne dans le Système de gestion du spectre d'ISDE. ISDE n'utilise pas de formulaire papier numéroté pour cette demande."
+provenance:
+  source:
+    title: "CPC-2-6-02, Licensing of Space Stations"
+    rev: "Issue 7, April 2026"
+    url: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/learn-more/key-documents/procedures/client-procedures-circulars-cpc/cpc-2-6-02-licensing-space-stations"
+    note: "Field list taken from GenCube research note 02 (15 December 2026), section A.4. Clause numbers below section level were not recorded there."
+  confidence: confirmed
+contacts:
+  - {purpose: {en: "Applications", fr: "Demandes"}, email: "satelliteauthorization-autorisationsatellite@ised-isde.gc.ca"}
+  - {purpose: {en: "ITU coordination", fr: "Coordination UIT"}, email: "satcoord-coordsat@ised-isde.gc.ca"}
+  - {purpose: {en: "Debris policy", fr: "Politique sur les débris"}, email: "satelliteplanning-planificationsatellite@ised-isde.gc.ca"}
+process_rules:
+  - {en: "First come, first served.", fr: "Premier arrivé, premier servi."}
+  - {en: "No amendment while under review: withdraw and resubmit.", fr: "Aucune modification pendant l'examen : retirer la demande et la déposer de nouveau."}
+  - {en: "At most two pending applications per applicant and affiliates.", fr: "Deux demandes en instance au plus par demandeur et ses affiliés."}
+  - {en: "One licence and one fee per frequency band.", fr: "Une licence et un droit par bande de fréquences."}
+  - {en: "Modification requests at least 60 days before launch; annual report by 31 March (conditions of licence N2).", fr: "Demandes de modification au moins 60 jours avant le lancement ; rapport annuel au plus tard le 31 mars (conditions de licence N2)."}
+groups:
+  - id: general
+    title: {en: "General", fr: "Généralités"}
+    clause: "s.5, General"
+    fields:
+      - {id: applicant_name, label: {en: "Applicant (legal name)", fr: "Demandeur (dénomination sociale)"}, type: text, scope: organisation, from: organisation.legal_name}
+      - {id: applicant_address, label: {en: "Applicant address", fr: "Adresse du demandeur"}, type: text, scope: organisation, from: organisation.address}
+      - {id: contact_name, label: {en: "Contact person", fr: "Personne-ressource"}, type: text, scope: organisation, from: organisation.contacts.regulatory.name}
+      - {id: contact_email, label: {en: "Contact email", fr: "Courriel de la personne-ressource"}, type: text, scope: organisation, from: organisation.contacts.regulatory.email}
+      - {id: contact_phone, label: {en: "Contact telephone", fr: "Téléphone de la personne-ressource"}, type: text, scope: organisation, from: organisation.contacts.regulatory.phone}
+      - {id: satellite_name, label: {en: "Satellite or system name", fr: "Nom du satellite ou du système"}, type: text, scope: mission, from: mission.identity.name}
+      - {id: licence_category, label: {en: "Licence category requested (standard, developmental, temporary)", fr: "Catégorie de licence demandée (standard, développement, temporaire)"}, type: choice, scope: mission, from: computed.route.ised_category, clause: "s.7.1.2, s.7.3, s.7.4", note: {en: "Taken from the route recommendation. ISED decides the category.", fr: "Tirée de la recommandation de filière. ISDE décide de la catégorie."}}
+      - {id: frequencies, label: {en: "Frequencies requested, per band", fr: "Fréquences demandées, par bande"}, type: list, scope: mission, from: "mission.radio_plan[].frequency_mhz", spectrum: frequency}
+      - {id: spectrum_amount, label: {en: "Amount of spectrum per band (kHz)", fr: "Quantité de spectre par bande (kHz)"}, type: list, scope: mission, from: "computed.links[].bandwidth_khz", spectrum: bandwidth}
+      - {id: link_direction, label: {en: "Direction of each link", fr: "Sens de chaque liaison"}, type: list, scope: mission, from: "mission.radio_plan[].direction", spectrum: direction}
+      - {id: orbit_type, label: {en: "Orbit type", fr: "Type d'orbite"}, type: text, scope: mission, from: mission.orbit.type}
+      - {id: service_type, label: {en: "Radio service of each link", fr: "Service de radiocommunication de chaque liaison"}, type: list, scope: mission, from: "mission.radio_plan[].service", spectrum: service}
+      - {id: service_areas, label: {en: "Service areas", fr: "Zones de service"}, type: text, scope: generic, from: inputs.platform.service_area}
+      - {id: capacity, label: {en: "Capacity", fr: "Capacité"}, type: text, scope: generic, from: inputs.platform.capacity_statement, note: {en: "Written for commercial systems; a non-commercial CubeSat would normally mark it not applicable or ask for a waiver (unconfirmed).", fr: "Rédigé pour les systèmes commerciaux ; un CubeSat non commercial indiquerait normalement « sans objet » ou demanderait une dérogation (non confirmé)."}, confidence: unknown}
+      - {id: entry_into_service, label: {en: "Entry-into-service date", fr: "Date de mise en service"}, type: date, scope: mission, from: inputs.schedule.entry_into_service}
+      - {id: expected_life, label: {en: "Expected life (years)", fr: "Durée de vie prévue (années)"}, type: number, scope: mission, from: mission.orbit.lifetime_years}
+  - id: eligibility
+    title: {en: "Eligibility", fr: "Admissibilité"}
+    clause: "s.5, Eligibility; Radiocommunication Regulations s.9"
+    fields:
+      - {id: eligibility_statement, label: {en: "Statement of eligibility under section 9 of the Radiocommunication Regulations", fr: "Déclaration d'admissibilité au titre de l'article 9 du Règlement sur la radiocommunication"}, type: long_text, scope: organisation, from: organisation.eligibility_statement, note: {en: "Eligibility cannot be waived.", fr: "L'admissibilité ne peut pas faire l'objet d'une dérogation."}}
+      - {id: incorporation_name, label: {en: "Name of incorporation", fr: "Dénomination de constitution"}, type: text, scope: organisation, from: organisation.incorporation.name}
+      - {id: incorporation_date, label: {en: "Date of incorporation", fr: "Date de constitution"}, type: date, scope: organisation, from: organisation.incorporation.date}
+      - {id: incorporation_jurisdiction, label: {en: "Jurisdiction of incorporation", fr: "Territoire de constitution"}, type: text, scope: organisation, from: organisation.incorporation.jurisdiction}
+      - {id: incorporation_number, label: {en: "Incorporation number", fr: "Numéro de constitution"}, type: text, scope: organisation, from: organisation.incorporation.number}
+  - id: canadian_control
+    title: {en: "Canadian direction and control", fr: "Direction et contrôle canadiens"}
+    clause: "s.5, Canadian direction and control; Annex B"
+    fields:
+      - {id: control_facility_location, label: {en: "Location of the control facility (network operations centre)", fr: "Emplacement de l'installation de contrôle (centre d'exploitation du réseau)"}, type: text, scope: organisation, from: organisation.control_centre.address}
+      - {id: control_in_canada, label: {en: "Country of the control centre", fr: "Pays du centre de contrôle"}, type: text, scope: organisation, from: organisation.control_centre.country}
+      - {id: canadian_staff, label: {en: "Statement that Canadian staff are able to command the satellite", fr: "Déclaration selon laquelle du personnel canadien peut commander le satellite"}, type: long_text, scope: organisation, from: organisation.control_centre.canadian_staff_statement}
+      - {id: primary_ttc_station, label: {en: "Primary telemetry, tracking and command stations", fr: "Stations principales de télémesure, de poursuite et de télécommande"}, type: list, scope: organisation, from: "organisation.earth_stations[].name"}
+      - {id: primary_ttc_country, label: {en: "Country of each station", fr: "Pays de chaque station"}, type: list, scope: organisation, from: "organisation.earth_stations[].country"}
+      - {id: third_party_letter, label: {en: "Letter and contract for third-party facilities (Annex B)", fr: "Lettre et contrat pour les installations de tiers (annexe B)"}, type: attachment, scope: mission, from: organisation.control_centre.third_party_agreement, when: third_party_facilities}
+  - id: spectrum_compliance
+    title: {en: "Spectrum compliance", fr: "Conformité relative au spectre"}
+    clause: "s.5, Spectrum compliance"
+    fields:
+      - {id: rr_conformity, label: {en: "Statement of conformity with Radio Regulations Articles 3, 4, 5, 21 and 22, the footnotes, and ITU and SFCG resolutions", fr: "Déclaration de conformité aux articles 3, 4, 5, 21 et 22 du Règlement des radiocommunications, aux renvois et aux résolutions de l'UIT et du SFCG"}, type: long_text, scope: generic, from: null, note: {en: "The pack lists the allocation and footnotes of each requested band; the team writes the statement.", fr: "Le dossier énumère l'attribution et les renvois de chaque bande demandée ; l'équipe rédige la déclaration."}}
+      - {id: allocation_per_link, label: {en: "Allocation and footnotes matched to each link", fr: "Attribution et renvois correspondant à chaque liaison"}, type: list, scope: mission, from: "computed.links[].allocation", spectrum: allocation}
+  - id: technical_plan
+    title: {en: "Technical plan", fr: "Plan technique"}
+    clause: "s.5, Technical plan"
+    fields:
+      - {id: architecture, label: {en: "System architecture", fr: "Architecture du système"}, type: long_text, scope: generic, from: inputs.platform.description}
+      - {id: ground_facilities, label: {en: "Ground facilities", fr: "Installations au sol"}, type: list, scope: mission, from: "mission.ground_stations[].name"}
+      - {id: coverage, label: {en: "Coverage and beam maps", fr: "Cartes de couverture et de faisceaux"}, type: attachment, scope: generic, from: inputs.platform.coverage_statement}
+      - {id: number_of_satellites, label: {en: "Number of satellites", fr: "Nombre de satellites"}, type: number, scope: mission, from: inputs.satellites.count}
+      - {id: number_of_planes, label: {en: "Number of orbital planes", fr: "Nombre de plans orbitaux"}, type: number, scope: mission, from: inputs.orbit.planes}
+      - {id: inclination, label: {en: "Inclination (degrees)", fr: "Inclinaison (degrés)"}, type: number, scope: mission, from: computed.orbit.inclination_deg}
+      - {id: apogee, label: {en: "Apogee altitude (km)", fr: "Altitude de l'apogée (km)"}, type: number, scope: mission, from: computed.orbit.apogee_km}
+      - {id: perigee, label: {en: "Perigee altitude (km)", fr: "Altitude du périgée (km)"}, type: number, scope: mission, from: computed.orbit.perigee_km}
+      - {id: raan, label: {en: "Right ascension or longitude of the ascending node", fr: "Ascension droite ou longitude du nœud ascendant"}, type: text, scope: mission, from: inputs.orbit.raan_deg, note: {en: "A rideshare fixes this late; state the expected value and update it.", fr: "Un lancement partagé fixe cette valeur tardivement ; indiquer la valeur attendue puis la mettre à jour."}}
+      - {id: initial_phase, label: {en: "Initial phase angle", fr: "Angle de phase initial"}, type: number, scope: mission, from: inputs.orbit.initial_phase_deg}
+      - {id: argument_of_perigee, label: {en: "Argument of perigee", fr: "Argument du périgée"}, type: number, scope: mission, from: inputs.orbit.argument_of_perigee_deg}
+      - {id: smallest_dimension, label: {en: "Smallest dimension of the satellite, deployables excluded (cm)", fr: "Plus petite dimension du satellite, éléments déployables exclus (cm)"}, type: number, scope: generic, from: computed.platform.smallest_dimension_cm, source: {title: "Decision SMSE-009-26", clause: "D9"}}
+  - id: collision
+    title: {en: "Collision avoidance", fr: "Évitement des collisions"}
+    clause: "s.5, Collision; Decision SMSE-009-26 D6, D7, D15"
+    fields:
+      - {id: avoidance_method, label: {en: "Collision avoidance method", fr: "Méthode d'évitement des collisions"}, type: long_text, scope: generic, from: inputs.debris.avoidance_method}
+      - {id: propulsion_statement, label: {en: "Propulsion statement (required when apogee exceeds 600 km)", fr: "Déclaration sur la propulsion (exigée si l'apogée dépasse 600 km)"}, type: long_text, scope: generic, from: inputs.platform.propulsion_description, when: apogee_above_600}
+      - {id: collision_probability_large, label: {en: "Collision probability with objects larger than 10 cm", fr: "Probabilité de collision avec des objets de plus de 10 cm"}, type: number, scope: mission, from: inputs.debris.collision_probability_large}
+      - {id: collision_probability_small, label: {en: "Collision probability with smaller debris", fr: "Probabilité de collision avec des débris plus petits"}, type: number, scope: mission, from: inputs.debris.collision_probability_small}
+  - id: debris_plan
+    title: {en: "Debris mitigation plan", fr: "Plan de réduction des débris"}
+    clause: "s.5, Debris mitigation plan; Decision SMSE-009-26"
+    fields:
+      - {id: deorbit_method, label: {en: "De-orbit method, in operational detail", fr: "Méthode de désorbitation, décrite au niveau opérationnel"}, type: long_text, scope: generic, from: inputs.debris.disposal_method}
+      - {id: post_mission_lifetime, label: {en: "Time in orbit after end of operational life (years)", fr: "Durée en orbite après la fin de la vie opérationnelle (années)"}, type: number, scope: mission, from: inputs.debris.post_mission_lifetime_years}
+      - {id: disposal_reliability, label: {en: "Probability of successful disposal", fr: "Probabilité de réussite de l'élimination"}, type: number, scope: generic, from: inputs.debris.disposal_reliability}
+      - {id: environment_assessment, label: {en: "Orbital environment assessment: satellites within 30 km of the proposed orbit", fr: "Évaluation de l'environnement orbital : satellites à moins de 30 km de l'orbite proposée"}, type: long_text, scope: mission, from: inputs.debris.objects_within_30km}
+      - {id: assessment_tool, label: {en: "Tool and version used for the assessment", fr: "Outil et version utilisés pour l'évaluation"}, type: text, scope: mission, from: inputs.debris.tool}
+      - {id: conjunction_procedures, label: {en: "Conjunction procedures and action thresholds", fr: "Procédures de conjonction et seuils d'intervention"}, type: long_text, scope: organisation, from: organisation.conjunction_procedures}
+      - {id: alternative_measures, label: {en: "Alternative measures for a satellite with little or no manoeuvrability", fr: "Mesures de rechange pour un satellite peu ou pas manœuvrable"}, type: long_text, scope: generic, from: inputs.debris.alternative_measures, when: no_propulsion}
+      - {id: ssa_provider, label: {en: "Space situational awareness service the operator registers with", fr: "Service de connaissance de la situation spatiale auprès duquel l'exploitant s'inscrit"}, type: text, scope: organisation, from: organisation.ssa.provider, source: {title: "Decision SMSE-009-26", clause: "D4, D5"}}
+      - {id: contact_24_7, label: {en: "24/7 contact for conjunction alerts", fr: "Personne joignable en tout temps pour les alertes de conjonction"}, type: text, scope: organisation, from: organisation.contacts.operations_24_7.name, source: {title: "Decision SMSE-009-26", clause: "D4, D5"}}
+  - id: affidavit
+    title: {en: "Affidavit", fr: "Affidavit"}
+    clause: "s.5, Affidavit"
+    fields:
+      - {id: affidavit, label: {en: "Signed and notarised financial and operational affidavit, signed within 60 days of filing", fr: "Affidavit financier et opérationnel signé et notarié, signé dans les 60 jours précédant le dépôt"}, type: signature, scope: mission, from: null}
+      - {id: signing_officer, label: {en: "Signing officer (chief executive, chief financial officer or equivalent)", fr: "Signataire (chef de la direction, chef des finances ou équivalent)"}, type: text, scope: organisation, from: organisation.contacts.signing_officer.name}
+  - id: waivers
+    title: {en: "Coverage, link budgets, spectral efficiency and waivers", fr: "Couverture, bilans de liaison, efficacité spectrale et dérogations"}
+    clause: "s.5.1.9; Annexes A and C"
+    fields:
+      - {id: link_budgets, label: {en: "Link budgets", fr: "Bilans de liaison"}, type: attachment, scope: mission, from: inputs.analysis.link_budget_reference}
+      - {id: waiver_requests, label: {en: "Waiver requests: parameter, justification, showing of no harmful interference", fr: "Demandes de dérogation : paramètre, justification, démonstration de l'absence de brouillage préjudiciable"}, type: long_text, scope: mission, from: null, note: {en: "Which requirements ISED waives for a university CubeSat is not settled.", fr: "Les exigences auxquelles ISDE déroge pour un CubeSat universitaire ne sont pas établies."}, confidence: unknown}
+  - id: itu
+    title: {en: "ITU filing", fr: "Dépôt auprès de l'UIT"}
+    clause: "s.5.2"
+    fields:
+      - {id: itu_filing_reference, label: {en: "ITU filing sent through ISED (reference and date)", fr: "Dépôt UIT transmis par ISDE (référence et date)"}, type: text, scope: mission, from: inputs.filings.itu_api.reference, note: {en: "The ITU filing may go in up to six months before this application, and this application must follow within six months of ISED sending the filing.", fr: "Le dépôt UIT peut précéder cette demande de six mois au plus, et cette demande doit suivre dans les six mois de la transmission du dépôt par ISDE."}}

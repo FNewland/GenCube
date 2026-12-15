@@ -1,0 +1,74 @@
+# Necessary-bandwidth formulas and emission classes used by the emission designator calculator.
+# The result is a starting value for a filing; the authority assesses it. Not guaranteed; not legal advice.
+schema: gencube.emission_formulas/1
+recorded: "2026-12-15"
+provenance:
+  source:
+    title: "Recommendation ITU-R SM.1138-3, Determination of necessary bandwidths including examples for their calculation"
+    rev: "10/2019"
+    url: "https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1138-3-201910-I!!PDF-E.pdf"
+    note: "Radio Regulations Appendix 1 gives the designator layout and refers to this Recommendation for the formulas."
+  confidence: confirmed
+designator:
+  layout: "Four characters of bandwidth (three numerals and one letter in the place of the decimal point: H for Hz, K for kHz, M for MHz, G for GHz), then the three class symbols."
+  source: {title: "Radio Regulations, Appendix 1; examples in Rec. ITU-R SM.1138-3 (304HF1BBN, 2K10, 6M25, 750KF3EGN)"}
+  confidence: confirmed
+  note: "The layout was confirmed from the worked examples of SM.1138-3 read on 2026-12-15. The range limits of each letter (0.001 to 999 Hz, 1.00 to 999 kHz, 1.00 to 999 MHz, 1.00 to 999 GHz) are recorded from general knowledge of Appendix 1 and were not read at build time."
+  rounding: "GenCube rounds the bandwidth up to three significant figures, so that the designator never states less than the computed value. This is a GenCube choice, not a rule."
+symbols:
+  Bn: {en: "necessary bandwidth, Hz", fr: "largeur de bande nécessaire, Hz"}
+  B: {en: "modulation rate, baud", fr: "rapidité de modulation, bauds"}
+  D: {en: "peak deviation, Hz: half the difference between the highest and lowest instantaneous frequency", fr: "excursion de crête, Hz : moitié de l'écart entre les fréquences instantanées extrêmes"}
+  M: {en: "maximum modulation frequency, Hz", fr: "fréquence maximale de modulation, Hz"}
+  K: {en: "overall numerical factor, which depends on the emission and the allowed distortion", fr: "facteur numérique global, qui dépend de l'émission et de la distorsion admise"}
+  R: {en: "bit rate after channel coding, bit/s", fr: "débit binaire après codage de canal, bit/s"}
+  S: {en: "number of signalling states", fr: "nombre d'états de signalisation"}
+formulas:
+  fsk:
+    expression: "Bn = 2M + 2DK, M = B/2"
+    k_default: 1.2
+    needs: [rate, deviation]
+    confidence: confirmed
+    note:
+      en: "Read in SM.1138-3 on 2026-12-15 for frequency-shift telegraphy (class F1B, K = 1.2 typically; worked example 100 Bd, D = 85 Hz, 304 Hz). GenCube applies the same entry to two-level FSK data links (class F1D); the Recommendation has no separate F1D entry."
+      fr: "Lu dans la SM.1138-3 le 2026-12-15 pour la télégraphie par déplacement de fréquence (classe F1B, K = 1,2 en général ; exemple traité : 100 Bd, D = 85 Hz, 304 Hz). GenCube applique la même entrée aux liaisons de données FSK à deux états (classe F1D) ; la Recommandation n'a pas d'entrée F1D distincte."
+  msk:
+    expression: "Bn = 2M + 2DK, M = B/2, with D = B/4"
+    k_default: 1.2
+    needs: [rate]
+    confidence: derived
+    note:
+      en: "The FSK entry with the deviation of minimum-shift keying (modulation index 0.5, so D = B/4), which gives Bn = 1.6 B. SM.1138-3 as read has no MSK or GMSK entry, so this is a GenCube derivation. Supply the measured occupied bandwidth of the radio when the vendor gives one."
+      fr: "Entrée FSK avec l'excursion de la modulation à déplacement minimal (indice de modulation 0,5, donc D = B/4), ce qui donne Bn = 1,6 B. La SM.1138-3 telle que lue n'a aucune entrée MSK ou GMSK ; il s'agit donc d'une dérivation de GenCube. Fournir la largeur de bande occupée mesurée de la radio lorsque le fabricant la donne."
+  psk:
+    expression: "Bn = 2RK / log2(S)"
+    k_default: 1.0
+    needs: [rate]
+    confidence: assumed
+    note:
+      en: "Recorded from general knowledge of the digital entries of SM.1138; the part of the Recommendation that holds it was not retrieved at build time. Check before use, or enter the bandwidth directly."
+      fr: "Consigné d'après la connaissance générale des entrées numériques de la SM.1138 ; la partie de la Recommandation qui la contient n'a pas été consultée lors de la construction. Vérifier avant usage, ou saisir directement la largeur de bande."
+  fm_subcarrier:
+    expression: "Bn = 2M + 2DK"
+    k_default: 1.0
+    needs: [max_modulation, deviation]
+    confidence: assumed
+    note:
+      en: "For a digital subcarrier on a frequency-modulated carrier (AFSK). M is the highest modulating frequency and D the peak deviation of the carrier. Recorded from general knowledge of the frequency-modulation entries of SM.1138; not read at build time."
+      fr: "Pour une sous-porteuse numérique sur une porteuse modulée en fréquence (AFSK). M est la fréquence de modulation la plus élevée et D l'excursion de crête de la porteuse. Consigné d'après la connaissance générale des entrées de modulation de fréquence de la SM.1138 ; non lu lors de la construction."
+modulations:
+  2FSK: {formula: fsk, states: 2, class: F1D, description: {en: "two-level frequency-shift keying, data", fr: "modulation par déplacement de fréquence à deux états, données"}}
+  GFSK: {formula: fsk, states: 2, class: F1D, description: {en: "Gaussian frequency-shift keying, data", fr: "modulation par déplacement de fréquence à filtrage gaussien, données"}}
+  MSK: {formula: msk, states: 2, class: F1D, description: {en: "minimum-shift keying, data", fr: "modulation à déplacement minimal, données"}}
+  GMSK: {formula: msk, states: 2, class: F1D, description: {en: "Gaussian minimum-shift keying, data", fr: "modulation à déplacement minimal à filtrage gaussien, données"}}
+  AFSK: {formula: fm_subcarrier, states: 2, class: F2D, description: {en: "audio frequency-shift keying on a frequency-modulated carrier, data", fr: "modulation par déplacement de fréquence audio sur porteuse modulée en fréquence, données"}}
+  BPSK: {formula: psk, states: 2, class: G1D, description: {en: "binary phase-shift keying, data", fr: "modulation par déplacement de phase à deux états, données"}}
+  QPSK: {formula: psk, states: 4, class: G1D, description: {en: "quadrature phase-shift keying, data", fr: "modulation par déplacement de phase à quatre états, données"}}
+  OQPSK: {formula: psk, states: 4, class: G1D, description: {en: "offset quadrature phase-shift keying, data", fr: "modulation par déplacement de phase à quatre états décalée, données"}}
+  8PSK: {formula: psk, states: 8, class: G1D, description: {en: "eight-state phase-shift keying, data", fr: "modulation par déplacement de phase à huit états, données"}}
+  16APSK: {formula: psk, states: 16, class: D1D, description: {en: "sixteen-state amplitude and phase-shift keying, data", fr: "modulation d'amplitude et de phase à seize états, données"}}
+  16QAM: {formula: psk, states: 16, class: D1D, description: {en: "sixteen-state quadrature amplitude modulation, data", fr: "modulation d'amplitude en quadrature à seize états, données"}}
+class_symbols:
+  source: {title: "Radio Regulations, Appendix 1"}
+  confidence: assumed
+  note: "First symbol F frequency modulation, G phase modulation, D amplitude and angle modulation together; second symbol 1 a single channel of digital information without a modulating subcarrier, 2 with a modulating subcarrier; third symbol D data transmission, telemetry, telecommand. Recorded from general knowledge of Appendix 1."

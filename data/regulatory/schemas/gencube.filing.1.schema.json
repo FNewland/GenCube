@@ -1,0 +1,736 @@
+{
+ "$defs": {
+  "Applies": {
+   "additionalProperties": false,
+   "properties": {
+    "when": {
+     "title": "When",
+     "type": "string"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "when"
+   ],
+   "title": "Applies",
+   "type": "object"
+  },
+  "Contact": {
+   "additionalProperties": false,
+   "properties": {
+    "purpose": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Purpose",
+     "type": "object"
+    },
+    "email": {
+     "title": "Email",
+     "type": "string"
+    }
+   },
+   "required": [
+    "purpose",
+    "email"
+   ],
+   "title": "Contact",
+   "type": "object"
+  },
+  "FieldDef": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Label",
+     "type": "object"
+    },
+    "type": {
+     "enum": [
+      "text",
+      "long_text",
+      "number",
+      "date",
+      "boolean",
+      "choice",
+      "list",
+      "attachment",
+      "signature"
+     ],
+     "title": "Type",
+     "type": "string"
+    },
+    "scope": {
+     "description": "generic to a GenCube platform, set per mission, or held by the organisation",
+     "enum": [
+      "generic",
+      "mission",
+      "organisation"
+     ],
+     "title": "Scope",
+     "type": "string"
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Dotted path of the value; null when the team writes the item",
+     "title": "From"
+    },
+    "clause": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Clause"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SourceRef"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "confidence": {
+     "anyOf": [
+      {
+       "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Confidence"
+    },
+    "when": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "When"
+    },
+    "variant": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Variant"
+    },
+    "spectrum": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Which part of a frequency candidate fills this field",
+     "title": "Spectrum"
+    },
+    "optional": {
+     "default": false,
+     "title": "Optional",
+     "type": "boolean"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "type",
+    "scope"
+   ],
+   "title": "FieldDef",
+   "type": "object"
+  },
+  "GroupDef": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "title": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Title",
+     "type": "object"
+    },
+    "clause": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Clause"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SourceRef"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "variant": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Variant"
+    },
+    "fields": {
+     "items": {
+      "$ref": "#/$defs/FieldDef"
+     },
+     "title": "Fields",
+     "type": "array"
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "fields"
+   ],
+   "title": "GroupDef",
+   "type": "object"
+  },
+  "Provenance": {
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "$ref": "#/$defs/SourceRef"
+    },
+    "confidence": {
+     "enum": [
+      "confirmed",
+      "extracted",
+      "second_hand",
+      "derived",
+      "assumed",
+      "unknown"
+     ],
+     "title": "Confidence",
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "confidence"
+   ],
+   "title": "Provenance",
+   "type": "object"
+  },
+  "Rule": {
+   "additionalProperties": false,
+   "description": "One rule of the debris decision.",
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "min",
+      "max",
+      "max_exclusive",
+      "present",
+      "propulsion_above",
+      "declared_if",
+      "info",
+      "effective_date"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "text": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Text",
+     "type": "object"
+    },
+    "input": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Input"
+    },
+    "inputs": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Inputs",
+     "type": "array"
+    },
+    "limit": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Limit"
+    },
+    "encouraged": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Encouraged"
+    },
+    "unit": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unit"
+    },
+    "requires": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Requires"
+    },
+    "condition": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Condition"
+    },
+    "applies_when": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Applies When"
+    },
+    "also_if_no_propulsion": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Also If No Propulsion"
+    },
+    "conditions_from": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Conditions From"
+    },
+    "conditions_from_confidence": {
+     "anyOf": [
+      {
+       "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Conditions From Confidence"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "id",
+    "kind",
+    "text"
+   ],
+   "title": "Rule",
+   "type": "object"
+  },
+  "SourceRef": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "title": "Title",
+     "type": "string"
+    },
+    "rev": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rev"
+    },
+    "url": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Url"
+    },
+    "clause": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Clause"
+    },
+    "note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Note"
+    }
+   },
+   "required": [
+    "title"
+   ],
+   "title": "SourceRef",
+   "type": "object"
+  },
+  "Variant": {
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Title",
+     "type": "object"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/SourceRef"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "open_point": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Open Point"
+    },
+    "limits": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "Limits",
+     "type": "object"
+    },
+    "rules": {
+     "items": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     "title": "Rules",
+     "type": "array"
+    }
+   },
+   "required": [
+    "title"
+   ],
+   "title": "Variant",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "gencube.filing/1",
+   "title": "Schema",
+   "type": "string"
+  },
+  "id": {
+   "title": "Id",
+   "type": "string"
+  },
+  "order": {
+   "title": "Order",
+   "type": "integer"
+  },
+  "title": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Title",
+   "type": "object"
+  },
+  "authority": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Authority",
+   "type": "object"
+  },
+  "applies": {
+   "$ref": "#/$defs/Applies"
+  },
+  "submission": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Submission",
+   "type": "object"
+  },
+  "provenance": {
+   "$ref": "#/$defs/Provenance"
+  },
+  "contacts": {
+   "items": {
+    "$ref": "#/$defs/Contact"
+   },
+   "title": "Contacts",
+   "type": "array"
+  },
+  "process_rules": {
+   "items": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "title": "Process Rules",
+   "type": "array"
+  },
+  "open_points": {
+   "items": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "title": "Open Points",
+   "type": "array"
+  },
+  "variants": {
+   "additionalProperties": {
+    "$ref": "#/$defs/Variant"
+   },
+   "title": "Variants",
+   "type": "object"
+  },
+  "repeat": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Repeat"
+  },
+  "rules": {
+   "items": {
+    "$ref": "#/$defs/Rule"
+   },
+   "title": "Rules",
+   "type": "array"
+  },
+  "groups": {
+   "items": {
+    "$ref": "#/$defs/GroupDef"
+   },
+   "title": "Groups",
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema",
+  "id",
+  "order",
+  "title",
+  "authority",
+  "applies",
+  "submission",
+  "provenance",
+  "groups"
+ ],
+ "title": "FilingDef",
+ "type": "object",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gencube.filing.1"
+}

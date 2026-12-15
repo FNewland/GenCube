@@ -1,0 +1,48 @@
+# Example 3U Earth observation mission for the regulatory pack. Not a flight design.
+# Frequencies are illustrative requests chosen for the example; no assignment exists.
+schema: gencube.mission/1
+id: example-3u-eo
+identity:
+  name: "Example 3U Earth observation mission"
+  short_name: EX3EO
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 3U research spacecraft that images the Earth with a small camera. Example file."
+    fr: "Un satellite de recherche 3U qui prend des images de la Terre avec une petite caméra. Fichier d'exemple."
+language: en
+size: "3U"
+profile: GC-A
+organisation: example-university
+orbit:
+  type: sso
+  altitude_km: {value: 500, unit: km, confidence: assumed}
+  inclination_deg: {value: 97.4, unit: deg, confidence: assumed}
+  ltan: "10:30"
+  lifetime_years: {value: 2, unit: years, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+  date: "2029-06-15"
+payload:
+  name: "Camera"
+  contract: 3u-gc-a
+  description: {en: "Custom camera unit on a tray.", fr: "Caméra sur mesure montée sur un plateau."}
+  data_interfaces: [P3, P8]
+  thermal_class: T1
+parts:
+  - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+  - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+ground_stations:
+  - {name: "Example station", bands: [UHF, S]}
+radio_plan:
+  - {id: tc-up, radio: radio, direction: uplink, band: UHF, service: "space operation", frequency_mhz: {value: 450.0, unit: MHz, confidence: assumed}, status: placeholder}
+  - {id: tm-down, radio: radio, direction: downlink, band: UHF, service: "space operation", frequency_mhz: {value: 401.5, unit: MHz, confidence: assumed}, status: placeholder}
+  - {id: data-down, radio: radio, direction: downlink, band: S, service: "Earth exploration-satellite", status: placeholder}
+regulatory:
+  route: canada_v1
+  amateur_satellite_service: false
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."
