@@ -428,9 +428,10 @@ broche qu'un profil ne cite pas est ouverte et ne passe jamais d'une carte à l'
 
 Un paramètre qui n'est pas encore décidé est enregistré comme tel : `board_pitch` dans les deux profils,
 `battery_voltage_class` et la plage VBAT dans GC-B, ainsi que le connecteur et les broches de la liaison GC-B
-(`link_signals[].pins_decided`). Le courant par broche est une hypothèse accompagnée de sa source. Les rails
-5 V et 3,3 V n'ont pas encore de tolérance ; le contrôle d'empilement ne compare donc les plages de tension
-que sur VBAT.
+(`link_signals[].pins_decided`). Le courant par broche (2,0 A) est une hypothèse accompagnée de sa source. Les rails
+5 V et 3,3 V portent une tolérance supposée de 5 % de part et d'autre (4,75 à 5,25 V et 3,135 à 3,465 V) ; le
+contrôle d'empilement compare donc les plages de tension sur les trois rails : une carte qui alimente un rail
+doit rester dans la plage, et une carte qui s'y alimente doit l'accepter en entier.
 
 ### `gencube.profile/1`
 
@@ -1082,7 +1083,7 @@ Pour chacune des 104 broches, le contrôle donne un état :
 | `single` | une seule carte l'emploie |
 | `agree` | les cartes qui l'emploient portent la même fonction |
 | `agree_class` | même type de signal, autre instance de bus (I2C A et B, CAN A et B, masse et masse analogique) |
-| `conflict` | alimentation contre masse ou signal, masse contre signal, deux alimentations incompatibles, deux sorties sur une broche, deux signaux différents ; ou une carte dont la plage VBAT ne convient pas au rail du profil |
+| `conflict` | alimentation contre masse ou signal, masse contre signal, deux alimentations incompatibles, deux sorties sur une broche, deux signaux différents ; ou une carte dont la plage de tension sur VBAT, 5 V ou 3,3 V ne convient pas au rail du profil |
 | `core_violation` | une carte emploie une broche du noyau du profil pour une autre fonction |
 
 Sur une broche du noyau, chaque carte est jugée par rapport au profil ; entre cartes, seule la présence d'un
@@ -1091,6 +1092,13 @@ par instance de bus, le nombre de jeux de résistances de tirage et de terminais
 profil, un bus que le profil ne porte pas, et les risques de mise à la masse (plus d'une carte reliée
 directement, une carte reliée directement qui n'est pas le système d'alimentation, une classe inconnue, un
 équipement RF à inscrire).
+
+Une broche enregistrée comme `CAN_A_UNSPEC` (la source nomme le bus CAN sans préciser la ligne) est signalée
+sur une broche CAN du noyau comme « à confirmer », avec un avertissement, et la broche figure dans
+`confirm_pins` de la proposition de la carte. Elle ne compte jamais comme un conflit. I2C-B garde H1-21 (SCL)
+et H1-23 (SDA) par décision du responsable : une carte qui emploie l'une de ces broches pour autre chose reçoit
+la violation du noyau et une seconde ligne indiquant qu'elle se monte sur un adaptateur qui laisse la broche
+ouverte.
 
 Pour chaque carte, il propose la carte vierge et trois listes de broches : `mapped_pins` passent tout droit
 (broches du noyau employées comme le profil les définit) ; `blocked_pins` restent ouvertes (toute autre broche
@@ -1144,7 +1152,7 @@ document avant de l'employer dans des données.
 |---|---|
 | `AdapterBlank` | `none`, `load_board`, `power_system`, `computer` |
 | `BusType` | `i2c`, `can`, `uart`, `rs422`, `rs485`, `spi`, `spacewire`, `ethernet`, `lvds`, `usb`, `analogue`, `discrete`, `other` |
-| `Category` | `structure`, `eps`, `battery`, `solar_panel`, `obc`, `uhf_radio`, `sband_tx`, `xband_tx`, `antenna`, `antenna_release`, `adcs_integrated`, `reaction_wheel`, `magnetorquer`, `sun_sensor`, `star_tracker`, `magnetometer`, `gnss`, `propulsion`, `camera`, `payload_processor`, `deployable`, `harness_adapter`, `adapter_board`, `mechanical_adapter`, `custom` |
+| `Category` | `structure`, `eps`, `battery`, `solar_panel`, `obc`, `uhf_radio`, `sband_tx`, `xband_tx`, `antenna`, `antenna_release`, `adcs_integrated`, `reaction_wheel`, `magnetorquer`, `sun_sensor`, `star_tracker`, `magnetometer`, `gnss`, `propulsion`, `camera`, `payload_processor`, `deployable`, `harness_adapter`, `adapter_board`, `mechanical_adapter`, `carrier_board`, `reference_backbone`, `custom` |
 | `Confidence` | `confirmed`, `extracted`, `second_hand`, `derived`, `assumed`, `unknown` |
 | `DataGroup` | `pins`, `electrical_limits`, `grounding`, `command_set`, `mechanical_drawing`, `thermal_limits`, `inhibits` |
 | `Decision` | `decided`, `undecided` |
@@ -1160,7 +1168,7 @@ document avant de l'employer dans des données.
 | `MechanicalAdapterKind` | `end_adapter`, `mid_stack_tie`, `unit_tray`, `panel_bracket` |
 | `PortClass` | `P1`, `P2`, `P3`, `P4`, `P5`, `P6`, `P7`, `P8`, `P9`, `P10` |
 | `ProtocolFamily` | `register_map`, `command_response`, `ascii`, `csp`, `binary_framed`, `canopen`, `analogue_discrete`, `unknown` |
-| `SignalFunction` | `I2C_A_SDA`, `I2C_A_SCL`, `I2C_B_SDA`, `I2C_B_SCL`, `CAN_A_L`, `CAN_A_H`, `CAN_B_L`, `CAN_B_H`, `P5V`, `P3V3`, `VBAT`, `P_OTHER`, `SW_OUT`, `SW_EN`, `GND`, `AGND`, `CHASSIS`, `UART_TX`, `UART_RX`, `RS4XX`, `SPI_SCK`, `SPI_MOSI`, `SPI_MISO`, `SPI_CS`, `GPIO`, `PPS`, `RESET`, `SHUTDOWN`, `INH_RBF`, `INH_SEP`, `INH_KILL`, `RF`, `ANALOG`, `DEBUG`, `HS_DATA`, `RESERVED`, `NC`, `OTHER` |
+| `SignalFunction` | `I2C_A_SDA`, `I2C_A_SCL`, `I2C_B_SDA`, `I2C_B_SCL`, `CAN_A_L`, `CAN_A_H`, `CAN_B_L`, `CAN_B_H`, `CAN_A_UNSPEC`, `P5V`, `P3V3`, `VBAT`, `P_OTHER`, `SW_OUT`, `SW_EN`, `GND`, `AGND`, `CHASSIS`, `UART_TX`, `UART_RX`, `RS4XX`, `SPI_SCK`, `SPI_MOSI`, `SPI_MISO`, `SPI_CS`, `GPIO`, `PPS`, `RESET`, `SHUTDOWN`, `INH_RBF`, `INH_SEP`, `INH_KILL`, `RF`, `ANALOG`, `DEBUG`, `HS_DATA`, `RESERVED`, `NC`, `OTHER` |
 | `SizeClass` | `1U`, `2U`, `3U`, `4U`, `6U`, `12U` |
 | `ThermalClass` | `T0`, `T1`, `T2`, `T3`, `T4`, `unknown` |
 | `Tier` | `public`, `private` |

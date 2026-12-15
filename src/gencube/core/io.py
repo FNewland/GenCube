@@ -167,3 +167,11 @@ def _collect_leaves(node: Any, path: str, touched: set[str]) -> None:
             _collect_leaves(value, f"{path}.{key}" if path else str(key), touched)
     else:
         touched.add(path)
+
+
+def validate_model(model: type[BaseModel], raw: Any, where: str = "<data>") -> BaseModel:
+    """Validate raw data against a model that is not in :data:`MODELS` (a table of another package)."""
+    try:
+        return model.model_validate(raw)
+    except ValidationError as exc:
+        raise DataError("error.validation", path=where, detail=validation_detail(exc)) from exc

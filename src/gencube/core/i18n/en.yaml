@@ -109,6 +109,7 @@ check:
   adapter_hazards: "hazard pins: {pins}"
   adapter_blocked: "open pins: {pins}"
   adapter_remapped: "linked by the adapter (board pin->backbone pin): {pins}"
+  adapter_confirm: "to confirm against the vendor document before first power-on: {pins}"
   state:
     unused: "unused"
     single: "used by one board"
@@ -122,6 +123,9 @@ check:
     info: "note"
   core_class_only: "{pin}: {board} carries {function} where the profile has {core}. Same kind of signal, other bus instance."
   core_violation: "{pin}: {board} uses this core pin for {function} ({vendor}); the profile reserves it for {core}. The adapter must leave it open."
+  needs_confirmation: "{pin}: needs confirmation. {board} carries {function} ({vendor}); the source names the bus and does not say which line. The profile has {core} here. Read the vendor document before the board is powered in the stack."
+  needs_confirmation_pair: "{pin}: needs confirmation. {a} has {fa} ({va}) and {b} has {fb} ({vb}); one source does not say which line of the bus this is."
+  i2c_b_adapter: "{pin}: this pin stays {core} on the backbone (owner ruling: I2C-B on H1-21 SCL and H1-23 SDA). {board} uses it for {function} ({vendor}), so {board} goes on an adapter that leaves the pin open. If the mission needs that signal, it goes by harness."
   rail_voltage_out: "{pin}: {board} feeds {rail} at {lo} to {hi} V; the profile allows {rlo} to {rhi} V."
   rail_voltage_in: "{pin}: {board} accepts {lo} to {hi} V on {rail}; the profile rail runs from {rlo} to {rhi} V."
   two_rail_sources: "{pin}: {a} and {b} both feed {rail}. Only one board may feed a rail unless both are built to share it."

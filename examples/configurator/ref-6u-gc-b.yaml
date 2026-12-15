@@ -1,0 +1,118 @@
+# Reference configuration: 6U on profile GC-B (short stacks joined by a harness).
+# Three stacks: power, avionics and payload data. The computer and the radio are open hardware; the power system, the
+# battery, the X-band transmitter, the wheels, the sun sensors and the antenna are commercial headline records, so the
+# design is reported INCOMPLETE until their vendor data is uploaded.
+# No propulsion, no GNSS receiver and no star tracker: nothing here needs an export permit.
+# The battery class of GC-B is not decided; run with --battery-class 2S or 4S to try one.
+# Power figures in the mode table are assumed placeholders, marked as such.
+schema: gencube.mission/1
+id: ref-6u-gc-b
+identity:
+  name: "GenCube reference 6U"
+  short_name: REF6U
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "Reference 6U configuration with an imaging payload and an X-band downlink. An example for the configurator; not a flight design."
+    fr: "Configuration de référence 6U avec une charge utile d'imagerie et une liaison descendante en bande X. Exemple pour le configurateur ; ce n'est pas une conception de vol."
+language: en
+size: "6U"
+profile: GC-B
+orbit:
+  type: sso
+  altitude_km: {value: 525, unit: km, confidence: assumed}
+  ltan: "10:30"
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+payload:
+  name: "Imager"
+  contract: 6u-gc-b
+  description: {en: "A team-built imager of about 2.5U, on CAN with a fast data link to the payload stack.", fr: "Un imageur d'environ 2,5U réalisé par l'équipe, relié en CAN avec une liaison de données rapide vers l'empilement de charge utile."}
+  mass: {value: 2500, unit: g, confidence: assumed}
+  volume_mm: {value: [190, 96, 150], unit: mm, confidence: assumed}
+  data_interfaces: [P3, P8]
+  thermal_class: T2
+parts:
+  - {designator: battery, part: gomspace.nanopower-bpx, stack: power, position: 1}
+  - {designator: eps, part: gomspace.nanopower-p60-dock, stack: power, position: 2}
+  - {designator: obc, part: spacelab.obdh2, stack: avionics, position: 1}
+  - {designator: adcs, part: acubesat.obc-adcs.v2-5, stack: avionics, position: 2, note: "used as the attitude control computer"}
+  - {designator: mtq, part: isispace.imtq-v2, stack: avionics, position: 3}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: avionics, position: 4}
+  - {designator: xtx, part: endurosat.x-band-transmitter-2019, stack: payload, position: 1}
+  - {designator: wheels, part: cubespace.cubewheel-gen-2-cw0017, slot: "wheel bracket", quantity: 3}
+  - {designator: sun, part: solarmems.nanossoc-d60, slot: "side panels", quantity: 4}
+  - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
+  - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the imager"}
+  - {id: W2, from: xtx, to: payload, port_class: P8, note: "image data to the transmitter"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.05, confidence: assumed}
+      power_w:
+        battery: {value: 0.1, unit: W, confidence: assumed}
+        eps: {value: 0.5, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        adcs: {value: 0.5, unit: W, confidence: assumed}
+        mtq: {value: 0.2, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        xtx: {value: 0.0, unit: W, confidence: assumed}
+        wheels: {value: 0.0, unit: W, confidence: assumed}
+        sun: {value: 0.2, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+    nominal:
+      name: {en: "Nominal", fr: "Nominal"}
+      duty: {value: 0.7, confidence: assumed}
+      power_w:
+        battery: {value: 0.1, unit: W, confidence: assumed}
+        eps: {value: 0.5, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        adcs: {value: 0.8, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        xtx: {value: 0.0, unit: W, confidence: assumed}
+        wheels: {value: 0.9, unit: W, confidence: assumed}
+        sun: {value: 0.2, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      duty: {value: 0.15, confidence: assumed}
+      power_w:
+        battery: {value: 0.1, unit: W, confidence: assumed}
+        eps: {value: 0.5, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        adcs: {value: 0.9, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        xtx: {value: 0.0, unit: W, confidence: assumed}
+        wheels: {value: 1.5, unit: W, confidence: assumed}
+        sun: {value: 0.2, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+        payload: {value: 8.0, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.1, confidence: assumed}
+      power_w:
+        battery: {value: 0.1, unit: W, confidence: assumed}
+        eps: {value: 0.5, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        adcs: {value: 0.9, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 4.0, unit: W, confidence: assumed}
+        xtx: {value: 12.0, unit: W, confidence: assumed}
+        wheels: {value: 1.5, unit: W, confidence: assumed}
+        sun: {value: 0.2, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: xtx, direction: downlink, band: X, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

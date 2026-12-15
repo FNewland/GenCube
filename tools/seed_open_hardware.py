@@ -27,7 +27,7 @@ from gencube.core.store import assert_public  # noqa: E402
 #: research key -> record facts. Licences are as recorded in the research note, section 2.
 DESIGNS = {
     "librecube_board_spec_v1_1": dict(
-        id="librecube.board-spec.v1-1", vendor="LibreCube", model="Board specification", revision="1.1", category="custom", stack=True,
+        id="librecube.board-spec.v1-1", vendor="LibreCube", model="Board specification", revision="1.1", category="reference_backbone", stack=True,
         licence="Specification text: licence not stated on the page (project documents recorded as CC BY 4.0). Project hardware policy: CERN-OHL-W.",
         url="https://librecube.codeberg.page/docs/standards/board_specification/",
         summary={"en": "Reference pin allocation for PC/104-style boards: two CAN buses, UARTs, switched 5 V lines.", "fr": "Affectation de broches de référence pour cartes de type PC/104 : deux bus CAN, liaisons UART, lignes 5 V commutées."},
@@ -52,20 +52,20 @@ DESIGNS = {
         notes=["Pin table read from the project documentation source; columns H1A/H1B were read as odd and even pins."],
     ),
     "oresat_backplane_v2": dict(
-        id="oresat.backplane.v2", vendor="Portland State Aerospace Society", model="OreSat backplane", revision="2", category="custom", stack=False,
+        id="oresat.backplane.v2", vendor="Portland State Aerospace Society", model="OreSat backplane", revision="2", category="reference_backbone", stack=False,
         licence="CERN-OHL-S v2 (backplane); CERN OHL v1.2 (proto card)", url="https://github.com/oresat/oresat-backplane",
         summary={"en": "Reference card-cage backplane: two CAN buses and one 2S battery bus per card.", "fr": "Fond de panier de référence pour cage à cartes : deux bus CAN et un bus batterie 2S par carte."},
         notes=["Reference profile, not PC/104.", "Signal descriptions are a reading of PCB net names."],
         overrides={"VBUS": "VBAT"},
     ),
     "birds_platform_backplane_icd_rev_f": dict(
-        id="kyutech.birds-backplane.rev-f", vendor="Kyushu Institute of Technology", model="BIRDS platform backplane", revision="ICD Rev F", category="custom", stack=False,
+        id="kyutech.birds-backplane.rev-f", vendor="Kyushu Institute of Technology", model="BIRDS platform backplane", revision="ICD Rev F", category="reference_backbone", stack=False,
         licence="MIT", url="https://github.com/BIRDSOpenSource/BIRDS-GeneralDocumentation",
         summary={"en": "Reference backplane with six 50-pin slots routed by a CPLD.", "fr": "Fond de panier de référence à six emplacements de 50 broches, routés par un CPLD."},
         notes=["Reference profile, not PC/104.", "Pin tables were text-extracted from the ICD PDF."],
     ),
     "bacbus_v4r2": dict(
-        id="buildacubesat.bacbus.v4r2", vendor="Build a CubeSat", model="bacBus", revision="v4r2", category="custom", stack=False,
+        id="buildacubesat.bacbus.v4r2", vendor="Build a CubeSat", model="bacBus", revision="v4r2", category="reference_backbone", stack=False,
         licence="CERN-OHL-S 2.0", url="https://codeberg.org/buildacubesat-project/bac-hardware",
         summary={"en": "Reference card-edge bus (M.2 Key-M) with two CAN buses per bus.", "fr": "Bus de référence sur connecteur de bord de carte (M.2 Key-M), deux bus CAN par bus."},
         notes=["Reference profile, not PC/104.", "The project states the hardware is experimental and not flight-rated."],

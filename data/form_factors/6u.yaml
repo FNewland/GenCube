@@ -1,0 +1,619 @@
+# Form factor 6U: limits of the CubeSat Design Specification Rev 14.1 and of each dispenser, every value with its source and confidence.
+# Lengths in mm, masses in kg, times in minutes. Axes: Z along the rails, X and Y across them.
+# Sources were gathered in research notes 03 and 14 (15 December 2026). This is not a substitute for the provider's interface control document.
+schema: gencube.form_factor/1
+id: 6u
+size: 6U
+custom: false
+provenance:
+  source:
+    title: CubeSat Design Specification (1U - 12U) Rev 14.1
+    rev: CP-CDS-R14.1, 2022-02-09
+    url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+  confidence: confirmed
+  note: Values were read by text extraction of the documents named, and the rail lengths of 3U, 6U and 12U from rendered drawings. Check a clause
+    number against the document before quoting it in a contract.
+cds:
+  rail_length_mm:
+    value: 366.0
+    unit: mm
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: Appendix B drawing CDS-14-007, PDF p. 33
+    note: Read from the drawing by eye; the drawing is the only place Rev 14.1 gives the length. General drawing tolerance 0.1 mm. Dispenser makers
+      name this length differently; see the dispenser entries.
+  cross_section_mm:
+    value:
+    - 226.3
+    - 100.0
+    unit: mm
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: Appendix B drawing CDS-14-007, PDF p. 33
+    note: X by Y across the rails, read from the drawing.
+  mass_max_kg:
+    value: 12.0
+    unit: kg
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.2.10, Table 1
+    note: The specification calls it a typical maximum; a heavier spacecraft is assessed per mission.
+  cog_limit_mm:
+    value:
+    - 45
+    - 20
+    - 70
+    unit: mm
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.2.11, Table 2
+    note: Largest distance of the centre of gravity from the geometric centre along X, Y and Z, either way.
+  protrusion_max_mm:
+    value: 10.0
+    unit: mm
+    confidence: confirmed
+    source:
+      title: 6U CubeSat Design Specification Rev 1.0
+      rev: CP-6UCDS-1.0, 2018-06-07
+      url: https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/6U_CDS_2018-06-07_rev_1.0.pdf
+      page: clause 3.2.3
+    note: From the 6U specification of 2018, which Rev 14.1 supersedes. The Rev 14.1 figure for this size was not established; check it before
+      a mechanical freeze.
+  rail_width_min_mm:
+    value: 8.5
+    unit: mm
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.2.5
+  rail_end_contact_mm:
+    value:
+    - 6.5
+    - 6.5
+    unit: mm
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.2.8
+    note: Smallest contact area on each rail end; may be waived when the dispenser is not shared.
+  rail_contact_fraction_min:
+    value: 0.75
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.2.9
+    note: 'A recommendation: at least 75 % of the rail in contact with the dispenser.'
+  rf_silence_min:
+    value: 45
+    unit: min
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.4.5
+    note: No signal generated or transmitted until at least 45 minutes after deployment. Power-on at deployment is allowed.
+  deployables_wait_min:
+    value: 30
+    unit: min
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.4.4
+    note: Deployables wait at least 30 minutes after the deployment switch is released.
+  deployment_switches_min:
+    value: 1
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.3.2
+    note: At least one, actuated while the spacecraft is in the dispenser. Toggling the switch resets the transmission and deployable timers (2.3.2.4).
+  rbf_pin:
+    en: Remove-before-flight pin cuts all power when inserted, sits in an access-port area and protrudes no more than 10 mm when inserted (clauses
+      2.3.4 and 2.3.5; 10 mm from the 6U specification clause 3.3.3.1, 6.5 mm for 1U to 3U).
+    fr: La goupille à retirer avant le vol coupe toute l'alimentation lorsqu'elle est en place, se trouve dans une zone d'accès et ne dépasse
+      pas de plus de 10 mm (articles 2.3.4 et 2.3.5 ; 10 mm selon l'article 3.3.3.1 de la spécification 6U, 6,5 mm de 1U à 3U).
+  rf_inhibits_min:
+    value: 3
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.3.7
+    note: Three independent inhibits on RF transmission; a timer does not count as one.
+  deployable_inhibits_min:
+    value: 3
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.3.8
+    note: Three independent inhibits on deployables.
+  propulsion_inhibits_min:
+    value: 3
+    confidence: confirmed
+    source:
+      title: CubeSat Design Specification (1U - 12U) Rev 14.1
+      rev: CP-CDS-R14.1, 2022-02-09
+      url: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+      page: clause 2.1.4
+    note: At least three inhibits to activation of a propulsion system.
+  power_state:
+    en: Powered off from delivery to deployment (clause 2.3.1).
+    fr: Hors tension de la livraison au déploiement (article 2.3.1).
+dispensers:
+  exolaunch-nova:
+    name:
+      en: Exolaunch EXOpod Nova, 6U slot
+      fr: Exolaunch EXOpod Nova, emplacement 6U
+    provider: Exolaunch
+    retention: rail
+    launch: free_flyer
+    designation: 6U
+    rail_length_mm:
+      value: 340.5
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1 (PDF p. 15)
+      note: Tolerance 0.5 mm either way.
+    mass_max_kg:
+      value: 14.0
+      unit: kg
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1
+      note: Qualified mainly for Falcon 9; other launchers differ.
+    cog_limit_mm:
+      value:
+      - 45
+      - 20
+      - 70
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1
+      note: Recommended largest offset from the geometric centre along X, Y and Z.
+    protrusion_max_mm:
+      value: 39.5
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+      note: Lateral protrusion beyond the rail plane. The CubeSat Design Specification limit is smaller and applies unless the provider agrees
+        otherwise.
+    notes:
+    - en: Exolaunch calls 340.5 mm the standard rail length of a 3U, 6U and 12U and calls 365.9 mm the XL length. The CubeSat Design Specification
+        Rev 14.1 gives 366.0 mm as the 6U and 12U length and has no XL term. State the length in millimetres in every exchange with the provider.
+      fr: Exolaunch appelle 340,5 mm la longueur de rail normale d'un 3U, d'un 6U et d'un 12U, et 365,9 mm la longueur XL. La spécification CubeSat
+        Rev 14.1 donne 366,0 mm pour le 6U et le 12U et n'emploie pas le terme XL. Indiquer la longueur en millimètres dans chaque échange avec
+        le fournisseur.
+  exolaunch-nova-xl:
+    name:
+      en: Exolaunch EXOpod Nova, 6U XL slot
+      fr: Exolaunch EXOpod Nova, emplacement 6U XL
+    provider: Exolaunch
+    retention: rail
+    launch: free_flyer
+    designation: 6U XL
+    rail_length_mm:
+      value: 365.9
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1 (PDF p. 15)
+      note: Tolerance 0.5 mm either way.
+    mass_max_kg:
+      value: 16.0
+      unit: kg
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1
+      note: Qualified mainly for Falcon 9; other launchers differ.
+    cog_limit_mm:
+      value:
+      - 45
+      - 20
+      - 70
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+        page: Table 1
+      note: Recommended largest offset from the geometric centre along X, Y and Z.
+    protrusion_max_mm:
+      value: 39.5
+      unit: mm
+      confidence: confirmed
+      source:
+        title: EXOpod Nova User Manual
+        rev: Rev 1.2, June 2024
+        url: https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+      note: Lateral protrusion beyond the rail plane. The CubeSat Design Specification limit is smaller and applies unless the provider agrees
+        otherwise.
+    notes:
+    - en: Exolaunch calls 340.5 mm the standard rail length of a 3U, 6U and 12U and calls 365.9 mm the XL length. The CubeSat Design Specification
+        Rev 14.1 gives 366.0 mm as the 6U and 12U length and has no XL term. State the length in millimetres in every exchange with the provider.
+      fr: Exolaunch appelle 340,5 mm la longueur de rail normale d'un 3U, d'un 6U et d'un 12U, et 365,9 mm la longueur XL. La spécification CubeSat
+        Rev 14.1 donne 366,0 mm pour le 6U et le 12U et n'emploie pas le terme XL. Indiquer la longueur en millimètres dans chaque échange avec
+        le fournisseur.
+    - en: The manual says the XL definition differs between standards and that an XL slot needs agreement in advance.
+      fr: Le manuel indique que la définition du XL varie selon les normes et qu'un emplacement XL doit être convenu à l'avance.
+    - en: A spacecraft built to the 366.0 mm length of the CubeSat Design Specification is 0.1 mm longer than the 365.9 mm XL slot length; the
+        slot tolerance is 0.5 mm either way. Confirm the fit with the provider.
+      fr: Un engin construit à la longueur de 366,0 mm de la spécification CubeSat dépasse de 0,1 mm la longueur de 365,9 mm de l'emplacement
+        XL ; la tolérance de l'emplacement est de 0,5 mm de part et d'autre. Confirmer l'ajustement avec le fournisseur.
+  nanoracks-doublewide:
+    name:
+      en: Voyager (Nanoracks) DoubleWide deployer, 6U, ISS deployment
+      fr: Déployeur DoubleWide de Voyager (Nanoracks), 6U, déploiement depuis l'ISS
+    provider: Voyager (Nanoracks)
+    retention: rail
+    launch: iss
+    designation: 6U
+    rail_length_mm:
+      value: 366.0
+      unit: mm
+      confidence: second_hand
+      source:
+        title: Nanoracks DoubleWide Deployer (NRDD) Interface Definition Document, NR-NRCSD-S0002
+        rev: Rev A, 2017-09-20
+        url: https://nanoracks.com/wp-content/uploads/Nanoracks-DoubleWide-Deployer-NRCSD-IDD.pdf
+        page: section 4.1
+      note: Tolerance +0.0 / -65.0 mm. Read through a stored copy by an extraction tool, so second-hand until a person opens the PDF. Tabs or
+        four rails are accepted.
+    mass_max_kg:
+      value: 12.0
+      unit: kg
+      confidence: second_hand
+      source:
+        title: Nanoracks DoubleWide Deployer (NRDD) Interface Definition Document, NR-NRCSD-S0002
+        rev: Rev A, 2017-09-20
+        url: https://nanoracks.com/wp-content/uploads/Nanoracks-DoubleWide-Deployer-NRCSD-IDD.pdf
+        page: Table 4.1.3-1
+    cog_limit_mm:
+      value:
+      - 50
+      - 30
+      - 80
+      unit: mm
+      confidence: second_hand
+      source:
+        title: Nanoracks DoubleWide Deployer (NRDD) Interface Definition Document, NR-NRCSD-S0002
+        rev: Rev A, 2017-09-20
+        url: https://nanoracks.com/wp-content/uploads/Nanoracks-DoubleWide-Deployer-NRCSD-IDD.pdf
+      note: Largest offset from the geometric centre along X, Y and Z.
+    protrusion_max_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: Nanoracks DoubleWide Deployer (NRDD) Interface Definition Document, NR-NRCSD-S0002
+        rev: Rev A, 2017-09-20
+        url: https://nanoracks.com/wp-content/uploads/Nanoracks-DoubleWide-Deployer-NRCSD-IDD.pdf
+      note: Not recorded from the deployer document.
+    deployables_wait_min:
+      value: 30
+      unit: min
+      confidence: confirmed
+      source:
+        title: Nanoracks CubeSat Deployer (NRCSD) Interface Definition Document, NR-NRCSD-S0003
+        rev: initial release, 2018-05-29
+        url: https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf
+      note: From the NRCSD document; assumed to hold for the DoubleWide.
+    deployment_switches_min:
+      value: 3
+      confidence: confirmed
+      source:
+        title: Nanoracks CubeSat Deployer (NRCSD) Interface Definition Document, NR-NRCSD-S0003
+        rev: initial release, 2018-05-29
+        url: https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf
+      note: From the NRCSD document; assumed to hold for the DoubleWide.
+    switches_and_inhibits:
+      en: At least three deployment switches, each on an independent power inhibit, one of them in the ground leg; switch force at most 3 N each
+        and 9 N in total; a separate remove-before-flight or apply-before-flight feature; at most 6 in of 26 AWG or larger wire between battery
+        and first inhibit.
+      fr: Au moins trois interrupteurs de déploiement, chacun sur une inhibition d'alimentation indépendante, dont une sur le retour de masse
+        ; force d'au plus 3 N par interrupteur et 9 N au total ; un dispositif distinct à retirer ou à poser avant le vol ; au plus 6 po de fil
+        de calibre 26 AWG ou plus gros entre la batterie et la première inhibition.
+    notes:
+    - en: 'Shape: 2 x 3U side by side.'
+      fr: 'Forme : deux 3U côte à côte.'
+  jssod-w6u-340:
+    name:
+      en: JAXA J-SSOD, W6U at 340.5 mm, ISS deployment
+      fr: JAXA J-SSOD, W6U de 340,5 mm, déploiement depuis l'ISS
+    provider: JAXA
+    retention: rail
+    launch: iss
+    designation: W6U
+    rail_length_mm:
+      value: 340.5
+      unit: mm
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.2(10)
+      note: Tolerance 0.3 mm either way. Cross-section 100 x 226.3 mm.
+    mass_max_kg:
+      value: 10.2
+      unit: kg
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.5(1)
+      note: The ballistic-number limit expressed as a mass for this length.
+    cog_limit_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: Not recorded from the document.
+    protrusion_max_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: Not recorded from the document.
+    ballistic_number_max_kg_m2:
+      value: 115
+      unit: kg/m2
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.5(2)
+    rf_silence_min:
+      value: 30
+      unit: min
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: RF and deployables held at least 30 minutes after ejection; pressing a switch again resets the timer.
+    deployables_wait_min:
+      value: 30
+      unit: min
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+    notes:
+    - en: Ballistic number at most 115 kg/m2 with a drag coefficient of 2 and the mean of the three face areas (clause 2.1.5(2)); in practice
+        this caps the mass. Smallest cross-section 78.5 cm2. Stowed unpowered for up to one year.
+      fr: Nombre balistique d'au plus 115 kg/m2 avec un coefficient de traînée de 2 et la moyenne des aires des trois faces (article 2.1.5(2))
+        ; en pratique, c'est lui qui limite la masse. Section minimale de 78,5 cm2. Stockage hors tension jusqu'à un an.
+  jssod-w6u-366:
+    name:
+      en: JAXA J-SSOD, W6U at 366.0 mm, ISS deployment
+      fr: JAXA J-SSOD, W6U de 366,0 mm, déploiement depuis l'ISS
+    provider: JAXA
+    retention: rail
+    launch: iss
+    designation: W6U
+    rail_length_mm:
+      value: 366.0
+      unit: mm
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.2(10)
+      note: Tolerance 0.3 mm either way. Cross-section 100 x 226.3 mm.
+    mass_max_kg:
+      value: 10.8
+      unit: kg
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.5(1)
+      note: The ballistic-number limit expressed as a mass for this length.
+    cog_limit_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: Not recorded from the document.
+    protrusion_max_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: Not recorded from the document.
+    ballistic_number_max_kg_m2:
+      value: 115
+      unit: kg/m2
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+        page: clause 2.1.5(2)
+    rf_silence_min:
+      value: 30
+      unit: min
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+      note: RF and deployables held at least 30 minutes after ejection; pressing a switch again resets the timer.
+    deployables_wait_min:
+      value: 30
+      unit: min
+      confidence: confirmed
+      source:
+        title: JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E
+        rev: Rev E, April 2023
+        url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+    notes:
+    - en: Ballistic number at most 115 kg/m2 with a drag coefficient of 2 and the mean of the three face areas (clause 2.1.5(2)); in practice
+        this caps the mass. Smallest cross-section 78.5 cm2. Stowed unpowered for up to one year.
+      fr: Nombre balistique d'au plus 115 kg/m2 avec un coefficient de traînée de 2 et la moyenne des aires des trois faces (article 2.1.5(2))
+        ; en pratique, c'est lui qui limite la masse. Section minimale de 78,5 cm2. Stockage hors tension jusqu'à un an.
+  csd:
+    name:
+      en: Rocket Lab (Planetary Systems) Canisterized Satellite Dispenser, 6U
+      fr: Distributeur CSD de Rocket Lab (Planetary Systems), 6U
+    provider: Rocket Lab (Planetary Systems)
+    retention: tab
+    launch: free_flyer
+    designation: 6U
+    rail_length_mm:
+      value:
+      - 361.0
+      - 366.0
+      unit: mm
+      confidence: confirmed
+      source:
+        title: Planetary Systems Corporation Payload Specification for 3U, 6U and 12U, 2002367
+        rev: Rev F, 2018-08-06
+        url: https://rocketlabcorp.com/assets/Uploads/PSC/Rocket%20Lab%20PSC%20-%202002367F%20Payload%20Spec%20for%203U%206U%2012U.pdf
+        page: parameter table, row Tab Length, +Z dimension (PDF p. 3)
+      note: Smallest and largest tab length; the same for 3U, 6U and 12U.
+    mass_max_kg:
+      value: null
+      unit: kg
+      confidence: unknown
+      source:
+        title: Planetary Systems Corporation Payload Specification for 3U, 6U and 12U, 2002367
+        rev: Rev F, 2018-08-06
+        url: https://rocketlabcorp.com/assets/Uploads/PSC/Rocket%20Lab%20PSC%20-%202002367F%20Payload%20Spec%20for%203U%206U%2012U.pdf
+      note: Rev F replaced the mass limit with a tab load limit of 3559 N.
+    cog_limit_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: Planetary Systems Corporation Payload Specification for 3U, 6U and 12U, 2002367
+        rev: Rev F, 2018-08-06
+        url: https://rocketlabcorp.com/assets/Uploads/PSC/Rocket%20Lab%20PSC%20-%202002367F%20Payload%20Spec%20for%203U%206U%2012U.pdf
+      note: Not recorded; the dimension table of the document was garbled in extraction.
+    protrusion_max_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: Planetary Systems Corporation Payload Specification for 3U, 6U and 12U, 2002367
+        rev: Rev F, 2018-08-06
+        url: https://rocketlabcorp.com/assets/Uploads/PSC/Rocket%20Lab%20PSC%20-%202002367F%20Payload%20Spec%20for%203U%206U%2012U.pdf
+      note: Not recorded; the dimension table of the document was garbled in extraction.
+    switches_and_inhibits:
+      en: Deployment switches on the -Z face.
+      fr: Interrupteurs de déploiement sur la face -Z.
+    notes:
+    - en: 'A tab dispenser: the spacecraft is clamped by two tabs along the -Z edges. A rail CubeSat does not fit it without a redesign of the
+        structure. The GenCube structure baseline is rails, so this entry is for comparison.'
+      fr: 'Distributeur à languettes : l''engin est serré par deux languettes le long des arêtes -Z. Un CubeSat à rails n''y entre pas sans reprise
+        de la structure. La structure de référence de GenCube est à rails ; cette entrée sert donc de comparaison.'
+  isispace:
+    name:
+      en: ISISPACE DuoPack, 6U
+      fr: ISISPACE DuoPack, 6U
+    provider: ISISPACE
+    retention: rail
+    launch: free_flyer
+    designation: 6U
+    rail_length_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: ISIS CubeSat deployers brochure
+        rev: undated, about 2016
+        url: https://www.cubesatshop.com/wp-content/uploads/2016/07/ISIS-CubeSat-deployers-Brochure-v2-compressed.pdf
+      note: No public ISISPACE document gives the spacecraft length. The maker uses XL naming for longer slots; ask for the interface control
+        document.
+    mass_max_kg:
+      value: 12
+      unit: kg
+      confidence: second_hand
+      source:
+        title: ISIS CubeSat deployers brochure
+        rev: undated, about 2016
+        url: https://www.cubesatshop.com/wp-content/uploads/2016/07/ISIS-CubeSat-deployers-Brochure-v2-compressed.pdf
+      note: From a brochure or product page; the interface control document is issued on request.
+    cog_limit_mm:
+      value: null
+      unit: mm
+      confidence: unknown
+      source:
+        title: ISIS CubeSat deployers brochure
+        rev: undated, about 2016
+        url: https://www.cubesatshop.com/wp-content/uploads/2016/07/ISIS-CubeSat-deployers-Brochure-v2-compressed.pdf
+      note: Not public.
+    protrusion_max_mm:
+      value: 10.0
+      unit: mm
+      confidence: second_hand
+      source:
+        title: ISIS CubeSat deployers brochure
+        rev: undated, about 2016
+        url: https://www.cubesatshop.com/wp-content/uploads/2016/07/ISIS-CubeSat-deployers-Brochure-v2-compressed.pdf
+      note: Side envelope from a brochure or product page.
+    notes: []

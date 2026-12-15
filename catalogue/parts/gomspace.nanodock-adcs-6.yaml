@@ -3,7 +3,7 @@
 schema: gencube.part/1
 id: gomspace.nanodock-adcs-6
 identity: {vendor: GomSpace, model: NanoDock ADCS-6, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-adcs-6-13.pdf'}
-category: custom
+category: carrier_board
 provenance:
   source: {title: Datasheet NanoDock ADCS-6, rev: '1.3', url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-adcs-6-13.pdf'}
   confidence: extracted

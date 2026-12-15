@@ -187,6 +187,8 @@
         "harness_adapter",
         "adapter_board",
         "mechanical_adapter",
+        "carrier_board",
+        "reference_backbone",
         "custom"
       ],
       "title": "Category",
@@ -1638,6 +1640,7 @@
         "CAN_A_H",
         "CAN_B_L",
         "CAN_B_H",
+        "CAN_A_UNSPEC",
         "P5V",
         "P3V3",
         "VBAT",

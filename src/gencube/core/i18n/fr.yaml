@@ -109,6 +109,7 @@ check:
   adapter_hazards: "broches dangereuses : {pins}"
   adapter_blocked: "broches ouvertes : {pins}"
   adapter_remapped: "reliées par l'adaptateur (broche de la carte->broche de l'épine dorsale) : {pins}"
+  adapter_confirm: "à confirmer dans le document du fabricant avant la première mise sous tension : {pins}"
   state:
     unused: "inutilisée"
     single: "utilisée par une seule carte"
@@ -122,6 +123,9 @@ check:
     info: "note"
   core_class_only: "{pin} : {board} porte {function} là où le profil prévoit {core}. Même type de signal, autre instance de bus."
   core_violation: "{pin} : {board} utilise cette broche du noyau pour {function} ({vendor}) ; le profil la réserve à {core}. L'adaptateur doit la laisser ouverte."
+  needs_confirmation: "{pin} : à confirmer. {board} porte {function} ({vendor}) ; la source nomme le bus sans préciser la ligne. Le profil place {core} sur cette broche. Lire le document du fabricant avant de mettre la carte sous tension dans l'empilement."
+  needs_confirmation_pair: "{pin} : à confirmer. {a} porte {fa} ({va}) et {b} porte {fb} ({vb}) ; l'une des sources ne précise pas de quelle ligne du bus il s'agit."
+  i2c_b_adapter: "{pin} : cette broche reste {core} sur l'épine dorsale (décision du responsable : I2C-B sur H1-21 SCL et H1-23 SDA). {board} l'utilise pour {function} ({vendor}) ; {board} se monte donc sur un adaptateur qui laisse la broche ouverte. Si la mission a besoin de ce signal, il passe par le harnais."
   rail_voltage_out: "{pin} : {board} alimente {rail} entre {lo} et {hi} V ; le profil admet {rlo} à {rhi} V."
   rail_voltage_in: "{pin} : {board} accepte {lo} à {hi} V sur {rail} ; le rail du profil va de {rlo} à {rhi} V."
   two_rail_sources: "{pin} : {a} et {b} alimentent tous deux {rail}. Une seule carte alimente un rail, sauf si les deux sont conçues pour le partager."

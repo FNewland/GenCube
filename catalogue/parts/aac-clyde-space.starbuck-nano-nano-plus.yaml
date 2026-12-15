@@ -1,0 +1,42 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: aac-clyde-space.starbuck-nano-nano-plus
+identity: {vendor: AAC Clyde Space, model: Starbuck-Nano / Nano-Plus, url: 'https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf'}
+category: eps
+provenance:
+  source: {title: Starbuck-Nano datasheet, rev: release 2020-07-28, url: 'https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf'}
+  confidence: extracted
+stack: {type: PC104-H1H2}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Starbuck-Nano datasheet, how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

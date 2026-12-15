@@ -1,0 +1,74 @@
+# Reference configuration: 1U on profile GC-A.
+# Open-hardware computer and radio; the power system and the antenna are commercial parts whose pin tables and limits
+# are vendor data, so the design is reported INCOMPLETE until that data is uploaded to the private store.
+# No part needs an export permit. Power figures in the mode table are assumed placeholders, marked as such.
+schema: gencube.mission/1
+id: ref-1u-gc-a
+identity:
+  name: "GenCube reference 1U"
+  short_name: REF1U
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "Reference 1U configuration for a small sensor payload. An example for the configurator; not a flight design."
+    fr: "Configuration de référence 1U pour une petite charge utile de mesure. Exemple pour le configurateur ; ce n'est pas une conception de vol."
+language: en
+size: "1U"
+profile: GC-A
+orbit:
+  type: sso
+  altitude_km: {value: 500, unit: km, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+payload:
+  name: "Sensor board"
+  contract: 1u-gc-a
+  description: {en: "A team-built sensor slice of 15 mm, connected by I2C.", fr: "Une tranche de mesure de 15 mm réalisée par l'équipe, reliée en I2C."}
+  mass: {value: 200, unit: g, confidence: assumed}
+  volume_mm: {value: [90, 96, 15], unit: mm, confidence: assumed}
+  power: {P3V3: {value: 0.4, unit: W, confidence: assumed}}
+  data_interfaces: [P1]
+  thermal_class: T0
+parts:
+  - {designator: eps, part: gomspace.nanopower-p31u, stack: main, position: 1, note: "power system with battery"}
+  - {designator: obc, part: spacelab.obdh2, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+  - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
+  - {designator: end-adapter, part: gencube.mech.end-adapter, slot: "stack ends", quantity: 2}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P1, note: "I2C and 3.3 V to the sensor board"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.1, confidence: assumed}
+      power_w:
+        eps: {value: 0.2, unit: W, confidence: assumed}
+        obc: {value: 0.3, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+    nominal:
+      name: {en: "Nominal", fr: "Nominal"}
+      duty: {value: 0.8, confidence: assumed}
+      power_w:
+        eps: {value: 0.2, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+        payload: {value: 0.4, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.1, confidence: assumed}
+      power_w:
+        eps: {value: 0.2, unit: W, confidence: assumed}
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        radio: {value: 4.0, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+regulatory:
+  route: canada_v1
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

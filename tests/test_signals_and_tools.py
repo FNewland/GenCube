@@ -13,7 +13,7 @@ from conftest import REPO
 
 
 @pytest.mark.parametrize("name, expected", [
-    ("I2C_SDA", "I2C_A_SDA"), ("I2C_B_SCL", "I2C_B_SCL"), ("CANL", "CAN_A_L"), ("CAN2+", "CAN_B_H"), ("CAN", "OTHER"),
+    ("I2C_SDA", "I2C_A_SDA"), ("I2C_B_SCL", "I2C_B_SCL"), ("CANL", "CAN_A_L"), ("CAN2+", "CAN_B_H"), ("CAN", "CAN_A_UNSPEC"),
     ("5V", "P5V"), ("+5V_USB", "P_OTHER"), ("5V_IN_CHARGE", "P_OTHER"), ("VCC_SYS", "P3V3"), ("3V3_IN", "P3V3"),
     ("VBATT", "VBAT"), ("VBAT_IN", "VBAT"), ("OUT-3", "SW_OUT"), ("ENA_PWR_3", "SW_EN"), ("PWR_3", "SW_OUT"),
     ("GND", "GND"), ("AGND", "AGND"), ("RBF_A", "INH_RBF"), ("DEP_SW_1", "INH_SEP"), ("-RESET", "RESET"),

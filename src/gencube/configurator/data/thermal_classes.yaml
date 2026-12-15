@@ -1,0 +1,48 @@
+# Capacities of the thermal interface classes T0 to T4, as the configurator uses them.
+# Every capacity is an ASSUMED value from the synthesis of research note 11, section A6. The T0 and T1 figures rest on a
+# joint conductance that has not been measured for the product-line spacer, plating and torque; published values run from
+# 0.05 to 1.04 W/K. Replace the figures when the joint has been measured in vacuum.
+schema: gencube.thermal_classes/1
+provenance:
+  source: {title: "GenCube research note 11, section A6: proposed standard thermal interface classes", rev: "2026-12-15"}
+  confidence: assumed
+assumptions:
+  - {en: "Hot-case structure temperature +35 degC; board mounting points allowed +55 degC; allowed rise from structure to board 20 K.", fr: "Température de structure en cas chaud de +35 degC ; points de fixation des cartes admis à +55 degC ; élévation admise de la structure à la carte de 20 K."}
+  - {en: "Spacer 6 mm outside diameter, 3.2 mm bore, 15 mm long, aluminium 6061; board 90 x 96 x 1.6 mm with an in-plane conductivity of 15 W/m.K.", fr: "Entretoise de 6 mm de diamètre extérieur, alésage de 3,2 mm, longueur de 15 mm, aluminium 6061 ; carte de 90 x 96 x 1,6 mm de conductivité dans le plan de 15 W/m.K."}
+classes:
+  T0:
+    capacity_w: {value: 1.0, unit: W, confidence: assumed, note: "Orbit average per board: 1.5 W computed at the low measured conductance of 0.05 W/K plus radiation, derated by 1.5."}
+    basis: per_unit
+    rule:
+      en: "1 W orbit average per board on stack conduction and radiation only. No single component above 0.5 W without a copper-plane spreading check. Up to 2 W per board only after a test shows the stack joint gives at least 0.1 W/K."
+      fr: "1 W en moyenne orbitale par carte, par conduction dans l'empilement et rayonnement seulement. Aucun composant au-dessus de 0,5 W sans vérification de l'étalement par plan de cuivre. Jusqu'à 2 W par carte seulement après un essai montrant que la liaison de l'empilement donne au moins 0,1 W/K."
+    measured_conductance_warning: true
+  T1:
+    capacity_w: {value: 4.0, unit: W, confidence: assumed, note: "Continuous, with one bracket to a side panel (0.21 W/K over 20 K); 2 W when a small graphite strap replaces the bracket."}
+    basis: per_unit
+    rule:
+      en: "4 W continuous per board or unit with one bracket to a side panel; 2 W with a small strap in place of the bracket."
+      fr: "4 W en continu par carte ou équipement avec une équerre vers un panneau latéral ; 2 W avec une petite tresse à la place de l'équerre."
+    measured_conductance_warning: true
+  T2:
+    capacity_w: {value: 4.0, unit: W, confidence: assumed, note: "Continuous per 1U of radiating face area at 40 degC, face kept out of the Sun. The configurator counts one 1U face per unit unless told otherwise."}
+    basis: per_unit
+    rule:
+      en: "About 4 W continuous per 1U of radiating face at 40 degC. A burst is sized by heat capacity: burst energy divided by coupled thermal mass must stay under the allowed rise."
+      fr: "Environ 4 W en continu par 1U de face rayonnante à 40 degC. Une pointe se dimensionne par la capacité thermique : l'énergie de la pointe divisée par la masse thermique couplée doit rester sous l'élévation admise."
+    measured_conductance_warning: false
+  T3:
+    capacity_w: {value: 1.0, unit: W, confidence: assumed, note: "Hot side: the pack is treated as a T0 load. Cold side: heater of about 2 W for a single 1U to 3U pack, duty under 70 %."}
+    basis: per_unit
+    heater_w: {value: 2.0, unit: W, confidence: assumed, note: "Heater power for one pack in the worked example of the research note."}
+    rule:
+      en: "Battery with heater: dissipation checked as a T0 load and the pack kept below +45 degC in charge; a heater of about 2 W on a thermostat for one 1U to 3U pack."
+      fr: "Batterie avec réchauffeur : dissipation vérifiée comme une charge T0 et bloc maintenu sous +45 degC en charge ; un réchauffeur d'environ 2 W sur thermostat pour un bloc de 1U à 3U."
+    measured_conductance_warning: true
+  T4:
+    capacity_w: {value: null, unit: W, confidence: unknown, note: "No standard capacity."}
+    basis: analysis
+    rule:
+      en: "Anything else (above about 25 W continuous, deployable radiator, heat pipe): full thermal analysis and thermal balance test."
+      fr: "Tout autre cas (au-dessus d'environ 25 W en continu, radiateur déployable, caloduc) : analyse thermique complète et essai d'équilibre thermique."
+    measured_conductance_warning: false

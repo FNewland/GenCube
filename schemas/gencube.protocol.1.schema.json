@@ -45,6 +45,8 @@
         "harness_adapter",
         "adapter_board",
         "mechanical_adapter",
+        "carrier_board",
+        "reference_backbone",
         "custom"
       ],
       "title": "Category",

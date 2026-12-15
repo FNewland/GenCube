@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import the YAML blocks of the vendor research notes into the PRIVATE store.
 
-    python tools/import_research.py RESEARCH_DIR [--private DIR] [--matrix PIN_MATRIX.csv --headlines]
+    python tools/import_research.py RESEARCH_DIR [--private DIR] [--matrix PIN_MATRIX.csv --headlines [--all-parts]]
 
 Reads every ```yaml block of research notes 05, 06 and 07 and writes one private
 PartRecord per part. Pin tables are recorded with the note's source reference and
@@ -10,7 +10,9 @@ by text extraction and are unverified until checked against the vendor document.
 
 With --headlines, parts that are columns of the pin matrix also get a public
 headline record in catalogue/parts/ (maker, model, category, mass, size, source
-URL; no pin table). Nothing else from the notes is written into the repository.
+URL, export-control flag and the upload list; no pin table, no limits, no
+commands). With --all-parts every imported part gets one. Nothing else from the
+notes is written into the repository.
 
 Fields of a note that have no place in the schema are kept as text in ``notes``,
 so that nothing is lost. The script replaces its own earlier output.
@@ -46,6 +48,9 @@ VENDORS = [
 
 #: first matching pattern gives the category; a part that matches none is recorded as custom, with a note
 CATEGORY_RULES = [
+    (r"NanoDock|TOTEM SDR motherboard", "carrier_board"),
+    (r"Payload Controller board", "payload_processor"),
+    (r"S-band / UHF Transceiver", "uhf_radio"),
     (r"NanoPower (P31u|P60|PDU|ACU)|EPS|PDU-P4|Starbuck", "eps"),
     (r"BPX|BP4|Battery Module", "battery"),
     (r"NanoMind|OBC|Motherboard|MBM2|Kryten|CubeComputer|CubeSat Kit Bus", "obc"),
@@ -456,6 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--private", help="private store (default: GENCUBE_PRIVATE or ~/.gencube/private)")
     ap.add_argument("--matrix", type=Path, help="pin matrix CSV; its columns name the parts that get a public headline record")
     ap.add_argument("--headlines", action="store_true", help="write public headline records for the matrix parts")
+    ap.add_argument("--all-parts", action="store_true", help="with --headlines: write a public headline record for every imported part")
     args = ap.parse_args(argv)
 
     stats = Stats()
@@ -487,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     for rid, record in built.items():
         try:
             PartRecord.model_validate(record)
-            if args.headlines and rid in matrix_ids:
+            if args.headlines and (args.all_parts or rid in matrix_ids):
                 public = headline(record)
                 cat.write_public("part", PartRecord.model_validate(public), header=(
                     "Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.\n"

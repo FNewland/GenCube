@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gencube.design/1",
+  "title": "GenCube design report",
+  "description": "Machine-readable report of the configurator for one MissionProject. Texts are held in English and French.",
+  "type": "object",
+  "required": [
+    "schema",
+    "mission",
+    "status",
+    "summary",
+    "data_tiers",
+    "parameters",
+    "parts",
+    "stacks",
+    "height_budget",
+    "stack_checks",
+    "adapters",
+    "buses",
+    "harness",
+    "budgets",
+    "payload_contract",
+    "thermal",
+    "grounding",
+    "export",
+    "completeness",
+    "assumptions",
+    "findings",
+    "legal_notice"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gencube.design/1"
+    },
+    "generated_by": {
+      "type": "string"
+    },
+    "mission": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "size",
+        "profile"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "size": {
+          "enum": [
+            "1U",
+            "2U",
+            "3U",
+            "4U",
+            "6U",
+            "12U"
+          ]
+        },
+        "profile": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "errors",
+        "warnings",
+        "notes",
+        "complete",
+        "reference_design_ok"
+      ],
+      "properties": {
+        "errors": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "integer"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "reference_design_ok": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_tiers": {
+      "type": "object",
+      "required": [
+        "private_data_used",
+        "text"
+      ],
+      "properties": {
+        "private_data_used": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "en",
+            "fr"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "fr": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "confidence",
+          "text"
+        ],
+        "properties": {
+          "confidence": {
+            "const": "assumed"
+          },
+          "text": {
+            "type": "object",
+            "required": [
+              "en",
+              "fr"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "fr": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "designator",
+          "part"
+        ]
+      }
+    },
+    "stacks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "order",
+          "order_used",
+          "slots",
+          "height_mm"
+        ],
+        "properties": {
+          "order_used": {
+            "enum": [
+              "mission",
+              "proposed"
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "position",
+                "designator",
+                "pitches",
+                "height_mm",
+                "adapter"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "height_budget": {
+      "type": "object",
+      "required": [
+        "rail_length_mm",
+        "internal_length_mm",
+        "columns"
+      ]
+    },
+    "stack_checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "boards",
+          "pin_states",
+          "findings"
+        ]
+      }
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "designator",
+          "part",
+          "stack",
+          "blank",
+          "status"
+        ],
+        "properties": {
+          "blank": {
+            "enum": [
+              "none",
+              "load_board",
+              "power_system",
+              "computer"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "none_needed",
+              "no_pin_table",
+              "not_a_stack_board"
+            ]
+          },
+          "build": {
+            "type": "object",
+            "description": "An AdapterBuild (gencube.adapter/1)."
+          }
+        }
+      }
+    },
+    "adapter_builds_shared": {
+      "type": "array"
+    },
+    "available_breakouts": {
+      "type": "object"
+    },
+    "buses": {
+      "type": "object",
+      "required": [
+        "i2c",
+        "can",
+        "option_proposals"
+      ]
+    },
+    "harness": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "harness_key",
+          "unit",
+          "port_class",
+          "pin_data"
+        ]
+      }
+    },
+    "link_harness": {
+      "type": "object",
+      "required": [
+        "topology",
+        "signals",
+        "links"
+      ]
+    },
+    "budgets": {
+      "type": "object",
+      "required": [
+        "mass",
+        "centre_of_gravity",
+        "power"
+      ],
+      "properties": {
+        "mass": {
+          "type": "object",
+          "required": [
+            "total_g",
+            "total_kg",
+            "is_lower_bound",
+            "limits"
+          ]
+        },
+        "centre_of_gravity": {
+          "type": "object",
+          "required": [
+            "estimate_mm",
+            "assumption",
+            "limits"
+          ]
+        },
+        "power": {
+          "type": "object",
+          "required": [
+            "modes",
+            "orbit_average_w"
+          ]
+        }
+      }
+    },
+    "payload_contract": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "thermal": {
+      "type": "object",
+      "required": [
+        "capacities",
+        "warning",
+        "groups"
+      ]
+    },
+    "grounding": {
+      "type": "object",
+      "required": [
+        "by_class"
+      ]
+    },
+    "export": {
+      "type": "object",
+      "required": [
+        "flagged",
+        "reference_design_ok",
+        "legal_notice"
+      ],
+      "properties": {
+        "legal_notice": {
+          "type": "object",
+          "required": [
+            "en",
+            "fr"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "fr": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "required": [
+        "status",
+        "text",
+        "items",
+        "parts"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "en",
+            "fr"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "fr": {
+              "type": "string"
+            }
+          }
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "part",
+              "designators",
+              "uploads",
+              "define"
+            ]
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "section",
+          "text"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "object",
+            "required": [
+              "en",
+              "fr"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "fr": {
+                "type": "string"
+              }
+            }
+          },
+          "part": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "legal_notice": {
+      "type": "object",
+      "required": [
+        "en",
+        "fr"
+      ],
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

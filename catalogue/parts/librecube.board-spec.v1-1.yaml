@@ -5,7 +5,7 @@
 schema: gencube.part/1
 id: librecube.board-spec.v1-1
 identity: {vendor: LibreCube, model: Board specification, revision: '1.1', url: 'https://librecube.codeberg.page/docs/standards/board_specification/'}
-category: custom
+category: reference_backbone
 summary: {en: 'Reference pin allocation for PC/104-style boards: two CAN buses, UARTs, switched 5 V lines.', fr: 'Affectation
     de broches de référence pour cartes de type PC/104 : deux bus CAN, liaisons UART, lignes 5 V commutées.'}
 open_hardware: true

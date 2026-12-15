@@ -1,0 +1,99 @@
+# Reference configuration: 3U on profile GC-A.
+# Open-hardware computer (with attitude control) and radio; commercial power system, magnetorquer board, sun sensors
+# and antenna as public headline records, so the design is reported INCOMPLETE until their vendor data is uploaded.
+# No propulsion, no GNSS receiver and no star tracker: nothing here needs an export permit.
+# Power figures in the mode table are assumed placeholders, marked as such.
+schema: gencube.mission/1
+id: ref-3u-gc-a
+identity:
+  name: "GenCube reference 3U"
+  short_name: REF3U
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "Reference 3U configuration with a camera payload on a tray. An example for the configurator; not a flight design."
+    fr: "Configuration de référence 3U avec une caméra sur plateau. Exemple pour le configurateur ; ce n'est pas une conception de vol."
+language: fr
+size: "3U"
+profile: GC-A
+orbit:
+  type: sso
+  altitude_km: {value: 500, unit: km, confidence: assumed}
+  ltan: "10:30"
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+payload:
+  name: "Camera"
+  contract: 3u-gc-a
+  description: {en: "A team-built camera unit on a tray, on CAN with a fast data link.", fr: "Une caméra réalisée par l'équipe, montée sur un plateau, reliée en CAN avec une liaison de données rapide."}
+  mass: {value: 900, unit: g, confidence: assumed}
+  volume_mm: {value: [90, 96, 120], unit: mm, confidence: assumed}
+  power: {P5V: {value: 2.5, unit: W, confidence: assumed}}
+  data_interfaces: [P3, P8]
+  thermal_class: T1
+parts:
+  - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+  - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+  - {designator: mtq, part: isispace.imtq-v2, stack: main, position: 3}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 4}
+  - {designator: sun, part: solarmems.nanossoc-d60, slot: "side panels", quantity: 2}
+  - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
+  - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+  - {designator: end-adapter, part: gencube.mech.end-adapter, slot: "stack ends", quantity: 2}
+  - {designator: mid-tie, part: gencube.mech.mid-stack-tie, slot: "mid stack"}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the camera"}
+  - {id: W2, from: obc, to: payload, port_class: P8, note: "image data"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.05, confidence: assumed}
+      power_w:
+        eps: {value: 0.3, unit: W, confidence: assumed}
+        obc: {value: 0.5, unit: W, confidence: assumed}
+        mtq: {value: 0.2, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        sun: {value: 0.1, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+    nominal:
+      name: {en: "Nominal", fr: "Nominal"}
+      duty: {value: 0.75, confidence: assumed}
+      power_w:
+        eps: {value: 0.3, unit: W, confidence: assumed}
+        obc: {value: 0.8, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        sun: {value: 0.1, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      duty: {value: 0.1, confidence: assumed}
+      power_w:
+        eps: {value: 0.3, unit: W, confidence: assumed}
+        obc: {value: 0.9, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 0.3, unit: W, confidence: assumed}
+        sun: {value: 0.1, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+        payload: {value: 2.5, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.1, confidence: assumed}
+      power_w:
+        eps: {value: 0.3, unit: W, confidence: assumed}
+        obc: {value: 0.8, unit: W, confidence: assumed}
+        mtq: {value: 0.6, unit: W, confidence: assumed}
+        radio: {value: 5.0, unit: W, confidence: assumed}
+        sun: {value: 0.1, unit: W, confidence: assumed}
+        antenna: {value: 0.0, unit: W, confidence: assumed}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: radio, direction: downlink, band: S, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

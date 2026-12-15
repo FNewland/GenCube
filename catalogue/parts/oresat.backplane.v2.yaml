@@ -5,7 +5,7 @@
 schema: gencube.part/1
 id: oresat.backplane.v2
 identity: {vendor: Portland State Aerospace Society, model: OreSat backplane, revision: '2', url: 'https://github.com/oresat/oresat-backplane'}
-category: custom
+category: reference_backbone
 summary: {en: 'Reference card-cage backplane: two CAN buses and one 2S battery bus per card.', fr: 'Fond de panier de référence
     pour cage à cartes : deux bus CAN et un bus batterie 2S par carte.'}
 open_hardware: true

@@ -22,6 +22,7 @@ _RULES: list[tuple[str, F]] = [
     (r"CAN[_ -]?(B|2)[_ -]?(H|HIGH|\+)$|CAN(B|2)H$|CAN2\+$", F.CAN_B_H),
     (r"CAN.*(_L|LOW|-)$|CANL$|CAN1?-$", F.CAN_A_L),
     (r"CAN.*(_H|HIGH|\+)$|CANH$|CAN1?\+$", F.CAN_A_H),
+    (r"^CAN[ _-]?(A|1)?$", F.CAN_A_UNSPEC),  # the source names the bus and not the line
     (r"RBF", F.INH_RBF),
     (r"DEP(LOY)?_?SW|^DS_[AB]$|SEPARATION|SEP_SW", F.INH_SEP),
     (r"KILL|^KS(_|$)", F.INH_KILL),

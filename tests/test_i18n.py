@@ -33,7 +33,8 @@ def test_no_empty_text():
 
 
 def test_every_key_used_in_the_code_exists():
-    code = "\n".join(p.read_text(encoding="utf-8") for p in SRC.rglob("*.py"))
+    # the core catalogue serves the core and the main command line; each other package tests its own catalogue
+    code = "\n".join(p.read_text(encoding="utf-8") for p in [*(SRC / "core").rglob("*.py"), SRC / "cli.py"])
     used = set(re.findall(r"""\bt\(\s*["']([a-z_.]+)["']""", code))
     used |= set(re.findall(r"""Error\(\s*["']((?:error)\.[a-z_]+)["']""", code))
     used |= {f"check.{c}" for c in re.findall(r"""Finding\(\s*["']([a-z0-9_]+)["']""", code)}

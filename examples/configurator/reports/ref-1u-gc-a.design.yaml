@@ -1,0 +1,1073 @@
+# GenCube design report (gencube.design/1), written by gencube.configurator. Texts are held in English and French.
+schema: gencube.design/1
+mission: {id: ref-1u-gc-a, name: GenCube reference 1U, version: '0.1', date: '2026-12-15', size: 1U, custom_size: false, profile: GC-A,
+  language: en}
+generated_by: gencube.configurator
+status: incomplete
+summary: {errors: 0, warnings: 13, notes: 6, complete: false, reference_design_ok: true}
+data_tiers:
+  private_data_used: false
+  text: {en: This report uses public-tier data only., fr: Ce rapport n'emploie que des données du niveau public.}
+parameters:
+  board_pitch_mm:
+    value: 15.0
+    basis: assumed
+    profile_status: undecided
+    candidates: [15.0, 15.24, 16.0]
+  adapter_height_mm: {value: 10.0, basis: assumed}
+  end_allowance_mm: {value: 20.0, basis: assumed}
+parts:
+- designator: eps
+  part: gomspace.nanopower-p31u
+  quantity: 1
+  options: {}
+  vendor: GomSpace
+  model: NanoPower P31u
+  category: eps
+  options_defaulted: {}
+  options_open: []
+  placement: {stack: main, position: 1}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: none, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+      inhibits: none}
+  open_hardware: false
+- designator: obc
+  part: spacelab.obdh2
+  quantity: 1
+  options: {}
+  vendor: SpaceLab UFSC
+  model: OBDH 2.0
+  category: obc
+  options_defaulted: {}
+  options_open: []
+  placement: {stack: main, position: 2}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: public, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+      inhibits: none}
+  open_hardware: true
+- designator: radio
+  part: libre-space.satnogs-comms.v0-3
+  quantity: 1
+  options: {}
+  vendor: Libre Space Foundation
+  model: SatNOGS COMMS
+  category: uhf_radio
+  revision: '0.3'
+  options_defaulted: {}
+  options_open: []
+  placement: {stack: main, position: 3}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: public, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+      inhibits: none}
+  open_hardware: true
+- designator: antenna
+  part: isispace.ants-deployable-antenna-system
+  quantity: 1
+  options: {}
+  vendor: ISISPACE
+  model: AntS deployable antenna system
+  category: antenna
+  options_defaulted: {}
+  options_open: []
+  placement: {slot: +Z end}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: none, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+      inhibits: none}
+  open_hardware: false
+- designator: end-adapter
+  part: gencube.mech.end-adapter
+  quantity: 2
+  options: {}
+  vendor: GenCube
+  model: End adapter
+  category: mechanical_adapter
+  revision: not designed
+  options_defaulted: {}
+  options_open: []
+  placement: {slot: stack ends}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: none, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+      inhibits: none}
+  open_hardware: true
+stack_checks:
+  main:
+    boards: [eps, obc, radio]
+    pin_states: {single: 38, conflict: 7, unused: 51, agree: 8}
+    findings:
+    - code: function_mismatch
+      severity: error
+      pin: H1-7
+      boards: [obc, radio]
+      text: {en: 'H1-7: different signals. obc has GPIO (GPIO_0), radio has UART_RX (UART_C_FROM_BUS).', fr: 'H1-7 : signaux
+          différents. obc a GPIO (GPIO_0), radio a UART_RX (UART_C_FROM_BUS).'}
+    - code: function_mismatch
+      severity: error
+      pin: H1-8
+      boards: [obc, radio]
+      text: {en: 'H1-8: different signals. obc has GPIO (GPIO_1), radio has UART_RX (UART_D_FROM_BUS).', fr: 'H1-8 : signaux
+          différents. obc a GPIO (GPIO_1), radio a UART_RX (UART_D_FROM_BUS).'}
+    - code: function_mismatch
+      severity: error
+      pin: H1-9
+      boards: [obc, radio]
+      text: {en: 'H1-9: different signals. obc has GPIO (GPIO_2), radio has SPI_CS (SPI_A_CS).', fr: 'H1-9 : signaux différents.
+          obc a GPIO (GPIO_2), radio a SPI_CS (SPI_A_CS).'}
+    - code: function_mismatch
+      severity: error
+      pin: H1-11
+      boards: [obc, radio]
+      text: {en: 'H1-11: different signals. obc has GPIO (GPIO_3), radio has SPI_SCK (SPI_A_CLK).', fr: 'H1-11 : signaux différents.
+          obc a GPIO (GPIO_3), radio a SPI_SCK (SPI_A_CLK).'}
+    - code: function_mismatch
+      severity: error
+      pin: H1-12
+      boards: [obc, radio]
+      text: {en: 'H1-12: different signals. obc has GPIO (GPIO_7), radio has SPI_MISO (SPI_A_MISO).', fr: 'H1-12 : signaux
+          différents. obc a GPIO (GPIO_7), radio a SPI_MISO (SPI_A_MISO).'}
+    - code: power_vs_signal
+      severity: error
+      pin: H2-11
+      boards: [obc, radio]
+      text: {en: 'H2-11: power against signal. obc has SPI_MOSI (SPI_0_MOSI), radio has VBAT (VBAT_2).', fr: 'H2-11 : alimentation
+          contre signal. obc a SPI_MOSI (SPI_0_MOSI), radio a VBAT (VBAT_2).'}
+    - code: power_vs_signal
+      severity: error
+      pin: H2-12
+      boards: [obc, radio]
+      text: {en: 'H2-12: power against signal. obc has SPI_SCK (SPI_0_CLK), radio has VBAT (VBAT_1).', fr: 'H2-12 : alimentation
+          contre signal. obc a SPI_SCK (SPI_0_CLK), radio a VBAT (VBAT_1).'}
+    - code: no_pin_table
+      severity: warning
+      boards: [eps]
+      text: {en: 'eps: no stack pin table is loaded, so its pins were not checked.', fr: 'eps : aucun brochage d''empilement
+          n''est chargé ; ses broches n''ont pas été contrôlées.'}
+    - code: adapter_needed
+      severity: info
+      boards: [obc]
+      text: {en: 'obc needs an adapter (computer blank): 30 pin(s) to leave open, 7 hazardous.', fr: 'obc a besoin d''un adaptateur
+          (carte vierge d''ordinateur) : 30 broche(s) à laisser ouverte(s), dont 7 dangereuse(s).'}
+    - code: adapter_needed
+      severity: info
+      boards: [radio]
+      text: {en: 'radio needs an adapter (load-board blank): 18 pin(s) to leave open, 7 hazardous.', fr: 'radio a besoin d''un
+          adaptateur (carte vierge de charge) : 18 broche(s) à laisser ouverte(s), dont 7 dangereuse(s).'}
+adapters:
+- {designator: eps, part: gomspace.nanopower-p31u, stack: main, blank: none, status: no_pin_table}
+- designator: obc
+  part: spacelab.obdh2
+  stack: main
+  blank: computer
+  status: proposed
+  build_id: spacelab.obdh2.gc-a
+  mapped_pins: 10
+  blocked_pins: 30
+  hazard_pins: [H1-7, H1-8, H1-9, H1-11, H1-12, H2-11, H2-12]
+  confirm_pins: []
+  links:
+  - {link: L1, function: P3V3, backbone_pin: H2-27, board_pin: H1-45}
+  - {link: L2, function: P3V3, backbone_pin: H2-28, board_pin: H1-46}
+  build:
+    schema: gencube.adapter/1
+    id: spacelab.obdh2.gc-a
+    blank: computer
+    target_part: spacelab.obdh2
+    profile: GC-A
+    provenance: {confidence: derived, note: Draft written by the stack check; not verified.}
+    mapping:
+    - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+    - {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+    - {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+    - {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+    - {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+    - {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+    - {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+    - {function: VBAT, backbone_pin: H2-46, board_pin: H2-46}
+    - {function: P3V3, backbone_pin: H2-27, board_pin: H1-45, link: L1}
+    - {function: P3V3, backbone_pin: H2-28, board_pin: H1-46, link: L2}
+    blocked_pins: [H1-7, H1-8, H1-9, H1-11, H1-12, H1-17, H1-18, H1-19, H1-20, H1-29, H1-30, H1-31, H1-32, H1-35, H1-37, H1-39,
+      H1-40, H1-45, H1-46, H2-3, H2-4, H2-8, H2-11, H2-12, H2-13, H2-14, H2-35, H2-36, H2-49, H2-51]
+    harness_breakouts:
+    - port_class: P1
+      connector: J-P1
+      board_pins: [H2-49, H2-51]
+      note: Proposed from the mission harness list.
+    checks_required:
+    - {en: Check the board's pin table against the vendor document before the adapter is built., fr: Vérifier le brochage
+        de la carte par rapport au document du fabricant avant de fabriquer l'adaptateur.}
+    - {en: 'Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.', fr: 'Essai
+        de continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.'}
+    - {en: 'Before the catalogue board is fitted: power the stack with the adapter alone and measure 5 V, 3.3 V and the battery
+        bus at the adapter''s board-side pins. Every pin that is not mapped must read open.', fr: 'Avant de monter la carte
+        du catalogue : alimenter l''empilement avec l''adaptateur seul et mesurer le 5 V, le 3,3 V et le bus batterie sur
+        les broches de l''adaptateur côté carte. Toute broche non reliée doit être ouverte.'}
+    - {en: 'Measure each hazard pin open between the board side and the backbone side: H1-7, H1-8, H1-9, H1-11, H1-12, H2-11,
+        H2-12.', fr: 'Mesurer que chaque broche à risque est ouverte entre le côté carte et le côté épine dorsale : H1-7,
+        H1-8, H1-9, H1-11, H1-12, H2-11, H2-12.'}
+    - {en: 'Check each link for continuity and the unlinked side for isolation: H1-45->H2-27, H1-46->H2-28.', fr: 'Vérifier
+        la continuité de chaque liaison et l''isolement du côté non relié : H1-45->H2-27, H1-46->H2-28.'}
+    - {en: 'With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one
+        pull-up set.', fr: 'Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l''empilement
+        assemblé ; elle doit correspondre à un seul jeu de résistances de tirage.'}
+    - {en: Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers.,
+      fr: Mesurer la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des
+        entretoises conductrices.}
+    - {en: Check each harness breakout pin against the port class definition before a unit is plugged in., fr: Vérifier chaque
+        broche de sortie vers le harnais par rapport à la définition de la classe de port avant de brancher un équipement.}
+  private_data: false
+- designator: radio
+  part: libre-space.satnogs-comms.v0-3
+  stack: main
+  blank: load_board
+  status: proposed
+  build_id: libre-space.satnogs-comms.v0-3.gc-a
+  mapped_pins: 12
+  blocked_pins: 18
+  hazard_pins: [H1-7, H1-8, H1-9, H1-11, H1-12, H2-11, H2-12]
+  confirm_pins: []
+  links: []
+  build:
+    schema: gencube.adapter/1
+    id: libre-space.satnogs-comms.v0-3.gc-a
+    blank: load_board
+    target_part: libre-space.satnogs-comms.v0-3
+    profile: GC-A
+    provenance: {confidence: derived, note: Draft written by the stack check; not verified.}
+    mapping:
+    - {function: CAN_A_L, backbone_pin: H1-1, board_pin: H1-1}
+    - {function: CAN_A_H, backbone_pin: H1-3, board_pin: H1-3}
+    - {function: I2C_B_SCL, backbone_pin: H1-21, board_pin: H1-21}
+    - {function: I2C_B_SDA, backbone_pin: H1-23, board_pin: H1-23}
+    - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+    - {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+    - {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+    - {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+    - {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+    - {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+    - {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+    - {function: VBAT, backbone_pin: H2-46, board_pin: H2-46}
+    blocked_pins: [H1-2, H1-4, H1-5, H1-6, H1-7, H1-8, H1-9, H1-10, H1-11, H1-12, H1-13, H1-15, H1-22, H1-24, H1-33, H1-34,
+      H2-11, H2-12]
+    checks_required:
+    - {en: Check the board's pin table against the vendor document before the adapter is built., fr: Vérifier le brochage
+        de la carte par rapport au document du fabricant avant de fabriquer l'adaptateur.}
+    - {en: 'Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.', fr: 'Essai
+        de continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.'}
+    - {en: 'Before the catalogue board is fitted: power the stack with the adapter alone and measure 5 V, 3.3 V and the battery
+        bus at the adapter''s board-side pins. Every pin that is not mapped must read open.', fr: 'Avant de monter la carte
+        du catalogue : alimenter l''empilement avec l''adaptateur seul et mesurer le 5 V, le 3,3 V et le bus batterie sur
+        les broches de l''adaptateur côté carte. Toute broche non reliée doit être ouverte.'}
+    - {en: 'Measure each hazard pin open between the board side and the backbone side: H1-7, H1-8, H1-9, H1-11, H1-12, H2-11,
+        H2-12.', fr: 'Mesurer que chaque broche à risque est ouverte entre le côté carte et le côté épine dorsale : H1-7,
+        H1-8, H1-9, H1-11, H1-12, H2-11, H2-12.'}
+    - {en: 'With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one
+        pull-up set.', fr: 'Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l''empilement
+        assemblé ; elle doit correspondre à un seul jeu de résistances de tirage.'}
+    - {en: 'With power off, measure about 60 ohm between CAN high and CAN low on the assembled stack (two 120 ohm terminators).',
+      fr: 'Hors tension, mesurer environ 60 ohms entre CAN haut et CAN bas sur l''empilement assemblé (deux terminaisons de
+        120 ohms).'}
+    - {en: Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers.,
+      fr: Mesurer la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des
+        entretoises conductrices.}
+  private_data: false
+adapter_builds_shared: []
+stacks:
+  main:
+    order_used: mission
+    order: [eps, obc, radio]
+    proposed_order: [eps, obc, radio]
+    column: 0
+    column_centre_mm: [0.0, 0.0]
+    slots:
+    - {position: 1, designator: eps, part: gomspace.nanopower-p31u, pitches: 1, height_basis: assumed, adapter: none, adapter_height_mm: 0.0,
+      height_mm: 15.0, from_reference_end_mm: 0.0}
+    - {position: 2, designator: obc, part: spacelab.obdh2, pitches: 1, height_basis: assumed, adapter: computer, adapter_height_mm: 10.0,
+      height_mm: 25.0, from_reference_end_mm: 15.0}
+    - {position: 3, designator: radio, part: libre-space.satnogs-comms.v0-3, pitches: 1, height_basis: assumed, adapter: load_board,
+      adapter_height_mm: 10.0, height_mm: 25.0, from_reference_end_mm: 40.0}
+    height_mm: 65.0
+height_budget:
+  rail_length_mm: 113.5
+  internal_length_mm: 93.5
+  payload_length_mm: 15.0
+  columns:
+  - {column: 0, stacks_mm: 65.0, payload_mm: 15.0, margin_mm: 13.5, fits: true}
+buses:
+  i2c:
+    A:
+      members:
+      - {designator: obc, part: spacelab.obdh2, via: stack, recorded: null, shown: null, pullups: unknown}
+      - {designator: radio, part: libre-space.satnogs-comms.v0-3, via: stack, recorded: null, shown: null, pullups: unknown}
+      pullups:
+        needed: 1
+        fitted: []
+        not_known_or_selectable: [obc, radio]
+        proposed_at: [obc]
+        settings:
+        - {designator: obc, set: fitted, by: link_or_rework, recorded: unknown}
+        - {designator: radio, set: not_fitted, by: link_or_rework, recorded: unknown}
+    B:
+      members:
+      - {designator: radio, part: libre-space.satnogs-comms.v0-3, via: stack, recorded: null, shown: null, pullups: unknown}
+      pullups:
+        needed: 1
+        fitted: []
+        not_known_or_selectable: [radio]
+        proposed_at: [radio]
+        settings:
+        - {designator: radio, set: fitted, by: link_or_rework, recorded: unknown}
+  can:
+    A:
+      members:
+      - {designator: radio, part: libre-space.satnogs-comms.v0-3, via: stack, recorded: null, shown: null, termination: unknown,
+        proposed: 1}
+      terminators:
+        needed: 2
+        fitted: []
+        not_known_or_selectable: [radio]
+        proposed_at: [radio]
+        settings:
+        - {designator: radio, set: fitted, by: link_or_rework, recorded: unknown}
+  option_proposals: []
+harness:
+- id: W-antenna-rf
+  harness_key: isispace.ants-deployable-antenna-system|-|-|rf
+  unit: antenna
+  part: isispace.ants-deployable-antenna-system
+  variant: null
+  revision: null
+  port: rf
+  port_class: null
+  port_class_basis: coax
+  port_class_name: null
+  signals: []
+  unit_connector: null
+  platform_end: obc
+  platform_end_basis: proposed
+  slot: +Z end
+  quantity: 1
+  pin_data: define_or_upload
+- id: W1
+  harness_key: mission|W1
+  unit: payload
+  from: obc
+  port_class: P1
+  port_class_basis: mission
+  port_class_name: {en: Small I2C sensor or actuator port, fr: Port I2C pour petit capteur ou actionneur}
+  signals: [P3V3, P5V, GND, I2C_A_SDA, I2C_A_SCL, GPIO]
+  platform_end: obc
+  platform_end_basis: mission
+  pin_data: define_or_upload
+  note: I2C and 3.3 V to the sensor board
+- id: W-inhibits
+  harness_key: gomspace.nanopower-p31u|-|-|inhibits
+  unit: eps
+  part: gomspace.nanopower-p31u
+  port: inhibits
+  port_class: null
+  port_class_basis: owner_ruling
+  signals: [INH_RBF, INH_SEP, INH_KILL]
+  platform_end: switches
+  platform_end_basis: owner_ruling
+  pin_data: define_or_upload
+  text: {en: 'Remove-before-flight, separation and kill switch lines go by harness to the power system. No adapter carries
+      an inhibit function (owner ruling).', fr: 'Les lignes des interrupteurs à retirer avant le vol, de séparation et de
+      coupure passent par le harnais vers le système d''alimentation. Aucun adaptateur ne porte de fonction d''inhibition
+      (décision du responsable).'}
+budgets:
+  mass:
+    parts:
+    - designator: eps
+      part: gomspace.nanopower-p31u
+      quantity: 1
+      mass_g: 100
+      confidence: second_hand
+      position_mm: [0.0, 0.0, -39.2]
+    - {designator: obc, part: spacelab.obdh2, quantity: 1, mass_g: null, confidence: unknown}
+    - {designator: radio, part: libre-space.satnogs-comms.v0-3, quantity: 1, mass_g: null, confidence: unknown}
+    - designator: antenna
+      part: isispace.ants-deployable-antenna-system
+      quantity: 1
+      mass_g: 89
+      confidence: extracted
+      position_mm: [0.0, 0.0, 0.0]
+    - {designator: end-adapter, part: gencube.mech.end-adapter, quantity: 2, mass_g: null, confidence: unknown}
+    parts_known_g: 189.0
+    unknown_mass: [obc, radio, end-adapter]
+    adapters: {count: 2, each_g: 25.0, total_g: 50.0}
+    payload_g: 200
+    harness_allowance_g: 22.0
+    total_g: 460.9
+    total_kg: 0.461
+    is_lower_bound: true
+    limits:
+    - against: cds
+      name: {en: CubeSat Design Specification Rev 14.1, fr: CubeSat Design Specification Rev 14.1}
+      limit_kg: 2.0
+      confidence: confirmed
+      margin_kg: 1.539
+      fits: true
+    - against: exolaunch-nova
+      name: {en: 'Exolaunch EXOpod Nova, 1U slot', fr: 'Exolaunch EXOpod Nova, emplacement 1U'}
+      limit_kg: 2.5
+      confidence: confirmed
+      margin_kg: 2.039
+      fits: true
+      launch: free_flyer
+      retention: rail
+    - against: nanoracks-nrcsd
+      name: {en: 'Voyager (Nanoracks) NRCSD, 1U, ISS deployment', fr: 'Voyager (Nanoracks) NRCSD, 1U, déploiement depuis l''ISS'}
+      limit_kg: 2.4
+      confidence: confirmed
+      margin_kg: 1.939
+      fits: true
+      launch: iss
+      retention: rail
+    - against: jssod
+      name: {en: 'JAXA J-SSOD, 1U, ISS deployment', fr: 'JAXA J-SSOD, 1U, déploiement depuis l''ISS'}
+      limit_kg: 1.33
+      confidence: confirmed
+      margin_kg: 0.869
+      fits: true
+      launch: iss
+      retention: rail
+    - against: isispace
+      name: {en: 'ISISPACE ISIPOD, 1U', fr: 'ISISPACE ISIPOD, 1U'}
+      limit_kg: 2
+      confidence: second_hand
+      margin_kg: 1.539
+      fits: true
+      launch: free_flyer
+      retention: rail
+  centre_of_gravity:
+    estimate_mm: [0.0, 0.0, 7.8]
+    from_geometric_centre: true
+    placed_at_centre: [antenna]
+    assumption: {en: 'Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis
+        of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside
+        the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the
+        CAD mass properties.', fr: 'Estimation du centre de gravité : chaque carte d''empilement est une masse ponctuelle
+        au milieu de son emplacement, sur l''axe de la colonne de son empilement ; la position 1 se trouve à l''extrémité
+        -Z de la longueur utilisable ; la charge utile se trouve à l''extrémité +Z ; un équipement hors des empilements sans
+        position connue est placé au centre géométrique. C''est une première estimation, à remplacer par les propriétés de
+        masse issues de la CAO.'}
+    limits:
+    - against: cds
+      limit_mm: [20, 20, 20]
+      confidence: confirmed
+      fits: true
+    - against: exolaunch-nova
+      limit_mm: [20, 20, 20]
+      confidence: confirmed
+      fits: true
+    - against: nanoracks-nrcsd
+      limit_mm: [20, 20, 20]
+      confidence: confirmed
+      fits: true
+    - {against: jssod, limit_mm: null, confidence: unknown, fits: null}
+    - {against: isispace, limit_mm: null, confidence: unknown, fits: null}
+  power:
+    modes:
+      safe:
+        name: {en: Safe, fr: Survie}
+        duty: 0.1
+        loads:
+        - {designator: eps, power_w: 0.2, basis: mission}
+        - {designator: obc, power_w: 0.3, basis: mission}
+        - {designator: radio, power_w: 0.3, basis: mission}
+        - {designator: payload, power_w: 0.0, basis: not_stated_zero}
+        total_w: 0.8
+        unknown: []
+        is_lower_bound: false
+        payload_w: 0.0
+        battery_bus: {current_a_at_min_voltage: 0.133, pins: 2, pin_current_a: 2.0, limit_a: 4.0, fits: true, confidence: assumed}
+      nominal:
+        name: {en: Nominal, fr: Nominal}
+        duty: 0.8
+        loads:
+        - {designator: eps, power_w: 0.2, basis: mission}
+        - {designator: obc, power_w: 0.4, basis: mission}
+        - {designator: radio, power_w: 0.3, basis: mission}
+        - {designator: payload, power_w: 0.4, basis: mission}
+        total_w: 1.3
+        unknown: []
+        is_lower_bound: false
+        payload_w: 0.4
+        battery_bus: {current_a_at_min_voltage: 0.217, pins: 2, pin_current_a: 2.0, limit_a: 4.0, fits: true, confidence: assumed}
+      downlink:
+        name: {en: Downlink, fr: Vidage}
+        duty: 0.1
+        loads:
+        - {designator: eps, power_w: 0.2, basis: mission}
+        - {designator: obc, power_w: 0.4, basis: mission}
+        - {designator: radio, power_w: 4.0, basis: mission}
+        - {designator: payload, power_w: 0.0, basis: not_stated_zero}
+        total_w: 4.6
+        unknown: []
+        is_lower_bound: false
+        payload_w: 0.0
+        battery_bus: {current_a_at_min_voltage: 0.767, pins: 2, pin_current_a: 2.0, limit_a: 4.0, fits: true, confidence: assumed}
+    orbit_average_w: 1.58
+    note: {en: 'Power drawn by mode, from the mission''s mode table and, where the table is silent, from the load each part
+        record gives. Generation and battery sizing belong to the power analysis.', fr: 'Puissance consommée par mode, d''après
+        la table des modes de la mission et, là où elle ne dit rien, d''après la charge donnée par la fiche de chaque pièce.
+        La production et le dimensionnement de la batterie relèvent de l''analyse de puissance.'}
+    pin_current_assumption: {value: 2.0, unit: A, confidence: assumed, note: 'Working assumption of 2.0 A per pin, kept by
+        owner ruling until the adapter blanks are tested. A rail on two pins is therefore budgeted at 4.0 A.'}
+payload_contract:
+  contract: 1u-gc-a
+  found: true
+  contract_confidence: assumed
+  checks:
+  - {item: mass, payload: 200, contract: 300, unit: g, fits: true}
+  - item: volume
+    payload: [90, 96, 15]
+    contract: [90, 96, 40]
+    unit: mm
+    fits: true
+  - {item: power_P3V3, payload: 0.4, contract: 0.5, unit: W, fits: true}
+  - item: data_interfaces
+    payload: [P1]
+    contract: [P1, P3, P7]
+    unit: null
+    fits: true
+  - {item: thermal_class, payload: T0, contract: T0, unit: null, fits: true}
+  - {item: mode_power, payload: 0.4, contract: 1.5, unit: W, fits: true}
+thermal:
+  capacities:
+    T0:
+      capacity_w: 1.0
+      confidence: assumed
+      rule: {en: 1 W orbit average per board on stack conduction and radiation only. No single component above 0.5 W without
+          a copper-plane spreading check. Up to 2 W per board only after a test shows the stack joint gives at least 0.1 W/K.,
+        fr: '1 W en moyenne orbitale par carte, par conduction dans l''empilement et rayonnement seulement. Aucun composant
+          au-dessus de 0,5 W sans vérification de l''étalement par plan de cuivre. Jusqu''à 2 W par carte seulement après
+          un essai montrant que la liaison de l''empilement donne au moins 0,1 W/K.'}
+    T1:
+      capacity_w: 4.0
+      confidence: assumed
+      rule: {en: 4 W continuous per board or unit with one bracket to a side panel; 2 W with a small strap in place of the
+          bracket., fr: 4 W en continu par carte ou équipement avec une équerre vers un panneau latéral ; 2 W avec une petite
+          tresse à la place de l'équerre.}
+    T2:
+      capacity_w: 4.0
+      confidence: assumed
+      rule: {en: 'About 4 W continuous per 1U of radiating face at 40 degC. A burst is sized by heat capacity: burst energy
+          divided by coupled thermal mass must stay under the allowed rise.', fr: 'Environ 4 W en continu par 1U de face rayonnante
+          à 40 degC. Une pointe se dimensionne par la capacité thermique : l''énergie de la pointe divisée par la masse thermique
+          couplée doit rester sous l''élévation admise.'}
+    T3:
+      capacity_w: 1.0
+      confidence: assumed
+      rule: {en: 'Battery with heater: dissipation checked as a T0 load and the pack kept below +45 degC in charge; a heater
+          of about 2 W on a thermostat for one 1U to 3U pack.', fr: 'Batterie avec réchauffeur : dissipation vérifiée comme
+          une charge T0 et bloc maintenu sous +45 degC en charge ; un réchauffeur d''environ 2 W sur thermostat pour un bloc
+          de 1U à 3U.'}
+    T4:
+      capacity_w: null
+      confidence: unknown
+      rule: {en: 'Anything else (above about 25 W continuous, deployable radiator, heat pipe): full thermal analysis and thermal
+          balance test.', fr: 'Tout autre cas (au-dessus d''environ 25 W en continu, radiateur déployable, caloduc) : analyse
+          thermique complète et essai d''équilibre thermique.'}
+  source: {title: 'GenCube research note 11, section A6: proposed standard thermal interface classes', rev: '2026-12-15'}
+  warning: {en: 'The T0, T1 and T3 capacities are assumed values. They rest on a stack joint conductance that has not been
+      measured for the product-line spacer; published values run from 0.05 to 1.04 W/K. Treat a pass as provisional until
+      the joint is measured in vacuum.', fr: 'Les capacités T0, T1 et T3 sont des valeurs supposées. Elles reposent sur une
+      conductance de liaison d''empilement qui n''a pas été mesurée pour l''entretoise de la gamme ; les valeurs publiées
+      vont de 0,05 à 1,04 W/K. Considérer un résultat favorable comme provisoire tant que la liaison n''a pas été mesurée
+      sous vide.'}
+  dissipation_basis: orbit_average
+  groups:
+    main:
+      units:
+      - {designator: eps, thermal_class: unknown, dissipation_w: 0.2, basis: orbit_average}
+      - {designator: obc, thermal_class: unknown, dissipation_w: 0.39, basis: orbit_average}
+      - {designator: radio, thermal_class: unknown, dissipation_w: 0.67, basis: orbit_average}
+      sums: {}
+    (outside the stacks):
+      units:
+      - {designator: antenna, thermal_class: unknown, dissipation_w: null, basis: unknown}
+      sums: {}
+grounding:
+  by_class:
+    unknown: [eps, obc, radio, antenna]
+  reference: {en: 'One ground reference point on the power system, strapped to the structure. Every other board or unit is
+      isolated from the structure or tied to it through a resistor and capacitor.', fr: 'Un seul point de référence de masse,
+      sur le système d''alimentation, relié à la structure par une tresse. Toute autre carte ou tout autre équipement est
+      isolé de la structure ou relié à elle par une résistance et un condensateur.'}
+export:
+  flagged: []
+  reference_design_ok: true
+  rule: {en: 'Reference designs avoid parts that need an export permit: propulsion, GNSS receivers that need a permit, and
+      star trackers of 20 arcsec or better. Such parts may be in a mission; they are flagged here, and only vendor-published
+      values are recorded for them.', fr: 'Les conceptions de référence évitent les pièces soumises à un permis d''exportation
+      : propulsion, récepteurs GNSS soumis à permis et viseurs d''étoiles de 20 secondes d''arc ou mieux. De telles pièces
+      peuvent figurer dans une mission ; elles sont signalées ici, et seules les valeurs publiées par le fabricant sont enregistrées
+      pour elles.'}
+  legal_notice: {en: 'The regulatory, licensing and export information in this report is not guaranteed and must be checked
+      with the authority concerned.', fr: 'Les renseignements de ce rapport en matière de réglementation, de licences et d''exportation
+      ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}
+completeness:
+  status: incomplete
+  text: {en: 'The design is INCOMPLETE: 43 item(s) to define or upload across 5 part(s).', fr: 'La conception est INCOMPLÈTE
+      : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).'}
+  items: 43
+  parts:
+  - part: gomspace.nanopower-p31u
+    designators: [eps]
+    uploads:
+    - group: pins
+      status: missing
+      item: stack_pin_table
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: stack connector pin table; held in: NanoPower P31u Datasheet; ask the maker for it', fr: 'définir
+          ou téléverser : brochage du connecteur d''empilement ; document : NanoPower P31u Datasheet ; à demander au fabricant'}
+    - group: electrical_limits
+      status: missing
+      item: electrical_limits
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: voltage ranges and current limits; held in: NanoPower P31u Datasheet; ask the maker for
+          it', fr: 'définir ou téléverser : plages de tension et limites de courant ; document : NanoPower P31u Datasheet
+          ; à demander au fabricant'}
+    - group: grounding
+      status: missing
+      item: grounding_scheme
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: NanoPower P31u Datasheet; ask the maker
+          for it', fr: 'définir ou téléverser : schéma de masse et liaison des trous de fixation ; document : NanoPower P31u
+          Datasheet ; à demander au fabricant'}
+    - group: command_set
+      status: missing
+      item: command_set
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: command and telemetry list; held in: NanoPower P31u Datasheet; ask the maker for it',
+        fr: 'définir ou téléverser : liste des commandes et des télémesures ; document : NanoPower P31u Datasheet ; à demander
+          au fabricant'}
+    - group: mechanical_drawing
+      status: missing
+      item: mechanical_drawing
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: dimensioned drawing with component heights; held in: NanoPower P31u Datasheet; ask the
+          maker for it', fr: 'définir ou téléverser : plan coté avec hauteurs des composants ; document : NanoPower P31u Datasheet
+          ; à demander au fabricant'}
+    - group: thermal_limits
+      status: missing
+      item: thermal_limits
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: temperature ranges and dissipation by mode; held in: NanoPower P31u Datasheet; ask the
+          maker for it', fr: 'définir ou téléverser : plages de température et dissipation par mode ; document : NanoPower
+          P31u Datasheet ; à demander au fabricant'}
+    - group: inhibits
+      status: missing
+      item: inhibit_wiring
+      vendor_document: NanoPower P31u Datasheet
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: wiring of the kill, remove-before-flight and separation switches; held in: NanoPower P31u
+          Datasheet; ask the maker for it', fr: 'définir ou téléverser : câblage des interrupteurs d''arrêt, de retrait avant
+          vol et de séparation ; document : NanoPower P31u Datasheet ; à demander au fabricant'}
+    define:
+    - item: component_heights
+      text: {en: 'define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)',
+        fr: 'définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm,
+          height_below_mm)'}
+    - item: thermal_class
+      text: {en: 'define or upload: thermal interface class T0 to T4 (thermal.thermal_class)', fr: 'définir ou téléverser
+          : classe d''interface thermique T0 à T4 (thermal.thermal_class)'}
+    - item: grounding_class
+      text: {en: 'define or upload: grounding class (grounding.grounding_class)', fr: 'définir ou téléverser : classe de mise
+          à la masse (grounding.grounding_class)'}
+  - part: spacelab.obdh2
+    designators: [obc]
+    uploads:
+    - group: electrical_limits
+      status: missing
+      item: electrical_limits
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: voltage ranges and current limits; held in: SpaceLab UFSC OBDH 2.0 repository; in the
+          open design repository', fr: 'définir ou téléverser : plages de tension et limites de courant ; document : SpaceLab
+          UFSC OBDH 2.0 repository ; dans le dépôt ouvert de la conception'}
+    - group: grounding
+      status: missing
+      item: grounding_scheme
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: SpaceLab UFSC OBDH 2.0 repository; in
+          the open design repository', fr: 'définir ou téléverser : schéma de masse et liaison des trous de fixation ; document
+          : SpaceLab UFSC OBDH 2.0 repository ; dans le dépôt ouvert de la conception'}
+    - group: command_set
+      status: missing
+      item: command_set
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: command and telemetry list; held in: SpaceLab UFSC OBDH 2.0 repository; in the open design
+          repository', fr: 'définir ou téléverser : liste des commandes et des télémesures ; document : SpaceLab UFSC OBDH
+          2.0 repository ; dans le dépôt ouvert de la conception'}
+    - group: mechanical_drawing
+      status: missing
+      item: mechanical_drawing
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: dimensioned drawing with component heights; held in: SpaceLab UFSC OBDH 2.0 repository;
+          in the open design repository', fr: 'définir ou téléverser : plan coté avec hauteurs des composants ; document :
+          SpaceLab UFSC OBDH 2.0 repository ; dans le dépôt ouvert de la conception'}
+    - group: thermal_limits
+      status: missing
+      item: thermal_limits
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: temperature ranges and dissipation by mode; held in: SpaceLab UFSC OBDH 2.0 repository;
+          in the open design repository', fr: 'définir ou téléverser : plages de température et dissipation par mode ; document
+          : SpaceLab UFSC OBDH 2.0 repository ; dans le dépôt ouvert de la conception'}
+    - group: inhibits
+      status: missing
+      item: inhibit_wiring
+      vendor_document: SpaceLab UFSC OBDH 2.0 repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: wiring of the kill, remove-before-flight and separation switches; held in: SpaceLab UFSC
+          OBDH 2.0 repository; in the open design repository', fr: 'définir ou téléverser : câblage des interrupteurs d''arrêt,
+          de retrait avant vol et de séparation ; document : SpaceLab UFSC OBDH 2.0 repository ; dans le dépôt ouvert de la
+          conception'}
+    define:
+    - item: component_heights
+      text: {en: 'define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)',
+        fr: 'définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm,
+          height_below_mm)'}
+    - item: i2c_address
+      text: {en: 'define or upload: I2C address (buses[].address)', fr: 'définir ou téléverser : adresse I2C (buses[].address)'}
+    - item: mass
+      text: {en: 'define or upload: mass (mechanical.mass)', fr: 'définir ou téléverser : masse (mechanical.mass)'}
+    - item: thermal_class
+      text: {en: 'define or upload: thermal interface class T0 to T4 (thermal.thermal_class)', fr: 'définir ou téléverser
+          : classe d''interface thermique T0 à T4 (thermal.thermal_class)'}
+    - item: grounding_class
+      text: {en: 'define or upload: grounding class (grounding.grounding_class)', fr: 'définir ou téléverser : classe de mise
+          à la masse (grounding.grounding_class)'}
+  - part: libre-space.satnogs-comms.v0-3
+    designators: [radio]
+    uploads:
+    - group: electrical_limits
+      status: missing
+      item: electrical_limits
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: voltage ranges and current limits; held in: Libre Space Foundation SatNOGS COMMS repository;
+          in the open design repository', fr: 'définir ou téléverser : plages de tension et limites de courant ; document
+          : Libre Space Foundation SatNOGS COMMS repository ; dans le dépôt ouvert de la conception'}
+    - group: grounding
+      status: missing
+      item: grounding_scheme
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: Libre Space Foundation SatNOGS COMMS
+          repository; in the open design repository', fr: 'définir ou téléverser : schéma de masse et liaison des trous de
+          fixation ; document : Libre Space Foundation SatNOGS COMMS repository ; dans le dépôt ouvert de la conception'}
+    - group: command_set
+      status: missing
+      item: command_set
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: command and telemetry list; held in: Libre Space Foundation SatNOGS COMMS repository;
+          in the open design repository', fr: 'définir ou téléverser : liste des commandes et des télémesures ; document :
+          Libre Space Foundation SatNOGS COMMS repository ; dans le dépôt ouvert de la conception'}
+    - group: mechanical_drawing
+      status: missing
+      item: mechanical_drawing
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: dimensioned drawing with component heights; held in: Libre Space Foundation SatNOGS COMMS
+          repository; in the open design repository', fr: 'définir ou téléverser : plan coté avec hauteurs des composants
+          ; document : Libre Space Foundation SatNOGS COMMS repository ; dans le dépôt ouvert de la conception'}
+    - group: thermal_limits
+      status: missing
+      item: thermal_limits
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: temperature ranges and dissipation by mode; held in: Libre Space Foundation SatNOGS COMMS
+          repository; in the open design repository', fr: 'définir ou téléverser : plages de température et dissipation par
+          mode ; document : Libre Space Foundation SatNOGS COMMS repository ; dans le dépôt ouvert de la conception'}
+    - group: inhibits
+      status: missing
+      item: inhibit_wiring
+      vendor_document: Libre Space Foundation SatNOGS COMMS repository
+      how_to_obtain: open_repository
+      text: {en: 'define or upload: wiring of the kill, remove-before-flight and separation switches; held in: Libre Space
+          Foundation SatNOGS COMMS repository; in the open design repository', fr: 'définir ou téléverser : câblage des interrupteurs
+          d''arrêt, de retrait avant vol et de séparation ; document : Libre Space Foundation SatNOGS COMMS repository ; dans
+          le dépôt ouvert de la conception'}
+    define:
+    - item: component_heights
+      text: {en: 'define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)',
+        fr: 'définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm,
+          height_below_mm)'}
+    - item: i2c_address
+      text: {en: 'define or upload: I2C address (buses[].address)', fr: 'définir ou téléverser : adresse I2C (buses[].address)'}
+    - item: mass
+      text: {en: 'define or upload: mass (mechanical.mass)', fr: 'définir ou téléverser : masse (mechanical.mass)'}
+    - item: thermal_class
+      text: {en: 'define or upload: thermal interface class T0 to T4 (thermal.thermal_class)', fr: 'définir ou téléverser
+          : classe d''interface thermique T0 à T4 (thermal.thermal_class)'}
+    - item: grounding_class
+      text: {en: 'define or upload: grounding class (grounding.grounding_class)', fr: 'définir ou téléverser : classe de mise
+          à la masse (grounding.grounding_class)'}
+  - part: isispace.ants-deployable-antenna-system
+    designators: [antenna]
+    uploads:
+    - group: pins
+      status: missing
+      item: connector_pin_tables
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: pin tables of the other connectors; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001
+          + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : brochages des autres
+          connecteurs ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié sur
+          le site du fabricant'}
+    - group: electrical_limits
+      status: missing
+      item: electrical_limits
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: voltage ranges and current limits; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001
+          + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : plages de tension
+          et limites de courant ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+          ; publié sur le site du fabricant'}
+    - group: grounding
+      status: missing
+      item: grounding_scheme
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001
+          + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : schéma de masse
+          et liaison des trous de fixation ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+          ; publié sur le site du fabricant'}
+    - group: command_set
+      status: missing
+      item: command_set
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: command and telemetry list; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option
+          Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : liste des commandes et des
+          télémesures ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié sur
+          le site du fabricant'}
+    - group: mechanical_drawing
+      status: missing
+      item: mechanical_drawing
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: dimensioned drawing with component heights; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001
+          + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : plan coté avec hauteurs
+          des composants ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié
+          sur le site du fabricant'}
+    - group: thermal_limits
+      status: missing
+      item: thermal_limits
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: temperature ranges and dissipation by mode; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001
+          + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou téléverser : plages de température
+          et dissipation par mode ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+          ; publié sur le site du fabricant'}
+    - group: inhibits
+      status: missing
+      item: inhibit_wiring
+      vendor_document: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001
+      how_to_obtain: vendor_download
+      text: {en: 'define or upload: wiring of the kill, remove-before-flight and separation switches; held in: Antenna System
+          Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001; published on the maker''s site', fr: 'définir ou
+          téléverser : câblage des interrupteurs d''arrêt, de retrait avant vol et de séparation ; document : Antenna System
+          Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié sur le site du fabricant'}
+    define:
+    - item: grounding_class
+      text: {en: 'define or upload: grounding class (grounding.grounding_class)', fr: 'définir ou téléverser : classe de mise
+          à la masse (grounding.grounding_class)'}
+  - part: gencube.mech.end-adapter
+    designators: [end-adapter]
+    uploads:
+    - group: grounding
+      status: missing
+      item: grounding_scheme
+      vendor_document: null
+      how_to_obtain: unknown
+      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: document not identified; how to obtain
+          it is not known (Bonding of the adapter to the structure is to be defined with the design.)', fr: 'définir ou téléverser
+          : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d''obtention inconnu
+          (La liaison électrique de l''adaptateur à la structure reste à définir avec la conception.)'}
+    - group: mechanical_drawing
+      status: missing
+      item: mechanical_drawing
+      vendor_document: null
+      how_to_obtain: unknown
+      text: {en: 'define or upload: dimensioned drawing with component heights; held in: document not identified; how to obtain
+          it is not known (Not designed yet.)', fr: 'définir ou téléverser : plan coté avec hauteurs des composants ; document
+          : document non identifié ; moyen d''obtention inconnu (Pas encore conçu.)'}
+    define:
+    - item: mass
+      text: {en: 'define or upload: mass (mechanical.mass)', fr: 'définir ou téléverser : masse (mechanical.mass)'}
+  unresolved_parts: []
+assumptions:
+- key: end_allowance
+  value: 20.0
+  unit: mm
+  confidence: assumed
+  text: {en: 'Of the rail length, 20.0 mm in all is taken as not usable inside the structure (rail stand-offs, end frames
+      and panels at both ends). Assumed until the structure is chosen.', fr: 'Sur la longueur de rail, 20,0 mm au total sont
+      comptés comme non utilisables à l''intérieur de la structure (butées de rail, cadres d''extrémité et panneaux aux deux
+      bouts). Valeur supposée tant que la structure n''est pas choisie.'}
+- key: adapter_height
+  value: 10.0
+  unit: mm
+  confidence: assumed
+  text: {en: An in-stack adapter adds 10.0 mm under its board (the height of an extender socket). Assumed until the adapter
+      blanks are designed., fr: 'Un adaptateur dans l''empilement ajoute 10,0 mm sous sa carte (la hauteur d''un connecteur
+      rehausseur). Valeur supposée tant que les cartes vierges d''adaptateur ne sont pas conçues.'}
+- key: adapter_mass
+  value: 25.0
+  unit: g
+  confidence: assumed
+  text: {en: Each built adapter is counted at 25.0 g. Assumed until the adapter blanks are designed., fr: 'Chaque adaptateur
+      réalisé est compté pour 25,0 g. Valeur supposée tant que les cartes vierges d''adaptateur ne sont pas conçues.'}
+- key: harness_fraction
+  value: 5.0
+  unit: '%'
+  confidence: assumed
+  text: {en: Harness and fasteners are counted as 5.0 % of the listed mass. Assumed., fr: 'Le harnais et la visserie sont
+      comptés pour 5,0 % de la masse listée. Valeur supposée.'}
+- key: cog_positions
+  value: null
+  confidence: assumed
+  text: {en: 'Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis of its stack
+      column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside the stacks
+      with no known position is placed at the geometric centre. This is a first estimate to be replaced by the CAD mass properties.',
+    fr: 'Estimation du centre de gravité : chaque carte d''empilement est une masse ponctuelle au milieu de son emplacement,
+      sur l''axe de la colonne de son empilement ; la position 1 se trouve à l''extrémité -Z de la longueur utilisable ; la
+      charge utile se trouve à l''extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre
+      géométrique. C''est une première estimation, à remplacer par les propriétés de masse issues de la CAO.'}
+available_breakouts:
+  obc:
+    P4: [H1-17, H1-19]
+    P8: [H1-35, H1-37, H1-39, H1-40, H2-11, H2-12, H2-13, H2-14]
+  radio:
+    P3: [H1-2, H1-4]
+    P4: [H1-5, H1-6, H1-7, H1-8, H1-13, H1-15, H1-22, H1-24]
+    P8: [H1-9, H1-10, H1-11, H1-12]
+findings:
+- code: pitch_undecided
+  severity: warning
+  section: stack
+  text: {en: 'The profile leaves the board pitch undecided (candidates: 15.0, 15.24, 16.0 mm). 15.0 mm is used here; pass
+      --pitch to try another.', fr: 'Le profil ne fixe pas encore le pas entre cartes (candidats : 15.0, 15.24, 16.0 mm).
+      La valeur de 15,0 mm est employée ici ; passer --pitch pour en essayer une autre.'}
+- code: adapter_unknown
+  severity: warning
+  section: adapters
+  text: {en: 'eps: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.', fr: 'eps : aucun
+      brochage d''empilement n''est chargé ; aucune réalisation d''adaptateur ne peut donc être proposée. Téléverser le brochage.'}
+  part: eps
+- code: stack_conflicts_blocked
+  severity: warning
+  section: adapters
+  text: {en: 'Stack main: the bare stack has 7 pin error(s). The proposed adapters leave those pins open; no bare board may
+      be stacked before its adapter is fitted.', fr: 'Empilement main : l''empilement nu présente 7 erreur(s) de broche. Les
+      adaptateurs proposés laissent ces broches ouvertes ; aucune carte nue ne doit être empilée avant le montage de son adaptateur.'}
+- code: height_ok
+  severity: info
+  section: stack
+  text: {en: 'Height budget: 80.0 mm used of 93.5 mm usable.', fr: 'Bilan de hauteur : 80,0 mm employés sur 93,5 mm utilisables.'}
+- code: i2c_address_unknown
+  severity: warning
+  section: buses
+  text: {en: 'I2C-A: the I2C address of obc is not recorded.', fr: 'I2C-A : l''adresse I2C de obc n''est pas enregistrée.'}
+  part: obc
+- code: i2c_address_unknown
+  severity: warning
+  section: buses
+  text: {en: 'I2C-A: the I2C address of radio is not recorded.', fr: 'I2C-A : l''adresse I2C de radio n''est pas enregistrée.'}
+  part: radio
+- code: pullups_unsure
+  severity: warning
+  section: buses
+  text: {en: 'I2C-A: 0 pull-up set(s) known fitted (-), 1 needed; not known or selectable on obc, radio. Proposed place: obc.',
+    fr: 'I2C-A : 0 jeu(x) de résistances de tirage monté(s) de façon sûre (-), 1 nécessaire(s) ; état inconnu ou au choix
+      sur obc, radio. Emplacement proposé : obc.'}
+- code: i2c_address_unknown
+  severity: warning
+  section: buses
+  text: {en: 'I2C-B: the I2C address of radio is not recorded.', fr: 'I2C-B : l''adresse I2C de radio n''est pas enregistrée.'}
+  part: radio
+- code: pullups_unsure
+  severity: warning
+  section: buses
+  text: {en: 'I2C-B: 0 pull-up set(s) known fitted (-), 1 needed; not known or selectable on radio. Proposed place: radio.',
+    fr: 'I2C-B : 0 jeu(x) de résistances de tirage monté(s) de façon sûre (-), 1 nécessaire(s) ; état inconnu ou au choix
+      sur radio. Emplacement proposé : radio.'}
+- code: can_id_proposed
+  severity: info
+  section: buses
+  text: {en: 'CAN-A: radio has no recorded node id; proposed id 1.', fr: 'CAN-A : radio n''a pas d''identifiant de nœud enregistré
+      ; identifiant proposé 1.'}
+  part: radio
+- code: terminators_unsure
+  severity: warning
+  section: buses
+  text: {en: 'CAN-A: 0 terminator(s) known fitted (-), 2 needed; not known or selectable on radio. Proposed places: radio.',
+    fr: 'CAN-A : 0 terminaison(s) montée(s) de façon sûre (-), 2 nécessaires ; état inconnu ou au choix sur radio. Emplacements
+      proposés : radio.'}
+- code: mass_lower_bound
+  severity: warning
+  section: budgets
+  text: {en: 'Mass total is a lower bound: 3 part(s) have no recorded mass (obc, radio, end-adapter).', fr: 'Le total de masse
+      est une borne inférieure : 3 pièce(s) sans masse enregistrée (obc, radio, end-adapter).'}
+- code: mass_ok
+  severity: info
+  section: budgets
+  text: {en: Mass 0.46 kg against the specification limit of 2.00 kg., fr: 'Masse de 0,46 kg pour une limite de spécification
+      de 2,00 kg.'}
+- code: cog_centred_units
+  severity: info
+  section: budgets
+  text: {en: 'Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: antenna.', fr: 'Placés
+      au centre géométrique pour l''estimation du centre de gravité, faute de position : antenna.'}
+- code: contract_placeholder
+  severity: info
+  section: payload
+  text: {en: The values of contract 1u-gc-a are placeholders marked assumed; the analyses replace them., fr: Les valeurs du
+      contrat 1u-gc-a sont provisoires et marquées comme supposées ; les analyses les remplaceront.}
+- code: thermal_class_unknown
+  severity: warning
+  section: thermal
+  text: {en: 'No thermal class is recorded for antenna, eps, obc, radio; they are left out of the thermal sums.', fr: 'Aucune
+      classe thermique n''est enregistrée pour antenna, eps, obc, radio ; ils sont exclus des sommes thermiques.'}
+- code: ground_unknown
+  severity: warning
+  section: grounding
+  text: {en: 'Grounding class not known for eps, obc, radio, antenna. Measure hole-to-0 V resistance and capacitance at incoming
+      inspection, then record the class.', fr: 'Classe de mise à la masse inconnue pour eps, obc, radio, antenna. Mesurer
+      la résistance et la capacité entre trous et 0 V au contrôle de réception, puis enregistrer la classe.'}
+- code: export_none
+  severity: info
+  section: export
+  text: {en: No part of the mission is in a category named by the export ruling or marked as controlled., fr: Aucune pièce
+      de la mission n'appartient à une catégorie citée par la décision sur l'exportation ni n'est marquée comme contrôlée.}
+- code: design_incomplete
+  severity: warning
+  section: completeness
+  text: {en: 'The design rests on missing data: 43 item(s) to define or upload across 5 part(s).', fr: 'La conception repose
+      sur des données manquantes : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).'}
+legal_notice: {en: 'The regulatory, licensing and export information in this report is not guaranteed and must be checked
+    with the authority concerned.', fr: 'Les renseignements de ce rapport en matière de réglementation, de licences et d''exportation
+    ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}

@@ -3,7 +3,7 @@
 schema: gencube.part/1
 id: endurosat.s-band-uhf-transceiver-2016
 identity: {vendor: EnduroSat, model: S-band / UHF Transceiver (2016), url: 'https://manualmachine.com/endurosat/sbanduhftransceiver/21466501-user-manual'}
-category: custom
+category: uhf_radio
 provenance:
   source: {title: EnduroSat S-Band / UHF Transceiver User Manual, rev: 'Rev 1.4, 2016-11-18', url: 'https://manualmachine.com/endurosat/sbanduhftransceiver/21466501-user-manual'}
   confidence: extracted

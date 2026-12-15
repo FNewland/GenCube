@@ -425,8 +425,9 @@ backplane, 6U and 12U). Every pin that a profile does not list is open and never
 
 A parameter that is not decided yet is recorded as such: `board_pitch` in both profiles, `battery_voltage_class`
 and the VBAT range in GC-B, and the connector and pins of the GC-B link (`link_signals[].pins_decided`). The
-per-pin current is an assumption with its source. The 5 V and 3.3 V rails have no tolerance yet, so the stack
-check compares voltage ranges on VBAT only.
+per-pin current (2.0 A) is an assumption with its source. The 5 V and 3.3 V rails carry an assumed tolerance of
+5 % either way (4.75 to 5.25 V and 3.135 to 3.465 V), so the stack check compares voltage ranges on all three
+rails; a board that feeds a rail must stay inside the range, and a board that draws from it must accept all of it.
 
 ### `gencube.profile/1`
 
@@ -1071,13 +1072,19 @@ For each of the 104 pins the check gives one state:
 | `single` | one board uses it |
 | `agree` | the boards that use it carry the same function |
 | `agree_class` | same kind of signal, other bus instance (I2C A and B, CAN A and B, ground and analogue ground) |
-| `conflict` | power against ground or signal, ground against signal, two supplies that do not match, two outputs on one pin, two different signals; or a board whose VBAT range does not fit the profile rail |
+| `conflict` | power against ground or signal, ground against signal, two supplies that do not match, two outputs on one pin, two different signals; or a board whose voltage range on VBAT, 5 V or 3.3 V does not fit the profile rail |
 | `core_violation` | a board uses a core pin of the profile for another function |
 
 On a core pin each board is judged against the profile, and between boards only a second driver is reported.
 The check then reports I2C address clashes and CAN node id clashes per bus instance, pull-up sets and terminators
 counted against the profile rules, a bus the profile does not carry, and grounding hazards (more than one
 hard-tied board, a hard-tied board that is not the power system, an unknown class, an RF unit to record).
+
+A pin recorded as `CAN_A_UNSPEC` (the source names the CAN bus and does not say which line) is reported on a
+CAN core pin as "needs confirmation", a warning, and the pin is listed in `confirm_pins` of the board's
+proposal. It is never counted as a conflict. I2C-B keeps H1-21 (SCL) and H1-23 (SDA) by owner ruling: a board
+that uses either pin for something else gets the core violation and a second line saying that the board goes on
+an adapter that leaves the pin open.
 
 Per board it proposes the blank and three pin lists: `mapped_pins` pass straight through (core pins used as the
 profile defines them); `blocked_pins` are left open (every other pin the board uses); `hazard_pins` are the
@@ -1129,7 +1136,7 @@ code, to both message catalogues where it is shown to users, and to this documen
 |---|---|
 | `AdapterBlank` | `none`, `load_board`, `power_system`, `computer` |
 | `BusType` | `i2c`, `can`, `uart`, `rs422`, `rs485`, `spi`, `spacewire`, `ethernet`, `lvds`, `usb`, `analogue`, `discrete`, `other` |
-| `Category` | `structure`, `eps`, `battery`, `solar_panel`, `obc`, `uhf_radio`, `sband_tx`, `xband_tx`, `antenna`, `antenna_release`, `adcs_integrated`, `reaction_wheel`, `magnetorquer`, `sun_sensor`, `star_tracker`, `magnetometer`, `gnss`, `propulsion`, `camera`, `payload_processor`, `deployable`, `harness_adapter`, `adapter_board`, `mechanical_adapter`, `custom` |
+| `Category` | `structure`, `eps`, `battery`, `solar_panel`, `obc`, `uhf_radio`, `sband_tx`, `xband_tx`, `antenna`, `antenna_release`, `adcs_integrated`, `reaction_wheel`, `magnetorquer`, `sun_sensor`, `star_tracker`, `magnetometer`, `gnss`, `propulsion`, `camera`, `payload_processor`, `deployable`, `harness_adapter`, `adapter_board`, `mechanical_adapter`, `carrier_board`, `reference_backbone`, `custom` |
 | `Confidence` | `confirmed`, `extracted`, `second_hand`, `derived`, `assumed`, `unknown` |
 | `DataGroup` | `pins`, `electrical_limits`, `grounding`, `command_set`, `mechanical_drawing`, `thermal_limits`, `inhibits` |
 | `Decision` | `decided`, `undecided` |
@@ -1145,7 +1152,7 @@ code, to both message catalogues where it is shown to users, and to this documen
 | `MechanicalAdapterKind` | `end_adapter`, `mid_stack_tie`, `unit_tray`, `panel_bracket` |
 | `PortClass` | `P1`, `P2`, `P3`, `P4`, `P5`, `P6`, `P7`, `P8`, `P9`, `P10` |
 | `ProtocolFamily` | `register_map`, `command_response`, `ascii`, `csp`, `binary_framed`, `canopen`, `analogue_discrete`, `unknown` |
-| `SignalFunction` | `I2C_A_SDA`, `I2C_A_SCL`, `I2C_B_SDA`, `I2C_B_SCL`, `CAN_A_L`, `CAN_A_H`, `CAN_B_L`, `CAN_B_H`, `P5V`, `P3V3`, `VBAT`, `P_OTHER`, `SW_OUT`, `SW_EN`, `GND`, `AGND`, `CHASSIS`, `UART_TX`, `UART_RX`, `RS4XX`, `SPI_SCK`, `SPI_MOSI`, `SPI_MISO`, `SPI_CS`, `GPIO`, `PPS`, `RESET`, `SHUTDOWN`, `INH_RBF`, `INH_SEP`, `INH_KILL`, `RF`, `ANALOG`, `DEBUG`, `HS_DATA`, `RESERVED`, `NC`, `OTHER` |
+| `SignalFunction` | `I2C_A_SDA`, `I2C_A_SCL`, `I2C_B_SDA`, `I2C_B_SCL`, `CAN_A_L`, `CAN_A_H`, `CAN_B_L`, `CAN_B_H`, `CAN_A_UNSPEC`, `P5V`, `P3V3`, `VBAT`, `P_OTHER`, `SW_OUT`, `SW_EN`, `GND`, `AGND`, `CHASSIS`, `UART_TX`, `UART_RX`, `RS4XX`, `SPI_SCK`, `SPI_MOSI`, `SPI_MISO`, `SPI_CS`, `GPIO`, `PPS`, `RESET`, `SHUTDOWN`, `INH_RBF`, `INH_SEP`, `INH_KILL`, `RF`, `ANALOG`, `DEBUG`, `HS_DATA`, `RESERVED`, `NC`, `OTHER` |
 | `SizeClass` | `1U`, `2U`, `3U`, `4U`, `6U`, `12U` |
 | `ThermalClass` | `T0`, `T1`, `T2`, `T3`, `T4`, `unknown` |
 | `Tier` | `public`, `private` |

@@ -57,6 +57,8 @@ class Category(StrEnum):
     harness_adapter = "harness_adapter"
     adapter_board = "adapter_board"
     mechanical_adapter = "mechanical_adapter"
+    carrier_board = "carrier_board"            # dock or carrier: a stack board that hosts daughter modules
+    reference_backbone = "reference_backbone"  # a published bus or backplane definition, recorded for comparison
     custom = "custom"
 
 
@@ -71,6 +73,7 @@ class SignalFunction(StrEnum):
     CAN_A_H = "CAN_A_H"
     CAN_B_L = "CAN_B_L"
     CAN_B_H = "CAN_B_H"
+    CAN_A_UNSPEC = "CAN_A_UNSPEC"  # a CAN line whose polarity (high or low) the source does not state
     P5V = "P5V"            # permanent 5 V rail
     P3V3 = "P3V3"          # permanent 3.3 V rail
     VBAT = "VBAT"          # battery bus
@@ -122,6 +125,16 @@ FUNCTION_CLASS = {
     SignalFunction.GND: "GND",
     SignalFunction.AGND: "GND",
 }
+
+
+#: Functions the source leaves half-stated, with the function classes each may turn out to be.
+#: The stack check asks for confirmation where one of these meets a function of a listed class.
+UNSPECIFIED_FUNCTIONS = {SignalFunction.CAN_A_UNSPEC: frozenset({"CAN_L", "CAN_H", "CAN_A_UNSPEC"})}
+
+
+def may_be(function: SignalFunction, other: SignalFunction) -> bool:
+    """True when ``function`` is half-stated by its source and may be the same signal as ``other``."""
+    return function in UNSPECIFIED_FUNCTIONS and FUNCTION_CLASS.get(other, other.value) in UNSPECIFIED_FUNCTIONS[function]
 
 
 def function_kind(function: SignalFunction) -> str:

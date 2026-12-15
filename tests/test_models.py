@@ -13,8 +13,14 @@ from gencube.core.vocab import PortClass, SignalFunction, function_class, functi
 
 from conftest import REPO, board
 
+def _core_file(path) -> bool:
+    """True for a file of a core type. Other packages keep tables of their own types under data/ and test them themselves."""
+    raw = read_yaml(path)
+    return isinstance(raw, dict) and raw.get("schema") in MODELS
+
+
 PUBLIC_FILES = sorted(
-    [*REPO.glob("catalogue/*/*.yaml"), *REPO.glob("data/**/*.yaml"), *REPO.glob("examples/*.yaml")]
+    p for p in [*REPO.glob("catalogue/*/*.yaml"), *REPO.glob("data/**/*.yaml"), *REPO.glob("examples/*.yaml")] if _core_file(p)
 )
 
 

@@ -1,0 +1,46 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: satlab.srs-4-rev-2
+identity: {vendor: Satlab, model: SRS-4 (Rev. 2), url: 'https://www.satlab.com/resources/SLDS-SRS4-2.0.pdf'}
+category: sband_tx
+provenance:
+  source: {title: SRS-4 (Rev. 2) Datasheet, rev: 2.0 (SLDS-SRS4-2.0) 2026-11-16, url: 'https://www.satlab.com/resources/SLDS-SRS4-2.0.pdf'}
+  confidence: extracted
+stack: {type: none}
+mechanical:
+  size_mm:
+    value: [87.2, 93.0, 18.0]
+    unit: mm
+  mass: {value: 253, unit: g}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: connector_pin_tables, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: SRS-4 (Rev. 2) Datasheet, how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

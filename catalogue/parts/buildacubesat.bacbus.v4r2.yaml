@@ -5,7 +5,7 @@
 schema: gencube.part/1
 id: buildacubesat.bacbus.v4r2
 identity: {vendor: Build a CubeSat, model: bacBus, revision: v4r2, url: 'https://codeberg.org/buildacubesat-project/bac-hardware'}
-category: custom
+category: reference_backbone
 summary: {en: Reference card-edge bus (M.2 Key-M) with two CAN buses per bus., fr: 'Bus de référence sur connecteur de bord
     de carte (M.2 Key-M), deux bus CAN par bus.'}
 open_hardware: true

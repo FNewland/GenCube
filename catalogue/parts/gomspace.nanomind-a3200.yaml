@@ -1,0 +1,43 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: gomspace.nanomind-a3200
+identity: {vendor: GomSpace, model: NanoMind A3200, url: 'https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf'}
+category: obc
+provenance:
+  source: {title: NanoMind A3200 Datasheet, rev: 2.0 (DS 1006901) 2025-03-26, url: 'https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf'}
+  confidence: second_hand
+stack: {type: none}
+mechanical:
+  mass: {value: 24, unit: g}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: connector_pin_tables, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: NanoMind A3200 Datasheet, how_to_obtain: vendor_request}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

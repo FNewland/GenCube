@@ -3,7 +3,7 @@
 schema: gencube.part/1
 id: gomspace.nanodock-sdr
 identity: {vendor: GomSpace, model: NanoDock SDR, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-sdr_-_1.pdf'}
-category: custom
+category: carrier_board
 provenance:
   source: {title: Datasheet NanoDock SDR, rev: 2.8 (DS 1015263) 2019-04-12, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-sdr_-_1.pdf'}
   confidence: extracted

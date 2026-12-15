@@ -3,7 +3,7 @@
 schema: gencube.part/1
 id: alen-space.totem-sdr-motherboard
 identity: {vendor: Alen Space, model: TOTEM SDR motherboard, url: 'https://www.cubesatshop.com/wp-content/uploads/2019/10/AL-TOTEM_Motherboard-DTS.pdf'}
-category: custom
+category: carrier_board
 provenance:
   source: {title: TOTEM Motherboard Datasheet, rev: 'Issue 1.5, 2021-04-26', url: 'https://www.cubesatshop.com/wp-content/uploads/2019/10/AL-TOTEM_Motherboard-DTS.pdf'}
   confidence: extracted

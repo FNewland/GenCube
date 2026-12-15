@@ -3,7 +3,7 @@
 schema: gencube.part/1
 id: gomspace.nanodock-dmc-3
 identity: {vendor: GomSpace, model: NanoDock DMC-3, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-dmc-3-112.pdf'}
-category: custom
+category: carrier_board
 provenance:
   source: {title: Datasheet NanoDock DMC-3, rev: 1.12 (DS 1012962) 2021-03-25, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-dmc-3-112.pdf'}
   confidence: extracted

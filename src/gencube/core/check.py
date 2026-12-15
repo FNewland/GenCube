@@ -33,6 +33,7 @@ from .vocab import (
     SignalFunction,
     function_class,
     function_kind,
+    may_be,
 )
 
 ERROR, WARNING, INFO = "error", "warning", "info"
@@ -73,6 +74,7 @@ class AdapterProposal:
     hazard_pins: list[str]    # the blocked pins that would do harm if they passed
     mapped_pins: list[str]    # core pins passed straight through
     remapped: dict[str, str] = field(default_factory=dict)  # open board pin -> backbone pin it is linked to instead
+    confirm_pins: list[str] = field(default_factory=list)   # mapped pins whose function the source leaves half-stated
 
 
 @dataclass
@@ -130,6 +132,8 @@ def _pair_conflict(a: PinAssignment, b: PinAssignment) -> str | None:
         return None
     if ka == kb == "ground":
         return None
+    if may_be(a.function, b.function) or may_be(b.function, a.function):
+        return None  # reported by the caller as needing confirmation
     if function_class(a.function) != function_class(b.function):
         return "function_mismatch"
     if a.direction == b.direction == Direction.out:
@@ -142,6 +146,7 @@ def check_boards(profile: BackboneProfile, boards: list[tuple[str, PartRecord]],
     findings: list[Finding] = []
     pins: dict[str, PinReport] = {}
     hazards: dict[str, set[str]] = {label: set() for label, _ in boards}
+    confirm: dict[str, set[str]] = {label: set() for label, _ in boards}
 
     for pin in stack_pin_names():
         core = profile.pins.get(pin)
@@ -157,7 +162,14 @@ def check_boards(profile: BackboneProfile, boards: list[tuple[str, PartRecord]],
             for label, pa in users.items():
                 if pa.function == core.function:
                     continue
-                if function_class(pa.function) == function_class(core.function):
+                if may_be(pa.function, core.function):
+                    # the source names the bus and not the line: neither agreement nor conflict until someone reads the document
+                    report.state = max(report.state, AGREE_CLASS, key=_rank)
+                    confirm[label].add(pin)
+                    report.findings.append(
+                        Finding("needs_confirmation", WARNING, dict(pin=pin, board=label, function=str(pa.function), vendor=pa.vendor_name or "-", core=str(core.function)), pin, (label,))
+                    )
+                elif function_class(pa.function) == function_class(core.function):
                     report.state = max(report.state, AGREE_CLASS, key=_rank)
                     report.findings.append(
                         Finding("core_class_only", INFO, dict(pin=pin, board=label, function=str(pa.function), core=str(core.function)), pin, (label,))
@@ -168,6 +180,11 @@ def check_boards(profile: BackboneProfile, boards: list[tuple[str, PartRecord]],
                     report.findings.append(
                         Finding("core_violation", ERROR, dict(pin=pin, board=label, function=str(pa.function), vendor=pa.vendor_name or "-", core=str(core.function)), pin, (label,))
                     )
+                    if core.function in (SignalFunction.I2C_B_SDA, SignalFunction.I2C_B_SCL):
+                        # owner ruling: the redundant I2C bus keeps these pins, so the board is the one that adapts
+                        report.findings.append(
+                            Finding("i2c_b_adapter", WARNING, dict(pin=pin, board=label, function=str(pa.function), vendor=pa.vendor_name or "-", core=str(core.function)), pin, (label,))
+                        )
             rail = profile.electrical.rails.get(core.function)
             if rail is not None and rail.known:
                 for label, pa in users.items():
@@ -194,6 +211,12 @@ def check_boards(profile: BackboneProfile, boards: list[tuple[str, PartRecord]],
                 code = "two_drivers" if both_conform and a.direction == b.direction == Direction.out else None
             else:
                 code = _pair_conflict(a, b)
+            if code is None and not core and a.function != b.function and (may_be(a.function, b.function) or may_be(b.function, a.function)):
+                report.state = max(report.state, AGREE_CLASS, key=_rank)
+                report.findings.append(
+                    Finding("needs_confirmation_pair", WARNING, dict(pin=pin, a=la, b=lb, fa=str(a.function), fb=str(b.function), va=a.vendor_name or "-", vb=b.vendor_name or "-"), pin, (la, lb))
+                )
+                continue
             if code is None:
                 if a.function != b.function and report.state == AGREE:
                     report.state = AGREE_CLASS
@@ -221,7 +244,8 @@ def check_boards(profile: BackboneProfile, boards: list[tuple[str, PartRecord]],
         blocked = [p for p in used if p not in mapped]
         blank = blank_for(part.category) if blocked else AdapterBlank.none
         adapters[label] = AdapterProposal(
-            label, part.id, blank, blocked, sorted(hazards[label], key=stack_pin_names().index), mapped, _remap(profile, part, mapped, blocked)
+            label, part.id, blank, blocked, sorted(hazards[label], key=stack_pin_names().index), mapped, _remap(profile, part, mapped, blocked),
+            sorted(confirm[label], key=stack_pin_names().index),
         )
         if part.stack.type == "PC104-H1H2" and not used:
             findings.append(Finding("no_pin_table", WARNING, dict(board=label), None, (label,)))
@@ -369,7 +393,10 @@ def proposal_to_build(proposal: AdapterProposal, profile: BackboneProfile, optio
              "fr": "Vérifier le brochage de la carte par rapport au document du fabricant avant de fabriquer l'adaptateur."},
             {"en": "Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.",
              "fr": "Essai de continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines."},
-        ],
+        ] + ([
+            {"en": f"Confirm in the vendor document which line each of these pins carries before the board is powered in the stack: {', '.join(proposal.confirm_pins)}.",
+             "fr": f"Confirmer dans le document du fabricant quelle ligne porte chacune de ces broches avant de mettre la carte sous tension dans l'empilement : {', '.join(proposal.confirm_pins)}."},
+        ] if proposal.confirm_pins else []),
     )
 
 
@@ -399,6 +426,8 @@ def format_result(result: StackCheckResult, lang: str = "en", all_pins: bool = F
             lines.append("      " + t("check.adapter_hazards", lang, pins=", ".join(a.hazard_pins)))
         if a.blocked_pins:
             lines.append("      " + t("check.adapter_blocked", lang, pins=", ".join(a.blocked_pins)))
+        if a.confirm_pins:
+            lines.append("      " + t("check.adapter_confirm", lang, pins=", ".join(a.confirm_pins)))
         if a.remapped:
             lines.append("      " + t("check.adapter_remapped", lang, pins=", ".join(f"{p}->{b}" for p, b in a.remapped.items())))
     lines += ["", format_design(result.completeness, lang)]

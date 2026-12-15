@@ -1,0 +1,833 @@
+{
+  "$defs": {
+    "CdsLimits": {
+      "additionalProperties": false,
+      "description": "Limits of the CubeSat Design Specification for one size.",
+      "properties": {
+        "rail_length_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rail length along Z."
+        },
+        "cross_section_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cross-section [X, Y]."
+        },
+        "mass_max_kg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest mass."
+        },
+        "cog_limit_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest offset of the centre of gravity from the geometric centre, [X, Y, Z]."
+        },
+        "protrusion_max_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest protrusion normal to the rail plane."
+        },
+        "rail_width_min_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest rail width."
+        },
+        "rail_end_contact_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest contact area on each rail end, [a, b]."
+        },
+        "rail_contact_fraction_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest fraction of the rail in contact with the dispenser."
+        },
+        "rf_silence_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minutes without any RF emission after deployment."
+        },
+        "deployables_wait_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minutes before a deployable may be released."
+        },
+        "deployment_switches_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest number of deployment switches."
+        },
+        "rbf_pin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remove-before-flight pin rule.",
+          "title": "Rbf Pin"
+        },
+        "rf_inhibits_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Independent inhibits on RF transmission."
+        },
+        "deployable_inhibits_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Independent inhibits on deployables."
+        },
+        "propulsion_inhibits_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inhibits to activation of a propulsion system."
+        },
+        "power_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Power state before deployment.",
+          "title": "Power State"
+        }
+      },
+      "title": "CdsLimits",
+      "type": "object"
+    },
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "DispenserVariant": {
+      "additionalProperties": false,
+      "description": "What one dispenser sets for this size.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            }
+          ],
+          "description": "Name shown to users.",
+          "title": "Name"
+        },
+        "provider": {
+          "description": "Dispenser maker or operator.",
+          "title": "Provider",
+          "type": "string"
+        },
+        "retention": {
+          "description": "rail: held by four rails. tab: clamped by two tabs.",
+          "enum": [
+            "rail",
+            "tab"
+          ],
+          "title": "Retention",
+          "type": "string"
+        },
+        "launch": {
+          "description": "free_flyer: rideshare launch. iss: deployed from the space station.",
+          "enum": [
+            "free_flyer",
+            "iss"
+          ],
+          "title": "Launch",
+          "type": "string"
+        },
+        "designation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the provider calls this slot (6U XL, W6U).",
+          "title": "Designation"
+        },
+        "rail_length_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rail or tab length; a [min, max] pair where the document gives a range."
+        },
+        "mass_max_kg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest mass."
+        },
+        "mass_min_kg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest mass."
+        },
+        "cog_limit_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest centre-of-gravity offset [X, Y, Z]."
+        },
+        "protrusion_max_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest lateral protrusion."
+        },
+        "ballistic_number_max_kg_m2": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest ballistic number."
+        },
+        "rf_silence_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minutes without RF emission after ejection."
+        },
+        "deployables_wait_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minutes before a deployable may be released."
+        },
+        "deployment_switches_min": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest number of deployment switches."
+        },
+        "switches_and_inhibits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Switch and inhibit rules in words.",
+          "title": "Switches And Inhibits"
+        },
+        "notes": {
+          "description": "Remarks, naming conventions included.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "provider",
+        "retention",
+        "launch"
+      ],
+      "title": "DispenserVariant",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SizeClass": {
+      "enum": [
+        "1U",
+        "2U",
+        "3U",
+        "4U",
+        "6U",
+        "12U"
+      ],
+      "title": "SizeClass",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.form_factor/1",
+      "default": "gencube.form_factor/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "File id: the size in lower case.",
+      "title": "Id",
+      "type": "string"
+    },
+    "size": {
+      "$ref": "#/$defs/SizeClass",
+      "description": "Spacecraft size."
+    },
+    "custom": {
+      "default": false,
+      "description": "True for a custom size (4U).",
+      "title": "Custom",
+      "type": "boolean"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Remark on the size.",
+      "title": "Note"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default provenance."
+    },
+    "cds": {
+      "$ref": "#/$defs/CdsLimits",
+      "description": "CubeSat Design Specification Rev 14.1 limits."
+    },
+    "dispensers": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DispenserVariant"
+      },
+      "description": "Dispenser variants by key.",
+      "title": "Dispensers",
+      "type": "object"
+    },
+    "notes": {
+      "description": "Remarks.",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "size"
+  ],
+  "title": "FormFactor",
+  "type": "object",
+  "$id": "gencube.form_factor/1"
+}

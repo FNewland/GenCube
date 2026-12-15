@@ -5,7 +5,7 @@
 schema: gencube.part/1
 id: kyutech.birds-backplane.rev-f
 identity: {vendor: Kyushu Institute of Technology, model: BIRDS platform backplane, revision: ICD Rev F, url: 'https://github.com/BIRDSOpenSource/BIRDS-GeneralDocumentation'}
-category: custom
+category: reference_backbone
 summary: {en: Reference backplane with six 50-pin slots routed by a CPLD., fr: 'Fond de panier de référence à six emplacements
     de 50 broches, routés par un CPLD.'}
 open_hardware: true

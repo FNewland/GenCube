@@ -48,3 +48,32 @@ def t(key: str, lang: str = "en", **params) -> str:
         return texts[key].format(**params)
     except (KeyError, IndexError) as exc:
         raise KeyError(f"i18n key {key!r} needs parameter {exc}") from exc
+
+
+def make_translator(directory: str | Path):
+    """Return a ``t(key, lang, **params)`` for another package's catalogue (``en.yaml`` and ``fr.yaml`` in ``directory``).
+
+    A key missing from that catalogue is looked up in the core catalogue, so a package can reuse core texts.
+    The returned function has ``catalogue(lang)`` and ``has(key, lang)`` attributes for parity tests.
+    """
+    folder = Path(directory)
+
+    @lru_cache(maxsize=None)
+    def local_catalogue(lang: str) -> dict[str, str]:
+        if lang not in LANGS:
+            raise ValueError(f"unsupported language {lang!r}; use one of {LANGS}")
+        with open(folder / f"{lang}.yaml", encoding="utf-8") as fh:
+            return _flatten(yaml.safe_load(fh) or {})
+
+    def translate(key: str, lang: str = "en", **params) -> str:
+        texts = local_catalogue(lang)
+        if key not in texts:
+            return t(key, lang, **params)
+        try:
+            return texts[key].format(**params)
+        except (KeyError, IndexError) as exc:
+            raise KeyError(f"i18n key {key!r} needs parameter {exc}") from exc
+
+    translate.catalogue = local_catalogue
+    translate.has = lambda key, lang="en": key in local_catalogue(lang) or has(key, lang)
+    return translate

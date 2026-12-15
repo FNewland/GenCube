@@ -1,0 +1,40 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: lens-r-d.bison64-et
+identity: {vendor: Lens R&D, model: BiSon64-ET, url: 'https://www.cubesatshop.com/wp-content/uploads/2019/05/20-LRD-ICD-0001-V1-BiSon64-ET-Interface-Control-Document.pdf'}
+category: sun_sensor
+provenance:
+  source: {title: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, rev: issue 1 (2020-08-14), url: 'https://www.cubesatshop.com/wp-content/uploads/2019/05/20-LRD-ICD-0001-V1-BiSon64-ET-Interface-Control-Document.pdf'}
+  confidence: extracted
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: connector_pin_tables, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: BiSon64-ET Sun Sensor Interface Control Document 20-LRD-ICD-0001, how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

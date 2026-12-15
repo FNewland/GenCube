@@ -24,6 +24,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "gencube.core.i18n" = ["*.yaml"]
+"gencube.configurator" = ["i18n/*.yaml", "data/*.yaml", "data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
