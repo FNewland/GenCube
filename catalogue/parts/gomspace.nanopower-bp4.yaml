@@ -1,0 +1,42 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: gomspace.nanopower-bp4
+identity: {vendor: GomSpace, model: NanoPower BP4, url: 'https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-bp4_(DS_-_1013024_-_1_-_31)_-_1.pdf'}
+category: battery
+provenance:
+  source: {title: NanoPower BP4 Datasheet, rev: 3.1 (DS 1013024) 2023-09-11, url: 'https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-bp4_(DS_-_1013024_-_1_-_31)_-_1.pdf'}
+  confidence: second_hand
+stack: {type: PC104-H1H2}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: NanoPower BP4 Datasheet, how_to_obtain: vendor_request}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

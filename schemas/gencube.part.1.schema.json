@@ -1,0 +1,2327 @@
+{
+  "$defs": {
+    "Bus": {
+      "additionalProperties": false,
+      "description": "One data bus connection of the part.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/BusType",
+          "description": "Bus type."
+        },
+        "instance": {
+          "anyOf": [
+            {
+              "enum": [
+                "A",
+                "B"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Backbone bus instance for I2C and CAN on the stack.",
+          "title": "Instance"
+        },
+        "connector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector key, or stack.",
+          "title": "Connector"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "I2C address (7-bit), as a number."
+        },
+        "node_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CAN or CSP node id."
+        },
+        "bitrate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bit rate in bit/s."
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "UART settings such as 115200 8N1.",
+          "title": "Settings"
+        },
+        "pullups": {
+          "$ref": "#/$defs/Fitted",
+          "default": "unknown",
+          "description": "I2C pull-up set on this board."
+        },
+        "pullup_ohm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pull-up resistance."
+        },
+        "termination": {
+          "$ref": "#/$defs/Fitted",
+          "default": "unknown",
+          "description": "CAN or RS-4xx terminator on this board."
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Higher-layer protocol name as the source states it (CSP, NSP...).",
+          "title": "Protocol"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Bus",
+      "type": "object"
+    },
+    "BusType": {
+      "enum": [
+        "i2c",
+        "can",
+        "uart",
+        "rs422",
+        "rs485",
+        "spi",
+        "spacewire",
+        "ethernet",
+        "lvds",
+        "usb",
+        "analogue",
+        "discrete",
+        "other"
+      ],
+      "title": "BusType",
+      "type": "string"
+    },
+    "Category": {
+      "enum": [
+        "structure",
+        "eps",
+        "battery",
+        "solar_panel",
+        "obc",
+        "uhf_radio",
+        "sband_tx",
+        "xband_tx",
+        "antenna",
+        "antenna_release",
+        "adcs_integrated",
+        "reaction_wheel",
+        "magnetorquer",
+        "sun_sensor",
+        "star_tracker",
+        "magnetometer",
+        "gnss",
+        "propulsion",
+        "camera",
+        "payload_processor",
+        "deployable",
+        "harness_adapter",
+        "adapter_board",
+        "mechanical_adapter",
+        "custom"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Commercial": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "List price with its currency as unit."
+        },
+        "lead_time_weeks": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lead time in weeks."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the price was read.",
+          "title": "Url"
+        }
+      },
+      "title": "Commercial",
+      "type": "object"
+    },
+    "Completeness": {
+      "additionalProperties": false,
+      "description": "Status of each data group of a part.",
+      "properties": {
+        "pins": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Connector pin tables."
+        },
+        "electrical_limits": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Voltage ranges and current limits."
+        },
+        "grounding": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Grounding class and mounting-hole tie."
+        },
+        "command_set": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Command and telemetry protocol."
+        },
+        "mechanical_drawing": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Outline, holes and component heights."
+        },
+        "thermal_limits": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Temperature ranges and dissipation."
+        },
+        "inhibits": {
+          "$ref": "#/$defs/GroupStatus",
+          "description": "Switch wiring."
+        }
+      },
+      "title": "Completeness",
+      "type": "object"
+    },
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Connector": {
+      "additionalProperties": false,
+      "description": "Any connector other than the stack connector.",
+      "properties": {
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the connector is for.",
+          "title": "Function"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector family and pin count.",
+          "title": "Type"
+        },
+        "part_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Part number on the unit.",
+          "title": "Part Number"
+        },
+        "mate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mating part number.",
+          "title": "Mate"
+        },
+        "pins": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PinAssignment"
+          },
+          "description": "Pin table keyed by the pin number or wire colour the source uses.",
+          "title": "Pins",
+          "type": "object"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark, such as a pin table the source gives only in prose.",
+          "title": "Note"
+        }
+      },
+      "title": "Connector",
+      "type": "object"
+    },
+    "Direction": {
+      "description": "Seen from the board. For a power pin ``out`` means the board feeds the rail.",
+      "enum": [
+        "in",
+        "out",
+        "bidir",
+        "passive",
+        "unknown"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "ExportControl": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "status": {
+          "$ref": "#/$defs/ExportStatus",
+          "default": "unknown",
+          "description": "Export-control status as far as it is known."
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Regulation, list entry or vendor statement the status rests on.",
+          "title": "Basis"
+        }
+      },
+      "title": "ExportControl",
+      "type": "object"
+    },
+    "ExportStatus": {
+      "enum": [
+        "none_known",
+        "permit_required",
+        "controlled",
+        "unknown"
+      ],
+      "title": "ExportStatus",
+      "type": "string"
+    },
+    "Fitted": {
+      "description": "State of a pull-up set or a terminator on a board.",
+      "enum": [
+        "fitted",
+        "not_fitted",
+        "optional",
+        "unknown"
+      ],
+      "title": "Fitted",
+      "type": "string"
+    },
+    "Fitting": {
+      "enum": [
+        "fixed",
+        "optional",
+        "unknown"
+      ],
+      "title": "Fitting",
+      "type": "string"
+    },
+    "Grounding": {
+      "additionalProperties": false,
+      "properties": {
+        "grounding_class": {
+          "$ref": "#/$defs/GroundingClass",
+          "default": "unknown",
+          "description": "Grounding class of the part."
+        },
+        "mounting_holes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MountingHoleTie"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mounting-hole tie details."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "title": "Grounding",
+      "type": "object"
+    },
+    "GroundingClass": {
+      "enum": [
+        "rc_tied",
+        "isolated",
+        "hard_tied",
+        "rf",
+        "unknown"
+      ],
+      "title": "GroundingClass",
+      "type": "string"
+    },
+    "GroupState": {
+      "enum": [
+        "complete",
+        "partial",
+        "missing",
+        "not_applicable"
+      ],
+      "title": "GroupState",
+      "type": "string"
+    },
+    "GroupStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/GroupState",
+          "description": "complete, partial, missing or not_applicable."
+        },
+        "needs_upload": {
+          "description": "What to upload, and the document that holds it.",
+          "items": {
+            "$ref": "#/$defs/UploadItem"
+          },
+          "title": "Needs Upload",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "GroupStatus",
+      "type": "object"
+    },
+    "Heritage": {
+      "additionalProperties": false,
+      "properties": {
+        "trl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Technology readiness level stated by the maker."
+        },
+        "missions": {
+          "description": "Missions the part has flown on, as stated by sources.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missions",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "title": "Heritage",
+      "type": "object"
+    },
+    "HowToObtain": {
+      "enum": [
+        "vendor_download",
+        "vendor_request",
+        "with_purchase",
+        "nda",
+        "open_repository",
+        "measure",
+        "unknown"
+      ],
+      "title": "HowToObtain",
+      "type": "string"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "description": "Maker or project name.",
+          "title": "Vendor",
+          "type": "string"
+        },
+        "model": {
+          "description": "Product name as the maker writes it.",
+          "title": "Model",
+          "type": "string"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ordered variant that changes the interface.",
+          "title": "Variant"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hardware revision the record describes.",
+          "title": "Revision"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Product or repository page.",
+          "title": "Url"
+        }
+      },
+      "required": [
+        "vendor",
+        "model"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "Inhibit": {
+      "additionalProperties": false,
+      "description": "How one kill, remove-before-flight or separation switch is wired on the part.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "kind": {
+          "$ref": "#/$defs/InhibitKind",
+          "description": "Which switch."
+        },
+        "wiring": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the switch breaks or closes.",
+          "title": "Wiring"
+        },
+        "connector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector key, or stack.",
+          "title": "Connector"
+        },
+        "pins": {
+          "description": "Pins the switch connects to.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pins",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Inhibit",
+      "type": "object"
+    },
+    "InhibitKind": {
+      "enum": [
+        "rbf",
+        "kill",
+        "separation",
+        "other"
+      ],
+      "title": "InhibitKind",
+      "type": "string"
+    },
+    "Mechanical": {
+      "additionalProperties": false,
+      "properties": {
+        "size_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Outline as [x, y, z] in millimetres."
+        },
+        "hole_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the mounting hole pattern (pc104 for the four-hole stack pattern).",
+          "title": "Hole Pattern"
+        },
+        "mounting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How a unit that is not a stack board mounts.",
+          "title": "Mounting"
+        },
+        "mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mass in grams."
+        },
+        "height_above_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tallest component above the board."
+        },
+        "height_below_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tallest component below the board."
+        },
+        "cog_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Centre of gravity as [x, y, z], when the maker gives it."
+        },
+        "drawing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the drawing or CAD file that holds the outline.",
+          "title": "Drawing"
+        },
+        "adapter_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MechanicalAdapterKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For category mechanical_adapter: which of the four adapter kinds."
+        },
+        "joins": {
+          "description": "For category mechanical_adapter: ids of the interface patterns it joins.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Joins",
+          "type": "array"
+        }
+      },
+      "title": "Mechanical",
+      "type": "object"
+    },
+    "MechanicalAdapterKind": {
+      "enum": [
+        "end_adapter",
+        "mid_stack_tie",
+        "unit_tray",
+        "panel_bracket"
+      ],
+      "title": "MechanicalAdapterKind",
+      "type": "string"
+    },
+    "MountingHoleTie": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "tie": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the mounting holes connect to 0 V, in the maker's words.",
+          "title": "Tie"
+        },
+        "resistance_ohm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Resistance from holes to 0 V.",
+          "title": "Resistance Ohm"
+        },
+        "capacitance_nf": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Capacitance from holes to 0 V.",
+          "title": "Capacitance Nf"
+        },
+        "option": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Order option that changes the tie.",
+          "title": "Option"
+        }
+      },
+      "title": "MountingHoleTie",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "One entry of the option sheet: an order-time or link choice that changes pins, addresses or voltages.",
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the option selects.",
+          "title": "Description"
+        },
+        "choices": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OptionChoice"
+          },
+          "description": "Choices by name.",
+          "title": "Choices",
+          "type": "object"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Choice assumed when a design names none. null when the source gives no default.",
+          "title": "Default"
+        }
+      },
+      "required": [
+        "choices"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "OptionChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What ordering this choice changes.",
+          "title": "Description"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "description": "Partial part record merged onto the record when the choice is taken; null removes a key.",
+          "title": "Patch",
+          "type": "object"
+        }
+      },
+      "title": "OptionChoice",
+      "type": "object"
+    },
+    "Output": {
+      "additionalProperties": false,
+      "description": "A supply the part provides.",
+      "properties": {
+        "name": {
+          "description": "Output name as the source writes it.",
+          "title": "Name",
+          "type": "string"
+        },
+        "rail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignalFunction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Backbone rail it feeds, when it feeds one."
+        },
+        "voltage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Output voltage range in volts."
+        },
+        "current_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Current limit or trip point in amperes."
+        },
+        "switched": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when the output can be commanded on and off.",
+          "title": "Switched"
+        },
+        "channels": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Number of identical channels this entry stands for.",
+          "title": "Channels"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Output",
+      "type": "object"
+    },
+    "PinAssignment": {
+      "additionalProperties": false,
+      "description": "One pin of a connector.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "function": {
+          "$ref": "#/$defs/SignalFunction",
+          "description": "What the pin does, from the controlled list."
+        },
+        "vendor_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Signal name exactly as the source writes it.",
+          "title": "Vendor Name"
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction",
+          "default": "unknown",
+          "description": "Seen from the board; out on a power pin means the board feeds the rail."
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Logic or supply level as stated by the source (3V3, 5V, VBAT...).",
+          "title": "Level"
+        },
+        "voltage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Voltage range on the pin, in volts."
+        },
+        "current_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest current the pin or its channel may carry, in amperes."
+        },
+        "fitting": {
+          "$ref": "#/$defs/Fitting",
+          "default": "unknown",
+          "description": "fixed, or optional when the connection depends on an order option or link."
+        },
+        "option": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the option-sheet entry that controls this pin.",
+          "title": "Option"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Channel or bus instance label (switched output 3, UART 1).",
+          "title": "Channel"
+        }
+      },
+      "required": [
+        "function"
+      ],
+      "title": "PinAssignment",
+      "type": "object"
+    },
+    "Port": {
+      "additionalProperties": false,
+      "description": "A functional interface of the part, assigned to a port class.",
+      "properties": {
+        "port_class": {
+          "$ref": "#/$defs/PortClass",
+          "description": "One of the ten port classes of data/port_classes.yaml."
+        },
+        "connector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Key of the connector in connectors, or stack.",
+          "title": "Connector"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the port connects to.",
+          "title": "Description"
+        },
+        "front_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For class P5: current or voltage output.",
+          "title": "Front End"
+        }
+      },
+      "required": [
+        "port_class"
+      ],
+      "title": "Port",
+      "type": "object"
+    },
+    "PortClass": {
+      "description": "The ten peripheral port classes. Names and definitions are in data/port_classes.yaml.",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "title": "PortClass",
+      "type": "string"
+    },
+    "Power": {
+      "additionalProperties": false,
+      "properties": {
+        "supplies": {
+          "description": "Supplies the part needs.",
+          "items": {
+            "$ref": "#/$defs/Supply"
+          },
+          "title": "Supplies",
+          "type": "array"
+        },
+        "outputs": {
+          "description": "Supplies the part provides.",
+          "items": {
+            "$ref": "#/$defs/Output"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "loads": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "description": "Power drawn by mode name, in watts.",
+          "title": "Loads",
+          "type": "object"
+        }
+      },
+      "title": "Power",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Range": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "A minimum and a maximum with provenance. Either end may be unknown.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Lower limit. null means unknown.",
+              "title": "Min"
+            },
+            "max": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Upper limit. null means unknown.",
+              "title": "Max"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of both limits.",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a range in another file, as kind:id#dotted.path.",
+              "title": "Ref"
+            }
+          },
+          "title": "Range",
+          "type": "object"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "SignalFunction": {
+      "description": "What a pin does, in GenCube's own words. The vendor's name is kept beside it.",
+      "enum": [
+        "I2C_A_SDA",
+        "I2C_A_SCL",
+        "I2C_B_SDA",
+        "I2C_B_SCL",
+        "CAN_A_L",
+        "CAN_A_H",
+        "CAN_B_L",
+        "CAN_B_H",
+        "P5V",
+        "P3V3",
+        "VBAT",
+        "P_OTHER",
+        "SW_OUT",
+        "SW_EN",
+        "GND",
+        "AGND",
+        "CHASSIS",
+        "UART_TX",
+        "UART_RX",
+        "RS4XX",
+        "SPI_SCK",
+        "SPI_MOSI",
+        "SPI_MISO",
+        "SPI_CS",
+        "GPIO",
+        "PPS",
+        "RESET",
+        "SHUTDOWN",
+        "INH_RBF",
+        "INH_SEP",
+        "INH_KILL",
+        "RF",
+        "ANALOG",
+        "DEBUG",
+        "HS_DATA",
+        "RESERVED",
+        "NC",
+        "OTHER"
+      ],
+      "title": "SignalFunction",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "StackConnector": {
+      "additionalProperties": false,
+      "description": "The PC/104-style stack connector H1/H2.",
+      "properties": {
+        "type": {
+          "default": "unknown",
+          "description": "PC104-H1H2 for the 2 x 52 pin CubeSat stack connector; none when the part has no stack connector.",
+          "enum": [
+            "PC104-H1H2",
+            "none",
+            "other",
+            "unknown"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "part_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector part number fitted.",
+          "title": "Part Number"
+        },
+        "stack_through": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when the pins pass through to the board below.",
+          "title": "Stack Through"
+        },
+        "height_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector body height above the board."
+        },
+        "pins": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PinAssignment"
+          },
+          "description": "Pin table keyed by H1-1 .. H2-52. Pins left out are not stated by the source.",
+          "title": "Pins",
+          "type": "object"
+        }
+      },
+      "title": "StackConnector",
+      "type": "object"
+    },
+    "Supply": {
+      "additionalProperties": false,
+      "description": "A supply the part needs.",
+      "properties": {
+        "name": {
+          "description": "Supply name as the source writes it.",
+          "title": "Name",
+          "type": "string"
+        },
+        "rail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignalFunction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Backbone rail it is normally fed from, when known."
+        },
+        "voltage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Accepted input range in volts."
+        },
+        "current_max": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest input current in amperes."
+        },
+        "connector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector key, or stack.",
+          "title": "Connector"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Supply",
+      "type": "object"
+    },
+    "Thermal": {
+      "additionalProperties": false,
+      "properties": {
+        "operating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Operating temperature range in degC."
+        },
+        "survival": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Non-operating temperature range in degC."
+        },
+        "dissipation": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "description": "Heat dissipated by mode name, in watts.",
+          "title": "Dissipation",
+          "type": "object"
+        },
+        "thermal_class": {
+          "$ref": "#/$defs/ThermalClass",
+          "default": "unknown",
+          "description": "Thermal interface class T0 to T4."
+        }
+      },
+      "title": "Thermal",
+      "type": "object"
+    },
+    "ThermalClass": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "unknown"
+      ],
+      "title": "ThermalClass",
+      "type": "string"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "UploadItem": {
+      "additionalProperties": false,
+      "description": "One thing a user has to upload before the data group is complete.",
+      "properties": {
+        "item": {
+          "description": "What is missing, as a short key or phrase (stack pin table, I2C address).",
+          "title": "Item",
+          "type": "string"
+        },
+        "vendor_document": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Title of the vendor document that holds it.",
+          "title": "Vendor Document"
+        },
+        "how_to_obtain": {
+          "$ref": "#/$defs/HowToObtain",
+          "default": "unknown",
+          "description": "How a user can get that document."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark for the user.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "UploadItem",
+      "type": "object"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "One catalogue part.",
+  "properties": {
+    "schema": {
+      "const": "gencube.part/1",
+      "default": "gencube.part/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Unique slug of the part (and variant) in the catalogue.",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/Identity",
+      "description": "Maker, model, variant, revision."
+    },
+    "category": {
+      "$ref": "#/$defs/Category",
+      "description": "Part category from the closed list."
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One line on what the part is.",
+      "title": "Summary"
+    },
+    "open_hardware": {
+      "default": false,
+      "description": "True when the design files are published under an open licence.",
+      "title": "Open Hardware",
+      "type": "boolean"
+    },
+    "licence": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Licence of the design, for open hardware.",
+      "title": "Licence"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default source, confidence and tier of every value in the record."
+    },
+    "options": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Option"
+      },
+      "description": "Option sheet.",
+      "title": "Options",
+      "type": "object"
+    },
+    "stack": {
+      "$ref": "#/$defs/StackConnector",
+      "description": "Stack connector and its pin table."
+    },
+    "connectors": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Connector"
+      },
+      "description": "Other connectors by reference designator.",
+      "title": "Connectors",
+      "type": "object"
+    },
+    "ports": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Port"
+      },
+      "description": "Functional ports by name, each with a port class.",
+      "title": "Ports",
+      "type": "object"
+    },
+    "power": {
+      "$ref": "#/$defs/Power",
+      "description": "Supplies, outputs and loads by mode."
+    },
+    "buses": {
+      "description": "Data buses with addresses and settings.",
+      "items": {
+        "$ref": "#/$defs/Bus"
+      },
+      "title": "Buses",
+      "type": "array"
+    },
+    "mechanical": {
+      "$ref": "#/$defs/Mechanical",
+      "description": "Outline, holes, mass, heights."
+    },
+    "thermal": {
+      "$ref": "#/$defs/Thermal",
+      "description": "Temperature ranges, dissipation and thermal class."
+    },
+    "grounding": {
+      "$ref": "#/$defs/Grounding",
+      "description": "Grounding class and hole tie."
+    },
+    "inhibits": {
+      "description": "Switch wiring.",
+      "items": {
+        "$ref": "#/$defs/Inhibit"
+      },
+      "title": "Inhibits",
+      "type": "array"
+    },
+    "protocol": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Id of the UnitProtocol that describes the command set.",
+      "title": "Protocol"
+    },
+    "export_control": {
+      "$ref": "#/$defs/ExportControl",
+      "description": "Export-control status and its basis."
+    },
+    "heritage": {
+      "$ref": "#/$defs/Heritage",
+      "description": "Flight heritage."
+    },
+    "commercial": {
+      "$ref": "#/$defs/Commercial",
+      "description": "Price and lead time."
+    },
+    "completeness": {
+      "$ref": "#/$defs/Completeness",
+      "description": "Status per data group and what to upload."
+    },
+    "notes": {
+      "description": "Remarks that fit nowhere else.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "identity",
+    "category"
+  ],
+  "title": "gencube.part/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.part.1.schema.json"
+}

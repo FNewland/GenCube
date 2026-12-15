@@ -1,0 +1,140 @@
+# Portland State Aerospace Society OreSat backplane: public record of an open-hardware design.
+# Design licence: CERN-OHL-S v2 (backplane); CERN OHL v1.2 (proto card)
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: oresat.backplane.v2
+identity: {vendor: Portland State Aerospace Society, model: OreSat backplane, revision: '2', url: 'https://github.com/oresat/oresat-backplane'}
+category: custom
+summary: {en: 'Reference card-cage backplane: two CAN buses and one 2S battery bus per card.', fr: 'Fond de panier de référence
+    pour cage à cartes : deux bus CAN et un bus batterie 2S par carte.'}
+open_hardware: true
+licence: CERN-OHL-S v2 (backplane); CERN OHL v1.2 (proto card)
+provenance:
+  source: {title: 'Portland State Aerospace Society OreSat backplane: open repository', url: 'https://github.com/oresat/oresat-backplane',
+    licence: CERN-OHL-S v2 (backplane); CERN OHL v1.2 (proto card), note: 'https://github.com/oresat/oresat-backplane (2U/oresat1/oresat-backplane-2u.kicad_pcb,
+      pad nets of slot connectors) and https://github.com/oresat/oresat-proto-card (m0-proto-card)'}
+  confidence: confirmed
+  note: confirmed from PCB netlists; descriptions are this report's reading of net names
+stack: {type: none}
+connectors:
+  main_40:
+    type: backplane Samtec SFM-120-01-S-D-LC (40 pin, 1.27 mm), card Samtec TFM-120-01-L-D-RA
+    pins:
+      '1': {note: 'generic backplane: spare; OreSat1 2U backplane: magnetometer I2C data', function: RESERVED, vendor_name: 'SPARE1-2
+          (OreSat1: MAG-SDA)'}
+      '2': {note: 'generic backplane: spare; OreSat1 2U backplane: magnetometer I2C data', function: RESERVED, vendor_name: 'SPARE1-2
+          (OreSat1: MAG-SDA)'}
+      '3': {note: 'generic: spare; OreSat1: magnetometer I2C clock', function: RESERVED, vendor_name: 'SPARE3-4 (OreSat1:
+          MAG-SCL)'}
+      '4': {note: 'generic: spare; OreSat1: magnetometer I2C clock', function: RESERVED, vendor_name: 'SPARE3-4 (OreSat1:
+          MAG-SCL)'}
+      '5': {note: 'generic: spare; OreSat1: magnetometer power', function: RESERVED, vendor_name: 'SPARE5-6 (OreSat1: MAG-POWER)'}
+      '6': {note: 'generic: spare; OreSat1: magnetometer power', function: RESERVED, vendor_name: 'SPARE5-6 (OreSat1: MAG-POWER)'}
+      '7': {note: shared spare lines for card-to-card use, function: RESERVED, vendor_name: SPARE7-10}
+      '8': {note: shared spare lines for card-to-card use, function: RESERVED, vendor_name: SPARE7-10}
+      '9': {note: shared spare lines for card-to-card use, function: RESERVED, vendor_name: SPARE7-10}
+      '10': {note: shared spare lines for card-to-card use, function: RESERVED, vendor_name: SPARE7-10}
+      '11': {note: OreSat Power Domain I2C data, function: I2C_A_SDA, vendor_name: OPD_SDA}
+      '12': {note: OreSat Power Domain I2C data, function: I2C_A_SDA, vendor_name: OPD_SDA}
+      '13': {note: OreSat Power Domain I2C clock, function: I2C_A_SCL, vendor_name: OPD_SCL}
+      '14': {note: OreSat Power Domain I2C clock, function: I2C_A_SCL, vendor_name: OPD_SCL}
+      '15': {note: supply for the per-card OPD I2C expander, function: P_OTHER, vendor_name: OPD_PWR}
+      '16': {note: supply for the per-card OPD I2C expander, function: P_OTHER, vendor_name: OPD_PWR}
+      '17': {note: CAN bus 2 high, function: CAN_B_H, vendor_name: CAN2_H}
+      '18': {note: CAN bus 2 high, function: CAN_B_H, vendor_name: CAN2_H}
+      '19': {note: CAN bus 2 low, function: CAN_B_L, vendor_name: CAN2_L}
+      '20': {note: CAN bus 2 low, function: CAN_B_L, vendor_name: CAN2_L}
+      '21': {note: spare, function: RESERVED, vendor_name: SPARE21-22}
+      '22': {note: spare, function: RESERVED, vendor_name: SPARE21-22}
+      '23': {note: 'battery bus, 2S Li-ion 6.0-8.4 V', function: VBAT, vendor_name: VBUS}
+      '24': {note: 'battery bus, 2S Li-ion 6.0-8.4 V', function: VBAT, vendor_name: VBUS}
+      '25': {note: 'battery bus, 2S Li-ion 6.0-8.4 V', function: VBAT, vendor_name: VBUS}
+      '26': {note: 'battery bus, 2S Li-ion 6.0-8.4 V', function: VBAT, vendor_name: VBUS}
+      '27': {note: ground, function: GND, vendor_name: GND}
+      '28': {note: ground, function: GND, vendor_name: GND}
+      '29': {note: ground, function: GND, vendor_name: GND}
+      '30': {note: ground, function: GND, vendor_name: GND}
+      '31': {note: spare, function: RESERVED, vendor_name: SPARE31-32}
+      '32': {note: spare, function: RESERVED, vendor_name: SPARE31-32}
+      '33': {note: 'CAN bus 1 high, 1 Mbps', function: CAN_A_H, vendor_name: CAN1_H}
+      '34': {note: 'CAN bus 1 high, 1 Mbps', function: CAN_A_H, vendor_name: CAN1_H}
+      '35': {note: CAN bus 1 low, function: CAN_A_L, vendor_name: CAN1_L}
+      '36': {note: CAN bus 1 low, function: CAN_A_L, vendor_name: CAN1_L}
+      '37': {note: UART from the C3 (flight computer) card, function: UART_TX, vendor_name: C3-UART-TX}
+      '38': {note: UART to the C3 card, function: UART_RX, vendor_name: C3-UART-RX}
+      '39': {note: active-low shutdown, function: SHUTDOWN, vendor_name: ~SD}
+      '40': {note: active-low shutdown, function: SHUTDOWN, vendor_name: ~SD}
+  debug_16_Harwin_M55-6001642R:
+    type: backplane Samtec SFM-120-01-S-D-LC (40 pin, 1.27 mm), card Samtec TFM-120-01-L-D-RA
+    pins:
+      a1: {function: I2C_A_SCL, vendor_name: OPD_SCL}
+      a2: {function: CAN_B_H, vendor_name: CAN2_H}
+      a3: {function: VBAT, vendor_name: VBUS}
+      a4: {function: VBAT, vendor_name: VBUS}
+      a5: {function: VBAT, vendor_name: VBUS}
+      a6: {function: CAN_A_H, vendor_name: CAN1_H}
+      a7: {function: UART_TX, vendor_name: C3-UART-TX}
+      a8: {function: SHUTDOWN, vendor_name: ~SD}
+      b1: {function: I2C_A_SDA, vendor_name: OPD_SDA}
+      b2: {function: P_OTHER, vendor_name: OPD_PWR}
+      b3: {function: CAN_B_L, vendor_name: CAN2_L}
+      b4: {function: GND, vendor_name: GND}
+      b5: {function: GND, vendor_name: GND}
+      b6: {function: GND, vendor_name: GND}
+      b7: {function: CAN_A_L, vendor_name: CAN1_L}
+      b8: {function: UART_RX, vendor_name: C3-UART-RX}
+  aux_20_SFM-110:
+    type: backplane Samtec SFM-120-01-S-D-LC (40 pin, 1.27 mm), card Samtec TFM-120-01-L-D-RA
+    pins:
+      '1': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-1}
+      '2': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-1}
+      '3': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-2}
+      '4': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-2}
+      '5': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-3}
+      '6': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-3}
+      '7': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-4}
+      '8': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-4}
+      '9': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-5}
+      '10': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-5}
+      '11': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-6}
+      '12': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-6}
+      '13': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-7}
+      '14': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-7}
+      '15': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-8}
+      '16': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-8}
+      '17': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-9}
+      '18': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-9}
+      '19': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-10}
+      '20': {note: OreSat1 2U backplane; proto card v3 has AUX-1..9 and AUX_~SHUTDOWN on 19-20, function: SHUTDOWN, vendor_name: AUX-10}
+buses:
+- {type: i2c, instance: A}
+- {type: can, instance: A}
+- {type: can, instance: B}
+completeness:
+  pins: {status: complete}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Portland State Aerospace Society OreSat backplane repository, how_to_obtain: open_repository}
+notes: ['Reference profile, not PC/104.', Signal descriptions are a reading of PCB net names.]

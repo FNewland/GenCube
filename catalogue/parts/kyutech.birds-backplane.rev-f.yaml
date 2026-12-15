@@ -1,0 +1,369 @@
+# Kyushu Institute of Technology BIRDS platform backplane: public record of an open-hardware design.
+# Design licence: MIT
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: kyutech.birds-backplane.rev-f
+identity: {vendor: Kyushu Institute of Technology, model: BIRDS platform backplane, revision: ICD Rev F, url: 'https://github.com/BIRDSOpenSource/BIRDS-GeneralDocumentation'}
+category: custom
+summary: {en: Reference backplane with six 50-pin slots routed by a CPLD., fr: 'Fond de panier de référence à six emplacements
+    de 50 broches, routés par un CPLD.'}
+open_hardware: true
+licence: MIT
+provenance:
+  source: {title: 'Kyushu Institute of Technology BIRDS platform backplane: open repository', url: 'https://github.com/BIRDSOpenSource/BIRDS-GeneralDocumentation',
+    licence: MIT, note: 'https://github.com/BIRDSOpenSource/BIRDS-GeneralDocumentation (BIRDS_Platform_ICD_ENGLISH_RevF_0303.pdf,
+      tables 4.3-1 to 4.3-3)'}
+  confidence: extracted
+  note: confirmed (text extracted from the PDF; C102 cross-checked against the 2022 backplane slides)
+stack: {type: none}
+connectors:
+  C101_FAB:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: Prog_GIO_1}
+      '2': {function: GPIO, vendor_name: Prog_GIO_2}
+      '3': {function: GPIO, vendor_name: Prog_GIO_3}
+      '4': {function: GPIO, vendor_name: Prog_GIO_4}
+      '5': {function: GPIO, vendor_name: Prog_GIO_5}
+      '6': {function: GPIO, vendor_name: Prog_GIO_6}
+      '7': {function: GPIO, vendor_name: FAB_to_RAB_GIO_1}
+      '8': {function: GPIO, vendor_name: FAB_to_RAB_GIO_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: FAB_to_OBC_GIO_1}
+      '18': {function: GPIO, vendor_name: FAB_to_OBC_GIO_2}
+      '19': {function: GPIO, vendor_name: FAB_to_OBC_GIO_3}
+      '20': {function: GPIO, vendor_name: FAB_to_OBC_GIO_4}
+      '21': {function: P_OTHER, vendor_name: POWERSC_-Y}
+      '22': {function: ANALOG, vendor_name: TEMP_2 -Y}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: P_OTHER, vendor_name: POWERSC_+Y}
+      '28': {function: ANALOG, vendor_name: TEMP_1 +Y}
+      '29': {function: VBAT, vendor_name: RAW_POWER}
+      '30': {function: VBAT, vendor_name: RAW_POWER}
+      '31': {function: P_OTHER, vendor_name: POWERSC_-Y}
+      '32': {function: ANALOG, vendor_name: TEMP_5 -Y}
+      '33': {function: P_OTHER, vendor_name: POWERSC_-Z}
+      '34': {function: ANALOG, vendor_name: TEMP_3 -Z}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: P_OTHER, vendor_name: POWERSC_-X}
+      '38': {function: ANALOG, vendor_name: TEMP_4 -X}
+      '39': {function: INH_KILL, vendor_name: Kill_SW}
+      '40': {function: INH_SEP, vendor_name: DEP_SW_1}
+      '41': {function: INH_SEP, vendor_name: DEP_SW_2}
+      '42': {function: INH_SEP, vendor_name: CPLD1/ DEP_SW_3}
+      '43': {function: INH_SEP, vendor_name: CPLD2/ DEP_SW_4}
+      '44': {function: GPIO, vendor_name: CPLD3/ TEMP_6}
+      '45': {function: GPIO, vendor_name: CPLD4}
+      '46': {function: GPIO, vendor_name: CPLD5}
+      '47': {function: GPIO, vendor_name: CPLD6}
+      '48': {function: GND, vendor_name: GND_BAT}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+  C102_OBC_EPS:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: Prog_GIO_1}
+      '2': {function: GPIO, vendor_name: Prog_GIO_2}
+      '3': {function: GPIO, vendor_name: Prog_GIO_3}
+      '4': {function: GPIO, vendor_name: Prog_GIO_4}
+      '5': {function: GPIO, vendor_name: Prog_GIO_5}
+      '6': {function: GPIO, vendor_name: Prog_GIO_6}
+      '7': {function: OTHER, vendor_name: OBC-COM_1}
+      '8': {function: OTHER, vendor_name: OBC-COM_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: FAB_to_OBC_GIO_1}
+      '18': {function: GPIO, vendor_name: FAB_to_OBC_GIO_2}
+      '19': {function: GPIO, vendor_name: FAB_to_OBC_GIO_3}
+      '20': {function: GPIO, vendor_name: FAB_to_OBC_GIO_4}
+      '21': {function: GPIO, vendor_name: CPLD8}
+      '22': {function: GPIO, vendor_name: CPLD9}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: GPIO, vendor_name: CPLD10}
+      '28': {function: GPIO, vendor_name: CPLD11}
+      '29': {function: VBAT, vendor_name: RAW_POWER}
+      '30': {function: VBAT, vendor_name: RAW_POWER}
+      '31': {function: GPIO, vendor_name: CPLD12}
+      '32': {function: GPIO, vendor_name: CPLD13}
+      '33': {function: GPIO, vendor_name: CPLD14}
+      '34': {function: GPIO, vendor_name: CPLD15}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: GPIO, vendor_name: CPLD16}
+      '38': {function: GPIO, vendor_name: CPLD17}
+      '39': {function: INH_KILL, vendor_name: Kill_SW}
+      '40': {function: INH_SEP, vendor_name: DEP_SW_1}
+      '41': {function: INH_SEP, vendor_name: DEP_SW_2}
+      '42': {function: GPIO, vendor_name: CPLD18}
+      '43': {function: OTHER, vendor_name: OBC-COM_3}
+      '44': {function: OTHER, vendor_name: OBC-COM_4}
+      '45': {function: OTHER, vendor_name: OBC-COM_5}
+      '46': {function: OTHER, vendor_name: OBC-COM_6}
+      '47': {function: OTHER, vendor_name: OBC-COM_7}
+      '48': {function: OTHER, vendor_name: OBC-COM_8}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+  C103_COM:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: COM_to_RAB_GIO_1}
+      '2': {function: GPIO, vendor_name: COM_to_RAB_GIO_2}
+      '3': {function: GPIO, vendor_name: COM_to_RAB_GIO_3}
+      '4': {function: GPIO, vendor_name: COM_to_RAB_GIO_4}
+      '5': {function: GPIO, vendor_name: COM_to_RAB_GIO_5}
+      '6': {function: GPIO, vendor_name: COM_to_RAB_GIO_6}
+      '7': {function: OTHER, vendor_name: OBC-COM_1}
+      '8': {function: OTHER, vendor_name: OBC-COM_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: CPLD19}
+      '18': {function: GPIO, vendor_name: CPLD20}
+      '19': {function: GPIO, vendor_name: CPLD21}
+      '20': {function: GPIO, vendor_name: CPLD22}
+      '21': {function: GPIO, vendor_name: CPLD23}
+      '22': {function: GPIO, vendor_name: CPLD24}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: GPIO, vendor_name: CPLD25}
+      '28': {function: GPIO, vendor_name: CPLD26}
+      '29': {function: GPIO, vendor_name: CPLD27}
+      '30': {function: GPIO, vendor_name: CPLD28}
+      '31': {function: GPIO, vendor_name: CPLD29}
+      '32': {function: GPIO, vendor_name: CPLD30}
+      '33': {function: GPIO, vendor_name: CPLD31}
+      '34': {function: GPIO, vendor_name: CPLD32}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: GPIO, vendor_name: CPLD33}
+      '38': {function: GPIO, vendor_name: CPLD34}
+      '39': {function: GPIO, vendor_name: CPLD35}
+      '40': {function: GPIO, vendor_name: CPLD36}
+      '41': {function: GPIO, vendor_name: CPLD37}
+      '42': {function: GPIO, vendor_name: CPLD38}
+      '43': {function: OTHER, vendor_name: OBC-COM_3}
+      '44': {function: OTHER, vendor_name: OBC-COM_4}
+      '45': {function: OTHER, vendor_name: OBC-COM_5}
+      '46': {function: OTHER, vendor_name: OBC-COM_6}
+      '47': {function: OTHER, vendor_name: OBC-COM_7}
+      '48': {function: OTHER, vendor_name: OBC-COM_8}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+  C104_MSN1:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: COM_to_RAB_GIO_1}
+      '2': {function: GPIO, vendor_name: COM_to_RAB_GIO_2}
+      '3': {function: GPIO, vendor_name: COM_to_RAB_GIO_3}
+      '4': {function: GPIO, vendor_name: COM_to_RAB_GIO_4}
+      '5': {function: GPIO, vendor_name: COM_to_RAB_GIO_5}
+      '6': {function: GPIO, vendor_name: COM_to_RAB_GIO_6}
+      '7': {function: GPIO, vendor_name: FAB_to_RAB_GIO_1}
+      '8': {function: GPIO, vendor_name: FAB_to_RAB_GIO_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: CPLD39}
+      '18': {function: GPIO, vendor_name: CPLD40}
+      '19': {function: GPIO, vendor_name: CPLD41}
+      '20': {function: GPIO, vendor_name: CPLD42}
+      '21': {function: GPIO, vendor_name: CPLD43}
+      '22': {function: GPIO, vendor_name: CPLD44}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: GPIO, vendor_name: CPLD45}
+      '28': {function: GPIO, vendor_name: CPLD46}
+      '29': {function: GPIO, vendor_name: CPLD47}
+      '30': {function: GPIO, vendor_name: CPLD48}
+      '31': {function: GPIO, vendor_name: CPLD49}
+      '32': {function: GPIO, vendor_name: CPLD50}
+      '33': {function: GPIO, vendor_name: CPLD51}
+      '34': {function: GPIO, vendor_name: CPLD52}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: GPIO, vendor_name: CPLD53}
+      '38': {function: GPIO, vendor_name: CPLD54}
+      '39': {function: GPIO, vendor_name: CPLD55}
+      '40': {function: GPIO, vendor_name: CPLD56}
+      '41': {function: GPIO, vendor_name: CPLD57}
+      '42': {function: GPIO, vendor_name: CPLD58}
+      '43': {function: GPIO, vendor_name: CPLD59}
+      '44': {function: GPIO, vendor_name: CPLD60}
+      '45': {function: GPIO, vendor_name: CPLD61}
+      '46': {function: GPIO, vendor_name: CPLD62}
+      '47': {function: GPIO, vendor_name: CPLD63}
+      '48': {function: GPIO, vendor_name: CPLD64}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+  C105_MSN2:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: COM_to_RAB_GIO_1}
+      '2': {function: GPIO, vendor_name: COM_to_RAB_GIO_2}
+      '3': {function: GPIO, vendor_name: COM_to_RAB_GIO_3}
+      '4': {function: GPIO, vendor_name: COM_to_RAB_GIO_4}
+      '5': {function: GPIO, vendor_name: COM_to_RAB_GIO_5}
+      '6': {function: GPIO, vendor_name: COM_to_RAB_GIO_6}
+      '7': {function: GPIO, vendor_name: FAB_to_RAB_GIO_1}
+      '8': {function: GPIO, vendor_name: FAB_to_RAB_GIO_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: CPLD39}
+      '18': {function: GPIO, vendor_name: CPLD40}
+      '19': {function: GPIO, vendor_name: CPLD41}
+      '20': {function: GPIO, vendor_name: CPLD42}
+      '21': {function: GPIO, vendor_name: CPLD43}
+      '22': {function: GPIO, vendor_name: CPLD44}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: GPIO, vendor_name: CPLD45}
+      '28': {function: GPIO, vendor_name: CPLD46}
+      '29': {function: GPIO, vendor_name: CPLD47}
+      '30': {function: GPIO, vendor_name: CPLD48}
+      '31': {function: GPIO, vendor_name: CPLD49}
+      '32': {function: GPIO, vendor_name: CPLD50}
+      '33': {function: GPIO, vendor_name: CPLD51}
+      '34': {function: GPIO, vendor_name: CPLD52}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: GPIO, vendor_name: CPLD53}
+      '38': {function: GPIO, vendor_name: CPLD54}
+      '39': {function: GPIO, vendor_name: CPLD55}
+      '40': {function: GPIO, vendor_name: CPLD56}
+      '41': {function: GPIO, vendor_name: CPLD57}
+      '42': {function: GPIO, vendor_name: CPLD58}
+      '43': {function: GPIO, vendor_name: CPLD59}
+      '44': {function: GPIO, vendor_name: CPLD60}
+      '45': {function: GPIO, vendor_name: CPLD61}
+      '46': {function: GPIO, vendor_name: CPLD62}
+      '47': {function: GPIO, vendor_name: CPLD63}
+      '48': {function: GPIO, vendor_name: CPLD64}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+  C106_RAB:
+    type: backplane Hirose A3C-50DA-2DSA (50 pin, 2 mm); board side NRPN252PARN-RC or LPC-50M2LG
+    pins:
+      '1': {function: GPIO, vendor_name: COM_to_RAB_GIO_1}
+      '2': {function: GPIO, vendor_name: COM_to_RAB_GIO_2}
+      '3': {function: GPIO, vendor_name: COM_to_RAB_GIO_3}
+      '4': {function: GPIO, vendor_name: COM_to_RAB_GIO_4}
+      '5': {function: GPIO, vendor_name: COM_to_RAB_GIO_5}
+      '6': {function: GPIO, vendor_name: COM_to_RAB_GIO_6}
+      '7': {function: GPIO, vendor_name: FAB_to_RAB_GIO_1}
+      '8': {function: GPIO, vendor_name: FAB_to_RAB_GIO_2}
+      '9': {function: GPIO, vendor_name: FAB_to_RAB_GIO_3}
+      '10': {function: GPIO, vendor_name: FAB_to_RAB_GIO_4}
+      '11': {function: GPIO, vendor_name: FAB_to_RAB_GIO_5}
+      '12': {function: GPIO, vendor_name: FAB_to_RAB_GIO_6}
+      '13': {function: GND, vendor_name: GND-SYS}
+      '14': {function: GND, vendor_name: GND-SYS}
+      '15': {function: P5V, vendor_name: SUP_5V0}
+      '16': {function: P5V, vendor_name: SUP_5V0}
+      '17': {function: GPIO, vendor_name: CPLD65}
+      '18': {function: GPIO, vendor_name: CPLD66}
+      '19': {function: GPIO, vendor_name: CPLD67}
+      '20': {function: GPIO, vendor_name: CPLD68}
+      '21': {function: GPIO, vendor_name: CPLD69}
+      '22': {function: GPIO, vendor_name: CPLD70}
+      '23': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '24': {function: P_OTHER, vendor_name: SUP_UNREG_1}
+      '25': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '26': {function: P_OTHER, vendor_name: SUP_3V3_2}
+      '27': {function: GPIO, vendor_name: CPLD71}
+      '28': {function: GPIO, vendor_name: CPLD72}
+      '29': {function: GPIO, vendor_name: CPLD73}
+      '30': {function: GPIO, vendor_name: CPLD74}
+      '31': {function: GPIO, vendor_name: CPLD75}
+      '32': {function: GPIO, vendor_name: CPLD76}
+      '33': {function: GPIO, vendor_name: CPLD77}
+      '34': {function: GPIO, vendor_name: CPLD78}
+      '35': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '36': {function: P_OTHER, vendor_name: SUP_UNREG_2}
+      '37': {function: GPIO, vendor_name: CPLD79}
+      '38': {function: GPIO, vendor_name: CPLD80}
+      '39': {function: GPIO, vendor_name: CPLD81}
+      '40': {function: GPIO, vendor_name: CPLD82}
+      '41': {function: GPIO, vendor_name: CPLD83}
+      '42': {function: GPIO, vendor_name: CPLD84}
+      '43': {function: GPIO, vendor_name: CPLD85}
+      '44': {function: GPIO, vendor_name: CPLD86}
+      '45': {function: GPIO, vendor_name: CPLD87}
+      '46': {function: GPIO, vendor_name: CPLD88}
+      '47': {function: GPIO, vendor_name: CPLD89}
+      '48': {function: GPIO, vendor_name: CPLD90}
+      '49': {function: P_OTHER, vendor_name: SUP_3V3_1}
+      '50': {function: P_OTHER, vendor_name: SUP_3V3_1}
+completeness:
+  pins:
+    status: partial
+    needs_upload:
+    - {item: verify_pin_table, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Kyushu Institute of Technology BIRDS platform backplane repository, how_to_obtain: open_repository}
+notes: ['Reference profile, not PC/104.', Pin tables were text-extracted from the ICD PDF., 'Rail limits as recorded: overcurrent
+    thresholds Unreg1 4.0 A, Unreg2 3.0 A, 5V0 2.0 A, 3V3#1 2.0 A, 3V3#2 2.0 A; raw battery 4.2 V max']

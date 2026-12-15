@@ -1,0 +1,45 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: gomspace.nanopower-p31u
+identity: {vendor: GomSpace, model: NanoPower P31u, url: 'https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-p31u-32_(1).pdf'}
+category: eps
+provenance:
+  source: {title: NanoPower P31u Datasheet, rev: 32 (DS 1009525) 2023-09-01, url: 'https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-p31u-32_(1).pdf',
+    note: 404 live; stored copy}
+  confidence: second_hand
+stack: {type: PC104-H1H2}
+mechanical:
+  hole_pattern: pc104
+  mass: {value: 100, unit: g}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: NanoPower P31u Datasheet, how_to_obtain: vendor_request}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

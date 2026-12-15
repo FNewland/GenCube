@@ -1,0 +1,27 @@
+# GenCube mechanical adapter class: end adapter. The hardware is not designed yet; this record fixes the interfaces it joins.
+schema: gencube.part/1
+id: gencube.mech.end-adapter
+identity: {vendor: GenCube, model: "End adapter", revision: "not designed"}
+category: mechanical_adapter
+summary:
+  en: "Joins the stack cage to one structure vendor's frame. One design per structure vendor."
+  fr: "Relie la cage d'empilement au châssis d'un fabricant de structures. Une conception par fabricant."
+open_hardware: true
+licence: CERN-OHL-P-2.0
+provenance:
+  source: {title: "GenCube build brief, owner rulings (mechanical)", rev: "2026-12-15"}
+  confidence: confirmed
+stack: {type: none}
+mechanical:
+  adapter_kind: end_adapter
+  joins: [gc-stack-cage, structure-frame]
+completeness:
+  pins: {status: not_applicable}
+  electrical_limits: {status: not_applicable}
+  grounding: {status: missing, needs_upload: [{item: grounding_scheme, how_to_obtain: unknown, note: {en: "Bonding of the adapter to the structure is to be defined with the design.", fr: "La liaison électrique de l'adaptateur à la structure reste à définir avec la conception."}}]}
+  command_set: {status: not_applicable}
+  mechanical_drawing: {status: missing, needs_upload: [{item: mechanical_drawing, how_to_obtain: unknown, note: {en: "Not designed yet.", fr: "Pas encore conçu."}}]}
+  thermal_limits: {status: not_applicable}
+  inhibits: {status: not_applicable}
+notes:
+  - "Interface pattern ids in joins: pc104 is the four-hole board pattern of the profile; the others are named here and get their own definition when the hardware is designed."

@@ -1,0 +1,24 @@
+# Private tier: never in the repository
+private/
+gencube_private/
+.gencube/
+*.private.yaml
+# Vendor documents
+*.pdf
+*.PDF
+*.step
+*.stp
+vendor_docs/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

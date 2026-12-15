@@ -1,0 +1,305 @@
+{
+  "$defs": {
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "PortClass": {
+      "description": "The ten peripheral port classes. Names and definitions are in data/port_classes.yaml.",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "title": "PortClass",
+      "type": "string"
+    },
+    "PortClassDef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Name by language.",
+          "title": "Name",
+          "type": "object"
+        },
+        "definition": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Electrical definition by language.",
+          "title": "Definition",
+          "type": "object"
+        },
+        "platform_port": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What the platform side provides, by language.",
+          "title": "Platform Port",
+          "type": "object"
+        },
+        "signals": {
+          "description": "Signal functions a port of this class normally carries.",
+          "items": {
+            "$ref": "#/$defs/SignalFunction"
+          },
+          "title": "Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "platform_port"
+      ],
+      "title": "PortClassDef",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SignalFunction": {
+      "description": "What a pin does, in GenCube's own words. The vendor's name is kept beside it.",
+      "enum": [
+        "I2C_A_SDA",
+        "I2C_A_SCL",
+        "I2C_B_SDA",
+        "I2C_B_SCL",
+        "CAN_A_L",
+        "CAN_A_H",
+        "CAN_B_L",
+        "CAN_B_H",
+        "P5V",
+        "P3V3",
+        "VBAT",
+        "P_OTHER",
+        "SW_OUT",
+        "SW_EN",
+        "GND",
+        "AGND",
+        "CHASSIS",
+        "UART_TX",
+        "UART_RX",
+        "RS4XX",
+        "SPI_SCK",
+        "SPI_MOSI",
+        "SPI_MISO",
+        "SPI_CS",
+        "GPIO",
+        "PPS",
+        "RESET",
+        "SHUTDOWN",
+        "INH_RBF",
+        "INH_SEP",
+        "INH_KILL",
+        "RF",
+        "ANALOG",
+        "DEBUG",
+        "HS_DATA",
+        "RESERVED",
+        "NC",
+        "OTHER"
+      ],
+      "title": "SignalFunction",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.port_classes/1",
+      "default": "gencube.port_classes/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Where the class definitions come from."
+    },
+    "classes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PortClassDef"
+      },
+      "description": "The ten classes.",
+      "propertyNames": {
+        "$ref": "#/$defs/PortClass"
+      },
+      "title": "Classes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "classes"
+  ],
+  "title": "gencube.port_classes/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.port_classes.1.schema.json"
+}

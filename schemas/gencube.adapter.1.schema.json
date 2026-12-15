@@ -1,0 +1,459 @@
+{
+  "$defs": {
+    "AdapterBlank": {
+      "enum": [
+        "none",
+        "load_board",
+        "power_system",
+        "computer"
+      ],
+      "title": "AdapterBlank",
+      "type": "string"
+    },
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "HarnessBreakout": {
+      "additionalProperties": false,
+      "properties": {
+        "port_class": {
+          "$ref": "#/$defs/PortClass",
+          "description": "Port class of the breakout."
+        },
+        "connector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector on the adapter.",
+          "title": "Connector"
+        },
+        "board_pins": {
+          "description": "Board pins brought out.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Board Pins",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "port_class"
+      ],
+      "title": "HarnessBreakout",
+      "type": "object"
+    },
+    "PinMap": {
+      "additionalProperties": false,
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/SignalFunction",
+          "description": "Backbone function being carried."
+        },
+        "backbone_pin": {
+          "description": "Pin on the backbone side.",
+          "title": "Backbone Pin",
+          "type": "string"
+        },
+        "board_pin": {
+          "description": "Pin on the catalogue board side.",
+          "title": "Board Pin",
+          "type": "string"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the solder link or jumper that makes the connection.",
+          "title": "Link"
+        }
+      },
+      "required": [
+        "function",
+        "backbone_pin",
+        "board_pin"
+      ],
+      "title": "PinMap",
+      "type": "object"
+    },
+    "PortClass": {
+      "description": "The ten peripheral port classes. Names and definitions are in data/port_classes.yaml.",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "title": "PortClass",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SignalFunction": {
+      "description": "What a pin does, in GenCube's own words. The vendor's name is kept beside it.",
+      "enum": [
+        "I2C_A_SDA",
+        "I2C_A_SCL",
+        "I2C_B_SDA",
+        "I2C_B_SCL",
+        "CAN_A_L",
+        "CAN_A_H",
+        "CAN_B_L",
+        "CAN_B_H",
+        "P5V",
+        "P3V3",
+        "VBAT",
+        "P_OTHER",
+        "SW_OUT",
+        "SW_EN",
+        "GND",
+        "AGND",
+        "CHASSIS",
+        "UART_TX",
+        "UART_RX",
+        "RS4XX",
+        "SPI_SCK",
+        "SPI_MOSI",
+        "SPI_MISO",
+        "SPI_CS",
+        "GPIO",
+        "PPS",
+        "RESET",
+        "SHUTDOWN",
+        "INH_RBF",
+        "INH_SEP",
+        "INH_KILL",
+        "RF",
+        "ANALOG",
+        "DEBUG",
+        "HS_DATA",
+        "RESERVED",
+        "NC",
+        "OTHER"
+      ],
+      "title": "SignalFunction",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/VerificationStatus",
+          "default": "not_started",
+          "description": "How far the build has been verified."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Evidence or remark.",
+          "title": "Note"
+        }
+      },
+      "title": "Verification",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "not_started",
+        "designed",
+        "built",
+        "tested"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.adapter/1",
+      "default": "gencube.adapter/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Id of the build file.",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "blank": {
+      "$ref": "#/$defs/AdapterBlank",
+      "description": "Which blank design: load_board, power_system, computer, or none."
+    },
+    "target_part": {
+      "description": "Id of the catalogue part the adapter is built for.",
+      "title": "Target Part",
+      "type": "string"
+    },
+    "target_options": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Option choices of the target part the build assumes.",
+      "title": "Target Options",
+      "type": "object"
+    },
+    "profile": {
+      "description": "Backbone profile id.",
+      "title": "Profile",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default provenance."
+    },
+    "mapping": {
+      "description": "Connections made, backbone function to board pin.",
+      "items": {
+        "$ref": "#/$defs/PinMap"
+      },
+      "title": "Mapping",
+      "type": "array"
+    },
+    "blocked_pins": {
+      "description": "Board pins left open. An adapter carries no inhibit function; inhibit lines go by harness.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Blocked Pins",
+      "type": "array"
+    },
+    "harness_breakouts": {
+      "description": "Board pins brought out to harness connectors, by port class.",
+      "items": {
+        "$ref": "#/$defs/HarnessBreakout"
+      },
+      "title": "Harness Breakouts",
+      "type": "array"
+    },
+    "checks_required": {
+      "description": "Checks to do before the adapter is used.",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      },
+      "title": "Checks Required",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification",
+      "description": "Verification status."
+    }
+  },
+  "required": [
+    "id",
+    "blank",
+    "target_part",
+    "profile"
+  ],
+  "title": "gencube.adapter/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.adapter.1.schema.json"
+}

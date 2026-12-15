@@ -1,0 +1,57 @@
+# The ten peripheral port classes. Each port of a part record names one of them.
+# The classes come from the survey of non-core units (research note 07, section 10); the wording here is GenCube's.
+schema: gencube.port_classes/1
+provenance:
+  source: {title: "GenCube research note 07, section 10: peripheral port classes that recur", rev: "2026-12-15"}
+  confidence: derived
+classes:
+  P1:
+    name: {en: "Small I2C sensor or actuator port", fr: "Port I2C pour petit capteur ou actionneur"}
+    definition: {en: "3.3 V (some units 5 V), I2C up to 400 kHz, under 1 W.", fr: "3,3 V (5 V pour certains équipements), I2C jusqu'à 400 kHz, moins de 1 W."}
+    platform_port: {en: "3V3, 5V, GND, SDA, SCL and an enable; power switched per port; addresses planned per bus.", fr: "3V3, 5V, GND, SDA, SCL et une ligne de validation ; alimentation commutée par port ; adresses planifiées par bus."}
+    signals: [P3V3, P5V, GND, I2C_A_SDA, I2C_A_SCL, GPIO]
+  P2:
+    name: {en: "RS-485 or RS-422 serial unit port", fr: "Port série RS-485 ou RS-422"}
+    definition: {en: "5 V supply (some units accept a wide range), differential serial at 57.6 to 115.2 kbit/s, 0.2 to 1.5 W.", fr: "Alimentation 5 V (plage étendue pour certains équipements), liaison série différentielle de 57,6 à 115,2 kbit/s, 0,2 à 1,5 W."}
+    platform_port: {en: "5V, GND, one pair each way, reset or address line; one harness adapter per unit, since every unit wires its connector differently.", fr: "5V, GND, une paire par sens, ligne de remise à zéro ou d'adresse ; un adaptateur de harnais par équipement, chaque équipement câblant son connecteur à sa façon."}
+    signals: [P5V, GND, RS4XX, RESET]
+  P3:
+    name: {en: "CAN node port", fr: "Port de nœud CAN"}
+    definition: {en: "5 V and/or battery rail, CAN 2.0 up to 1 Mbit/s.", fr: "5 V ou rail batterie, CAN 2.0 jusqu'à 1 Mbit/s."}
+    platform_port: {en: "3V3, 5V, VBAT, CAN high and low on a latching wire-to-board connector.", fr: "3V3, 5V, VBAT, CAN haut et bas sur un connecteur fil-carte à verrouillage."}
+    signals: [P3V3, P5V, VBAT, GND, CAN_A_L, CAN_A_H]
+  P4:
+    name: {en: "TTL UART GNSS port", fr: "Port GNSS à UART TTL"}
+    definition: {en: "3.3 V, one or two 3.3 V CMOS UARTs, pulse-per-second output, active antenna feed.", fr: "3,3 V, une ou deux liaisons UART CMOS 3,3 V, sortie d'impulsion par seconde, alimentation d'antenne active."}
+    platform_port: {en: "3V3, GND, TX, RX, PPS, reset; PPS routed to the computer and the attitude control unit.", fr: "3V3, GND, TX, RX, PPS, remise à zéro ; PPS acheminé vers l'ordinateur et l'unité de contrôle d'attitude."}
+    signals: [P3V3, GND, UART_TX, UART_RX, PPS, RESET]
+  P5:
+    name: {en: "Analogue sensor port", fr: "Port de capteur analogique"}
+    definition: {en: "Passive photodiodes or low-current analogue outputs, optional thermistor.", fr: "Photodiodes passives ou sorties analogiques à faible courant, thermistance en option."}
+    platform_port: {en: "ADC or transimpedance inputs per face group; the port records whether the sensor gives a current or a voltage.", fr: "Entrées CAN ou transimpédance par groupe de faces ; le port indique si le capteur fournit un courant ou une tension."}
+    signals: [ANALOG, P3V3, GND]
+  P6:
+    name: {en: "Torquer drive port", fr: "Port de commande de magnétocoupleur"}
+    definition: {en: "Two-wire coil drive at 5 V.", fr: "Commande de bobine à deux fils sous 5 V."}
+    platform_port: {en: "Three bidirectional H-bridge outputs with current sense.", fr: "Trois sorties en pont en H bidirectionnelles avec mesure de courant."}
+    signals: [OTHER]
+  P7:
+    name: {en: "Stack board slot", fr: "Emplacement de carte d'empilement"}
+    definition: {en: "PC/104-style H1/H2 stack connector carrying the backbone profile's core.", fr: "Connecteur d'empilement H1/H2 de type PC/104 portant le noyau du profil d'épine dorsale."}
+    platform_port: {en: "The backbone itself, through the adapter blank the board needs.", fr: "L'épine dorsale elle-même, par la carte vierge d'adaptation dont la carte a besoin."}
+    signals: [VBAT, P5V, P3V3, GND, I2C_A_SDA, I2C_A_SCL, CAN_A_L, CAN_A_H]
+  P8:
+    name: {en: "High-speed payload data link", fr: "Liaison de données de charge utile à haut débit"}
+    definition: {en: "LVDS, SPI at a few MHz, SpaceWire or Ethernet; specific to the pair of units it joins.", fr: "LVDS, SPI à quelques MHz, SpaceWire ou Ethernet ; propre à la paire d'équipements reliée."}
+    platform_port: {en: "No single definition; radio and camera are chosen as a matched pair.", fr: "Pas de définition unique ; la radio et la caméra sont choisies comme une paire assortie."}
+    signals: [HS_DATA]
+  P9:
+    name: {en: "Propulsion power and data port", fr: "Port d'alimentation et de données de propulsion"}
+    definition: {en: "12 V or 28 V supply at 5 to 120 W, with RS-422/485 or CAN and an optional discrete enable.", fr: "Alimentation 12 V ou 28 V de 5 à 120 W, avec RS-422/485 ou CAN et une validation discrète en option."}
+    platform_port: {en: "One switched high-current output with a selectable rail, plus one P2 or P3 data port.", fr: "Une sortie commutée à fort courant sur rail au choix, plus un port de données P2 ou P3."}
+    signals: [SW_OUT, GND, RS4XX, CAN_A_L, CAN_A_H, GPIO]
+  P10:
+    name: {en: "One-shot release port", fr: "Port de libération à usage unique"}
+    definition: {en: "Current pulse into a release device, with redundant leads.", fr: "Impulsion de courant dans un dispositif de libération, avec fils redondants."}
+    platform_port: {en: "Current-limited, armed and inhibited driver pair with separate primary and redundant channels.", fr: "Paire de pilotes limités en courant, armés et inhibés, avec voies principale et redondante séparées."}
+    signals: [SW_OUT, GND]

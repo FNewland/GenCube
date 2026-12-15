@@ -1,0 +1,66 @@
+# Example 1U mission baseline built from public catalogue records only.
+# The power system is a commercial part known by its headline record: its pin table is not public,
+# so "gencube validate" and "gencube check stack" report the design as incomplete and list what to upload.
+schema: gencube.mission/1
+id: example-1u
+identity:
+  name: "Example 1U technology demonstration"
+  short_name: EX1
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 1U spacecraft carrying a small I2C sensor payload. Example file; not a flight design."
+    fr: "Un satellite 1U emportant une petite charge utile à capteur I2C. Fichier d'exemple ; ce n'est pas une conception de vol."
+language: en
+size: "1U"
+profile: GC-A
+organisation: null
+orbit:
+  type: sso
+  altitude_km: {value: 550, unit: km, confidence: assumed}
+  lifetime_years: {value: 1, unit: a, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  provider: null
+  qualification_route: fleet
+payload:
+  name: "Sensor payload"
+  contract: 1u-gc-a
+  description: {en: "Custom board with one I2C sensor.", fr: "Carte sur mesure avec un capteur I2C."}
+  mass: {value: 150, unit: g, confidence: assumed}
+  power: {P3V3: {value: 0.3, unit: W, confidence: assumed}}
+  data_interfaces: [P1]
+  thermal_class: T0
+parts:
+  - {designator: eps, part: gomspace.nanopower-p31u, stack: main, position: 1}
+  - {designator: obc, part: spacelab.obdh2, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+harness: []
+operations:
+  concept:
+    en: "Beacon after deployment; payload runs on ground command during passes over one station."
+    fr: "Balise après le déploiement ; la charge utile fonctionne sur télécommande pendant les passages au-dessus d'une station."
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.2, confidence: assumed}
+      power_w:
+        obc: {value: 0.3, unit: W, confidence: assumed}
+        radio: {value: 0.5, unit: W, confidence: assumed}
+    nominal:
+      name: {en: "Nominal", fr: "Nominal"}
+      duty: {value: 0.8, confidence: assumed}
+      power_w:
+        obc: {value: 0.4, unit: W, confidence: assumed}
+        radio: {value: 1.0, unit: W, confidence: assumed}
+        payload: {value: 0.3, unit: W, confidence: assumed}
+ground_stations:
+  - {name: "Example station", bands: [UHF]}
+radio_plan:
+  - {id: ttc-down, radio: radio, direction: downlink, band: UHF, status: placeholder}
+  - {id: ttc-up, radio: radio, direction: uplink, band: UHF, status: placeholder}
+regulatory:
+  route: canada_v1
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

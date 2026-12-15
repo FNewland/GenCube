@@ -1,0 +1,27 @@
+# Draft adapter build for the SpaceLab OBDH 2.0 on profile GC-A, written from the stack check of examples/stack_conflict.yaml.
+# Computer blank: core pins pass straight through; the board's 3.3 V pins (H1-45/46) are linked to the backbone 3.3 V pins;
+# every other board pin is left open. Not verified.
+schema: gencube.adapter/1
+id: spacelab.obdh2.gc-a
+blank: computer
+target_part: spacelab.obdh2
+profile: GC-A
+provenance: {confidence: derived, note: Draft written by the stack check; not verified.}
+mapping:
+- {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+- {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+- {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+- {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+- {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+- {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+- {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+- {function: VBAT, backbone_pin: H2-46, board_pin: H2-46}
+- {function: P3V3, backbone_pin: H2-27, board_pin: H1-45, link: L1}
+- {function: P3V3, backbone_pin: H2-28, board_pin: H1-46, link: L2}
+blocked_pins: [H1-7, H1-8, H1-9, H1-11, H1-12, H1-17, H1-18, H1-19, H1-20, H1-29, H1-30, H1-31, H1-32, H1-35, H1-37, H1-39,
+  H1-40, H1-45, H1-46, H2-3, H2-4, H2-8, H2-11, H2-12, H2-13, H2-14, H2-35, H2-36, H2-49, H2-51]
+checks_required:
+- {en: Check the board's pin table against the vendor document before the adapter is built., fr: Vérifier le brochage de la
+    carte par rapport au document du fabricant avant de fabriquer l'adaptateur.}
+- {en: 'Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.', fr: 'Essai de
+    continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.'}

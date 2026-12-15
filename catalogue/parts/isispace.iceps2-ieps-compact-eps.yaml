@@ -1,0 +1,50 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: isispace.iceps2-ieps-compact-eps
+identity: {vendor: ISISPACE, model: ICEPS2 / iEPS (compact EPS), url: 'https://www.isispace.nl/wp-content/uploads/2022/04/ISIS-ICEPS2-OS-0001-ICEPS2_Option_Sheet-03_00.pdf'}
+category: eps
+provenance:
+  source: {title: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001, rev: OS 3.0 / DSH 1.2 (2024-07-26),
+    url: 'https://www.isispace.nl/wp-content/uploads/2022/04/ISIS-ICEPS2-OS-0001-ICEPS2_Option_Sheet-03_00.pdf'}
+  confidence: extracted
+stack: {type: PC104-H1H2}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001,
+      how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

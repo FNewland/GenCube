@@ -1,0 +1,45 @@
+# Example UnitProtocol for a made-up antenna release unit. It shows the shape of a protocol description.
+# The unit, its codes and its timing are invented for this example and describe no real product.
+schema: gencube.protocol/1
+id: example.antenna-release
+unit_class: antenna_release
+family: command_response
+summary:
+  en: "Made-up I2C antenna release unit, used as a worked example."
+  fr: "Équipement fictif de libération d'antenne sur I2C, servant d'exemple."
+provenance:
+  source: {title: "GenCube worked example (not a real unit)"}
+  confidence: assumed
+transports:
+  primary: {bus: i2c, address: 0x31, speed: {value: 100000, unit: bit/s}}
+  redundant: {bus: i2c, address: 0x32, speed: {value: 100000, unit: bit/s}, option: "controller=redundant"}
+framing: {style: none, checksum: none, endian: little}
+timing: {min_gap_ms: 10, reply_delay_ms: 5, timeout_ms: 100, retries: 2, watchdog_command: kick, watchdog_period_s: 60}
+commands:
+  arm: {code: [0xAD], class_op: arm, description: {en: "Arm the release drivers.", fr: "Armer les pilotes de libération."}}
+  disarm: {code: [0xAC], class_op: disarm}
+  deploy:
+    code: [0xA1]
+    args: [{name: element, type: u8}, {name: burn_time_s, type: u8, unit: s}]
+    class_op: deploy
+  kick: {code: [0xCC], pattern: periodic_kick}
+  reset: {code: [0xAA], class_op: reset}
+telemetry:
+  status:
+    request: [0xC3]
+    reply_len: 2
+    pattern: write_then_read
+    period_s: 10
+    fields:
+      - {name: armed, type: bitfield, bits: [0, 0], class_field: armed}
+      - {name: element_1_stowed, type: bitfield, bits: [15, 15], class_field: "element[0].stowed"}
+  temperature:
+    request: [0xC0]
+    reply_len: 2
+    fields:
+      - {name: temperature, type: u16, unit: degC, convert: {kind: linear, coefficients: [-50.0, 0.1]}, class_field: temperature}
+patterns:
+  - {use: arm_then_act, roles: {arm: arm, act: deploy, verify: status}}
+class_interface: {ping: status, get_housekeeping: status, kick_watchdog: kick}
+status:
+  status: complete

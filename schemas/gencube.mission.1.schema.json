@@ -1,0 +1,1247 @@
+{
+  "$defs": {
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "GroundStation": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Station name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "latitude_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Latitude.",
+          "title": "Latitude Deg"
+        },
+        "longitude_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Longitude.",
+          "title": "Longitude Deg"
+        },
+        "altitude_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Altitude.",
+          "title": "Altitude M"
+        },
+        "bands": {
+          "description": "Bands the station serves.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Bands",
+          "type": "array"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Who runs it.",
+          "title": "Operator"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "GroundStation",
+      "type": "object"
+    },
+    "HarnessChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Harness id.",
+          "title": "Id",
+          "type": "string"
+        },
+        "from": {
+          "description": "Source as designator or designator.port.",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "description": "Destination as designator or designator.port.",
+          "title": "To",
+          "type": "string"
+        },
+        "port_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PortClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Port class of the link."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "to"
+      ],
+      "title": "HarnessChoice",
+      "type": "object"
+    },
+    "Launch": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "default": "rideshare_free_flyer",
+          "description": "Launch baseline. Version 1 covers the free-flyer rideshare.",
+          "enum": [
+            "rideshare_free_flyer",
+            "iss_deployment",
+            "other"
+          ],
+          "title": "Baseline",
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Launch provider or broker; null until chosen.",
+          "title": "Provider"
+        },
+        "deployer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Deployer model; null until chosen.",
+          "title": "Deployer"
+        },
+        "qualification_route": {
+          "default": "fleet",
+          "description": "fleet: one qualification unit, acceptance per flight unit.",
+          "enum": [
+            "fleet",
+            "protoflight",
+            "undecided"
+          ],
+          "title": "Qualification Route",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Planned launch date or quarter.",
+          "title": "Date"
+        }
+      },
+      "title": "Launch",
+      "type": "object"
+    },
+    "MissionIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Mission name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "short_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Short name used in file names.",
+          "title": "Short Name"
+        },
+        "version": {
+          "default": "0.1",
+          "description": "Version of this baseline.",
+          "title": "Version",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date of this baseline, YYYY-MM-DD.",
+          "title": "Date"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One paragraph on the mission.",
+          "title": "Description"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "MissionIdentity",
+      "type": "object"
+    },
+    "Mode": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mode name shown to users.",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the spacecraft does in the mode.",
+          "title": "Description"
+        },
+        "duty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fraction of the orbit spent in the mode."
+        },
+        "power_w": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "description": "Power by designator in this mode, in watts. A part left out takes its recorded load for the mode.",
+          "title": "Power W",
+          "type": "object"
+        }
+      },
+      "title": "Mode",
+      "type": "object"
+    },
+    "Operations": {
+      "additionalProperties": false,
+      "properties": {
+        "concept": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Operations concept in a few sentences.",
+          "title": "Concept"
+        },
+        "modes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Mode"
+          },
+          "description": "Mode table: mode id to its definition and power by unit.",
+          "title": "Modes",
+          "type": "object"
+        },
+        "initial_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mode after deployment.",
+          "title": "Initial Mode"
+        }
+      },
+      "title": "Operations",
+      "type": "object"
+    },
+    "Orbit": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "undecided",
+          "description": "Orbit family.",
+          "enum": [
+            "sso",
+            "leo_inclined",
+            "iss",
+            "other",
+            "undecided"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "altitude_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mean altitude."
+        },
+        "inclination_deg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclination."
+        },
+        "ltan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local time of ascending node for a sun-synchronous orbit.",
+          "title": "Ltan"
+        },
+        "lifetime_years": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Planned mission life."
+        }
+      },
+      "title": "Orbit",
+      "type": "object"
+    },
+    "PayloadDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Payload name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "contract": {
+          "description": "Id of the PayloadContract the payload is designed against.",
+          "title": "Contract",
+          "type": "string"
+        },
+        "part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Catalogue part id when the payload is a catalogue part.",
+          "title": "Part"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the payload does.",
+          "title": "Description"
+        },
+        "mass": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Payload mass in grams."
+        },
+        "volume_mm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Payload envelope [x, y, z]."
+        },
+        "power": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "description": "Power drawn per rail in watts.",
+          "title": "Power",
+          "type": "object"
+        },
+        "data_interfaces": {
+          "description": "Port classes the payload uses.",
+          "items": {
+            "$ref": "#/$defs/PortClass"
+          },
+          "title": "Data Interfaces",
+          "type": "array"
+        },
+        "thermal_class": {
+          "$ref": "#/$defs/ThermalClass",
+          "default": "unknown",
+          "description": "Thermal class the payload needs."
+        },
+        "fov_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Field-of-view needs.",
+          "title": "Fov Notes"
+        }
+      },
+      "required": [
+        "name",
+        "contract"
+      ],
+      "title": "PayloadDefinition",
+      "type": "object"
+    },
+    "PortClass": {
+      "description": "The ten peripheral port classes. Names and definitions are in data/port_classes.yaml.",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "title": "PortClass",
+      "type": "string"
+    },
+    "RadioLink": {
+      "additionalProperties": false,
+      "description": "A frequency-plan placeholder. Values are requests until the regulator and IARU have answered.",
+      "properties": {
+        "id": {
+          "description": "Link id.",
+          "title": "Id",
+          "type": "string"
+        },
+        "radio": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Designator of the radio.",
+          "title": "Radio"
+        },
+        "direction": {
+          "description": "Direction.",
+          "enum": [
+            "uplink",
+            "downlink",
+            "both"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "band": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Band name (UHF, S, X).",
+          "title": "Band"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Radio service applied for.",
+          "title": "Service"
+        },
+        "frequency_mhz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Centre frequency; null until coordinated."
+        },
+        "bandwidth_khz": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Occupied bandwidth."
+        },
+        "status": {
+          "default": "placeholder",
+          "description": "State of the assignment.",
+          "enum": [
+            "placeholder",
+            "requested",
+            "coordinated",
+            "licensed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "direction"
+      ],
+      "title": "RadioLink",
+      "type": "object"
+    },
+    "Regulatory": {
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "default": "undecided",
+          "description": "canada_v1: ISED, ITU through ISED, RSSSA, debris decision SMSE-009-26, IARU, launch provider package.",
+          "enum": [
+            "canada_v1",
+            "other",
+            "undecided"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "amateur_satellite_service": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when the mission applies in the amateur-satellite service.",
+          "title": "Amateur Satellite Service"
+        },
+        "remote_sensing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when the mission carries a sensor that may need an RSSSA licence.",
+          "title": "Remote Sensing"
+        },
+        "notes": {
+          "description": "Remarks. Filings generated from this file are drafts for the regulator to assess.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "title": "Regulatory",
+      "type": "object"
+    },
+    "SelectedPart": {
+      "additionalProperties": false,
+      "description": "One catalogue part chosen for the mission.",
+      "properties": {
+        "designator": {
+          "description": "Name of this instance in the mission (eps, obc, rw-x). Mode tables and harness entries use it.",
+          "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+          "title": "Designator",
+          "type": "string"
+        },
+        "part": {
+          "description": "Catalogue part id.",
+          "title": "Part",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Chosen option-sheet choices, option name to choice name.",
+          "title": "Options",
+          "type": "object"
+        },
+        "stack": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stack the part sits in (main for GC-A; a stack name for GC-B). null for a part outside the stacks.",
+          "title": "Stack"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Position in the stack, 1 at the reference end.",
+          "title": "Position"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tray, panel or face for a part outside the stacks.",
+          "title": "Slot"
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of the AdapterBuild used.",
+          "title": "Adapter"
+        },
+        "quantity": {
+          "default": 1,
+          "description": "Number fitted.",
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "designator",
+        "part"
+      ],
+      "title": "SelectedPart",
+      "type": "object"
+    },
+    "SizeClass": {
+      "enum": [
+        "1U",
+        "2U",
+        "3U",
+        "4U",
+        "6U",
+        "12U"
+      ],
+      "title": "SizeClass",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "ThermalClass": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "unknown"
+      ],
+      "title": "ThermalClass",
+      "type": "string"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.mission/1",
+      "default": "gencube.mission/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Mission id.",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/MissionIdentity",
+      "description": "Name, version and date of the baseline."
+    },
+    "language": {
+      "default": "en",
+      "description": "Language of generated documents.",
+      "enum": [
+        "en",
+        "fr"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "size": {
+      "$ref": "#/$defs/SizeClass",
+      "description": "Spacecraft size."
+    },
+    "custom_size": {
+      "default": false,
+      "description": "Must be true for 4U, which is a custom size.",
+      "title": "Custom Size",
+      "type": "boolean"
+    },
+    "profile": {
+      "description": "Backbone profile id (GC-A for 1U to 3U, GC-B for 6U and 12U).",
+      "title": "Profile",
+      "type": "string"
+    },
+    "organisation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Reference to the organisation profile (a file in the private store); never the details themselves.",
+      "title": "Organisation"
+    },
+    "orbit": {
+      "$ref": "#/$defs/Orbit",
+      "description": "Orbit."
+    },
+    "launch": {
+      "$ref": "#/$defs/Launch",
+      "description": "Launch baseline and provider."
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PayloadDefinition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Payload definition against a PayloadContract."
+    },
+    "parts": {
+      "description": "Selected parts with options and position.",
+      "items": {
+        "$ref": "#/$defs/SelectedPart"
+      },
+      "title": "Parts",
+      "type": "array"
+    },
+    "harness": {
+      "description": "Harness choices.",
+      "items": {
+        "$ref": "#/$defs/HarnessChoice"
+      },
+      "title": "Harness",
+      "type": "array"
+    },
+    "operations": {
+      "$ref": "#/$defs/Operations",
+      "description": "Operations concept and mode table."
+    },
+    "ground_stations": {
+      "description": "Ground stations.",
+      "items": {
+        "$ref": "#/$defs/GroundStation"
+      },
+      "title": "Ground Stations",
+      "type": "array"
+    },
+    "radio_plan": {
+      "description": "Radio links and frequency-plan placeholders.",
+      "items": {
+        "$ref": "#/$defs/RadioLink"
+      },
+      "title": "Radio Plan",
+      "type": "array"
+    },
+    "regulatory": {
+      "$ref": "#/$defs/Regulatory",
+      "description": "Regulatory route."
+    },
+    "notes": {
+      "description": "Remarks.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "identity",
+    "size",
+    "profile"
+  ],
+  "title": "gencube.mission/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.mission.1.schema.json"
+}

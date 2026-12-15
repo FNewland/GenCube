@@ -1,0 +1,68 @@
+# Backbone profile GC-A: one PC/104 stack, for 1U to 3U.
+# The pin core is an owner ruling (docs/BUILD_BRIEF.md). Every pin not listed here is open and never passes between boards.
+schema: gencube.profile/1
+id: GC-A
+name: {en: "GC-A: PC/104 stack backbone for 1U to 3U", fr: "GC-A : épine dorsale à empilement PC/104 pour 1U à 3U"}
+sizes: ["1U", "2U", "3U"]
+architecture: stack
+provenance:
+  source: {title: "GenCube build brief, owner rulings", rev: "2026-12-15"}
+  confidence: confirmed
+pins:
+  H1-1: {function: CAN_A_L}
+  H1-3: {function: CAN_A_H}
+  H1-21: {function: I2C_B_SCL, note: "redundant I2C bus"}
+  H1-23: {function: I2C_B_SDA, note: "redundant I2C bus"}
+  H1-41: {function: I2C_A_SDA}
+  H1-43: {function: I2C_A_SCL}
+  H2-25: {function: P5V}
+  H2-26: {function: P5V}
+  H2-27: {function: P3V3}
+  H2-28: {function: P3V3}
+  H2-29: {function: GND}
+  H2-30: {function: GND}
+  H2-31: {function: GND}
+  H2-32: {function: GND}
+  H2-45: {function: VBAT}
+  H2-46: {function: VBAT}
+default_pin_state: open
+electrical:
+  pin_current_max:
+    value: 2.0
+    unit: A
+    confidence: assumed
+    source: {title: "GenCube research note 10, section B1.3", note: "Connector catalogue rating falls to 2.3 A per pin with all pins powered; vendors limit to 2 to 3 A per pin and parallel two pins per rail."}
+    note: "Working assumption until the adapter blanks are tested."
+  rails:
+    VBAT: {min: 6.0, max: 8.4, unit: V, note: "two cells in series (owner ruling)"}
+    P5V: {min: null, max: null, unit: V, confidence: unknown, note: "5 V nominal; tolerance not yet set"}
+    P3V3: {min: null, max: null, unit: V, confidence: unknown, note: "3.3 V nominal; tolerance not yet set"}
+bus_rules:
+  can_terminators_per_bus: 2
+  i2c_pullup_sets_per_bus: 1
+board_pitch:
+  status: undecided
+  value: null
+  unit: mm
+  candidates: [15.0, 15.24, 16.0]
+  note: "One pitch per stack cage. 15 mm (Pumpkin, ISISPACE), 15.24 mm (PC/104), 16 mm (LibreCube) are the conventions found."
+battery_voltage_class:
+  status: decided
+  value: "2S"
+  note: "6.0 to 8.4 V on H2-45/46."
+mechanical:
+  outline_mm: [90.17, 95.89]
+  hole_pattern: pc104
+  holes:
+    - {x: 5.08, y: 5.08}
+    - {x: 85.09, y: 5.08}
+    - {x: 8.89, y: 90.805}
+    - {x: 82.55, y: 90.805}
+  hole_diameter_mm: 3.2
+  rod: M3
+  connector_note: "H1/H2 pad 1 column at x = 13.97 mm; the two 2x26 footprints at y = 83.185 and 88.265 mm (same source)."
+  confidence: confirmed
+  source: {title: "SatNOGS COMMS v0.3 PCB file (LibreCube template); AcubeSAT OBC PCB agrees within 0.02 mm", url: "https://gitlab.com/librespacefoundation/satnogs-comms/satnogs-comms-hardware", note: "Recorded in research note 10, section A1.1. Origin at the board corner away from the connector, x along the 90.17 mm edge. The pattern is not symmetric: a board turned 180 degrees does not fit the same rods."}
+notes:
+  - "Stack cage: four M3 rods at the hole coordinates, one pitch, one orientation."
+  - "An adapter carries no inhibit function. Inhibit lines go by harness."

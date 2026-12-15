@@ -1,0 +1,91 @@
+# SpaceLab UFSC OBDH 2.0: public record of an open-hardware design.
+# Design licence: Hardware CERN OHL v2; documents CC BY-SA 4.0
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: spacelab.obdh2
+identity: {vendor: SpaceLab UFSC, model: OBDH 2.0, url: 'https://github.com/spacelab-ufsc/obdh2'}
+category: obc
+summary: {en: On-board data handling module., fr: Module de gestion de bord.}
+open_hardware: true
+licence: Hardware CERN OHL v2; documents CC BY-SA 4.0
+provenance:
+  source: {title: 'SpaceLab UFSC OBDH 2.0: open repository', url: 'https://github.com/spacelab-ufsc/obdh2', licence: Hardware
+      CERN OHL v2; documents CC BY-SA 4.0, note: 'https://github.com/spacelab-ufsc/obdh2 (doc/presentation/sections/hardware.tex,
+      table tab:pc104-pins)'}
+  confidence: confirmed
+  note: confirmed from project documentation source; columns H1A/H1B read as odd/even pins
+stack:
+  type: PC104-H1H2
+  part_number: PC-104 104 pin
+  pins:
+    H1-7: {function: GPIO, vendor_name: GPIO_0}
+    H1-8: {function: GPIO, vendor_name: GPIO_1}
+    H1-9: {function: GPIO, vendor_name: GPIO_2}
+    H1-11: {function: GPIO, vendor_name: GPIO_3}
+    H1-12: {function: GPIO, vendor_name: GPIO_7}
+    H1-17: {function: UART_RX, vendor_name: UART_1_RX}
+    H1-18: {function: GPIO, vendor_name: GPIO_8}
+    H1-19: {function: UART_TX, vendor_name: UART_1_TX}
+    H1-20: {function: GPIO, vendor_name: GPIO_9}
+    H1-29: {function: GND, vendor_name: GND}
+    H1-30: {function: GND, vendor_name: GND}
+    H1-31: {function: GND, vendor_name: GND}
+    H1-32: {function: GND, vendor_name: GND}
+    H1-35: {function: SPI_SCK, vendor_name: SPI_0_CLK}
+    H1-37: {function: SPI_MISO, vendor_name: SPI_0_MISO}
+    H1-39: {function: SPI_MOSI, vendor_name: SPI_0_MOSI}
+    H1-40: {function: SPI_CS, vendor_name: SPI_0_CS_0}
+    H1-41: {function: I2C_A_SDA, vendor_name: I2C_0_SDA}
+    H1-43: {function: I2C_A_SCL, vendor_name: I2C_0_SCL}
+    H1-45: {function: P3V3, vendor_name: VCC_3V3}
+    H1-46: {function: P3V3, vendor_name: VCC_3V3}
+    H2-3: {function: GPIO, vendor_name: GPIO_4}
+    H2-4: {function: GPIO, vendor_name: GPIO_5}
+    H2-8: {function: GPIO, vendor_name: GPIO_6}
+    H2-11: {function: SPI_MOSI, vendor_name: SPI_0_MOSI}
+    H2-12: {function: SPI_SCK, vendor_name: SPI_0_CLK}
+    H2-13: {function: SPI_CS, vendor_name: SPI_0_CS_1}
+    H2-14: {function: SPI_MISO, vendor_name: SPI_0_MISO}
+    H2-29: {function: GND, vendor_name: GND}
+    H2-30: {function: GND, vendor_name: GND}
+    H2-31: {function: GND, vendor_name: GND}
+    H2-32: {function: GND, vendor_name: GND}
+    H2-35: {function: P_OTHER, vendor_name: VCC_3V3_ANT}
+    H2-36: {function: P_OTHER, vendor_name: VCC_3V3_ANT}
+    H2-45: {function: VBAT, vendor_name: VCC_BAT}
+    H2-46: {function: VBAT, vendor_name: VCC_BAT}
+    H2-49: {function: I2C_A_SDA, vendor_name: I2C_1_SDA}
+    H2-51: {function: I2C_A_SCL, vendor_name: I2C_1_SCL}
+ports:
+  stack: {port_class: P7, connector: stack}
+buses:
+- {type: i2c, instance: A, connector: stack}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins: {status: complete}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: SpaceLab UFSC OBDH 2.0 repository, how_to_obtain: open_repository}
+notes: [Pin table read from the project documentation source; columns H1A/H1B were read as odd and even pins.]

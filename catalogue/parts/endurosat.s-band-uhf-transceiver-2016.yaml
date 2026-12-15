@@ -1,0 +1,44 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: endurosat.s-band-uhf-transceiver-2016
+identity: {vendor: EnduroSat, model: S-band / UHF Transceiver (2016), url: 'https://manualmachine.com/endurosat/sbanduhftransceiver/21466501-user-manual'}
+category: custom
+provenance:
+  source: {title: EnduroSat S-Band / UHF Transceiver User Manual, rev: 'Rev 1.4, 2016-11-18', url: 'https://manualmachine.com/endurosat/sbanduhftransceiver/21466501-user-manual'}
+  confidence: extracted
+stack: {type: PC104-H1H2}
+mechanical:
+  hole_pattern: pc104
+  mass: {value: 114, unit: g}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: EnduroSat S-Band / UHF Transceiver User Manual, how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

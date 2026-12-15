@@ -1,0 +1,22 @@
+# Payload contract for a 1U spacecraft on profile GC-A.
+# Every number here is a Phase 0 placeholder marked "assumed". None is derived from a budget yet.
+# The configurator and the analyses replace them with derived values; do not design a payload to these figures.
+schema: gencube.payload_contract/1
+id: 1u-gc-a
+size: "1U"
+profile: GC-A
+provenance:
+  source: {title: "GenCube Phase 0 placeholder", rev: "2026-12-15"}
+  confidence: assumed
+volume_mm: {value: [90, 96, 40], unit: mm}
+mass_max: {value: 300, unit: g}
+power:
+  P5V: {value: 1.0, unit: W}
+  P3V3: {value: 0.5, unit: W}
+data_interfaces: [P1, P3, P7]
+thermal_class: T0
+fov_notes:
+  en: "Not derived yet. Apertures and fields of view depend on the structure and panel set chosen."
+  fr: "Pas encore établi. Les ouvertures et les champs de vue dépendent de la structure et des panneaux choisis."
+notes:
+  - "Placeholder values; orbit-average power per rail."

@@ -1,0 +1,542 @@
+# Prose and worked examples of docs/CORE_SCHEMA.md and docs/CORE_SCHEMA.fr.md (tools/gen_schema_doc.py).
+title:
+  en: "# GenCube core schema"
+  fr: "# Schéma du noyau GenCube"
+intro:
+  en: |
+    This is the reference for every file type of the GenCube core (`gencube.core`). The tables are written from the
+    models by `tools/gen_schema_doc.py`; edit the models, `docs/fields.fr.yaml` or `docs/schema_text.yaml`, then run the tool.
+
+    Rules that hold for every file:
+
+    - A file is YAML and starts with `schema: gencube.<type>/<version>`. The key selects the model. JSON Schemas of
+      all types are in `schemas/` (`gencube schema export` rewrites them).
+    - An unknown key is an error, and so is a key written twice.
+    - Keys, identifiers and vocabulary words are English. Text shown to users may be one string or one string per
+      language: `{en: "...", fr: "..."}`.
+    - A table keyed by a name (pins, connectors, ports, options, commands) is a mapping. This lets the private store
+      add or replace one entry of a public record.
+    - Unknown is a valid state. Leave a value out, or write `null`, when the source does not give it.
+
+    Record ids are lower case, with digits, dots and hyphens (`vendor.model-variant`). The file of a record is
+    `<id>.yaml` in `catalogue/parts/`, `catalogue/protocols/`, `catalogue/adapters/`, `data/profiles/` or
+    `data/payload_contracts/`, and in `parts/`, `protocols/`, `adapters/` of the private store.
+  fr: |
+    Ce document est la référence de tous les types de fichiers du noyau GenCube (`gencube.core`). Les tableaux sont
+    écrits à partir des modèles par `tools/gen_schema_doc.py` ; modifiez les modèles, `docs/fields.fr.yaml` ou
+    `docs/schema_text.yaml`, puis lancez l'outil.
+
+    Règles valables pour tous les fichiers :
+
+    - Un fichier est en YAML et commence par `schema: gencube.<type>/<version>`. Cette clé sélectionne le modèle. Les
+      schémas JSON de tous les types se trouvent dans `schemas/` (`gencube schema export` les réécrit).
+    - Une clé inconnue est une erreur, de même qu'une clé écrite deux fois.
+    - Les clés, les identifiants et les mots de vocabulaire restent en anglais. Un texte affiché aux utilisateurs
+      s'écrit en une chaîne, ou en une chaîne par langue : `{en: "...", fr: "..."}`.
+    - Un tableau indexé par un nom (broches, connecteurs, ports, options, commandes) est une table de correspondance.
+      Le magasin privé peut ainsi ajouter ou remplacer une seule entrée d'une fiche publique.
+    - « Inconnu » est un état valide. Omettez une valeur, ou écrivez `null`, quand la source ne la donne pas.
+
+    Les identifiants de fiche sont en minuscules, avec chiffres, points et traits d'union (`fabricant.modele-variante`).
+    Le fichier d'une fiche s'appelle `<id>.yaml` dans `catalogue/parts/`, `catalogue/protocols/`, `catalogue/adapters/`,
+    `data/profiles/` ou `data/payload_contracts/`, et dans `parts/`, `protocols/`, `adapters/` du magasin privé.
+sections:
+  shared:
+    title: {en: "Values with provenance", fr: "Valeurs avec provenance"}
+    body:
+      en: |
+        Every recorded value can carry its unit, its source, a confidence and a tier. A value is written bare
+        (`mass: 100`) or as a mapping. A bare value, and any field left empty in a mapping, takes the default
+        `provenance` of its record. A range is written `[min, max]` or as a mapping.
+
+        Confidence words: `confirmed` (read in the source by a person, or checked against it), `extracted` (read by text
+        extraction and not yet checked), `second_hand` (reported by someone other than the maker), `derived` (computed
+        from recorded values), `assumed` (a stated working assumption), `unknown`.
+
+        The tier is never written in a repository file. The loader sets it: `public` for values from the repository,
+        `private` for values from the private store. A repository file that marks a value `private` is refused.
+
+        A value can point at a value of another file: `{ref: "kind:id#dotted.path"}`, with kind one of `part`,
+        `protocol`, `adapter`, `profile`, `contract`. The loader copies the target's value together with its source and
+        confidence, keeps the reference in `ref`, and writes the reference (not the copy) when the file is saved. A
+        reference to a private value yields a private value. Loops and dead references are errors.
+      fr: |
+        Toute valeur enregistrée peut porter son unité, sa source, une confiance et un niveau. Une valeur s'écrit nue
+        (`mass: 100`) ou sous forme de table. Une valeur nue, comme tout champ laissé vide dans une table, prend la
+        `provenance` par défaut de sa fiche. Une plage s'écrit `[min, max]` ou sous forme de table.
+
+        Mots de confiance : `confirmed` (lu dans la source par une personne, ou vérifié par rapport à elle), `extracted`
+        (lu par extraction de texte, pas encore vérifié), `second_hand` (rapporté par un tiers autre que le fabricant),
+        `derived` (calculé à partir de valeurs enregistrées), `assumed` (hypothèse de travail déclarée), `unknown`.
+
+        Le niveau ne s'écrit jamais dans un fichier du dépôt. Le chargeur le fixe : `public` pour les valeurs du dépôt,
+        `private` pour celles du magasin privé. Un fichier du dépôt qui marque une valeur `private` est refusé.
+
+        Une valeur peut désigner une valeur d'un autre fichier : `{ref: "kind:id#chemin.pointé"}`, où kind vaut `part`,
+        `protocol`, `adapter`, `profile` ou `contract`. Le chargeur copie la valeur visée avec sa source et sa confiance,
+        garde la référence dans `ref`, et écrit la référence (et non la copie) à l'enregistrement du fichier. Une
+        référence à une valeur privée donne une valeur privée. Les boucles et les références mortes sont des erreurs.
+    example_note:
+      en: "Three ways to write a value, and a reference."
+      fr: "Trois façons d'écrire une valeur, et une référence."
+    example: |
+      mass: 100                                   # bare: record default provenance
+      mass: {value: 100, unit: g, confidence: confirmed,
+             source: {title: "Unit datasheet", rev: "3.2", page: 14}}
+      voltage: [6.0, 8.4]                         # a range
+      current_max: {ref: "profile:GC-A#electrical.pin_current_max"}
+  gencube.part/1:
+    title: {en: "PartRecord", fr: "PartRecord (fiche de pièce)"}
+    body:
+      en: |
+        One catalogue part: a board, a unit, an adapter or a mechanical part. Later phases read everything they need
+        about a part from this record.
+
+        - `stack.pins` holds the H1/H2 pin table. Each pin has a `function` from the controlled list and the
+          `vendor_name` exactly as the source writes it. A pin the source does not mention is left out; a pin the
+          source states as unconnected is `NC`.
+        - `options` is the option sheet. Each choice carries a `patch`: a partial part record merged onto the record
+          when the choice is taken (`null` removes a key). `apply_options(part, {option: choice})` returns the part as
+          ordered. An option without a chosen choice and without a default is left unapplied.
+        - `ports` assigns each functional interface to one of the ten port classes of `data/port_classes.yaml`.
+        - `buses` lists data buses. For I2C and CAN on the stack, `instance` (A or B), `address` or `node_id`,
+          `pullups` and `termination` feed the stack check.
+        - `completeness` gives, for each of the seven data groups, a status and the list of what to upload with the
+          vendor document that holds it. See `DATA_TIERS.md`.
+        - A mechanical adapter (end adapter, mid-stack tie, unit tray, panel bracket) is a part of category
+          `mechanical_adapter`; `mechanical.adapter_kind` and `mechanical.joins` say which interface patterns it joins.
+        - `export_control.status` is `none_known`, `permit_required`, `controlled` or `unknown`. Only vendor-published
+          values are recorded for a controlled part.
+      fr: |
+        Une pièce du catalogue : carte, équipement, adaptateur ou pièce mécanique. Les phases suivantes lisent dans cette
+        fiche tout ce dont elles ont besoin sur une pièce.
+
+        - `stack.pins` contient le brochage H1/H2. Chaque broche a une `function` prise dans la liste contrôlée et le
+          `vendor_name` exactement tel que l'écrit la source. Une broche que la source ne mentionne pas est omise ; une
+          broche que la source déclare non connectée vaut `NC`.
+        - `options` est la fiche d'options. Chaque choix porte un `patch` : une fiche partielle fusionnée sur la fiche
+          quand le choix est pris (`null` supprime une clé). `apply_options(part, {option: choix})` renvoie la pièce
+          telle que commandée. Une option sans choix retenu et sans valeur par défaut n'est pas appliquée.
+        - `ports` rattache chaque interface fonctionnelle à l'une des dix classes de port de `data/port_classes.yaml`.
+        - `buses` énumère les bus de données. Pour l'I2C et le CAN de l'empilement, `instance` (A ou B), `address` ou
+          `node_id`, `pullups` et `termination` alimentent le contrôle d'empilement.
+        - `completeness` donne, pour chacun des sept groupes de données, un état et la liste de ce qu'il faut téléverser,
+          avec le document du fabricant qui le contient. Voir `DATA_TIERS.fr.md`.
+        - Un adaptateur mécanique (adaptateur d'extrémité, liaison de mi-empilement, plateau d'équipement, équerre de
+          panneau) est une pièce de catégorie `mechanical_adapter` ; `mechanical.adapter_kind` et `mechanical.joins`
+          indiquent les motifs d'interface qu'il relie.
+        - `export_control.status` vaut `none_known`, `permit_required`, `controlled` ou `unknown`. Pour une pièce
+          contrôlée, seules les valeurs publiées par le fabricant sont enregistrées.
+    example_note:
+      en: "A made-up power board with one option. The pin table shown here would sit in the private store for a commercial part."
+      fr: "Une carte d'alimentation fictive avec une option. Pour une pièce commerciale, le brochage montré ici serait rangé dans le magasin privé."
+    example: |
+      schema: gencube.part/1
+      id: example.power-board
+      identity: {vendor: Example, model: Power Board, revision: B}
+      category: eps
+      provenance:
+        source: {title: "Power Board ICD", rev: "B"}
+        confidence: confirmed
+      options:
+        i2c_pullups:
+          description: {en: "I2C pull-ups fitted or not", fr: "Résistances de tirage I2C montées ou non"}
+          default: fitted
+          choices:
+            fitted: {}
+            removed: {patch: {buses: [{type: i2c, instance: A, connector: stack, address: 0x2B, pullups: not_fitted}]}}
+      stack:
+        type: PC104-H1H2
+        pins:
+          H1-41: {function: I2C_A_SDA, vendor_name: SDA, direction: bidir, fitting: fixed}
+          H1-43: {function: I2C_A_SCL, vendor_name: SCL, direction: bidir, fitting: fixed}
+          H1-47: {function: SW_OUT, vendor_name: OUT1, direction: out, current_limit: {value: 2.0, unit: A}, channel: "1"}
+          H2-29: {function: GND, vendor_name: GND}
+          H2-45: {function: VBAT, vendor_name: VBAT, direction: out, voltage: [6.0, 8.4]}
+      connectors:
+        J3: {function: "flight preparation", type: "6-pin wire-to-board", pins: {"1": {function: GND}, "2": {function: INH_RBF, vendor_name: RBF}}}
+      ports:
+        stack: {port_class: P7, connector: stack}
+      power:
+        outputs: [{name: OUT1, voltage: [4.9, 5.1], current_limit: 2.0, switched: true}]
+        loads: {idle: {value: 0.15, unit: W}}
+      buses:
+        - {type: i2c, instance: A, connector: stack, address: 0x2B, pullups: fitted}
+      mechanical: {hole_pattern: pc104, mass: {value: 100, unit: g}}
+      thermal: {operating: [-40, 85], thermal_class: T0}
+      grounding: {grounding_class: rc_tied, mounting_holes: {tie: "1 Mohm in parallel with 10 nF"}}
+      inhibits:
+        - {kind: rbf, wiring: {en: "opens the battery positive line", fr: "ouvre la ligne positive de la batterie"}, connector: J3, pins: ["2"]}
+      export_control: {status: none_known}
+      completeness:
+        pins: {status: complete}
+        electrical_limits: {status: partial, needs_upload: [{item: electrical_limits, vendor_document: "Power Board ICD", how_to_obtain: vendor_request}]}
+        grounding: {status: complete}
+        command_set: {status: missing, needs_upload: [{item: command_set, vendor_document: "Power Board software manual", how_to_obtain: nda}]}
+        mechanical_drawing: {status: missing, needs_upload: [{item: mechanical_drawing, vendor_document: "Power Board ICD", how_to_obtain: vendor_request}]}
+        thermal_limits: {status: complete}
+        inhibits: {status: complete}
+  gencube.profile/1:
+    title: {en: "BackboneProfile", fr: "BackboneProfile (profil d'épine dorsale)"}
+    body:
+      en: |
+        A backbone profile fixes which stack pins pass between boards and what they carry. Two profiles exist, both set
+        by owner ruling: `GC-A` (one PC/104 stack, 1U to 3U) and `GC-B` (short stacks joined by a harness or mapping
+        backplane, 6U and 12U). Every pin that a profile does not list is open and never passes between boards.
+
+        A parameter that is not decided yet is recorded as such: `board_pitch` in both profiles, `battery_voltage_class`
+        and the VBAT range in GC-B, and the connector and pins of the GC-B link (`link_signals[].pins_decided`). The
+        per-pin current is an assumption with its source. The 5 V and 3.3 V rails have no tolerance yet, so the stack
+        check compares voltage ranges on VBAT only.
+      fr: |
+        Un profil d'épine dorsale fixe les broches d'empilement qui passent d'une carte à l'autre et ce qu'elles portent.
+        Il existe deux profils, tous deux fixés par décision du responsable : `GC-A` (un empilement PC/104, de 1U à 3U)
+        et `GC-B` (empilements courts reliés par un harnais ou un fond de panier de correspondance, 6U et 12U). Toute
+        broche qu'un profil ne cite pas est ouverte et ne passe jamais d'une carte à l'autre.
+
+        Un paramètre qui n'est pas encore décidé est enregistré comme tel : `board_pitch` dans les deux profils,
+        `battery_voltage_class` et la plage VBAT dans GC-B, ainsi que le connecteur et les broches de la liaison GC-B
+        (`link_signals[].pins_decided`). Le courant par broche est une hypothèse accompagnée de sa source. Les rails
+        5 V et 3,3 V n'ont pas encore de tolérance ; le contrôle d'empilement ne compare donc les plages de tension
+        que sur VBAT.
+    example_note:
+      en: "Extract of `data/profiles/gc-a.yaml`."
+      fr: "Extrait de `data/profiles/gc-a.yaml`."
+    example: |
+      schema: gencube.profile/1
+      id: GC-A
+      sizes: ["1U", "2U", "3U"]
+      architecture: stack
+      pins:
+        H1-1: {function: CAN_A_L}
+        H1-3: {function: CAN_A_H}
+        H1-41: {function: I2C_A_SDA}
+        H2-45: {function: VBAT}
+        # ... the other core pins
+      electrical:
+        pin_current_max: {value: 2.0, unit: A, confidence: assumed, source: {title: "GenCube research note 10, section B1.3"}}
+        rails:
+          VBAT: {min: 6.0, max: 8.4, unit: V}
+      bus_rules: {can_terminators_per_bus: 2, i2c_pullup_sets_per_bus: 1}
+      board_pitch: {status: undecided, value: null, unit: mm, candidates: [15.0, 15.24, 16.0]}
+      battery_voltage_class: {status: decided, value: "2S"}
+      mechanical:
+        outline_mm: [90.17, 95.89]
+        hole_pattern: pc104
+        holes: [{x: 5.08, y: 5.08}, {x: 85.09, y: 5.08}, {x: 8.89, y: 90.805}, {x: 82.55, y: 90.805}]
+        hole_diameter_mm: 3.2
+        rod: M3
+  gencube.port_classes/1:
+    title: {en: "Port classes", fr: "Classes de port"}
+    body:
+      en: |
+        `data/port_classes.yaml` defines the ten port classes P1 to P10 with English and French names. A port of a part,
+        a harness entry and a payload contract all name a class from this table. The class ids are also an enumeration
+        in the code; a test keeps the two in step.
+      fr: |
+        `data/port_classes.yaml` définit les dix classes de port P1 à P10, avec leurs noms en anglais et en français. Un
+        port de pièce, une entrée de harnais et un contrat de charge utile désignent tous une classe de cette table. Les
+        identifiants de classe forment aussi une énumération dans le code ; un test maintient la concordance.
+    example_note:
+      en: "One class of `data/port_classes.yaml`."
+      fr: "Une classe de `data/port_classes.yaml`."
+    example: |
+      schema: gencube.port_classes/1
+      classes:
+        P4:
+          name: {en: "TTL UART GNSS port", fr: "Port GNSS à UART TTL"}
+          definition: {en: "3.3 V, one or two 3.3 V CMOS UARTs, pulse-per-second output, active antenna feed.", fr: "..."}
+          platform_port: {en: "3V3, GND, TX, RX, PPS, reset; PPS routed to the computer and the attitude control unit.", fr: "..."}
+          signals: [P3V3, GND, UART_TX, UART_RX, PPS, RESET]
+  gencube.adapter/1:
+    title: {en: "AdapterBuild", fr: "AdapterBuild (fichier de fabrication d'adaptateur)"}
+    body:
+      en: |
+        An adapter build says how one of the three blanks (`load_board`, `power_system`, `computer`) is built for one
+        catalogue board: which backbone pins connect to which board pins and through which link, which board pins stay
+        open, and which pins are brought out to harness connectors by port class. An adapter is open by default and
+        carries no inhibit function; inhibit lines go by harness.
+
+        The stack check proposes a blank per board: `power_system` for categories `eps` and `battery`, `computer` for
+        `obc`, `load_board` for every other category, `none` for a board that uses core pins only and as the profile
+        defines them. `proposal_to_build()` turns a proposal into a draft build.
+      fr: |
+        Un fichier de fabrication d'adaptateur indique comment l'une des trois cartes vierges (`load_board`,
+        `power_system`, `computer`) est réalisée pour une carte du catalogue : quelles broches de l'épine dorsale sont
+        reliées à quelles broches de la carte et par quel pont, quelles broches de la carte restent ouvertes, et quelles
+        broches sont sorties vers des connecteurs de harnais, par classe de port. Un adaptateur est ouvert par défaut et
+        ne porte aucune fonction d'inhibition ; les lignes d'inhibition passent par le harnais.
+
+        Le contrôle d'empilement propose une carte vierge par carte : `power_system` pour les catégories `eps` et
+        `battery`, `computer` pour `obc`, `load_board` pour toute autre catégorie, `none` pour une carte qui n'emploie
+        que les broches du noyau, telles que le profil les définit. `proposal_to_build()` transforme une proposition en
+        projet de fichier de fabrication.
+    example_note:
+      en: "Extract of `catalogue/adapters/spacelab.obdh2.gc-a.yaml`, written from the stack check of `examples/stack_conflict.yaml`."
+      fr: "Extrait de `catalogue/adapters/spacelab.obdh2.gc-a.yaml`, écrit à partir du contrôle d'empilement de `examples/stack_conflict.yaml`."
+    example: |
+      schema: gencube.adapter/1
+      id: spacelab.obdh2.gc-a
+      blank: computer
+      target_part: spacelab.obdh2
+      profile: GC-A
+      provenance: {confidence: derived, note: "Draft written by the stack check; not verified."}
+      mapping:
+        - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+        - {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+        - {function: P3V3, backbone_pin: H2-27, board_pin: H1-45, link: L1}   # the board has 3.3 V on H1-45
+        # ...
+      blocked_pins: [H1-7, H1-8, H1-9, H1-45, H1-46, H2-11, H2-12]            # shortened
+      checks_required:
+        - {en: "Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.", fr: "..."}
+      verification: {status: not_started}
+  gencube.protocol/1:
+    title: {en: "UnitProtocol", fr: "UnitProtocol (protocole d'équipement)"}
+    body:
+      en: |
+        A declarative description of a unit's command and telemetry protocol. Flight software device managers, the
+        ground database and simulator stubs are generated from it in later phases. A part record points at its protocol
+        with `protocol: <id>`.
+
+        `family` is one of seven protocol families. `framing.style` and each `pattern` come from closed lists; `custom`
+        names a hand-written hook, so a generator knows where its coverage ends. Commands and telemetry fields may map to
+        an operation or field of the generic interface of the unit class (`class_op`, `class_field`); anything unmapped
+        is a vendor extra. A protocol file is tiered like a part record: a command set taken from a vendor document
+        belongs in `protocols/` of the private store.
+      fr: |
+        Description déclarative du protocole de commande et de télémesure d'un équipement. Les gestionnaires de
+        périphériques du logiciel de vol, la base de données sol et les simulateurs en sont dérivés dans les phases
+        suivantes. Une fiche de pièce désigne son protocole par `protocol: <id>`.
+
+        `family` est l'une des sept familles de protocoles. `framing.style` et chaque `pattern` viennent de listes
+        fermées ; `custom` désigne une fonction écrite à la main, de sorte qu'un générateur sait où s'arrête sa
+        couverture. Les commandes et les champs de télémesure peuvent être rattachés à une opération ou à un champ de
+        l'interface générique de la classe d'équipement (`class_op`, `class_field`) ; ce qui n'est pas rattaché est une
+        extension propre au fabricant. Un fichier de protocole suit les mêmes niveaux qu'une fiche de pièce : un jeu de
+        commandes tiré d'un document de fabricant se range dans `protocols/` du magasin privé.
+    example_note:
+      en: "Extract of `examples/protocol_example.yaml`. The unit and its codes are made up."
+      fr: "Extrait de `examples/protocol_example.yaml`. L'équipement et ses codes sont fictifs."
+    example: |
+      schema: gencube.protocol/1
+      id: example.antenna-release
+      unit_class: antenna_release
+      family: command_response
+      transports:
+        primary: {bus: i2c, address: 0x31, speed: {value: 100000, unit: bit/s}}
+      framing: {style: none, checksum: none, endian: little}
+      timing: {min_gap_ms: 10, reply_delay_ms: 5, timeout_ms: 100, retries: 2, watchdog_command: kick, watchdog_period_s: 60}
+      commands:
+        arm: {code: [0xAD], class_op: arm}
+        deploy: {code: [0xA1], args: [{name: element, type: u8}, {name: burn_time_s, type: u8, unit: s}], class_op: deploy}
+        kick: {code: [0xCC], pattern: periodic_kick}
+      telemetry:
+        status:
+          request: [0xC3]
+          reply_len: 2
+          pattern: write_then_read
+          fields:
+            - {name: armed, type: bitfield, bits: [0, 0], class_field: armed}
+      patterns:
+        - {use: arm_then_act, roles: {arm: arm, act: deploy, verify: status}}
+      status: {status: complete}
+  gencube.mission/1:
+    title: {en: "MissionProject", fr: "MissionProject (projet de mission)"}
+    body:
+      en: |
+        The single baseline file of a mission. Budgets, harness data, adapter builds, flight software tables, the test
+        campaign, the launch package and the draft filings are all generated from it, so nothing about a mission is
+        kept anywhere else.
+
+        - `size` is 1U, 2U, 3U, 6U or 12U; 4U is accepted only with `custom_size: true`.
+        - `parts` lists the selected catalogue parts. `designator` names an instance; mode tables, harness entries and
+          radio links refer to it. A part in a stack has `stack` (the stack name; `main` for GC-A) and `position`
+          (1 at the reference end). A part outside the stacks has `slot`.
+        - `operations.modes` is the mode table. `power_w` gives power per designator (and `payload`) in each mode; a
+          part left out takes the load recorded for that mode in its part record.
+        - `radio_plan` holds frequency-plan placeholders. A frequency stays `null` until it is coordinated.
+        - `regulatory.route: canada_v1` selects the version 1 route. Filings generated from the file are drafts for the
+          regulator to assess.
+        - `organisation` is a reference to an organisation profile held in the private store. Names, addresses and
+          other personal data never go in a mission file.
+
+        `gencube validate FILE` checks the file and reports whether the design rests on missing data.
+        `gencube check stack FILE` runs the stack check on each stack.
+      fr: |
+        Le fichier de référence unique d'une mission. Les bilans, les données de harnais, les fichiers d'adaptateur, les
+        tables du logiciel de vol, la campagne d'essais, le dossier de lancement et les projets de dossiers
+        réglementaires en sont tous dérivés ; rien de ce qui concerne une mission n'est conservé ailleurs.
+
+        - `size` vaut 1U, 2U, 3U, 6U ou 12U ; 4U n'est accepté qu'avec `custom_size: true`.
+        - `parts` énumère les pièces du catalogue retenues. `designator` nomme un exemplaire ; les tables de modes, les
+          entrées de harnais et les liaisons radio s'y réfèrent. Une pièce d'un empilement a `stack` (le nom de
+          l'empilement ; `main` pour GC-A) et `position` (1 à l'extrémité de référence). Une pièce hors empilement
+          a `slot`.
+        - `operations.modes` est la table des modes. `power_w` donne la puissance par désignateur (et pour `payload`)
+          dans chaque mode ; une pièce absente prend la consommation enregistrée pour ce mode dans sa fiche.
+        - `radio_plan` contient les emplacements réservés du plan de fréquences. Une fréquence reste à `null` tant
+          qu'elle n'est pas coordonnée.
+        - `regulatory.route: canada_v1` sélectionne la voie de la version 1. Les dossiers produits à partir du fichier
+          sont des projets soumis à l'appréciation de l'autorité.
+        - `organisation` est une référence à un profil d'organisation conservé dans le magasin privé. Les noms, les
+          adresses et les autres données personnelles ne figurent jamais dans un fichier de mission.
+
+        `gencube validate FICHIER` contrôle le fichier et indique si la conception repose sur des données manquantes.
+        `gencube check stack FICHIER` lance le contrôle d'empilement sur chaque empilement.
+    example_note:
+      en: "Shortened from `examples/mission_3u.yaml`."
+      fr: "Version abrégée de `examples/mission_3u.yaml`."
+    example: |
+      schema: gencube.mission/1
+      id: example-3u
+      identity: {name: "Example 3U Earth observation mission", version: "0.1", date: "2026-12-15"}
+      language: fr
+      size: "3U"
+      profile: GC-A
+      orbit: {type: sso, altitude_km: {value: 500, unit: km, confidence: assumed}, ltan: "10:30"}
+      launch: {baseline: rideshare_free_flyer, qualification_route: fleet}
+      payload:
+        name: "Camera"
+        contract: 3u-gc-a
+        mass: {ref: "contract:3u-gc-a#mass_max"}
+        data_interfaces: [P3, P8]
+        thermal_class: T1
+      parts:
+        - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+        - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+        - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+        - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+      harness:
+        - {id: W1, from: obc, to: payload, port_class: P3}
+      operations:
+        initial_mode: safe
+        modes:
+          safe: {name: {en: "Safe", fr: "Survie"}}
+          imaging: {name: {en: "Imaging", fr: "Prise de vue"}, power_w: {payload: {value: 3.0, unit: W, confidence: assumed}}}
+      radio_plan:
+        - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+      regulatory: {route: canada_v1, remote_sensing: true}
+  gencube.payload_contract/1:
+    title: {en: "PayloadContract", fr: "PayloadContract (contrat de charge utile)"}
+    body:
+      en: |
+        What the platform offers a payload for one size and profile: envelope, mass, power per rail, data interfaces by
+        port class, thermal class and field-of-view notes. A mission's payload names the contract it is designed
+        against. The five contracts in `data/payload_contracts/` hold Phase 0 placeholders, all marked `assumed`; the
+        analyses replace them with derived values.
+      fr: |
+        Ce que la plateforme offre à une charge utile pour une taille et un profil donnés : enveloppe, masse, puissance
+        par rail, interfaces de données par classe de port, classe thermique et notes sur le champ de vue. La charge
+        utile d'une mission désigne le contrat pour lequel elle est conçue. Les cinq contrats de
+        `data/payload_contracts/` contiennent des valeurs provisoires de la phase 0, toutes marquées `assumed` ; les
+        analyses les remplaceront par des valeurs établies par calcul.
+    example_note:
+      en: "`data/payload_contracts/1u-gc-a.yaml`, shortened."
+      fr: "`data/payload_contracts/1u-gc-a.yaml`, version abrégée."
+    example: |
+      schema: gencube.payload_contract/1
+      id: 1u-gc-a
+      size: "1U"
+      profile: GC-A
+      provenance: {source: {title: "GenCube Phase 0 placeholder"}, confidence: assumed}
+      volume_mm: {value: [90, 96, 40], unit: mm}
+      mass_max: {value: 300, unit: g}
+      power:
+        P5V: {value: 1.0, unit: W}
+        P3V3: {value: 0.5, unit: W}
+      data_interfaces: [P1, P3, P7]
+      thermal_class: T0
+  gencube.stack/1:
+    title: {en: "StackList and the stack check", fr: "StackList et le contrôle d'empilement"}
+    body:
+      en: |
+        A bare list of boards in stack order, for `gencube check stack` and `check_stack()`. The check also accepts a
+        mission file. Options are applied to each board first. A pin marked `optional` counts as connected.
+
+        For each of the 104 pins the check gives one state:
+
+        | State | Meaning |
+        |---|---|
+        | `unused` | no board uses the pin |
+        | `single` | one board uses it |
+        | `agree` | the boards that use it carry the same function |
+        | `agree_class` | same kind of signal, other bus instance (I2C A and B, CAN A and B, ground and analogue ground) |
+        | `conflict` | power against ground or signal, ground against signal, two supplies that do not match, two outputs on one pin, two different signals; or a board whose VBAT range does not fit the profile rail |
+        | `core_violation` | a board uses a core pin of the profile for another function |
+
+        On a core pin each board is judged against the profile, and between boards only a second driver is reported.
+        The check then reports I2C address clashes and CAN node id clashes per bus instance, pull-up sets and terminators
+        counted against the profile rules, a bus the profile does not carry, and grounding hazards (more than one
+        hard-tied board, a hard-tied board that is not the power system, an unknown class, an RF unit to record).
+
+        Per board it proposes the blank and three pin lists: `mapped_pins` pass straight through (core pins used as the
+        profile defines them); `blocked_pins` are left open (every other pin the board uses); `hazard_pins` are the
+        blocked pins that would do harm if they passed. `remapped` proposes a link where the board has a core function
+        only on a pin away from the profile's position.
+
+        The result carries a `completeness` report. When a part of the stack lacks pin tables, electrical limits or
+        grounding data, the result is marked incomplete and lists what to upload. The command returns 1 when it found
+        an error, 0 otherwise.
+      fr: |
+        Une simple liste de cartes dans l'ordre de l'empilement, pour `gencube check stack` et `check_stack()`. Le
+        contrôle accepte aussi un fichier de mission. Les options sont d'abord appliquées à chaque carte. Une broche
+        marquée `optional` compte comme connectée.
+
+        Pour chacune des 104 broches, le contrôle donne un état :
+
+        | État | Signification |
+        |---|---|
+        | `unused` | aucune carte n'emploie la broche |
+        | `single` | une seule carte l'emploie |
+        | `agree` | les cartes qui l'emploient portent la même fonction |
+        | `agree_class` | même type de signal, autre instance de bus (I2C A et B, CAN A et B, masse et masse analogique) |
+        | `conflict` | alimentation contre masse ou signal, masse contre signal, deux alimentations incompatibles, deux sorties sur une broche, deux signaux différents ; ou une carte dont la plage VBAT ne convient pas au rail du profil |
+        | `core_violation` | une carte emploie une broche du noyau du profil pour une autre fonction |
+
+        Sur une broche du noyau, chaque carte est jugée par rapport au profil ; entre cartes, seule la présence d'un
+        second pilote est signalée. Le contrôle signale ensuite les conflits d'adresse I2C et d'identifiant de nœud CAN
+        par instance de bus, le nombre de jeux de résistances de tirage et de terminaisons par rapport aux règles du
+        profil, un bus que le profil ne porte pas, et les risques de mise à la masse (plus d'une carte reliée
+        directement, une carte reliée directement qui n'est pas le système d'alimentation, une classe inconnue, un
+        équipement RF à inscrire).
+
+        Pour chaque carte, il propose la carte vierge et trois listes de broches : `mapped_pins` passent tout droit
+        (broches du noyau employées comme le profil les définit) ; `blocked_pins` restent ouvertes (toute autre broche
+        employée par la carte) ; `hazard_pins` sont les broches bloquées qui causeraient un dommage si elles passaient.
+        `remapped` propose un pont quand la carte n'a une fonction du noyau que sur une broche éloignée de la position
+        du profil.
+
+        Le résultat porte un rapport `completeness`. Quand une pièce de l'empilement n'a pas de brochage, de limites
+        électriques ou de données de masse, le résultat est marqué incomplet et énumère ce qu'il faut téléverser. La
+        commande renvoie 1 si elle a trouvé une erreur, 0 sinon.
+    example_note:
+      en: "`examples/stack_conflict.yaml`: three open-hardware boards. The check reports power against ground on H1-45 and H1-46."
+      fr: "`examples/stack_conflict.yaml` : trois cartes de matériel ouvert. Le contrôle signale une alimentation contre la masse sur H1-45 et H1-46."
+    example: |
+      schema: gencube.stack/1
+      profile: GC-A
+      boards:
+        - part: spacelab.obdh2
+        - part: acubesat.obc-adcs.v2-5
+        - part: libre-space.satnogs-comms.v0-3
+          options: {}
+vocab_intro:
+  en: |
+    Every list below is closed (`gencube.core.vocab`). A file that uses another word fails validation. Add a word to the
+    code, to both message catalogues where it is shown to users, and to this document before using it in data.
+  fr: |
+    Toutes les listes ci-dessous sont fermées (`gencube.core.vocab`). Un fichier qui emploie un autre mot échoue à la
+    validation. Ajoutez un mot au code, aux deux catalogues de messages s'il est affiché aux utilisateurs, et à ce
+    document avant de l'employer dans des données.
+closing:
+  en: |
+    Signal functions fall into kinds that the stack check uses: power (`P5V`, `P3V3`, `VBAT`, `P_OTHER`, `SW_OUT`),
+    ground (`GND`, `AGND`, `CHASSIS`), unconnected (`NC`) and signal (all others). `gencube.core.signals.guess_function`
+    proposes a function from a vendor signal name for importers; its result is a starting point to review, and a name it
+    cannot place becomes `OTHER`.
+  fr: |
+    Les fonctions de signal se répartissent en types qu'emploie le contrôle d'empilement : alimentation (`P5V`, `P3V3`,
+    `VBAT`, `P_OTHER`, `SW_OUT`), masse (`GND`, `AGND`, `CHASSIS`), non connecté (`NC`) et signal (toutes les autres).
+    `gencube.core.signals.guess_function` propose une fonction à partir du nom de signal d'un fabricant, à l'usage des
+    outils d'importation ; son résultat est un point de départ à relire, et un nom qu'il ne sait pas classer devient
+    `OTHER`.

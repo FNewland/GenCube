@@ -1,0 +1,74 @@
+# Backbone profile GC-B: short PC/104 stacks joined by a harness or mapping backplane, for 6U and 12U.
+# Owner ruling: same core signals as GC-A plus a second CAN bus, a shutdown line and an external debug port.
+# The battery voltage class is not fixed yet and stays a parameter.
+schema: gencube.profile/1
+id: GC-B
+name: {en: "GC-B: linked short stacks for 6U and 12U", fr: "GC-B : empilements courts reliés pour 6U et 12U"}
+sizes: ["6U", "12U"]
+architecture: linked_stacks
+provenance:
+  source: {title: "GenCube build brief, owner rulings", rev: "2026-12-15"}
+  confidence: confirmed
+pins:
+  H1-1: {function: CAN_A_L}
+  H1-3: {function: CAN_A_H}
+  H1-21: {function: I2C_B_SCL, note: "redundant I2C bus"}
+  H1-23: {function: I2C_B_SDA, note: "redundant I2C bus"}
+  H1-41: {function: I2C_A_SDA}
+  H1-43: {function: I2C_A_SCL}
+  H2-25: {function: P5V}
+  H2-26: {function: P5V}
+  H2-27: {function: P3V3}
+  H2-28: {function: P3V3}
+  H2-29: {function: GND}
+  H2-30: {function: GND}
+  H2-31: {function: GND}
+  H2-32: {function: GND}
+  H2-45: {function: VBAT}
+  H2-46: {function: VBAT}
+default_pin_state: open
+link_signals:
+  - {function: CORE, description: {en: "Every core signal of the stack pins above.", fr: "Tous les signaux du noyau des broches ci-dessus."}}
+  - {function: CAN_B, description: {en: "Second CAN bus (CAN_B_L, CAN_B_H). Its place inside a stack is not decided.", fr: "Second bus CAN (CAN_B_L, CAN_B_H). Sa place dans un empilement n'est pas décidée."}}
+  - {function: SHUTDOWN, description: {en: "Shutdown line.", fr: "Ligne d'arrêt."}}
+  - {function: DEBUG_PORT, description: {en: "External debug port.", fr: "Port de mise au point externe."}}
+electrical:
+  pin_current_max:
+    value: 2.0
+    unit: A
+    confidence: assumed
+    source: {title: "GenCube research note 10, section B1.3", note: "Connector catalogue rating falls to 2.3 A per pin with all pins powered; vendors limit to 2 to 3 A per pin and parallel two pins per rail."}
+    note: "Working assumption until the adapter blanks are tested."
+  rails:
+    VBAT: {min: null, max: null, unit: V, confidence: unknown, note: "depends on battery_voltage_class, which is undecided"}
+    P5V: {min: null, max: null, unit: V, confidence: unknown, note: "5 V nominal; tolerance not yet set"}
+    P3V3: {min: null, max: null, unit: V, confidence: unknown, note: "3.3 V nominal; tolerance not yet set"}
+bus_rules:
+  can_terminators_per_bus: 2
+  i2c_pullup_sets_per_bus: 1
+board_pitch:
+  status: undecided
+  value: null
+  unit: mm
+  candidates: [15.0, 15.24, 16.0]
+battery_voltage_class:
+  status: undecided
+  value: null
+  candidates: ["2S", "4S"]
+  confidence: unknown
+  note: "Candidates are the classes found in the vendor survey (6.0 to 8.4 V and 12.0 to 16.8 V). Owner decision pending."
+mechanical:
+  outline_mm: [90.17, 95.89]
+  hole_pattern: pc104
+  holes:
+    - {x: 5.08, y: 5.08}
+    - {x: 85.09, y: 5.08}
+    - {x: 8.89, y: 90.805}
+    - {x: 82.55, y: 90.805}
+  hole_diameter_mm: 3.2
+  rod: M3
+  confidence: confirmed
+  source: {title: "SatNOGS COMMS v0.3 PCB file (LibreCube template); AcubeSAT OBC PCB agrees within 0.02 mm", url: "https://gitlab.com/librespacefoundation/satnogs-comms/satnogs-comms-hardware", note: "Recorded in research note 10, section A1.1."}
+notes:
+  - "Connector and pins of the inter-stack link are not decided; link_signals lists what the link must carry."
+  - "Stacks mounted back to back do not share rod positions, because the hole pattern is not symmetric."

@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "StackBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "description": "Catalogue part id.",
+          "title": "Part",
+          "type": "string"
+        },
+        "options": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Chosen option-sheet choices.",
+          "title": "Options",
+          "type": "object"
+        }
+      },
+      "required": [
+        "part"
+      ],
+      "title": "StackBoard",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A bare list of boards for the conflict checker.",
+  "properties": {
+    "schema": {
+      "const": "gencube.stack/1",
+      "default": "gencube.stack/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "profile": {
+      "description": "Backbone profile id.",
+      "title": "Profile",
+      "type": "string"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What the stack is.",
+      "title": "Description"
+    },
+    "boards": {
+      "description": "Boards in stack order.",
+      "items": {
+        "$ref": "#/$defs/StackBoard"
+      },
+      "title": "Boards",
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile",
+    "boards"
+  ],
+  "title": "gencube.stack/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.stack.1.schema.json"
+}

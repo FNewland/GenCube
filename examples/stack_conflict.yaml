@@ -1,0 +1,13 @@
+# Three open-hardware boards stacked as they are, checked against profile GC-A.
+# Run:  gencube --public-only check stack examples/stack_conflict.yaml
+# The OBDH 2.0 puts 3.3 V on H1-45/46 where the AcubeSAT board has ground, and uses H2-45/46 as the
+# other boards do. The check reports the conflicts and the adapter blank each board needs.
+schema: gencube.stack/1
+profile: GC-A
+description:
+  en: "Open-hardware boards with conflicting pin use."
+  fr: "Cartes de matériel ouvert dont l'usage des broches est en conflit."
+boards:
+  - part: spacelab.obdh2
+  - part: acubesat.obc-adcs.v2-5
+  - part: libre-space.satnogs-comms.v0-3

@@ -1,0 +1,131 @@
+# LibreCube Board specification: public record of an open-hardware design.
+# Design licence: Specification text: licence not stated on the page (project documents recorded as CC BY 4.0). Project hardware policy: CERN-OHL-W.
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: librecube.board-spec.v1-1
+identity: {vendor: LibreCube, model: Board specification, revision: '1.1', url: 'https://librecube.codeberg.page/docs/standards/board_specification/'}
+category: custom
+summary: {en: 'Reference pin allocation for PC/104-style boards: two CAN buses, UARTs, switched 5 V lines.', fr: 'Affectation
+    de broches de référence pour cartes de type PC/104 : deux bus CAN, liaisons UART, lignes 5 V commutées.'}
+open_hardware: true
+licence: 'Specification text: licence not stated on the page (project documents recorded as CC BY 4.0). Project hardware policy:
+  CERN-OHL-W.'
+provenance:
+  source: {title: 'LibreCube Board specification: open repository', url: 'https://gitlab.com/librecube/librecube.gitlab.io',
+    licence: 'Specification text: licence not stated on the page (project documents recorded as CC BY 4.0). Project hardware
+      policy: CERN-OHL-W.', note: 'https://gitlab.com/librecube/librecube.gitlab.io (docs/standards/board_specification/index.md
+      and assets/pin_allocations.png); same text at https://librecube.codeberg.page/docs/standards/board_specification/'}
+  confidence: confirmed
+  note: confirmed
+stack:
+  type: PC104-H1H2
+  part_number: 2 x 52-pin PC/104-style headers H1, H2 (template footprint ESQ-126-39-x-D)
+  pins:
+    H1-1: {note: 'CAN bus A low, 1 Mbps', function: CAN_A_L, vendor_name: CAN_A_L}
+    H1-2: {note: 'CAN bus B low, 1 Mbps', function: CAN_B_L, vendor_name: CAN_B_L}
+    H1-3: {note: CAN bus A high, function: CAN_A_H, vendor_name: CAN_A_H}
+    H1-4: {note: CAN bus B high, function: CAN_B_H, vendor_name: CAN_B_H}
+    H1-5: {note: 'TM/TC bus A uplink, 115200 baud', function: OTHER, vendor_name: UART_A_UP}
+    H1-6: {note: TM/TC bus B uplink, function: OTHER, vendor_name: UART_B_UP}
+    H1-7: {note: TM/TC bus A downlink, function: OTHER, vendor_name: UART_A_DN}
+    H1-8: {note: TM/TC bus B downlink, function: OTHER, vendor_name: UART_B_DN}
+    H1-13: {note: TM/TC bus C uplink, function: OTHER, vendor_name: UART_C_UP}
+    H1-15: {note: TM/TC bus C downlink, function: OTHER, vendor_name: UART_C_DN}
+    H1-22: {note: TM/TC bus D uplink, function: OTHER, vendor_name: UART_D_UP}
+    H1-24: {note: TM/TC bus D downlink, function: OTHER, vendor_name: UART_D_DN}
+    H1-25: {note: permanent 5 V output, function: P5V, vendor_name: PWR_PERM}
+    H1-26: {note: permanent 5 V output, function: P5V, vendor_name: PWR_PERM}
+    H1-31: {note: 'battery charge input, 2.5-5.5 V', function: P_OTHER, vendor_name: CHARGE}
+    H1-32: {note: 'battery charge input, 2.5-5.5 V', function: P_OTHER, vendor_name: CHARGE}
+    H1-33: {note: ground, function: GND, vendor_name: GND}
+    H1-34: {note: ground, function: GND, vendor_name: GND}
+    H1-38: {note: payload bus E uplink, function: OTHER, vendor_name: UART_E_UP}
+    H1-40: {note: 'payload bus E downlink (source text says "F", figure says E)', function: OTHER, vendor_name: UART_E_DN}
+    H1-42: {note: payload bus F uplink, function: OTHER, vendor_name: UART_F_UP}
+    H1-44: {note: payload bus F downlink, function: OTHER, vendor_name: UART_F_DN}
+    H1-45: {note: 'enable power line 1, CMOS logic', function: SW_EN, vendor_name: ENA_PWR_1}
+    H1-46: {note: switched 5 V line 1, function: SW_OUT, vendor_name: PWR_1}
+    H1-47: {note: 'enable power line 2, CMOS logic', function: SW_EN, vendor_name: ENA_PWR_2}
+    H1-48: {note: switched 5 V line 2, function: SW_OUT, vendor_name: PWR_2}
+    H1-49: {note: 'enable power line 3, CMOS logic', function: SW_EN, vendor_name: ENA_PWR_3}
+    H1-50: {note: switched 5 V line 3, function: SW_OUT, vendor_name: PWR_3}
+    H1-51: {note: 'enable power line 4, CMOS logic', function: SW_EN, vendor_name: ENA_PWR_4}
+    H1-52: {note: switched 5 V line 4, function: SW_OUT, vendor_name: PWR_4}
+    H2-1: {note: enable power line 9, function: SW_EN, vendor_name: ENA_PWR_9}
+    H2-2: {note: switched 5 V line 9, function: SW_OUT, vendor_name: PWR_9}
+    H2-3: {note: enable power line 10, function: SW_EN, vendor_name: ENA_PWR_10}
+    H2-4: {note: switched 5 V line 10, function: SW_OUT, vendor_name: PWR_10}
+    H2-5: {note: enable power line 11, function: SW_EN, vendor_name: ENA_PWR_11}
+    H2-6: {note: switched 5 V line 11, function: SW_OUT, vendor_name: PWR_11}
+    H2-7: {note: enable power line 12, function: SW_EN, vendor_name: ENA_PWR_12}
+    H2-8: {note: switched 5 V line 12, function: SW_OUT, vendor_name: PWR_12}
+    H2-9: {note: enable power line 13, function: SW_EN, vendor_name: ENA_PWR_13}
+    H2-10: {note: switched 5 V line 13, function: SW_OUT, vendor_name: PWR_13}
+    H2-11: {note: enable power line 14, function: SW_EN, vendor_name: ENA_PWR_14}
+    H2-12: {note: switched 5 V line 14, function: SW_OUT, vendor_name: PWR_14}
+    H2-13: {note: enable power line 15, function: SW_EN, vendor_name: ENA_PWR_15}
+    H2-14: {note: switched 5 V line 15, function: SW_OUT, vendor_name: PWR_15}
+    H2-15: {note: enable power line 16, function: SW_EN, vendor_name: ENA_PWR_16}
+    H2-16: {note: switched 5 V line 16, function: SW_OUT, vendor_name: PWR_16}
+    H2-17: {note: enable power line 17, function: SW_EN, vendor_name: ENA_PWR_17}
+    H2-18: {note: switched 5 V line 17, function: SW_OUT, vendor_name: PWR_17}
+    H2-19: {note: enable power line 18, function: SW_EN, vendor_name: ENA_PWR_18}
+    H2-20: {note: switched 5 V line 18, function: SW_OUT, vendor_name: PWR_18}
+    H2-21: {note: enable power line 19, function: SW_EN, vendor_name: ENA_PWR_19}
+    H2-22: {note: switched 5 V line 19, function: SW_OUT, vendor_name: PWR_19}
+    H2-23: {note: enable power line 20, function: SW_EN, vendor_name: ENA_PWR_20}
+    H2-24: {note: switched 5 V line 20, function: SW_OUT, vendor_name: PWR_20}
+    H2-25: {note: permanent 5 V output, function: P5V, vendor_name: PWR_PERM}
+    H2-26: {note: permanent 5 V output, function: P5V, vendor_name: PWR_PERM}
+    H2-29: {note: ground, function: GND, vendor_name: GND}
+    H2-30: {note: ground, function: GND, vendor_name: GND}
+    H2-31: {note: ground, function: GND, vendor_name: GND}
+    H2-32: {note: ground, function: GND, vendor_name: GND}
+    H2-33: {note: enable power line 5, function: SW_EN, vendor_name: ENA_PWR_5}
+    H2-34: {note: switched 5 V line 5, function: SW_OUT, vendor_name: PWR_5}
+    H2-35: {note: enable power line 6, function: SW_EN, vendor_name: ENA_PWR_6}
+    H2-36: {note: switched 5 V line 6, function: SW_OUT, vendor_name: PWR_6}
+    H2-37: {note: enable power line 7, function: SW_EN, vendor_name: ENA_PWR_7}
+    H2-38: {note: switched 5 V line 7, function: SW_OUT, vendor_name: PWR_7}
+    H2-39: {note: enable power line 8, function: SW_EN, vendor_name: ENA_PWR_8}
+    H2-40: {note: switched 5 V line 8, function: SW_OUT, vendor_name: PWR_8}
+    H2-45: {note: 'direct battery output, 2.5-4.2 V', function: VBAT, vendor_name: BATT}
+    H2-46: {note: 'direct battery output, 2.5-4.2 V', function: VBAT, vendor_name: BATT}
+    H2-49: {note: remove before flight, function: INH_RBF, vendor_name: RBF_A}
+    H2-50: {note: remove before flight, function: INH_RBF, vendor_name: RBF_B}
+    H2-51: {note: deployment switch (figure label DEP_A), function: INH_SEP, vendor_name: DS_A}
+    H2-52: {note: deployment switch (figure label DEP_B), function: INH_SEP, vendor_name: DS_B}
+ports:
+  stack: {port_class: P7, connector: stack}
+buses:
+- {type: can, instance: A, connector: stack}
+- {type: can, instance: B, connector: stack}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins: {status: complete}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: LibreCube Board specification repository, how_to_obtain: open_repository}
+notes: ['Reference specification, not a purchasable board.', Board pitch 16 mm. No I2C and no 3.3 V rail in the specification.]

@@ -1,0 +1,120 @@
+# Build a CubeSat bacBus: public record of an open-hardware design.
+# Design licence: CERN-OHL-S 2.0
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: buildacubesat.bacbus.v4r2
+identity: {vendor: Build a CubeSat, model: bacBus, revision: v4r2, url: 'https://codeberg.org/buildacubesat-project/bac-hardware'}
+category: custom
+summary: {en: Reference card-edge bus (M.2 Key-M) with two CAN buses per bus., fr: 'Bus de référence sur connecteur de bord
+    de carte (M.2 Key-M), deux bus CAN par bus.'}
+open_hardware: true
+licence: CERN-OHL-S 2.0
+provenance:
+  source: {title: 'Build a CubeSat bacBus: open repository', url: 'https://codeberg.org/buildacubesat-project/bac-hardware',
+    licence: CERN-OHL-S 2.0, note: 'https://codeberg.org/buildacubesat-project/bac-hardware (bacbus/bacbus-v4r2-pinout.csv,
+      dated 2026-04-21)'}
+  confidence: confirmed
+  note: confirmed; project states the hardware is experimental and not flight-rated
+stack: {type: none}
+connectors:
+  bacbus_67:
+    type: M.2 Key-M card edge, 67 bacBus pins; two independent buses A and B
+    pins:
+      '1': {note: CAN PHY; max -27 to +42 V, function: CAN_A_L, vendor_name: CAN_1_L}
+      '2': {note: CAN PHY; max -27 to +42 V, function: CAN_A_H, vendor_name: CAN_1_H}
+      '3': {note: GND; max 0, function: GND, vendor_name: GND}
+      '4': {note: GND; max 0, function: GND, vendor_name: GND}
+      '5': {note: CAN PHY; max -27 to +42 V, function: CAN_B_L, vendor_name: CAN_2_L}
+      '6': {note: CAN PHY; max -27 to +42 V, function: CAN_B_H, vendor_name: CAN_2_H}
+      '7': {note: GND; max 0, function: GND, vendor_name: GND}
+      '8': {note: GND; max 0, function: GND, vendor_name: GND}
+      '9': {note: 3.3V logic; max 3.6, function: OTHER, vendor_name: EPS_OK}
+      '10': {note: 3.3V logic; max 3.6, function: OTHER, vendor_name: SYNC_PULSE}
+      '11': {note: 3.3V logic; max 3.6, function: OTHER, vendor_name: SAFE_MODE}
+      '12': {note: 3.3V logic; max 3.6, function: P_OTHER, vendor_name: 3V3_BKP_EN}
+      '13': {note: 3.3V logic; max 3.6, function: GPIO, vendor_name: HDRM_EN}
+      '14': {note: 3.3V logic; max 3.6, function: RF, vendor_name: RF_EN}
+      '15': {note: 3.3V logic; max 3.6, function: GPIO, vendor_name: PAYLOAD_EN}
+      '16': {function: GPIO, vendor_name: GPIO_1}
+      '17': {function: GPIO, vendor_name: GPIO_2}
+      '18': {function: GPIO, vendor_name: GPIO_3}
+      '19': {function: GPIO, vendor_name: GPIO_4}
+      '20': {function: GPIO, vendor_name: GPIO_5}
+      '21': {function: GPIO, vendor_name: GPIO_6}
+      '22': {function: GPIO, vendor_name: GPIO_7}
+      '23': {function: GPIO, vendor_name: GPIO_8}
+      '24': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '25': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '26': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '27': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '28': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '29': {note: 3.3V; max 3.6; 0.5A per pin, function: P3V3, vendor_name: 3V3_MAIN}
+      '30': {note: GND; max 0, function: GND, vendor_name: GND}
+      '31': {note: GND; max 0, function: GND, vendor_name: GND}
+      '32': {note: GND; max 0, function: GND, vendor_name: GND}
+      '33': {note: GND; max 0, function: GND, vendor_name: GND}
+      '34': {note: GND; max 0, function: GND, vendor_name: GND}
+      '35': {note: 3.3V; max 3.6; 0.5A per pin, function: P_OTHER, vendor_name: 3V3_BKP}
+      '36': {note: GND; max 0, function: GND, vendor_name: GND}
+      '37': {note: GND; max 0, function: GND, vendor_name: GND}
+      '38': {note: Battery bus; max 16.8; 0.5A per pin, function: VBAT, vendor_name: VBAT}
+      '39': {note: Battery bus; max 16.8; 0.5A per pin, function: VBAT, vendor_name: VBAT}
+      '40': {note: Battery bus; max 16.8; 0.5A per pin, function: VBAT, vendor_name: VBAT}
+      '41': {note: Battery bus; max 16.8; 0.5A per pin, function: VBAT, vendor_name: VBAT}
+      '42': {note: GND; max 0, function: GND, vendor_name: GND}
+      '43': {note: GND; max 0, function: GND, vendor_name: GND}
+      '44': {note: VBAT; max 16.8, function: INH_RBF, vendor_name: RBF}
+      '45': {note: VBAT; max 16.8, function: INH_SEP, vendor_name: DEPLOY_SW_1}
+      '46': {note: VBAT; max 16.8, function: INH_SEP, vendor_name: DEPLOY_SW_2}
+      '47': {function: RESERVED, vendor_name: RESERVED_1}
+      '48': {function: RESERVED, vendor_name: RESERVED_2}
+      '49': {function: RESERVED, vendor_name: RESERVED_3}
+      '50': {function: GPIO, vendor_name: GPIO_9}
+      '51': {function: GPIO, vendor_name: GPIO_10}
+      '52': {function: GPIO, vendor_name: GPIO_11}
+      '53': {function: GPIO, vendor_name: GPIO_12}
+      '54': {function: GPIO, vendor_name: GPIO_13}
+      '55': {function: GPIO, vendor_name: GPIO_14}
+      '56': {function: GPIO, vendor_name: GPIO_15}
+      '57': {function: GPIO, vendor_name: GPIO_16}
+      '58': {note: GND; max 0, function: GND, vendor_name: GND}
+      '59': {note: GND; max 0, function: GND, vendor_name: GND}
+      '60': {note: GND; max 0, function: GND, vendor_name: GND}
+      '61': {note: GND; max 0, function: GND, vendor_name: GND}
+      '62': {note: GND; max 0, function: GND, vendor_name: GND}
+      '63': {note: GND; max 0, function: GND, vendor_name: GND}
+      '64': {note: 5V; max 5.5; 0.5A per pin, function: P5V, vendor_name: 5V_MAIN}
+      '65': {note: 5V; max 5.5; 0.5A per pin, function: P5V, vendor_name: 5V_MAIN}
+      '66': {note: 5V; max 5.5; 0.5A per pin, function: P5V, vendor_name: 5V_MAIN}
+      '67': {note: 5V; max 5.5; 0.5A per pin, function: P5V, vendor_name: 5V_MAIN}
+buses:
+- {type: can, instance: A}
+- {type: can, instance: B}
+completeness:
+  pins: {status: complete}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Build a CubeSat bacBus repository, how_to_obtain: open_repository}
+notes: ['Reference profile, not PC/104.', The project states the hardware is experimental and not flight-rated.]

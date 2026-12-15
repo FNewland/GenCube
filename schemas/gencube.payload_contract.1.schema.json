@@ -1,0 +1,458 @@
+{
+  "$defs": {
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "PortClass": {
+      "description": "The ten peripheral port classes. Names and definitions are in data/port_classes.yaml.",
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "title": "PortClass",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SizeClass": {
+      "enum": [
+        "1U",
+        "2U",
+        "3U",
+        "4U",
+        "6U",
+        "12U"
+      ],
+      "title": "SizeClass",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "ThermalClass": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "unknown"
+      ],
+      "title": "ThermalClass",
+      "type": "string"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the platform offers a payload, for one size and profile.",
+  "properties": {
+    "schema": {
+      "const": "gencube.payload_contract/1",
+      "default": "gencube.payload_contract/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Contract id.",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "size": {
+      "$ref": "#/$defs/SizeClass",
+      "description": "Spacecraft size."
+    },
+    "profile": {
+      "description": "Backbone profile id.",
+      "title": "Profile",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default provenance; assumed until derived by analysis."
+    },
+    "volume_mm": {
+      "$ref": "#/$defs/Value",
+      "description": "Payload envelope [x, y, z] in millimetres."
+    },
+    "mass_max": {
+      "$ref": "#/$defs/Value",
+      "description": "Largest payload mass in grams."
+    },
+    "power": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "description": "Power available per rail (P5V, P3V3, VBAT) in watts, orbit average.",
+      "title": "Power",
+      "type": "object"
+    },
+    "power_peak": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "description": "Peak power per rail in watts.",
+      "title": "Power Peak",
+      "type": "object"
+    },
+    "data_interfaces": {
+      "description": "Port classes offered to the payload.",
+      "items": {
+        "$ref": "#/$defs/PortClass"
+      },
+      "title": "Data Interfaces",
+      "type": "array"
+    },
+    "thermal_class": {
+      "$ref": "#/$defs/ThermalClass",
+      "default": "unknown",
+      "description": "Thermal interface class offered."
+    },
+    "fov_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Field-of-view and aperture notes.",
+      "title": "Fov Notes"
+    },
+    "notes": {
+      "description": "Remarks.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "size",
+    "profile",
+    "volume_mm",
+    "mass_max"
+  ],
+  "title": "gencube.payload_contract/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.payload_contract.1.schema.json"
+}

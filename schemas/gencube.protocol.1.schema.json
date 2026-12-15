@@ -1,0 +1,1383 @@
+{
+  "$defs": {
+    "BusType": {
+      "enum": [
+        "i2c",
+        "can",
+        "uart",
+        "rs422",
+        "rs485",
+        "spi",
+        "spacewire",
+        "ethernet",
+        "lvds",
+        "usb",
+        "analogue",
+        "discrete",
+        "other"
+      ],
+      "title": "BusType",
+      "type": "string"
+    },
+    "Category": {
+      "enum": [
+        "structure",
+        "eps",
+        "battery",
+        "solar_panel",
+        "obc",
+        "uhf_radio",
+        "sband_tx",
+        "xband_tx",
+        "antenna",
+        "antenna_release",
+        "adcs_integrated",
+        "reaction_wheel",
+        "magnetorquer",
+        "sun_sensor",
+        "star_tracker",
+        "magnetometer",
+        "gnss",
+        "propulsion",
+        "camera",
+        "payload_processor",
+        "deployable",
+        "harness_adapter",
+        "adapter_board",
+        "mechanical_adapter",
+        "custom"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Command": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Command bytes, or the text template for an ASCII protocol.",
+          "title": "Code"
+        },
+        "args": {
+          "description": "Arguments in order.",
+          "items": {
+            "$ref": "#/$defs/DataField"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "reply": {
+          "description": "Reply fields in order.",
+          "items": {
+            "$ref": "#/$defs/DataField"
+          },
+          "title": "Reply",
+          "type": "array"
+        },
+        "reply_len": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reply length in bytes.",
+          "title": "Reply Len"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransactionPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Transaction pattern of this command."
+        },
+        "class_op": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Operation of the generic class interface this maps to.",
+          "title": "Class Op"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the command does.",
+          "title": "Description"
+        }
+      },
+      "title": "Command",
+      "type": "object"
+    },
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Conversion": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "none",
+          "description": "Kind of raw-to-engineering conversion.",
+          "enum": [
+            "none",
+            "linear",
+            "polynomial",
+            "lookup",
+            "vendor_curve"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "coefficients": {
+          "description": "Coefficients, lowest order first.",
+          "items": {
+            "type": "number"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "table": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "description": "Lookup table.",
+          "title": "Table",
+          "type": "object"
+        },
+        "curve": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of a vendor curve with per-unit constants.",
+          "title": "Curve"
+        }
+      },
+      "title": "Conversion",
+      "type": "object"
+    },
+    "DataField": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "name": {
+          "description": "Field name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "u8, i16, u32, f32, bytes, string, bitfield...",
+          "title": "Type"
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Byte offset in the reply or argument block.",
+          "title": "Offset"
+        },
+        "bits": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[first, last] bit for a bit field.",
+          "title": "Bits"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Engineering unit after conversion.",
+          "title": "Unit"
+        },
+        "convert": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Conversion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw-to-engineering conversion."
+        },
+        "class_field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Field of the generic class interface this maps to.",
+          "title": "Class Field"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Meaning of the field.",
+          "title": "Description"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DataField",
+      "type": "object"
+    },
+    "Framing": {
+      "enum": [
+        "none",
+        "slip_crc16_ccitt",
+        "esc_1f_som_eom",
+        "sync_len_crc32",
+        "ubx",
+        "ascii_line_crc32",
+        "ascii_bracket_crc16_xmodem",
+        "csp",
+        "custom"
+      ],
+      "title": "Framing",
+      "type": "string"
+    },
+    "FramingSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "$ref": "#/$defs/Framing",
+          "default": "none",
+          "description": "Framing from the closed list; custom names a hand-written hook."
+        },
+        "checksum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Checksum rule.",
+          "title": "Checksum"
+        },
+        "endian": {
+          "anyOf": [
+            {
+              "enum": [
+                "little",
+                "big"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Byte order of multi-byte fields.",
+          "title": "Endian"
+        },
+        "params": {
+          "additionalProperties": true,
+          "description": "Parameters of the framing.",
+          "title": "Params",
+          "type": "object"
+        },
+        "hook": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the hand-written hook when style is custom.",
+          "title": "Hook"
+        }
+      },
+      "title": "FramingSpec",
+      "type": "object"
+    },
+    "GroupState": {
+      "enum": [
+        "complete",
+        "partial",
+        "missing",
+        "not_applicable"
+      ],
+      "title": "GroupState",
+      "type": "string"
+    },
+    "GroupStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/GroupState",
+          "description": "complete, partial, missing or not_applicable."
+        },
+        "needs_upload": {
+          "description": "What to upload, and the document that holds it.",
+          "items": {
+            "$ref": "#/$defs/UploadItem"
+          },
+          "title": "Needs Upload",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "GroupStatus",
+      "type": "object"
+    },
+    "HowToObtain": {
+      "enum": [
+        "vendor_download",
+        "vendor_request",
+        "with_purchase",
+        "nda",
+        "open_repository",
+        "measure",
+        "unknown"
+      ],
+      "title": "HowToObtain",
+      "type": "string"
+    },
+    "PatternUse": {
+      "additionalProperties": false,
+      "properties": {
+        "use": {
+          "$ref": "#/$defs/TransactionPattern",
+          "description": "Pattern from the closed list."
+        },
+        "roles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Command or telemetry name playing each role of the pattern (arm, act, verify...).",
+          "title": "Roles",
+          "type": "object"
+        },
+        "hook": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hand-written hook when use is custom.",
+          "title": "Hook"
+        }
+      },
+      "required": [
+        "use"
+      ],
+      "title": "PatternUse",
+      "type": "object"
+    },
+    "ProtocolFamily": {
+      "enum": [
+        "register_map",
+        "command_response",
+        "ascii",
+        "csp",
+        "binary_framed",
+        "canopen",
+        "analogue_discrete",
+        "unknown"
+      ],
+      "title": "ProtocolFamily",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "TelemetryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Request bytes or text.",
+          "title": "Request"
+        },
+        "reply_len": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reply length in bytes.",
+          "title": "Reply Len"
+        },
+        "fields": {
+          "description": "Fields of the reply.",
+          "items": {
+            "$ref": "#/$defs/DataField"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransactionPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Transaction pattern."
+        },
+        "period_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Suggested polling period.",
+          "title": "Period S"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the item reports.",
+          "title": "Description"
+        }
+      },
+      "title": "TelemetryItem",
+      "type": "object"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Timing": {
+      "additionalProperties": false,
+      "properties": {
+        "min_gap_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortest time between commands.",
+          "title": "Min Gap Ms"
+        },
+        "reply_delay_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Wait between write and read.",
+          "title": "Reply Delay Ms"
+        },
+        "timeout_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reply timeout.",
+          "title": "Timeout Ms"
+        },
+        "retries": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Retries before the unit is reported silent.",
+          "title": "Retries"
+        },
+        "watchdog_command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Command that services the unit's watchdog.",
+          "title": "Watchdog Command"
+        },
+        "watchdog_period_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Longest time between watchdog services.",
+          "title": "Watchdog Period S"
+        }
+      },
+      "title": "Timing",
+      "type": "object"
+    },
+    "TransactionPattern": {
+      "enum": [
+        "write_then_read",
+        "poll_until_flag",
+        "start_wait_fetch",
+        "read_modify_write",
+        "arm_then_act",
+        "periodic_kick",
+        "stream_parse",
+        "custom"
+      ],
+      "title": "TransactionPattern",
+      "type": "string"
+    },
+    "Transport": {
+      "additionalProperties": false,
+      "properties": {
+        "bus": {
+          "$ref": "#/$defs/BusType",
+          "description": "Bus the protocol runs on."
+        },
+        "address": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "I2C address, CAN id or CSP node."
+        },
+        "port": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CSP port."
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Value"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bit rate."
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "UART settings.",
+          "title": "Settings"
+        },
+        "option": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Option-sheet choice of the part that selects this transport, as name=choice.",
+          "title": "Option"
+        }
+      },
+      "required": [
+        "bus"
+      ],
+      "title": "Transport",
+      "type": "object"
+    },
+    "UploadItem": {
+      "additionalProperties": false,
+      "description": "One thing a user has to upload before the data group is complete.",
+      "properties": {
+        "item": {
+          "description": "What is missing, as a short key or phrase (stack pin table, I2C address).",
+          "title": "Item",
+          "type": "string"
+        },
+        "vendor_document": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Title of the vendor document that holds it.",
+          "title": "Vendor Document"
+        },
+        "how_to_obtain": {
+          "$ref": "#/$defs/HowToObtain",
+          "default": "unknown",
+          "description": "How a user can get that document."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark for the user.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "UploadItem",
+      "type": "object"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.protocol/1",
+      "default": "gencube.protocol/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Id of the protocol description.",
+      "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "unit_class": {
+      "$ref": "#/$defs/Category",
+      "description": "Generic unit class the protocol is mapped to."
+    },
+    "family": {
+      "$ref": "#/$defs/ProtocolFamily",
+      "default": "unknown",
+      "description": "Protocol family."
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One line on the protocol.",
+      "title": "Summary"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default source, confidence and tier."
+    },
+    "transports": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Transport"
+      },
+      "description": "Alternative transports by name.",
+      "title": "Transports",
+      "type": "object"
+    },
+    "framing": {
+      "$ref": "#/$defs/FramingSpec",
+      "description": "Framing and checksum."
+    },
+    "timing": {
+      "$ref": "#/$defs/Timing",
+      "description": "Timing constraints."
+    },
+    "commands": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Command"
+      },
+      "description": "Commands by name.",
+      "title": "Commands",
+      "type": "object"
+    },
+    "telemetry": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TelemetryItem"
+      },
+      "description": "Telemetry items by name.",
+      "title": "Telemetry",
+      "type": "object"
+    },
+    "patterns": {
+      "description": "Multi-step transactions.",
+      "items": {
+        "$ref": "#/$defs/PatternUse"
+      },
+      "title": "Patterns",
+      "type": "array"
+    },
+    "class_interface": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Generic class operation to command name, for operations not mapped on a command.",
+      "title": "Class Interface",
+      "type": "object"
+    },
+    "status": {
+      "$ref": "#/$defs/GroupStatus",
+      "description": "Completeness of the description and what to upload."
+    },
+    "notes": {
+      "description": "Remarks.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "unit_class"
+  ],
+  "title": "gencube.protocol/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.protocol.1.schema.json"
+}

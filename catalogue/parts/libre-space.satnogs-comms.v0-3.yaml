@@ -1,0 +1,87 @@
+# Libre Space Foundation SatNOGS COMMS: public record of an open-hardware design.
+# Design licence: CERN OHL v1.2
+# Pin functions were assigned by tools/seed_open_hardware.py from the signal names; the name in the source is kept in vendor_name.
+# This record (the data, not the design) is offered under CC BY 4.0.
+schema: gencube.part/1
+id: libre-space.satnogs-comms.v0-3
+identity: {vendor: Libre Space Foundation, model: SatNOGS COMMS, revision: '0.3', url: 'https://gitlab.com/librespacefoundation/satnogs-comms/satnogs-comms-hardware'}
+category: uhf_radio
+summary: {en: UHF and S-band transceiver board on the LibreCube PC/104 template., fr: Carte émetteur-récepteur UHF et bande
+    S sur le gabarit PC/104 de LibreCube.}
+open_hardware: true
+licence: CERN OHL v1.2
+provenance:
+  source: {title: 'Libre Space Foundation SatNOGS COMMS: open repository', url: 'https://gitlab.com/librespacefoundation/satnogs-comms/satnogs-comms-hardware',
+    licence: CERN OHL v1.2, note: 'https://gitlab.com/librespacefoundation/satnogs-comms/satnogs-comms-hardware (satnogs-comms.kicad_pcb,
+      J102=H1, J103=H2 pad nets, default branch 2026-12-14)'}
+  confidence: confirmed
+  note: confirmed from PCB netlist; H1/H2 assignment of J102/J103 inferred from net names
+stack:
+  type: PC104-H1H2
+  part_number: Samtec ESQ-126-39 footprint from the LibreCube PCB template
+  pins:
+    H1-1: {function: CAN_A_L, vendor_name: CAN_A_L}
+    H1-2: {function: CAN_B_L, vendor_name: CAN_B_L}
+    H1-3: {function: CAN_A_H, vendor_name: CAN_A_H}
+    H1-4: {function: CAN_B_H, vendor_name: CAN_B_H}
+    H1-5: {function: UART_TX, vendor_name: UART_C_TO_BUS}
+    H1-6: {function: UART_TX, vendor_name: UART_D_TO_BUS}
+    H1-7: {function: UART_RX, vendor_name: UART_C_FROM_BUS}
+    H1-8: {function: UART_RX, vendor_name: UART_D_FROM_BUS}
+    H1-9: {function: SPI_CS, vendor_name: SPI_A_CS}
+    H1-10: {function: SPI_MOSI, vendor_name: SPI_A_MOSI}
+    H1-11: {function: SPI_SCK, vendor_name: SPI_A_CLK}
+    H1-12: {function: SPI_MISO, vendor_name: SPI_A_MISO}
+    H1-13: {function: UART_TX, vendor_name: UART_A_TO_BUS}
+    H1-15: {function: UART_RX, vendor_name: UART_A_FROM_BUS}
+    H1-21: {function: I2C_B_SCL, vendor_name: I2C_B_SCL}
+    H1-22: {function: UART_TX, vendor_name: UART_B_TO_BUS}
+    H1-23: {function: I2C_B_SDA, vendor_name: I2C_B_SDA}
+    H1-24: {function: UART_RX, vendor_name: UART_B_FROM_BUS}
+    H1-33: {function: GND, vendor_name: GNDPWR}
+    H1-34: {function: GND, vendor_name: GNDPWR}
+    H1-41: {function: I2C_A_SDA, vendor_name: I2C_A_SDA}
+    H1-43: {function: I2C_A_SCL, vendor_name: I2C_A_SCL}
+    H2-11: {function: VBAT, vendor_name: VBAT_2}
+    H2-12: {function: VBAT, vendor_name: VBAT_1}
+    H2-29: {function: GND, vendor_name: GNDPWR}
+    H2-30: {function: GND, vendor_name: GNDPWR}
+    H2-31: {function: GND, vendor_name: GNDPWR}
+    H2-32: {function: GND, vendor_name: GNDPWR}
+    H2-45: {function: VBAT, vendor_name: VBAT_0}
+    H2-46: {function: VBAT, vendor_name: VBAT_0}
+ports:
+  stack: {port_class: P7, connector: stack}
+buses:
+- {type: i2c, instance: A, connector: stack}
+- {type: i2c, instance: B, connector: stack}
+- {type: can, instance: A, connector: stack}
+- {type: can, instance: B, connector: stack}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins: {status: complete}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Libre Space Foundation SatNOGS COMMS repository, how_to_obtain: open_repository}
+notes: [Pin table read from the PCB netlist; which connector is H1 and which is H2 was inferred from net names.]

@@ -1,0 +1,59 @@
+# Example 3U mission baseline built from public catalogue records only.
+# It shows option choices, parts outside the stack, harness entries and a value taken by reference.
+schema: gencube.mission/1
+id: example-3u
+identity:
+  name: "Example 3U Earth observation mission"
+  short_name: EX3
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 3U spacecraft with a camera payload. Example file; not a flight design."
+    fr: "Un satellite 3U avec une caméra en charge utile. Fichier d'exemple ; ce n'est pas une conception de vol."
+language: fr
+size: "3U"
+profile: GC-A
+orbit:
+  type: sso
+  altitude_km: {value: 500, unit: km, confidence: assumed}
+  ltan: "10:30"
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+payload:
+  name: "Camera"
+  contract: 3u-gc-a
+  description: {en: "Custom camera unit on a tray.", fr: "Caméra sur mesure montée sur un plateau."}
+  # the payload is sized to the contract: its mass limit is taken by reference, with the contract's provenance
+  mass: {ref: "contract:3u-gc-a#mass_max"}
+  data_interfaces: [P3, P8]
+  thermal_class: T1
+parts:
+  - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+  - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+  - {designator: mtq, part: isispace.imtq-v2, stack: main, position: 4}
+  - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the camera"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      power_w:
+        payload: {value: 3.0, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+ground_stations:
+  - {name: "Example station", bands: [UHF, S]}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: radio, direction: downlink, band: S, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

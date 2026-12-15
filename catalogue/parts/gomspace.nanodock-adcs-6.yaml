@@ -1,0 +1,44 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: gomspace.nanodock-adcs-6
+identity: {vendor: GomSpace, model: NanoDock ADCS-6, url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-adcs-6-13.pdf'}
+category: custom
+provenance:
+  source: {title: Datasheet NanoDock ADCS-6, rev: '1.3', url: 'https://gomspace.com/wp-content/uploads/2025/12/gs-ds-nanodock-adcs-6-13.pdf'}
+  confidence: extracted
+stack: {type: PC104-H1H2}
+mechanical:
+  hole_pattern: pc104
+  mass: {value: 64, unit: g}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: Datasheet NanoDock ADCS-6, how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

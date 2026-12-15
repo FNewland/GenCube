@@ -1,0 +1,43 @@
+# Headline record of a commercial part (public tier): maker, model, category, mass, size and source only.
+# Written by tools/import_research.py. Pin tables and limits are in the private store.
+schema: gencube.part/1
+id: clyde-space.3g-eps-no-inhibits-25-02451-25-02452-01-02453
+identity: {vendor: Clyde Space, model: 3G EPS no-inhibits (25-02451 / 25-02452 / 01-02453), url: 'https://usermanual.wiki/Document/ClydeSpace20EPS20User20Manual133520RevD.710488976/help'}
+category: eps
+provenance:
+  source: {title: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', rev: 'Issue D, 2017-10-11', url: 'https://usermanual.wiki/Document/ClydeSpace20EPS20User20Manual133520RevD.710488976/help',
+    page: 'Table 8-4, Table 9-1'}
+  confidence: extracted
+stack: {type: PC104-H1H2}
+mechanical: {hole_pattern: pc104}
+completeness:
+  pins:
+    status: missing
+    needs_upload:
+    - {item: stack_pin_table, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  electrical_limits:
+    status: missing
+    needs_upload:
+    - {item: electrical_limits, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  grounding:
+    status: missing
+    needs_upload:
+    - {item: grounding_scheme, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  command_set:
+    status: missing
+    needs_upload:
+    - {item: command_set, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  mechanical_drawing:
+    status: missing
+    needs_upload:
+    - {item: mechanical_drawing, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  thermal_limits:
+    status: missing
+    needs_upload:
+    - {item: thermal_limits, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+  inhibits:
+    status: missing
+    needs_upload:
+    - {item: inhibit_wiring, vendor_document: 'User Manual: 3rd Generation EPS Range - No Inhibits, USM-1335', how_to_obtain: vendor_download}
+notes: ['Headline record of a commercial part. Pin tables, limits and commands come from the vendor document and belong in
+    the private store.']

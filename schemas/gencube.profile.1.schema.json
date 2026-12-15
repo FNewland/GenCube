@@ -1,0 +1,976 @@
+{
+  "$defs": {
+    "BusRules": {
+      "additionalProperties": false,
+      "properties": {
+        "can_terminators_per_bus": {
+          "description": "Terminators each CAN bus must have.",
+          "title": "Can Terminators Per Bus",
+          "type": "integer"
+        },
+        "i2c_pullup_sets_per_bus": {
+          "description": "Pull-up sets each I2C bus must have.",
+          "title": "I2C Pullup Sets Per Bus",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "can_terminators_per_bus",
+        "i2c_pullup_sets_per_bus"
+      ],
+      "title": "BusRules",
+      "type": "object"
+    },
+    "Confidence": {
+      "description": "How far a recorded value can be trusted.",
+      "enum": [
+        "confirmed",
+        "extracted",
+        "second_hand",
+        "derived",
+        "assumed",
+        "unknown"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Decision": {
+      "description": "State of a profile parameter.",
+      "enum": [
+        "decided",
+        "undecided"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "Electrical": {
+      "additionalProperties": false,
+      "properties": {
+        "pin_current_max": {
+          "$ref": "#/$defs/Value",
+          "description": "Current assumed per stack pin in amperes, with its source and confidence."
+        },
+        "rails": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Range"
+          },
+          "description": "Voltage range of each backbone rail in volts.",
+          "propertyNames": {
+            "$ref": "#/$defs/SignalFunction"
+          },
+          "title": "Rails",
+          "type": "object"
+        }
+      },
+      "required": [
+        "pin_current_max"
+      ],
+      "title": "Electrical",
+      "type": "object"
+    },
+    "Hole": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "description": "x in mm from the board corner away from the connector, along the 90.17 mm edge.",
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "description": "y in mm from the same corner.",
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Hole",
+      "type": "object"
+    },
+    "LinkSignal": {
+      "additionalProperties": false,
+      "description": "A signal carried between short stacks by harness or mapping backplane.",
+      "properties": {
+        "function": {
+          "description": "Signal or signal group (a SignalFunction name, or a group such as DEBUG_PORT).",
+          "title": "Function",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What it is for.",
+          "title": "Description"
+        },
+        "pins_decided": {
+          "default": false,
+          "description": "True once connector and pins are fixed.",
+          "title": "Pins Decided",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "function"
+      ],
+      "title": "LinkSignal",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "description": "A profile parameter that may still be undecided.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "status": {
+          "$ref": "#/$defs/Decision",
+          "description": "decided or undecided."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The chosen value; null while undecided.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unit of the value.",
+          "title": "Unit"
+        },
+        "candidates": {
+          "description": "Values under consideration.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "ProfileMechanical": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        },
+        "outline_mm": {
+          "description": "Board outline [x, y] in millimetres.",
+          "items": {
+            "type": "number"
+          },
+          "title": "Outline Mm",
+          "type": "array"
+        },
+        "hole_pattern": {
+          "description": "Id of the hole pattern.",
+          "title": "Hole Pattern",
+          "type": "string"
+        },
+        "holes": {
+          "description": "Hole centres.",
+          "items": {
+            "$ref": "#/$defs/Hole"
+          },
+          "title": "Holes",
+          "type": "array"
+        },
+        "hole_diameter_mm": {
+          "description": "Drill diameter.",
+          "title": "Hole Diameter Mm",
+          "type": "number"
+        },
+        "rod": {
+          "description": "Rod size of the stack cage.",
+          "title": "Rod",
+          "type": "string"
+        },
+        "connector_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Position of the H1/H2 connector.",
+          "title": "Connector Note"
+        }
+      },
+      "required": [
+        "outline_mm",
+        "hole_pattern",
+        "holes",
+        "hole_diameter_mm",
+        "rod"
+      ],
+      "title": "ProfileMechanical",
+      "type": "object"
+    },
+    "ProfilePin": {
+      "additionalProperties": false,
+      "properties": {
+        "function": {
+          "$ref": "#/$defs/SignalFunction",
+          "description": "Function of the pin on the backbone."
+        },
+        "pass_through": {
+          "default": true,
+          "description": "True when the pin passes between boards. Every pin not listed is open.",
+          "title": "Pass Through",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remark.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "function"
+      ],
+      "title": "ProfilePin",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value came from and where it may be stored. Empty fields inherit the record default.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source document. Inherits the record default when absent."
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trust level. Inherits the record default when absent."
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "public or private. Set by the loader from the store the value came from."
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Free remark on this value.",
+          "title": "Note"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Range": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "A minimum and a maximum with provenance. Either end may be unknown.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Lower limit. null means unknown.",
+              "title": "Min"
+            },
+            "max": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Upper limit. null means unknown.",
+              "title": "Max"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of both limits.",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a range in another file, as kind:id#dotted.path.",
+              "title": "Ref"
+            }
+          },
+          "title": "Range",
+          "type": "object"
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ]
+    },
+    "SignalFunction": {
+      "description": "What a pin does, in GenCube's own words. The vendor's name is kept beside it.",
+      "enum": [
+        "I2C_A_SDA",
+        "I2C_A_SCL",
+        "I2C_B_SDA",
+        "I2C_B_SCL",
+        "CAN_A_L",
+        "CAN_A_H",
+        "CAN_B_L",
+        "CAN_B_H",
+        "P5V",
+        "P3V3",
+        "VBAT",
+        "P_OTHER",
+        "SW_OUT",
+        "SW_EN",
+        "GND",
+        "AGND",
+        "CHASSIS",
+        "UART_TX",
+        "UART_RX",
+        "RS4XX",
+        "SPI_SCK",
+        "SPI_MOSI",
+        "SPI_MISO",
+        "SPI_CS",
+        "GPIO",
+        "PPS",
+        "RESET",
+        "SHUTDOWN",
+        "INH_RBF",
+        "INH_SEP",
+        "INH_KILL",
+        "RF",
+        "ANALOG",
+        "DEBUG",
+        "HS_DATA",
+        "RESERVED",
+        "NC",
+        "OTHER"
+      ],
+      "title": "SignalFunction",
+      "type": "string"
+    },
+    "SizeClass": {
+      "enum": [
+        "1U",
+        "2U",
+        "3U",
+        "4U",
+        "6U",
+        "12U"
+      ],
+      "title": "SizeClass",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "The document a value was read from.",
+      "properties": {
+        "title": {
+          "description": "Title of the document, repository or page.",
+          "title": "Title",
+          "type": "string"
+        },
+        "rev": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Revision, issue or date of the document.",
+          "title": "Rev"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the document was found.",
+          "title": "Url"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Page, table or section holding the value.",
+          "title": "Page"
+        },
+        "licence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Licence of the source, when it states one.",
+          "title": "Licence"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Anything a reader needs to know about this source.",
+          "title": "Note"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Tier": {
+      "description": "Where a value may be stored.",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One recorded value with its unit and provenance.",
+          "properties": {
+            "source": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Source"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Source document. Inherits the record default when absent."
+            },
+            "confidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Confidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Trust level. Inherits the record default when absent."
+            },
+            "tier": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Tier"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "public or private. Set by the loader from the store the value came from."
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Free remark on this value.",
+              "title": "Note"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The value. null means unknown.",
+              "title": "Value"
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Unit of measure (SI symbol, or g, mm, degC, W, V, A, ohm).",
+              "title": "Unit"
+            },
+            "ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Reference to a value in another file, as kind:id#dotted.path. The loader fills in the value.",
+              "title": "Ref"
+            }
+          },
+          "title": "Value",
+          "type": "object"
+        },
+        {
+          "type": [
+            "number",
+            "string",
+            "boolean"
+          ]
+        },
+        {
+          "items": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "type": "array"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "gencube.profile/1",
+      "default": "gencube.profile/1",
+      "description": "Schema name and version.",
+      "title": "Schema",
+      "type": "string"
+    },
+    "id": {
+      "description": "Profile id: GC-A or GC-B.",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      ],
+      "description": "Name shown to users.",
+      "title": "Name"
+    },
+    "sizes": {
+      "description": "Spacecraft sizes the profile serves.",
+      "items": {
+        "$ref": "#/$defs/SizeClass"
+      },
+      "title": "Sizes",
+      "type": "array"
+    },
+    "architecture": {
+      "description": "stack: one PC/104 stack. linked_stacks: short stacks joined by harness or mapping backplane.",
+      "enum": [
+        "stack",
+        "linked_stacks"
+      ],
+      "title": "Architecture",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "description": "Default provenance of the profile's values."
+    },
+    "pins": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ProfilePin"
+      },
+      "description": "Core pins of the stack connector. Pins not listed are open and never pass between boards.",
+      "title": "Pins",
+      "type": "object"
+    },
+    "default_pin_state": {
+      "const": "open",
+      "default": "open",
+      "description": "State of every pin not listed.",
+      "title": "Default Pin State",
+      "type": "string"
+    },
+    "link_signals": {
+      "description": "Signals carried between stacks (linked_stacks only).",
+      "items": {
+        "$ref": "#/$defs/LinkSignal"
+      },
+      "title": "Link Signals",
+      "type": "array"
+    },
+    "electrical": {
+      "$ref": "#/$defs/Electrical",
+      "description": "Electrical limits."
+    },
+    "bus_rules": {
+      "$ref": "#/$defs/BusRules",
+      "description": "Terminator and pull-up counts."
+    },
+    "board_pitch": {
+      "$ref": "#/$defs/Parameter",
+      "description": "Board-to-board pitch of the stack cage in millimetres."
+    },
+    "battery_voltage_class": {
+      "$ref": "#/$defs/Parameter",
+      "description": "Battery bus voltage class."
+    },
+    "mechanical": {
+      "$ref": "#/$defs/ProfileMechanical",
+      "description": "Board outline and hole pattern."
+    },
+    "notes": {
+      "description": "Remarks.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "sizes",
+    "architecture",
+    "pins",
+    "electrical",
+    "bus_rules",
+    "board_pitch",
+    "battery_voltage_class",
+    "mechanical"
+  ],
+  "title": "gencube.profile/1",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gencube.example/schemas/gencube.profile.1.schema.json"
+}
