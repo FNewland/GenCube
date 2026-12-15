@@ -1,0 +1,155 @@
+schema: gencube.generated/1
+document: mass_budget
+title:
+  en: Mass budget
+  fr: Bilan de masse
+mission:
+  id: eng-example-3u
+  name: Engineering example 3U
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  items:
+  - designator: eps
+    name: ISISPACE ICEPS2 / iEPS (compact EPS)
+    part: isispace.iceps2-ieps-compact-eps
+    quantity: 1
+    mass_g: 184.0
+    confidence: extracted
+    source: ISISPACE ICEPS2 datasheet, Type A (research note 01)
+    contingency: 0.1
+    mass_with_contingency_g: 202.4
+  - designator: obc
+    name: AcubeSAT (SpaceDot) OBC/ADCS board
+    part: acubesat.obc-adcs.v2-5
+    quantity: 1
+    mass_g: 80.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 96.0
+  - designator: radio
+    name: Libre Space Foundation SatNOGS COMMS
+    part: libre-space.satnogs-comms.v0-3
+    quantity: 1
+    mass_g: 90.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 108.0
+  - designator: mtq
+    name: ISISPACE iMTQ v2
+    part: isispace.imtq-v2
+    quantity: 1
+    mass_g: 200.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 240.0
+  - designator: stx
+    name: ISISPACE TXS / TXS2 S-band transmitter
+    part: isispace.txs-txs2-s-band-transmitter
+    quantity: 1
+    mass_g: 132.0
+    confidence: extracted
+    source: ISISPACE TXS2 (research note 01)
+    contingency: 0.1
+    mass_with_contingency_g: 145.2
+  - designator: tray
+    name: GenCube Unit tray
+    part: gencube.mech.unit-tray
+    quantity: 1
+    mass_g: 120.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 144.0
+  - designator: payload
+    name: Camera
+    part: null
+    quantity: 1
+    mass_g: 1500.0
+    confidence: assumed
+    source: GenCube Phase 0 placeholder 2026-12-15
+    contingency: 0.2
+    mass_with_contingency_g: 1800.0
+  - designator: structure
+    name: Structure 3U avec tiges et entretoises
+    part: null
+    quantity: 1
+    mass_g: 420.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 504.0
+  - designator: panels
+    name: Panneaux solaires de corps
+    part: null
+    quantity: 4
+    mass_g: 150.0
+    confidence: extracted
+    source: 'ISISPACE solar panels page: 3U panel 150 g (research note 01)'
+    contingency: 0.1
+    mass_with_contingency_g: 660.0
+  - designator: wings
+    name: Ailes 3U déployables
+    part: null
+    quantity: 2
+    mass_g: 220.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 528.0
+  - designator: antenna
+    name: Antenne UHF déployable
+    part: null
+    quantity: 1
+    mass_g: 90.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 108.0
+  - designator: patch
+    name: Antenne patch en bande S
+    part: null
+    quantity: 1
+    mass_g: 60.0
+    confidence: extracted
+    source: 'ISISPACE S-band patch: under 60 g (research note 01)'
+    contingency: 0.1
+    mass_with_contingency_g: 66.0
+  - designator: harness
+    name: Harnais et visserie
+    part: null
+    quantity: 1
+    mass_g: 150.0
+    confidence: assumed
+    source: GenCube engineering example, working assumptions
+    contingency: 0.2
+    mass_with_contingency_g: 180.0
+  basic_g: 4066.0
+  with_contingency_g: 4781.6
+  unknown: []
+  limit_kg: 6.0
+  limit_source: CubeSat Design Specification Rev 14.1, February 2022
+  limit_confidence: extracted
+  system_margin: 0.20307
+  system_margin_policy: 0.2
+  status: ok
+  margin_policy:
+    contingency_by_confidence:
+      confirmed: 0.05
+      extracted: 0.1
+      second_hand: 0.1
+      derived: 0.1
+      assumed: 0.2
+      unknown: 0.2
+    confidence: assumed
+    source: GenCube stream B working assumption, modelled on the usual three-level maturity margins of agency study practice

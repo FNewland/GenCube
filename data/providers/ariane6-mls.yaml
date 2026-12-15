@@ -1,0 +1,30 @@
+# Ariane 6 multi-launch service, as recorded in GenCube research note 03 section 2.9.
+schema: gencube.provider/1
+id: ariane6-mls
+name: {en: "Ariane 6 multi-launch service", fr: "Service de lancement multiple Ariane 6"}
+kind: launch_provider
+baseline: rideshare_free_flyer
+aliases: [ariane6, ariane-6, mls]
+provenance:
+  source: {title: "Ariane 6 MLS User's Manual", rev: "Issue 0 Rev 0, July 2021", url: "https://ariane.group/app/uploads/sites/4/2024/10/MLSs-users-manual-ed0.0.pdf"}
+  confidence: extracted
+notes:
+  - "Requirements address the loaded deployer (5 to 35 or 60 kg)."
+environments:
+  random: {reference: "Flight level", psd_g2_hz: [[20, 0.025], [2000, 0.025]], grms_stated: 7.04}
+  quasi_static: {axial_g: 10.0, lateral_g: 10.0, reference: "+/-10 g each axis"}
+  sine: {reference: "Flight", level_g: 4.0, note: "Band split unclear in the extraction."}
+  shock_srs_g: {points: [[100, 30], [1000, 1000], [10000, 1000]]}
+  natural_frequency_min_hz: {value: 115, note: "Loaded deployer."}
+  rf: "Off until 30 min after separation from the deployer."
+verification:
+  reference: "Test factors, both Arianespace manuals"
+  approach: "Qualification by heritage accepted when the earlier model is shown representative, including heritage from other launchers."
+  tests:
+    random: {status: required, qualification: {psd_factor: 2.25, duration_s_per_axis: 120}, protoflight: {psd_factor: 2.25, duration_s_per_axis: 60}, acceptance: {psd_factor: 1.0, duration_s_per_axis: 60}}
+    sine: {status: required, qualification: {factor: 1.25, sweep_oct_min: 2}, protoflight: {factor: 1.25, sweep_oct_min: 4}, acceptance: {factor: 1.0, sweep_oct_min: 4}}
+    static: {status: required, qualification: {factor: 1.25}}
+    shock: {status: required, qualification: {margin_db: 3}}
+deliverables: []
+gaps:
+  - "No CubeSat-level deliverables list with dates was read for this service."

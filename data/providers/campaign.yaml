@@ -1,0 +1,33 @@
+# Test campaign of the fleet qualification route: what is done once on the qualification unit and what is done
+# on every flight unit. Sequence from GenCube research note 03 sections 4.6 and 7 (item 4).
+schema: gencube.provider/1
+id: campaign
+name: {en: "Test campaign, fleet qualification route", fr: "Campagne d'essais, voie de qualification de flotte"}
+kind: campaign
+provenance:
+  source: {title: "GenCube research note 03, sections 4.6, 5 and 7", rev: "2026-12-15"}
+  confidence: extracted
+# scope: platform_qualification (once, on the qualification unit that never flies) or flight_unit (every unit).
+tests:
+  - {id: qual_functional, scope: platform_qualification, kind: functional, asked_by: "CDS 3.5.1"}
+  - {id: qual_modal_survey, scope: platform_qualification, kind: natural_frequency, asked_by: "SpaceX 6.7.1; J-SSOD; Arianespace"}
+  - {id: qual_random, scope: platform_qualification, kind: random, level: platform-envelope, asked_by: "SpaceX Table 6-2; GEVS Table 2.2-2; LSP-REQ-317.01B"}
+  - {id: qual_sine, scope: platform_qualification, kind: sine, level: platform-envelope, asked_by: "Arianespace manuals"}
+  - {id: qual_quasi_static, scope: platform_qualification, kind: quasi_static, level: platform-envelope, asked_by: "SpaceX Table 4-1; Arianespace"}
+  - {id: qual_shock, scope: platform_qualification, kind: shock, level: platform-envelope, asked_by: "SpaceX; Arianespace"}
+  - {id: qual_thermal_vacuum, scope: platform_qualification, kind: thermal_vacuum, level: platform-envelope, asked_by: "SpaceX Table 6-2; ECSS-E-ST-10-03C"}
+  - {id: qual_inhibits, scope: platform_qualification, kind: inhibit, asked_by: "CDS 2.3.7, 2.3.8; SpaceX 6.7.7"}
+  - {id: qual_emc, scope: platform_qualification, kind: emc, asked_by: "SpaceX Table 6-2"}
+  - {id: qual_deployables, scope: platform_qualification, kind: deployables, asked_by: "CDS 2.2.4, 2.4.4"}
+  - {id: fu_functional_initial, scope: flight_unit, kind: functional, asked_by: "NASA CubeSat 101; Nanoracks"}
+  - {id: fu_signature_pre, scope: flight_unit, kind: signature_sweep, asked_by: "SpaceX 6.7.1"}
+  - {id: fu_random, scope: flight_unit, kind: random, level: provider, asked_by: "SpaceX Table 6-2; CDS 3.5.1; Arianespace; Nanoracks; JAXA"}
+  - {id: fu_signature_post, scope: flight_unit, kind: signature_sweep, asked_by: "SpaceX 6.7.1"}
+  - {id: fu_inhibits, scope: flight_unit, kind: inhibit, asked_by: "SpaceX 6.7.7; Nanoracks NR-NRCSD-S0003"}
+  - {id: fu_functional_post, scope: flight_unit, kind: functional, asked_by: "NASA CubeSat 101; Nanoracks"}
+  - {id: fu_bakeout, scope: flight_unit, kind: bakeout, asked_by: "LSP-REQ-317.01B Table 1; CDS 3.2", condition: provider_asks}
+  - {id: fu_battery_acceptance, scope: flight_unit, kind: battery, asked_by: "JSC 20793; NASA CSLI", condition: provider_asks}
+  - {id: fu_mass_rail, scope: flight_unit, kind: measurement, asked_by: "CDS 2.2.10, 2.2.11; Exolaunch Nova manual; SSMS manual"}
+  - {id: fu_fit_check, scope: flight_unit, kind: fit_check, asked_by: "CDS 2.4.7; Exolaunch; Nanoracks"}
+  - {id: fu_functional_final, scope: flight_unit, kind: functional, asked_by: "NASA CubeSat 101"}
+  - {id: fu_penalty_vibration, scope: flight_unit, kind: random, level: provider, asked_by: "SpaceX; CDS 3.5.2", condition: after_rework}

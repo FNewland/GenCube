@@ -1,0 +1,33 @@
+# Exolaunch EXOpod Nova, as recorded in GenCube research note 03 section 2.2.
+schema: gencube.provider/1
+id: exolaunch-nova
+name: {en: "Exolaunch (EXOpod Nova deployer)", fr: "Exolaunch (déployeur EXOpod Nova)"}
+kind: deployer
+baseline: rideshare_free_flyer
+aliases: [exolaunch, exopod, nova]
+provenance:
+  source: {title: "EXOpod Nova User Manual", rev: "Rev 1.2, June 2024", url: "https://www.exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf"}
+  confidence: extracted
+levels_from: spacex-rpug
+levels_from_note: "Exolaunch states that CubeSats on its SpaceX slots test to RPUG section 6.6 for fully containerised CubeSats (UNOOSA/Exolaunch webinar, 31 July 2024). The Nova manual shows environmental levels in figures only; no number was read from it. On another launcher the levels are that launcher's."
+mass_limits_kg: {"1U": 2.5, "2U": 4.5, "3U": 7.0, "6U": 14.0, "12U": 26.0}
+mass_limits_note: "Qualified mainly for Falcon 9; differ on other launchers. 6U XL (365.9 mm): 16.0 kg."
+rail_length_mm: {"1U": 113.5, "2U": 227.0, "3U": 340.5, "6U": 340.5, "12U": 340.5}
+cog_offset_mm: {"1U": [20, 20, 20], "2U": [20, 20, 45], "3U": [20, 20, 70], "6U": [45, 20, 70], "12U": [45, 45, 70]}
+mechanical:
+  rail_cross_section_tolerance_mm: 0.1
+  rail_length_tolerance_mm: 0.5
+  lateral_protrusion_mm: {"1U-3U": 25.0, "6U-12U": 39.5}
+  rail_finish: "Type III hard anodised, Ra 1.6 or better, edges and holes chamfered"
+  deployer_temperature_c: [-34, 71]
+fit_check:
+  reference: "Nova manual 2.3.1"
+  steps: ["Virtual fit check with a simplified CAD model", "Rail measurement on the assembled satellite on Exolaunch's worksheet", "Preferably a physical fit check in a Nova or TestPod"]
+  note: "The TestPod is stiffer than the flight deployer; the manual says test levels need not be altered to compensate."
+deliverables:
+  - {id: icd_inputs, due_months: null, note: "Mission-specific ICD; no published date."}
+  - {id: cad_model, due_months: null}
+  - {id: mass_properties_measured, due_months: null, note: "Rail measurement worksheet."}
+gaps:
+  - "No published due dates. Satellites ship to Exolaunch in Berlin for integration."
+  - "12U XL mass not listed."

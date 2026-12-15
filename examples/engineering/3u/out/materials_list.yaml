@@ -1,0 +1,106 @@
+schema: gencube.generated/1
+document: materials_list
+title:
+  en: Materials list (skeleton)
+  fr: Liste des matériaux (trame)
+mission:
+  id: eng-example-3u
+  name: Engineering example 3U
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  limits:
+    tml_max_percent: 1.0
+    cvcm_max_percent: 0.1
+    prohibited:
+    - cadmium
+    - zinc plating
+    - mercury
+    - pure tin
+    confidence: extracted
+  items:
+  - designator: eps
+    item: ISISPACE ICEPS2 / iEPS (compact EPS)
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: obc
+    item: AcubeSAT (SpaceDot) OBC/ADCS board
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: radio
+    item: Libre Space Foundation SatNOGS COMMS
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: mtq
+    item: ISISPACE iMTQ v2
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: stx
+    item: ISISPACE TXS / TXS2 S-band transmitter
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: tray
+    item: GenCube Unit tray
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: payload
+    item: Camera
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: payload_annex
+  - designator: structure
+    item: Structure 3U avec tiges et entretoises
+    materials: Aluminium 6061 or 7075, hard anodised rails; stainless steel rods
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: panels
+    item: Panneaux solaires de corps
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: wings
+    item: Ailes 3U déployables
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: antenna
+    item: Antenne UHF déployable
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: patch
+    item: Antenne patch en bande S
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: harness
+    item: Harnais et visserie
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform

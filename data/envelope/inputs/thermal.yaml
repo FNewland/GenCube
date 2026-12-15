@@ -1,0 +1,36 @@
+# Inputs of the thermal envelope. Values from research note 11 keep the status that note gave them;
+# its section A6 is a synthesis and every number taken from it is marked assumed, as the owner asked.
+schema: gencube.envelope_input/1
+id: thermal
+provenance:
+  source: {title: "GenCube research note 11, thermal pathways (parts A1 to A6)", rev: "2026-12-15"}
+  confidence: assumed
+environment:
+  hot:  {solar_w_m2: 1414.0, albedo: 0.30, earth_ir_w_m2: 265.0}
+  cold: {solar_w_m2: 1317.0, albedo: 0.15, earth_ir_w_m2: 227.0}
+  confidence: extracted
+  source: {title: "AFRL Small Satellite Thermal Modeling Guide rev 1.0 (2022), hot and cold cases, as recorded in research note 11 section A3", url: "https://apps.dtic.mil/sti/pdfs/AD1170386.pdf"}
+optical_sets:
+  # body-average solar absorptivity and infrared emissivity; the sink is computed for each set and the
+  # hot case takes the warmer result, the cold case the colder.
+  cells_tudelft: {alpha: 0.61, epsilon: 0.86, confidence: extracted, source: {title: "TU Delft thesis (Patadia): triple-junction cell corrected for 30 % efficiency, 0.61 +/- 0.03; emissivity above 0.86 (research note 11 section A3)"}}
+  panel_afrl:    {alpha: 0.42, epsilon: 0.52, confidence: extracted, source: {title: "AFRL guide Table 3.5, blended solar panel (research note 11 section A3)"}}
+specific_heat_j_kg_k: {value: 900.0, confidence: assumed, note: "Aluminium; research note 11 assumption A8 (general background)."}
+sink_uncertainty_k: {value: 15.0, confidence: extracted, source: {title: "ESA ECSS-E-ST-31 training slides (2023): model uncertainty about +/-15 K in phase 0/A (research note 11 section A5)"}, note: "Applied to the one-node sink temperature on both sides."}
+design_margin_k: {value: 5.0, confidence: extracted, source: {title: "GSFC-STD-7000B section 2.6: thermal design margin 5 degC at each limit (research note 11 section A5)"}}
+allowed_rise_k: {value: 20.0, confidence: assumed, note: "Research note 11 assumption A2: board mounting-point limit +60 degC less 5 degC margin, against a +35 degC sink."}
+dissipation_axis_w: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 15.0, 30.0]
+conductance_cases:
+  # W/K per corner path of a stack board (four corners per board)
+  measured_low:  {per_corner_w_k: 0.0125, confidence: extracted, source: {title: "TU Delft vacuum test of a two-board stack: 0.05 W/K for spacers plus connector, 0.0125 W/K per spacer (research note 11 section A1.1)"}}
+  measured_high: {per_corner_w_k: 0.05,   confidence: assumed,  note: "Upper end of the default range set by the owner (0.0125 to 0.05 W/K per corner path). The MinXSS correlated model gives 0.05 W/K for a whole motherboard-to-panel path."}
+  handbook:      {per_corner_w_k: 0.26,   confidence: extracted, source: {title: "NASA Small Spacecraft State of the Art, thermal chapter, Table 7-6: 4-40 screw, small stiff surfaces, 0.26 W/K; M3 taken as equivalent (research note 11 section A1.1)"}, note: "Optimistic case. Correlated models moved board joints one to two orders of magnitude below it."}
+default_cases: [measured_low, measured_high]
+optimistic_case: handbook
+classes:
+  T0: {board_radiation_w_k: 0.025, capacity_w: 1.0, single_part_limit_w: 0.5, spreading_k_per_w: 14.6, note: "Stack conduction and radiation only. Capacity 1 W orbit average per board (1.5 W computed at 0.05 W/K, derated by 1.5)."}
+  T1: {bracket_w_k: 0.137, stack_parallel_w_k: 0.075, capacity_w: 4.0, note: "One bracket with interface pads at both ends to a side panel: 0.137 W/K, 0.21 W/K with the stack path in parallel."}
+  T2: {interface_w_k: 7.4, interface_dry_w_k: 0.53, capacity_w_per_u_face: 4.0, radiator_temperature_c: 40.0, note: "Bolted to a radiating face with an interface material. About 4 W continuous per unit of face area at 40 degC, the face kept out of the Sun."}
+  T3: {loss_w_k: 0.07, set_point_above_charge_limit_k: 5.0, heater_duty_limit: 0.70, charge_limits_c: [0.0, 45.0], note: "Battery with heater. Heater duty limit from GSFC-STD-7000B 2.6.4 (extracted); charge limits from the ISISPACE ICEPS2 datasheet (extracted)."}
+  T4: {note: "Anything else. No standard capacity: full thermal analysis and thermal balance test."}
+classes_confidence: assumed

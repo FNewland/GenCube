@@ -1,0 +1,158 @@
+schema: gencube.generated/1
+document: electrical_icd
+title:
+  en: Electrical interface control document
+  fr: Document de contrôle des interfaces électriques
+mission:
+  id: eng-example-1u
+  name: Engineering example 1U
+  version: '0.1'
+  size: 1U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  profile: GC-A
+  rails:
+  - rail: VBAT
+    min_v: 6.0
+    max_v: 8.4
+    confidence: confirmed
+    note: two cells in series (owner ruling)
+  - rail: P5V
+    min_v: 4.75
+    max_v: 5.25
+    confidence: assumed
+    note: 5 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included
+  - rail: P3V3
+    min_v: 3.135
+    max_v: 3.465
+    confidence: assumed
+    note: 3.3 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included
+  backbone_pins:
+  - pin: H1-1
+    function: CAN_A_L
+    note: null
+  - pin: H1-3
+    function: CAN_A_H
+    note: null
+  - pin: H1-21
+    function: I2C_B_SCL
+    note: redundant I2C bus
+  - pin: H1-23
+    function: I2C_B_SDA
+    note: redundant I2C bus
+  - pin: H1-41
+    function: I2C_A_SDA
+    note: null
+  - pin: H1-43
+    function: I2C_A_SCL
+    note: null
+  - pin: H2-25
+    function: P5V
+    note: null
+  - pin: H2-26
+    function: P5V
+    note: null
+  - pin: H2-27
+    function: P3V3
+    note: null
+  - pin: H2-28
+    function: P3V3
+    note: null
+  - pin: H2-29
+    function: GND
+    note: null
+  - pin: H2-30
+    function: GND
+    note: null
+  - pin: H2-31
+    function: GND
+    note: null
+  - pin: H2-32
+    function: GND
+    note: null
+  - pin: H2-45
+    function: VBAT
+    note: null
+  - pin: H2-46
+    function: VBAT
+    note: null
+  units:
+  - designator: eps
+    part: gomspace.nanopower-p31u
+    stack: main
+    position: 1
+    slot: null
+    port_classes:
+    - P7
+    missing:
+    - 'pins: stack_pin_table'
+    - 'electrical_limits: electrical_limits'
+    - 'grounding: grounding_scheme'
+    - 'command_set: command_set'
+    - 'mechanical_drawing: mechanical_drawing'
+    - 'thermal_limits: thermal_limits'
+    - 'inhibits: inhibit_wiring'
+  - designator: obc
+    part: spacelab.obdh2
+    stack: main
+    position: 2
+    slot: null
+    port_classes:
+    - P7
+    missing:
+    - 'electrical_limits: electrical_limits'
+    - 'grounding: grounding_scheme'
+    - 'command_set: command_set'
+    - 'mechanical_drawing: mechanical_drawing'
+    - 'thermal_limits: thermal_limits'
+    - 'inhibits: inhibit_wiring'
+  - designator: radio
+    part: libre-space.satnogs-comms.v0-3
+    stack: main
+    position: 3
+    slot: null
+    port_classes:
+    - P7
+    missing:
+    - 'electrical_limits: electrical_limits'
+    - 'grounding: grounding_scheme'
+    - 'command_set: command_set'
+    - 'mechanical_drawing: mechanical_drawing'
+    - 'thermal_limits: thermal_limits'
+    - 'inhibits: inhibit_wiring'
+  - designator: payload
+    part: null
+    stack: null
+    position: null
+    slot: payload
+    port_classes:
+    - P1
+    missing: []
+  incomplete: true
+  uploads_needed:
+  - designator: eps
+    item: 'pins: stack_pin_table'
+  - designator: eps
+    item: 'electrical_limits: electrical_limits'
+  - designator: eps
+    item: 'grounding: grounding_scheme'
+  - designator: eps
+    item: 'inhibits: inhibit_wiring'
+  - designator: obc
+    item: 'electrical_limits: electrical_limits'
+  - designator: obc
+    item: 'grounding: grounding_scheme'
+  - designator: obc
+    item: 'inhibits: inhibit_wiring'
+  - designator: radio
+    item: 'electrical_limits: electrical_limits'
+  - designator: radio
+    item: 'grounding: grounding_scheme'
+  - designator: radio
+    item: 'inhibits: inhibit_wiring'

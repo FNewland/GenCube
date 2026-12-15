@@ -1,0 +1,31 @@
+schema: gencube.generated/1
+document: data_budget
+title:
+  en: Data budget
+  fr: Bilan de données
+mission:
+  id: eng-example-6u
+  name: Engineering example 6U
+  version: '0.1'
+  size: 6U
+  profile: GC-B
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  payload_mbit_per_day: 600.0
+  housekeeping_bps: 500
+  generated_mbit_per_day: 643.2
+  station_latitude_deg: 45.4
+  min_elevation_deg: 10.0
+  contact_s_per_day: 1383.2
+  downlink: data-down
+  data_rate_bps: 1000000.0
+  protocol_efficiency: 0.8
+  capacity_mbit_per_day: 1106.6
+  margin: 0.72043
+  margin_policy_value: 0.5
+  status: ok

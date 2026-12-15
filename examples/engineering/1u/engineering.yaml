@@ -1,0 +1,28 @@
+# Engineering file for the 1U example: the values the public catalogue does not hold, as working assumptions.
+schema: gencube.engineering/1
+mission: eng-example-1u
+provenance:
+  source: {title: "GenCube engineering example, working assumptions"}
+  confidence: assumed
+panel_layout: body
+attitude: tumbling
+battery:
+  capacity_wh: {value: 20.0, confidence: assumed, note: "Two-cell pack assumed on the power board; read the capacity from the vendor datasheet."}
+parts:
+  eps: {thermal_class: T3, operating_c: [-40, 85], power_default_w: 0.15}
+  obc: {mass: 60, thermal_class: T0, operating_c: [-40, 85]}
+  radio: {mass: 90, thermal_class: T0, operating_c: [-40, 85]}
+  payload: {operating_c: [-20, 60], power_w: {safe: 0.0}}
+extras:
+  - {designator: structure, name: {en: "1U structure with rods and spacers", fr: "Structure 1U avec tiges et entretoises"}, category: structure, mass: 180, materials: "Aluminium 6061 or 7075, hard anodised rails; stainless steel rods"}
+  - {designator: panels, name: {en: "Body solar panels", fr: "Panneaux solaires de corps"}, category: solar_panel, quantity: 4, mass: {value: 50, confidence: extracted, source: {title: "ISISPACE solar panels page: 1U panel 50 g (research note 01)"}}}
+  - {designator: antenna, name: {en: "UHF deployable antenna", fr: "Antenne UHF déployable"}, category: antenna, mass: 90}
+  - {designator: harness, name: {en: "Harness and fasteners", fr: "Harnais et visserie"}, category: harness_adapter, mass: 50}
+data:
+  payload_mbit_per_day: 2.0
+  housekeeping_bps: 100
+  downlink: ttc-down
+ground:
+  station_class: {uhf: uhf_yagi_x4}
+  min_elevation_deg: 10
+shielding_mm_al: 1.5

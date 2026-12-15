@@ -1,0 +1,139 @@
+# GenCube envelope table 'lifetime'. Written by python -m gencube.analysis run; do not edit by hand.
+# Analysis only: the platform is qualified only when a qualification unit has been built and tested.
+schema: gencube.envelope/1
+id: lifetime
+title: {en: Orbital lifetime and disposal, fr: Durée de vie orbitale et retrait de service}
+status: analysis
+status_note: {en: Analysis only. The platform is qualified only when a qualification unit has been built and tested., fr: Analyse seulement. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.}
+provenance:
+  source: {title: 'GenCube envelope analysis gencube.analysis.lifetime, model version 1'}
+  confidence: derived
+  note: Computed from the inputs in data/envelope/inputs and data/providers; each assumption below carries its own confidence.
+model: {en: 'Static diffusion atmosphere above 120 km (Bates temperature profile, Walker''s closed form for N2, O2, O and He) at three exospheric temperatures. The decay time of a circular orbit is the
+    integral of B / (rho sqrt(mu a)) from the re-entry altitude to the starting altitude, B being mass over drag coefficient times area.', fr: 'Atmosphère à diffusion statique au-dessus de 120 km (profil
+    de température de Bates, forme analytique de Walker pour N2, O2, O et He) pour trois températures exosphériques. Le temps de décroissance d''une orbite circulaire est l''intégrale de B / (rho racine(mu
+    a)) de l''altitude de rentrée à l''altitude de départ, B étant la masse divisée par le produit du coefficient de traînée et de la surface.'}
+second_check: {en: The numerical lifetime is compared with the closed form for an exponential atmosphere; the mean-case density is compared with a textbook exponential-atmosphere table; lifetime must scale
+    in proportion to the ballistic coefficient., fr: La durée de vie numérique est comparée à la forme analytique pour une atmosphère exponentielle ; la densité du cas moyen est comparée à une table d'atmosphère
+    exponentielle des manuels ; la durée de vie doit être proportionnelle au coefficient balistique.}
+assumptions:
+- id: atmosphere
+  text: {en: 'Number densities at 120 km of the static diffusion model, with a boundary temperature of 355 K. Constants recalled, to be checked against the source paper.', fr: 'Densités numériques à 120
+      km du modèle à diffusion statique, avec une température limite de 355 K. Constantes citées de mémoire, à vérifier dans l''article d''origine.'}
+  value: {N2: 4.0e+17, O2: 7.5e+16, O: 7.6e+16, He: 34000000000000.0}
+  unit: 1/m3
+  confidence: assumed
+- id: activity
+  text: {en: Exospheric temperature of the three solar activity cases., fr: Température exosphérique des trois cas d'activité solaire.}
+  value: {low: 750.0, mean: 1000.0, high: 1250.0}
+  unit: K
+  confidence: assumed
+- id: constant_activity
+  text: {en: Solar activity is held constant over the decay. The low case is therefore conservative for disposal and the high case for mission life., fr: L'activité solaire est maintenue constante pendant
+      la décroissance. Le cas faible est donc prudent pour le retrait de service et le cas fort pour la durée de mission.}
+  confidence: assumed
+- id: circular
+  text: {en: 'Circular orbit throughout the decay; no solar radiation pressure, no lift, co-rotating atmosphere neglected.', fr: 'Orbite circulaire pendant toute la décroissance ; ni pression de radiation
+      solaire, ni portance, rotation de l''atmosphère négligée.'}
+  confidence: assumed
+- id: reentry
+  text: {en: The decay is counted down to this altitude., fr: La décroissance est comptée jusqu'à cette altitude.}
+  value: 150.0
+  unit: km
+  confidence: assumed
+- id: drag_coefficient
+  text: {en: Drag coefficient., fr: Coefficient de traînée.}
+  value: 2.2
+  confidence: assumed
+- id: area
+  text: {en: 'Drag area is one quarter of the body surface; deployed panels and antennas are not counted, which lengthens the predicted life.', fr: 'La surface de traînée est un quart de la surface du corps
+      ; les panneaux et antennes déployés ne sont pas comptés, ce qui allonge la durée de vie prévue.'}
+  confidence: assumed
+- id: rules
+  text: {en: Disposal rules of ISED Decision SMSE-009-26 as recorded in research note 02., fr: 'Règles de retrait de service de la décision SMSE-009-26 d''ISDE, telles que consignées dans la note de recherche
+      02.'}
+  value: {D10_deorbit_years_after_end_of_life: 5.0, D11_disposal_probability_min: 0.9, D11_disposal_probability_encouraged: 0.99, D15_propulsion_above_apogee_km: 600.0, D9_smallest_dimension_cm: 10.0}
+  confidence: extracted
+  source: ISED Decision SMSE-009-26 (April 2026), as recorded in GenCube research note 02 section A.3
+- id: rules_check
+  text: {en: The rule text must be checked against the decision itself before a filing relies on it; research note 02 records an open wording point on controlled re-entry., fr: Le texte de la règle doit
+      être vérifié dans la décision elle-même avant qu'un dépôt s'y appuie ; la note de recherche 02 signale un point de formulation ouvert sur la rentrée contrôlée.}
+  confidence: extracted
+  source: ISED Decision SMSE-009-26 (April 2026), as recorded in GenCube research note 02 section A.3
+axes:
+- name: altitude_km
+  unit: km
+  values: [400.0, 450.0, 500.0, 550.0, 600.0, 650.0]
+- name: ballistic_kg_m2
+  unit: kg/m2
+  values: [15.0, 25.0, 40.0, 60.0, 80.0, 100.0, 130.0, 170.0]
+- name: activity
+  values: [low, mean, high]
+tables:
+  lifetime_years:
+    axes: [altitude_km, ballistic_kg_m2, activity]
+    unit: a
+    interpolation: log
+    description: {en: Decay time from the starting altitude to re-entry, fr: Temps de décroissance de l'altitude de départ à la rentrée}
+    values:
+    - - [0.46268, 0.14101, 0.072137]
+      - [0.77113, 0.23502, 0.12023]
+      - [1.2338, 0.37604, 0.19237]
+      - [1.8507, 0.56405, 0.28855]
+      - [2.4676, 0.75207, 0.38473]
+      - [3.0845, 0.94009, 0.48092]
+      - [4.0099, 1.2221, 0.62519]
+      - [5.2437, 1.5982, 0.81756]
+    - - [1.4686, 0.36733, 0.16664]
+      - [2.4476, 0.61221, 0.27774]
+      - [3.9162, 0.97954, 0.44438]
+      - [5.8743, 1.4693, 0.66657]
+      - [7.8323, 1.9591, 0.88876]
+      - [9.7904, 2.4489, 1.1109]
+      - [12.728, 3.1835, 1.4442]
+      - [16.644, 4.163, 1.8886]
+    - - [4.3351, 0.89775, 0.36201]
+      - [7.2252, 1.4963, 0.60335]
+      - [11.56, 2.394, 0.96536]
+      - [17.34, 3.591, 1.448]
+      - [23.121, 4.788, 1.9307]
+      - [28.901, 5.985, 2.4134]
+      - [37.571, 7.7805, 3.1374]
+      - [49.131, 10.175, 4.1028]
+    - - [11.828, 2.0889, 0.74982]
+      - [19.714, 3.4816, 1.2497]
+      - [31.542, 5.5705, 1.9995]
+      - [47.314, 8.3557, 2.9993]
+      - [63.085, 11.141, 3.999]
+      - [78.856, 13.926, 4.9988]
+      - [102.51, 18.104, 6.4984]
+      - [134.06, 23.675, 8.498]
+    - - [29.191, 4.6591, 1.4953]
+      - [48.652, 7.7652, 2.4922]
+      - [77.843, 12.424, 3.9875]
+      - [116.76, 18.636, 5.9812]
+      - [155.69, 24.849, 7.975]
+      - [194.61, 31.061, 9.9687]
+      - [252.99, 40.379, 12.959]
+      - [330.83, 52.803, 16.947]
+    - - [63.764, 9.9614, 2.8894]
+      - [106.27, 16.602, 4.8156]
+      - [170.04, 26.564, 7.705]
+      - [255.06, 39.846, 11.557]
+      - [340.07, 53.127, 15.41]
+      - [425.09, 66.409, 19.262]
+      - [552.62, 86.332, 25.041]
+      - [722.66, 112.9, 32.746]
+  density_kg_m3:
+    axes: [altitude_km, activity]
+    unit: kg/m3
+    interpolation: log
+    description: {en: Atmospheric density of the model, fr: Densité atmosphérique du modèle}
+    values:
+    - [8.2713e-13, 3.2542e-12, 7.2532e-12]
+    - [2.7746e-13, 1.3446e-12, 3.4007e-12]
+    - [1.0012e-13, 5.8292e-13, 1.6716e-12]
+    - [3.9917e-14, 2.6312e-13, 8.5204e-13]
+    - [1.8271e-14, 1.2376e-13, 4.4734e-13]
+    - [9.8204e-15, 6.1134e-14, 2.4121e-13]

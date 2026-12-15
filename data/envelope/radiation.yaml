@@ -1,0 +1,79 @@
+# GenCube envelope table 'radiation'. Written by python -m gencube.analysis run; do not edit by hand.
+# Analysis only: the platform is qualified only when a qualification unit has been built and tested.
+schema: gencube.envelope/1
+id: radiation
+title: {en: Radiation screening, fr: Estimation de la dose de rayonnement}
+status: analysis
+status_note: {en: Analysis only. The platform is qualified only when a qualification unit has been built and tested., fr: Analyse seulement. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.}
+provenance:
+  source: {title: 'GenCube envelope analysis gencube.analysis.radiation, model version 1'}
+  confidence: derived
+  note: Computed from the inputs in data/envelope/inputs and data/providers; each assumption below carries its own confidence.
+model: {en: 'Anchor values of annual dose behind a solid aluminium sphere for a sun-synchronous orbit at 500 km, scaled by an altitude factor and an orbit-family factor and interpolated on logarithmic axes.
+    An engineering estimate, with no transport calculation behind it.', fr: 'Valeurs d''ancrage de la dose annuelle derrière une sphère pleine d''aluminium pour une orbite héliosynchrone à 500 km, multipliées
+    par un facteur d''altitude et un facteur de famille d''orbite, et interpolées sur des axes logarithmiques. Estimation d''ingénierie, sans calcul de transport.'}
+second_check: {en: 'The table must reproduce its anchors, fall with shielding and rise with altitude; the mission dose must scale with the mission life. No independent transport result is available, which
+    is why the table is marked as an estimate.', fr: 'La table doit reproduire ses ancrages, décroître avec le blindage et croître avec l''altitude ; la dose de mission doit être proportionnelle à la durée
+    de mission. Aucun résultat de transport indépendant n''est disponible, d''où le statut d''estimation.'}
+assumptions:
+- id: estimate
+  text: {en: Engineering estimate. No transport calculation stands behind the table., fr: Estimation d'ingénierie. Aucun calcul de transport ne soutient la table.}
+  confidence: assumed
+- id: anchors
+  text: {en: Annual dose for a sun-synchronous orbit at 500 km by aluminium thickness in millimetres., fr: Dose annuelle pour une orbite héliosynchrone à 500 km selon l'épaisseur d'aluminium en millimètres.}
+  value: {'0.5': 20.0, '1.0': 6.0, '2.0': 2.0, '3.0': 1.0, '5.0': 0.5, '10.0': 0.3}
+  unit: krad/a
+  confidence: assumed
+- id: altitude_factor
+  text: {en: Factor on the dose by altitude in kilometres., fr: Facteur sur la dose selon l'altitude en kilomètres.}
+  value: {'400.0': 0.5, '450.0': 0.7, '500.0': 1.0, '550.0': 1.35, '600.0': 1.8, '650.0': 2.4}
+  confidence: assumed
+- id: orbit_factor
+  text: {en: Factor on the dose by orbit family., fr: Facteur sur la dose selon la famille d'orbite.}
+  value: {sso: 1.0, iss: 0.4}
+  confidence: assumed
+- id: uncertainty
+  text: {en: The estimate may be wrong by this factor either way., fr: L'estimation peut être fausse de ce facteur dans un sens ou dans l'autre.}
+  value: 3.0
+  confidence: assumed
+- id: design_margin
+  text: {en: Factor applied to the mission dose before comparing with a tolerance., fr: Facteur appliqué à la dose de mission avant comparaison à une tolérance.}
+  value: 2.0
+  confidence: assumed
+- id: screening_tolerance
+  text: {en: Tolerance assumed for a commercial part with no stated value., fr: Tolérance supposée pour un composant commercial sans valeur déclarée.}
+  value: 5.0
+  unit: krad
+  confidence: assumed
+- id: no_see
+  text: {en: Single-event effects are not covered., fr: Les effets d'événements singuliers ne sont pas traités.}
+  confidence: assumed
+axes:
+- name: orbit_family
+  values: [sso, iss]
+- name: altitude_km
+  unit: km
+  values: [400.0, 450.0, 500.0, 550.0, 600.0, 650.0]
+- name: shield_mm
+  unit: mm
+  values: [0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
+tables:
+  dose_krad_per_year:
+    axes: [orbit_family, altitude_km, shield_mm]
+    unit: krad/a
+    interpolation: log
+    description: {en: Total ionising dose per year in silicon (estimate), fr: Dose ionisante totale par an dans le silicium (estimation)}
+    values:
+    - - [10.0, 3.0, 1.0, 0.5, 0.25, 0.15]
+      - [14.0, 4.2, 1.4, 0.7, 0.35, 0.21]
+      - [20.0, 6.0, 2.0, 1.0, 0.5, 0.3]
+      - [27.0, 8.1, 2.7, 1.35, 0.675, 0.405]
+      - [36.0, 10.8, 3.6, 1.8, 0.9, 0.54]
+      - [48.0, 14.4, 4.8, 2.4, 1.2, 0.72]
+    - - [4.0, 1.2, 0.4, 0.2, 0.1, 0.06]
+      - [5.6, 1.68, 0.56, 0.28, 0.14, 0.084]
+      - [8.0, 2.4, 0.8, 0.4, 0.2, 0.12]
+      - [10.8, 3.24, 1.08, 0.54, 0.27, 0.162]
+      - [14.4, 4.32, 1.44, 0.72, 0.36, 0.216]
+      - [19.2, 5.76, 1.92, 0.96, 0.48, 0.288]

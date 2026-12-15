@@ -1,0 +1,70 @@
+# Engineering example, 3U: camera payload, deployable panels, UHF for command and S band for data.
+# Example file; not a flight design.
+schema: gencube.mission/1
+id: eng-example-3u
+identity:
+  name: "Engineering example 3U"
+  short_name: ENG3
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 3U spacecraft with a camera payload. Example file; not a flight design."
+    fr: "Un satellite 3U avec une caméra en charge utile. Fichier d'exemple ; ce n'est pas une conception de vol."
+language: fr
+size: "3U"
+profile: GC-A
+orbit:
+  type: sso
+  altitude_km: {value: 500, unit: km, confidence: assumed}
+  ltan: "10:30"
+  lifetime_years: {value: 2, unit: a, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  provider: spacex
+  qualification_route: fleet
+  date: "2028-Q3"
+payload:
+  name: "Camera"
+  contract: 3u-gc-a
+  description: {en: "Custom camera unit on a tray.", fr: "Caméra sur mesure montée sur un plateau."}
+  mass: {ref: "contract:3u-gc-a#mass_max"}
+  data_interfaces: [P3, P8]
+  thermal_class: T1
+parts:
+  - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+  - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+  - {designator: mtq, part: isispace.imtq-v2, stack: main, position: 4}
+  - {designator: stx, part: isispace.txs-txs2-s-band-transmitter, stack: main, position: 5}
+  - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the camera"}
+  - {id: W2, from: payload, to: stx, port_class: P8, note: "Image data to the S-band transmitter"}
+  - {id: W3, from: eps, to: structure, note: "Separation and remove-before-flight switch lines"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.05, confidence: assumed}
+    idle:
+      name: {en: "Idle", fr: "Veille"}
+      duty: {value: 0.80, confidence: assumed}
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      duty: {value: 0.08, confidence: assumed}
+      power_w:
+        payload: {value: 3.0, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.07, confidence: assumed}
+ground_stations:
+  - {name: "Example station", latitude_deg: 45.4, longitude_deg: -75.7, bands: [UHF, S]}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: stx, direction: downlink, band: S, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

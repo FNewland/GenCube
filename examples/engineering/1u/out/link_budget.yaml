@@ -1,0 +1,78 @@
+schema: gencube.generated/1
+document: link_budget
+title:
+  en: Link budget
+  fr: Bilan de liaison
+mission:
+  id: eng-example-1u
+  name: Engineering example 1U
+  version: '0.1'
+  size: 1U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  links:
+  - id: ttc-down
+    band: UHF
+    direction: downlink
+    station_class: uhf_yagi_x4
+    frequency_mhz: 437.0
+    eirp_dbw: -1.0
+    slant_range_km: 1633.2
+    free_space_loss_db: 149.52
+    path_losses_db: 5.5759
+    g_over_t_db_k: -11.031
+    cn0_dbhz: 61.475
+    data_rate_bps: 9600.0
+    required_ebn0_db: 13.5
+    implementation_loss_db: 2.0
+    margin_db: 6.1525
+    margin_by_elevation_db:
+      '5.0': 3.7675
+      '10.0': 6.1525
+      '15.0': 7.991
+      '20.0': 9.547
+      '30.0': 12.027
+      '45.0': 14.593
+      '60.0': 16.191
+      '90.0': 17.357
+    overridden: []
+    status: ok
+  - id: ttc-up
+    band: UHF
+    direction: uplink
+    station_class: uhf_yagi_x4
+    frequency_mhz: 437.0
+    eirp_dbw: 35.0
+    slant_range_km: 1633.2
+    free_space_loss_db: 149.52
+    path_losses_db: 5.5759
+    g_over_t_db_k: -28.782
+    cn0_dbhz: 79.725
+    data_rate_bps: 9600.0
+    required_ebn0_db: 13.5
+    implementation_loss_db: 2.0
+    margin_db: 24.402
+    margin_by_elevation_db:
+      '5.0': 22.017
+      '10.0': 24.402
+      '15.0': 26.241
+      '20.0': 27.796
+      '30.0': 30.276
+      '45.0': 32.842
+      '60.0': 34.441
+      '90.0': 35.607
+    overridden: []
+    status: ok
+  min_elevation_deg: 10.0
+  margin_policy_db: 3.0
+legal_notice:
+  en: 'Notice: the information on rules, licences and export in this document is not guaranteed. Check it with the authority concerned. Filings and safety documents
+    produced from it are drafts for the regulator or the launch provider to assess.'
+  fr: 'Avis : les renseignements de ce document sur les règles, les licences et l''exportation ne sont pas garantis. Ils doivent être vérifiés auprès de l''autorité
+    concernée. Les dépôts et documents de sécurité qui en sont tirés sont des projets soumis à l''appréciation de l''autorité de régulation ou du fournisseur de lancement.'

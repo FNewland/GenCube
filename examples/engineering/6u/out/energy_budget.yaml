@@ -1,0 +1,31 @@
+schema: gencube.generated/1
+document: energy_budget
+title:
+  en: Energy budget
+  fr: Bilan d'énergie
+mission:
+  id: eng-example-6u
+  name: Engineering example 6U
+  version: '0.1'
+  size: 6U
+  profile: GC-B
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  period_min: 95.65
+  eclipse_max_min: 21.663
+  generated_wh_per_orbit: 41.946
+  used_wh_per_orbit: 13.78
+  eclipse_load_w: 4.48
+  eclipse_energy_wh: 1.7972
+  battery_wh: 77.0
+  battery_confidence: assumed
+  depth_of_discharge: 0.023341
+  dod_limit: 0.3
+  heater_w:
+    batt: 3.7266
+  status: ok

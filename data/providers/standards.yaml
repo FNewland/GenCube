@@ -1,0 +1,53 @@
+# Test standards a product line would qualify to once, as recorded in GenCube research note 03 section 4.
+schema: gencube.provider/1
+id: standards
+name: {en: "Test standards", fr: "Normes d'essai"}
+kind: standard
+provenance:
+  source: {title: "GenCube research note 03, section 4", rev: "2026-12-15"}
+  confidence: extracted
+standards:
+  gevs:
+    source: {title: "NASA GSFC-STD-7000B (GEVS)", rev: "Rev B, 28 April 2021", url: "https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf"}
+    random_qualification: {reference: "Table 2.4-3, components of 22.7 kg or less", psd_g2_hz: [[20, 0.026], [50, 0.16], [800, 0.16], [2000, 0.026]], grms_stated: 14.1}
+    random_acceptance: {reference: "Table 2.4-3", psd_g2_hz: [[20, 0.013], [50, 0.08], [800, 0.08], [2000, 0.013]], grms_stated: 10.0}
+    random_workmanship: {reference: "Table 2.4-4, minimum workmanship, components up to 45.4 kg, one minute per axis", psd_g2_hz: [[20, 0.01], [80, 0.04], [500, 0.04], [2000, 0.01]], grms_stated: 6.8}
+    test_factors:
+      reference: "Table 2.2-2"
+      structural: {qualification: 1.25, protoflight: 1.25, acceptance: 1.0}
+      random: {qualification: {margin_db: 3, duration_s_per_axis: 120}, protoflight: {margin_db: 3, duration_s_per_axis: 60}, acceptance: {margin_db: 0, duration_s_per_axis: 60}}
+      thermal_vacuum: {qualification_k: 10, protoflight_k: 10, acceptance_k: 5}
+    similarity: "Section 2.2.3: previously qualified hardware counts as qualified for a new programme when the design is sufficiently similar and the earlier qualification envelopes the new environments; it then needs acceptance-level testing only."
+  lsp_req_317:
+    source: {title: "NASA LSP-REQ-317.01", rev: "Rev B, 30 January 2014", url: "https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf"}
+    random: {qualification: {margin_db: 6, duration_s_per_axis: 180}, protoflight: {margin_db: 3, duration_s_per_axis: 120}, acceptance: {margin_db: 0, duration_s_per_axis: 60}}
+    bakeout: {temperature_c: 70, dwell_h: 3, cycles: 1, fallback: {temperature_c: 60, dwell_h: 6}, vacuum_torr: 1.0e-4, ramp_max_c_min: 5, applies: "protoflight and acceptance"}
+    note: "From 2014; covers 1U to 6U; applies to CubeSats on NASA Launch Services Program missions."
+  ecss_10_03:
+    source: {title: "ECSS-E-ST-10-03C Rev.1", rev: "31 May 2022", url: "https://ecss.nl/wp-content/uploads/2022/05/ECSS-E-ST-10-03-Rev.1(31May2022).pdf"}
+    satellite_qualification: {random: {margin_db: 3, duration_s_per_axis: 120}, thermal_vacuum_cycles: 4}
+    satellite_acceptance: {random: {margin_db: 0, duration_s_per_axis: 60}, thermal_vacuum_cycles: 3}
+  jsc_20793:
+    source: {title: "JSC 20793 Rev D, crewed space vehicle battery safety requirements", rev: "Rev D, March 2017", url: "https://ntrs.nasa.gov/api/citations/20170009182/downloads/20170009182.pdf"}
+    acceptance_vibration_tolerant: {reference: "Table A-3, design tolerant of internal shorts, at least 1 min per axis", psd_g2_hz: [[20, 0.01], [80, 0.04], [350, 0.04], [2000, 0.007]], grms_stated: 6.06}
+    acceptance_vibration_not_tolerant: {reference: "Table A-4, at least 1 min per axis", psd_g2_hz: [[20, 0.0288], [40, 0.0288], [70, 0.072], [700, 0.072], [2000, 0.01872]], grms_stated: 9.65}
+    propagation_trigger_wh: 80
+    note: "Applies to ISS missions; recorded here because the platform battery design is proposed to follow it."
+  cds:
+    source: {title: "CubeSat Design Specification", rev: "Rev 14.1, February 2022", url: "https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf"}
+    clauses:
+      "2.1.7": "Outgassing: TML 1.0 % or less, CVCM 0.1 % or less"
+      "2.3.1": "Powered off from delivery to deployment"
+      "2.3.2": "At least one deployment switch, actuated while integrated"
+      "2.3.4": "Remove-before-flight pin cuts all power when inserted"
+      "2.3.6": "Battery circuit protection against cell imbalance"
+      "2.3.7": "Three independent RF inhibits; a timer does not count"
+      "2.3.8": "Three independent inhibits for deployables"
+      "2.4.4": "Deployables wait at least 30 min after deployment-switch activation"
+      "2.4.5": "No signal generated or transmitted until at least 45 min after deployment"
+      "2.4.7": "At least one fit check with the dispenser developer and a final one before integration"
+      "3.1.1": "Random vibration to launch provider levels"
+      "3.2.1": "Thermal vacuum bakeout for outgassing, specification from the launch provider"
+      "3.5.1": "Qualification on an identical engineering unit, then acceptance on the flight unit; retest if the design changes"
+    mass_limits_kg: {"1U": 2.0, "2U": 4.0, "3U": 6.0, "6U": 12.0, "12U": 24.0}
+    stored_energy_note: "6U CDS 3.1.5: total stored chemical energy at or below 100 Wh."

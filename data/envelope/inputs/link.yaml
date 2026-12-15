@@ -1,0 +1,79 @@
+# Inputs of the link envelope: ground station classes, reference spacecraft radios, losses.
+schema: gencube.envelope_input/1
+id: link
+provenance:
+  source: {title: "GenCube stream B working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+boltzmann_dbw_k_hz: -228.6
+losses:
+  atmosphere_zenith_db: {uhf: 0.1, s: 0.2, confidence: assumed, note: "Clear-sky zenith attenuation, divided by the sine of the elevation and capped at 3 dB."}
+  ionosphere_db: {uhf: 1.0, s: 0.1, confidence: assumed, note: "Scintillation allowance; larger at high latitude for UHF."}
+  polarisation_db: {uhf: 3.0, s: 0.5, confidence: assumed, note: "UHF: linear spacecraft antenna into a circular ground antenna gives 3.0 dB (closed form). S band: circular to circular with axial-ratio mismatch."}
+  pointing_db: {uhf: 1.0, s: 1.0, confidence: assumed, note: "Ground antenna pointing and the spacecraft pattern away from its peak; a tumbling spacecraft can see deeper nulls."}
+  implementation_db: {value: 2.0, confidence: assumed, note: "Modem implementation loss."}
+station_classes:
+  uhf_yagi_x1:
+    band: uhf
+    name: {en: "One crossed Yagi, 435 to 438 MHz", fr: "Une antenne Yagi croisée, 435 à 438 MHz"}
+    antenna_gain_dbi: {value: 14.0, confidence: assumed, note: "Typical crossed Yagi of about 2 m boom."}
+    line_loss_db: {value: 1.5, confidence: assumed}
+    system_noise_k: {value: 800.0, confidence: assumed, note: "Receiver, line and man-made noise at 437 MHz at a town site."}
+    tx_power_dbw: {value: 17.0, confidence: assumed, note: "50 W."}
+  uhf_yagi_x4:
+    band: uhf
+    name: {en: "Array of four crossed Yagis, 435 to 438 MHz", fr: "Réseau de quatre antennes Yagi croisées, 435 à 438 MHz"}
+    antenna_gain_dbi: {value: 19.5, confidence: assumed}
+    line_loss_db: {value: 1.5, confidence: assumed}
+    system_noise_k: {value: 800.0, confidence: assumed}
+    tx_power_dbw: {value: 17.0, confidence: assumed}
+  s_dish_2m4:
+    band: s
+    name: {en: "2.4 m dish, 2200 to 2290 MHz", fr: "Parabole de 2,4 m, 2200 à 2290 MHz"}
+    dish_diameter_m: {value: 2.4, confidence: assumed}
+    aperture_efficiency: {value: 0.55, confidence: assumed}
+    line_loss_db: {value: 0.5, confidence: assumed}
+    system_noise_k: {value: 150.0, confidence: assumed}
+  s_dish_3m7:
+    band: s
+    name: {en: "3.7 m dish, 2200 to 2290 MHz", fr: "Parabole de 3,7 m, 2200 à 2290 MHz"}
+    dish_diameter_m: {value: 3.7, confidence: assumed}
+    aperture_efficiency: {value: 0.55, confidence: assumed}
+    line_loss_db: {value: 0.5, confidence: assumed}
+    system_noise_k: {value: 150.0, confidence: assumed}
+bands:
+  uhf: {frequency_mhz: 437.0, note: "Centre of 435 to 438 MHz. A placeholder: the frequency is assigned by the regulator and, for amateur bands, coordinated through IARU."}
+  s:   {frequency_mhz: 2245.0, note: "Centre of 2200 to 2290 MHz. A placeholder until the regulator assigns a frequency."}
+# Reference radios: used when the engineering file gives none. Figures from the research carry its status.
+reference_radios:
+  uhf_down:
+    band: uhf
+    direction: downlink
+    tx_power_dbw: {value: 0.0, confidence: extracted, source: {title: "EnduroSat UHF Transceiver II, 2022 catalogue: 1 W (research note 01)"}}
+    antenna_gain_dbi: {value: 0.0, confidence: assumed, note: "Deployed monopole or turnstile, pattern average."}
+    line_loss_db: {value: 1.0, confidence: assumed}
+    data_rate_bps: {value: 9600.0, confidence: extracted, source: {title: "ISISPACE TRXVU: 1200 to 9600 bit/s downlink (research note 01; data-rate columns jumbled in the source extraction)"}}
+    required_ebn0_db: {value: 13.5, confidence: assumed, note: "Non-coherent GMSK/FSK with AX.25, no forward error correction, bit error rate 1e-5."}
+  uhf_up:
+    band: uhf
+    direction: uplink
+    antenna_gain_dbi: {value: 0.0, confidence: assumed}
+    line_loss_db: {value: 1.0, confidence: assumed}
+    system_noise_k: {value: 600.0, confidence: assumed, note: "Spacecraft receiver looking at the Earth at 437 MHz, with interference allowance."}
+    data_rate_bps: {value: 9600.0, confidence: assumed}
+    required_ebn0_db: {value: 13.5, confidence: assumed}
+  s_down:
+    band: s
+    direction: downlink
+    tx_power_dbw: {value: 3.0, confidence: extracted, source: {title: "ISISPACE TXS2: 33 dBm (research note 01)"}}
+    antenna_gain_dbi: {value: 6.5, confidence: extracted, source: {title: "ISISPACE S-band patch: 6.5 dBic RHCP (research note 01)"}, note: "Peak gain. Off-boresight loss sits in the pointing loss."}
+    line_loss_db: {value: 1.0, confidence: assumed}
+    data_rate_bps: {value: 1000000.0, confidence: assumed}
+    required_ebn0_db: {value: 4.5, confidence: assumed, note: "BPSK or OQPSK with CCSDS convolutional and Reed-Solomon coding, bit error rate 1e-6; about 2.5 dB in theory plus allowance."}
+elevations_deg: [5.0, 10.0, 15.0, 20.0, 30.0, 45.0, 60.0, 90.0]
+link_cases:
+  - {id: uhf_down_yagi_x1, radio: uhf_down, station: uhf_yagi_x1}
+  - {id: uhf_down_yagi_x4, radio: uhf_down, station: uhf_yagi_x4}
+  - {id: uhf_up_yagi_x1,   radio: uhf_up,   station: uhf_yagi_x1}
+  - {id: uhf_up_yagi_x4,   radio: uhf_up,   station: uhf_yagi_x4}
+  - {id: s_down_dish_2m4,  radio: s_down,   station: s_dish_2m4}
+  - {id: s_down_dish_3m7,  radio: s_down,   station: s_dish_3m7}

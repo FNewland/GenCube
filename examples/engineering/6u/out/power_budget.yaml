@@ -1,0 +1,63 @@
+schema: gencube.generated/1
+document: power_budget
+title:
+  en: Power budget
+  fr: Bilan de puissance
+mission:
+  id: eng-example-6u
+  name: Engineering example 6U
+  version: '0.1'
+  size: 6U
+  profile: GC-B
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  modes:
+    safe:
+      basic_w: 1.98
+      with_contingency_w: 2.328
+      unknown: []
+      duty: 0.05
+    idle:
+      basic_w: 4.48
+      with_contingency_w: 5.328
+      unknown: []
+      duty: 0.7
+    imaging:
+      basic_w: 13.98
+      with_contingency_w: 16.728
+      unknown: []
+      duty: 0.15
+    downlink:
+      basic_w: 20.2
+      with_contingency_w: 22.89
+      unknown: []
+      duty: 0.1
+  orbit_average_w: 7.352
+  orbit_average_with_contingency_w: 8.6442
+  unknown: []
+  generation:
+    gen_min_w: 26.312
+    gen_mean_w: 32.429
+    inside_grid: true
+    reason: null
+  margin: 2.0439
+  margin_policy_value: 0.2
+  status: ok
+  panel_layout: deployable
+  attitude: sun_pointing
+  orbit_case: sso-0600
+  margin_policy:
+    contingency_by_confidence:
+      confirmed: 0.05
+      extracted: 0.1
+      second_hand: 0.1
+      derived: 0.1
+      assumed: 0.2
+      unknown: 0.2
+    confidence: assumed
+    source: GenCube stream B working assumption, modelled on the usual three-level maturity margins of agency study practice

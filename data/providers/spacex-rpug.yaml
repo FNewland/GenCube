@@ -1,0 +1,61 @@
+# SpaceX Rideshare Payload User's Guide, as recorded in GenCube research note 03 section 2.1.
+# Values were read by text extraction of the PDF; check each against the document before it goes into a contract.
+schema: gencube.provider/1
+id: spacex-rpug
+name: {en: "SpaceX rideshare (Falcon 9 Transporter and Bandwagon)", fr: "SpaceX, lancement partagé (Falcon 9 Transporter et Bandwagon)"}
+kind: launch_provider
+baseline: rideshare_free_flyer
+aliases: [spacex, transporter, bandwagon]
+provenance:
+  source: {title: "SpaceX Rideshare Payload User's Guide", rev: "Version 11, July/August 2026", url: "https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf"}
+  confidence: extracted
+notes:
+  - "SpaceX contracts with the owner of the integrated dispenser assembly. A CubeSat developer sees these requirements flowed down by the aggregator."
+  - "Levels are defined at the dispenser base. The guide asks for CubeSat levels derived from testing in the integrated dispenser; where they are not, the report has to flag the under-test."
+environments:
+  random:
+    reference: "Table 4-6, maximum predicted environment (P95/50), all axes"
+    psd_g2_hz: [[20, 0.01], [50, 0.015], [700, 0.015], [800, 0.03], [925, 0.03], [2000, 0.00644]]
+    grms_stated: 5.57
+  quasi_static:
+    reference: "Section 4.1.2.1, Table 4-1: dispenser assembly with CubeSats, combined mass 20 kg or more"
+    axial_g: 10.0
+    lateral_g: 17.0
+    note: "Stated for the dispenser assembly. The verification row for containerised CubeSats is blank in the extraction; applying 17 g at CubeSat level is an assumption of research note 03."
+  sine: {reference: "Table 4-2 (payload level)", axial_g: 1.4, lateral_g: 1.5, band_hz: [5, 100]}
+  shock_srs_g: {reference: "Table 4-5, Q = 10", points: [[100, 30], [1000, 1000], [10000, 1000]]}
+  acoustic_oaspl_db: {reference: "Tables 4-3, 4-4", value: 139.3}
+  pressure_decay_kpa_s: {reference: "Section 4.1.8", sustained: 2.8, excursion: 4.5, excursion_duration_s: 5}
+  boundary_temperature_c: {reference: "Table 4-11, liftoff to deployment", min: -20, max: 69}
+  natural_frequency_min_hz: {reference: "Section 6.7.1", value: 40, note: "Low-level sine signature sweeps before and after; frequency shift below 10 %."}
+design_rules:
+  safety_factors: {reference: "Table 5-1", yield: 1.10, ultimate: 1.25}
+  outgassing: {reference: "ASTM E595", rml_max_percent: 1.0, cvcm_max_percent: 0.1}
+  prohibited_materials: {reference: "Section 5.3", list: [cadmium, zinc plating, mercury, pure tin]}
+  transmission: "No payload transmission while attached to the vehicle."
+verification:
+  reference: "Table 6-2, containerised CubeSats (no dispenser hole above 6.35 mm, holes below 10 % of surface area)"
+  approach: "Section 6.1: protoflight preferred; the alternative is a fleet approach with one dedicated qualification unit that never flies and acceptance testing of every flight unit. Qualification by standalone analysis, by similarity or at sub-assembly level is excluded."
+  tests:
+    random: {status: required, qualification: {margin_db: 3, duration_s_per_axis: 120}, protoflight: {margin_db: 0, duration_s_per_axis: 60}, acceptance: {margin_db: 0, duration_s_per_axis: 60}}
+    inhibit_check: {status: required, note: "Power inhibit check during random vibration, flight-like state of charge, ground inhibits removed (6.7.7)."}
+    leak: {status: required_if_pressurised, qualification: {note: "MEOP, 5 min"}}
+    shock: {status: advised, qualification: {margin_db: 6, hits_per_axis: 3}, protoflight: {margin_db: 3, hits_per_axis: 2}, acceptance: {note: "not required"}}
+    sine: {status: not_required}
+    emc: {status: advised, qualification: {note: "6 dB margin by test or 12 dB by analysis"}}
+    thermal_cycling: {status: advised, qualification: {note: "+/-10 degC beyond the protoflight range, 27 cycles"}, protoflight: {range_c: [-24, 61], cycles: 14}, acceptance: {note: "+/-5 degC, 20 cycles"}}
+    penalty_vibration: {status: required_after_rework, acceptance: {duration_s_per_axis: 30, note: "Three axes at acceptance level after rework or disassembly."}}
+deliverables:
+  - {id: range_safety, due_months: 6, note: "Range safety: declaration of hazardous systems, SSCMAN 91-710 compliance letter."}
+  - {id: orbit_selection, due_months: 5}
+  - {id: ground_operations_plan, due_months: 2, note: "Hazardous procedures encouraged 45 days before hardware arrival."}
+  - {id: acceptance_vibration_report, due_months: 2}
+  - {id: licensing_letter, due_months: 2, note: "Appendix F letter and copies of on-orbit licences, before shipment."}
+  - {id: registration, due_months: 2}
+  - {id: cad_model, due_months: null, note: "Mission integration analysis input; no date extracted."}
+  - {id: mass_properties_predicted, due_months: null, note: "+/-15 % initial; final +/-5 % under 10 kg, +/-1 % at 10 kg and above."}
+  - {id: environmental_test_plan, due_months: null, note: "Early, per section 6; no date extracted."}
+hardware_arrival: {reference: "Section 9.5.1", note: "Not earlier than 8 weeks before launch."}
+gaps:
+  - "Fig. 3-3 (CubeSat plate mass and centre-of-gravity limits) is an image and was not read."
+  - "The quasi-static row of Table 6-2 is blank in the extraction."

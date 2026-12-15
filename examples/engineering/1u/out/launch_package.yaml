@@ -1,0 +1,302 @@
+schema: gencube.generated/1
+document: launch_package
+title:
+  en: Launch package
+  fr: Dossier de lancement
+mission:
+  id: eng-example-1u
+  name: Engineering example 1U
+  version: '0.1'
+  size: 1U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  provider: exolaunch-nova
+  launch_date: '2028-06-15'
+  launch_date_precision: day
+  deliverables:
+  - id: icd_inputs
+    class: hybrid
+    due_months: 11
+    due_basis: L-12 to L-10 months (Nanoracks L-11; SSMS kick-off L-12)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    provider_note: Mission-specific ICD; no published date.
+    due_date: '2027-07-15'
+    confidence: extracted
+  - id: compliance_matrix
+    class: hybrid
+    due_months: null
+    due_basis: With each ICD revision (NASA SMD rideshare guide)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: cad_model
+    class: generic
+    due_months: null
+    due_basis: Early; SpaceX as analysis input; SSMS with the application to use the launcher
+    due_source: research note 03, section 6
+    due_from_provider: false
+    provider_note: null
+    due_date: null
+    confidence: extracted
+  - id: dynamic_model
+    class: generic
+    due_months: null
+    due_basis: SpaceX asks at dispenser level; rarely requested from the CubeSat developer
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: structural_analysis
+    class: generic
+    due_months: 7
+    due_basis: Phase II for ISS (L-7); otherwise with ICD verification
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2027-11-15'
+    confidence: extracted
+  - id: venting_analysis
+    class: generic
+    due_months: 6
+    due_basis: L-20 to L-6 months (NASA SMD rideshare guide)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2027-12-15'
+    confidence: extracted
+  - id: mass_properties_predicted
+    class: hybrid
+    due_months: null
+    due_basis: Early, +/-15 % (SpaceX)
+    template: mass_properties_sheet
+    due_source: research note 03, section 6
+    due_from_provider: false
+    provider_note: +/-15 % initial; final +/-5 % under 10 kg, +/-1 % at 10 kg and above.
+    due_date: null
+    confidence: extracted
+  - id: mass_properties_measured
+    class: mission
+    due_months: null
+    due_basis: Before shipment; final +/-5 % under 10 kg (SpaceX)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    provider_note: Rail measurement worksheet.
+    due_date: null
+    confidence: extracted
+  - id: materials_list
+    class: generic
+    due_months: 10
+    due_basis: Among the first deliverables, about 10 months before delivery (NASA CubeSat 101); Phase I/II for ISS
+    template: materials_list
+    annex: payload
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2027-08-15'
+    confidence: extracted
+  - id: battery_design
+    class: generic
+    due_months: null
+    due_basis: Phase I/II for ISS
+    template: battery_inhibit_description
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: battery_acceptance
+    class: mission
+    due_months: 4
+    due_basis: Phase III for ISS (L-4)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2028-02-15'
+    confidence: extracted
+  - id: inhibit_description
+    class: generic
+    due_months: null
+    due_basis: Phase I/II for ISS
+    template: battery_inhibit_description
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: inhibit_test_report
+    class: mission
+    due_months: null
+    due_basis: Phase III; before the readiness review
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: range_safety
+    class: hybrid
+    due_months: 6
+    due_basis: L-6 months (SpaceX)
+    template: hazard_summary
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: 'Range safety: declaration of hazardous systems, SSCMAN 91-710 compliance letter.'
+    due_date: '2027-12-15'
+    confidence: extracted
+  - id: ground_operations_plan
+    class: hybrid
+    due_months: 2
+    due_basis: L-2 months (SpaceX)
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: Hazardous procedures encouraged 45 days before hardware arrival.
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: environmental_test_plan
+    class: hybrid
+    due_months: null
+    due_basis: SpaceX early; SSMS reviewed before L-2
+    due_source: research note 03, section 6
+    due_from_provider: false
+    provider_note: Early, per section 6; no date extracted.
+    due_date: null
+    confidence: extracted
+  - id: qualification_report
+    class: generic
+    due_months: null
+    due_basis: Once, referenced thereafter
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: acceptance_vibration_report
+    class: mission
+    due_months: 2
+    due_basis: L-2 months (SpaceX); Phase III (Nanoracks)
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: null
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: bakeout_report
+    class: mission
+    due_months: null
+    due_basis: With the test reports, before the readiness review
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: fit_check_report
+    class: mission
+    due_months: 5
+    due_basis: L-5 months (Nanoracks); before integration (CDS 2.4.7)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2028-01-15'
+    confidence: extracted
+  - id: licence_evidence
+    class: mission
+    due_months: 2
+    due_basis: In place L-3.5 months (Nanoracks); copies L-2 months (SpaceX)
+    legal: true
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: licensing_letter
+    class: mission
+    due_months: 2
+    due_basis: L-2 months, before shipment (SpaceX Appendix F)
+    legal: true
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: Appendix F letter and copies of on-orbit licences, before shipment.
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: debris_assessment
+    class: hybrid
+    due_months: null
+    due_basis: Among the first drafts (NASA CubeSat 101)
+    legal: true
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: registration
+    class: mission
+    due_months: 2
+    due_basis: L-2 months (SpaceX coordination); state registration after launch
+    legal: true
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: null
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: export_documents
+    class: hybrid
+    due_months: null
+    due_basis: Before shipment to the integrator; no provider document gives a date
+    legal: true
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: do_no_harm
+    class: hybrid
+    due_months: null
+    due_basis: With ICD verification
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: compliance_certificate
+    class: mission
+    due_months: null
+    due_basis: Last item, after tests (NASA CubeSat 101)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: launch_readiness
+    class: mission
+    due_months: 2
+    due_basis: L-5 to L-2 months (SSMS operations meetings; SpaceX training L-2)
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: '2028-04-15'
+    confidence: extracted
+  - id: orbit_selection
+    class: mission
+    due_months: 5
+    due_basis: L-5 months on SpaceX (orbit selection webform)
+    due_source: SpaceX Rideshare Payload User's Guide
+    due_from_provider: true
+    provider_note: null
+    due_date: '2028-01-15'
+    confidence: extracted
+  - id: hardware_delivery
+    class: mission
+    due_months: null
+    due_basis: 'Set by the provider: not earlier than 8 weeks before launch (SpaceX); about 30 days (Electron); L-3.5 to L-1.5 months (Nanoracks)'
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  - id: insurance
+    class: mission
+    due_months: null
+    due_basis: As the contract asks
+    legal: true
+    due_source: research note 03, section 6
+    due_from_provider: false
+    due_date: null
+    confidence: extracted
+  counts:
+    generic: 8
+    hybrid: 9
+    mission: 14
+legal_notice:
+  en: 'Notice: the information on rules, licences and export in this document is not guaranteed. Check it with the authority concerned. Filings and safety documents
+    produced from it are drafts for the regulator or the launch provider to assess.'
+  fr: 'Avis : les renseignements de ce document sur les règles, les licences et l''exportation ne sont pas garantis. Ils doivent être vérifiés auprès de l''autorité
+    concernée. Les dépôts et documents de sécurité qui en sont tirés sont des projets soumis à l''appréciation de l''autorité de régulation ou du fournisseur de lancement.'

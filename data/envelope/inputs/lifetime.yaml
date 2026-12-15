@@ -1,0 +1,38 @@
+# Inputs of the lifetime and disposal envelope: atmosphere model constants, activity cases, disposal rules.
+schema: gencube.envelope_input/1
+id: lifetime
+provenance:
+  source: {title: "GenCube stream B working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+atmosphere:
+  model: "Static diffusion model: Bates temperature profile above 120 km with Walker's closed-form number densities for N2, O2, O and He"
+  boundary_altitude_km: 120.0
+  boundary_temperature_k: 355.0
+  # number densities at 120 km, per cubic metre
+  boundary_density_m3: {N2: 4.0e+17, O2: 7.5e+16, O: 7.6e+16, He: 3.4e+13}
+  thermal_diffusion_he: -0.38
+  confidence: assumed
+  note: "Constants of the Jacchia 1964 static diffusion model as recalled, not read from the paper in this work. The mean case reproduces a textbook exponential-atmosphere table within 20 % from 300 to 700 km (tests/analysis/test_lifetime.py)."
+  reference_table:
+    # altitude km: density kg/m3. Textbook exponential-atmosphere table (CIRA-72 based), recalled; used only as a cross-check.
+    confidence: assumed
+    values: {300: 2.418e-11, 400: 3.725e-12, 450: 1.585e-12, 500: 6.967e-13, 600: 1.454e-13, 700: 3.614e-14}
+activity_cases:
+  low:  {exospheric_temperature_k: 750.0,  note: "Solar minimum conditions held for the whole decay. The conservative case for disposal."}
+  mean: {exospheric_temperature_k: 1000.0, note: "Average over a solar cycle."}
+  high: {exospheric_temperature_k: 1250.0, note: "Solar maximum conditions held for the whole decay."}
+activity_confidence: assumed
+reentry_altitude_km: 150.0
+drag_coefficient: {value: 2.2, confidence: assumed, note: "Usual free-molecular value for a box. J-SSOD uses 2.0 for its ballistic number."}
+ballistic_axis_kg_m2: [15.0, 25.0, 40.0, 60.0, 80.0, 100.0, 130.0, 170.0]
+rules:
+  # Decision SMSE-009-26 (ISED, April 2026) as recorded in research note 02 section A.3.
+  source: {title: "ISED Decision SMSE-009-26 (April 2026), as recorded in GenCube research note 02 section A.3", url: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486"}
+  confidence: extracted
+  note: "The rule text must be checked against the decision itself. Research note 02 records an open wording point: a conditions page was summarised as asking for controlled re-entry within five years, where the decision speaks of de-orbiting."
+  D10_deorbit_years_after_end_of_life: 5.0
+  D11_disposal_probability_min: 0.90
+  D11_disposal_probability_encouraged: 0.99
+  D15_propulsion_above_apogee_km: 600.0
+  D9_smallest_dimension_cm: 10.0
+  D18_D19_note: "Updated debris conditions apply to satellites launched two years or more after publication (from about April 2028)."

@@ -1,0 +1,26 @@
+# Margin policy applied by the budget generators. Each figure is a working assumption until the owner sets the policy.
+schema: gencube.envelope_input/1
+id: margin_policy
+provenance:
+  source: {title: "GenCube stream B working assumption, modelled on the usual three-level maturity margins of agency study practice", rev: "2026-12-15"}
+  confidence: assumed
+  note: "Not taken from the GenCube research set. For the owner to confirm."
+contingency_by_confidence:
+  # added to each item's mass and power according to how well its value is known
+  confirmed: 0.05
+  extracted: 0.10
+  second_hand: 0.10
+  derived: 0.10
+  assumed: 0.20
+  unknown: 0.20
+mass_system_margin: 0.20
+power_system_margin: 0.20
+dod_limit: 0.30
+link_margin_db: 3.0
+data_margin: 0.50
+mass_properties_tolerance:
+  initial: 0.15
+  final_under_10kg: 0.05
+  final_10kg_and_above: 0.01
+  confidence: extracted
+  source: {title: "SpaceX Rideshare Payload User's Guide v11, Appendix G (research note 03 section 2.1)"}

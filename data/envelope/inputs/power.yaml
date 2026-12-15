@@ -1,0 +1,41 @@
+# Inputs of the power envelope: cell data, panel layouts per size, loss factors, battery class.
+schema: gencube.envelope_input/1
+id: power
+provenance:
+  source: {title: "GenCube stream B working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+cell:
+  power_w: {value: 1.23, unit: W, confidence: extracted, source: {title: "ISISPACE small satellite solar panels product page (research note 01, section 2.5)", url: "https://isispace.nl/product/small-satellite-solar-panels/"}, note: "GaAs triple junction, 30 % at beginning of life, about 1.23 W per cell. The page does not state the irradiance; 1367 W/m2 at normal incidence is assumed."}
+  cells_per_u_face: {value: 2, confidence: assumed, note: "Two cells on each 100 mm x 113.5 mm face area. Vendors fit seven on some 3U panels; two per unit is the lower figure."}
+losses:
+  # multiplied together
+  temperature: {value: 0.90, confidence: assumed, note: "Cells at about 70 degC against 28 degC, about -0.2 % per kelvin for a triple-junction cell (textbook figure, not from the research set)."}
+  conversion: {value: 0.90, confidence: assumed, note: "Array regulator and harness."}
+  ageing_and_mismatch: {value: 0.95, confidence: assumed, note: "Cover-glass darkening, radiation and string mismatch over a mission of a few years in LEO."}
+solar_constant_w_m2: {value: 1367.0, confidence: assumed, note: "Reference irradiance of the cell rating. Seasonal variation of about 3.4 % either way is not applied."}
+# Each layout gives the cell count on each body face. Faces: +X -X +Y -Y +Z -Z, Z along the rails.
+# In the nadir attitude +Z points to zenith, +X along the velocity and +Y along the orbit normal.
+# In the sun_pointing attitude the face named sun_face is held normal to the Sun in sunlight.
+layouts:
+  "1U":
+    body:   {cells: {"+X": 2, "-X": 2, "+Y": 2, "-Y": 2, "+Z": 0, "-Z": 0}, sun_face: "+X"}
+  "2U":
+    body:   {cells: {"+X": 4, "-X": 4, "+Y": 4, "-Y": 4, "+Z": 0, "-Z": 0}, sun_face: "+X"}
+  "3U":
+    body:   {cells: {"+X": 6, "-X": 6, "+Y": 6, "-Y": 6, "+Z": 0, "-Z": 0}, sun_face: "+X"}
+    deployable: {cells: {"+X": 18, "-X": 6, "+Y": 6, "-Y": 6, "+Z": 0, "-Z": 0}, sun_face: "+X", note: "Body panels plus two single-sided 3U wings lying in the plane of the +X face."}
+  "6U":
+    body:   {cells: {"+X": 6, "-X": 6, "+Y": 12, "-Y": 12, "+Z": 0, "-Z": 0}, sun_face: "+Y"}
+    deployable: {cells: {"+X": 6, "-X": 6, "+Y": 36, "-Y": 12, "+Z": 0, "-Z": 0}, sun_face: "+Y", note: "Body panels plus two single-sided 6U wings lying in the plane of the +Y face."}
+  "12U":
+    body:   {cells: {"+X": 12, "-X": 12, "+Y": 12, "-Y": 12, "+Z": 0, "-Z": 0}, sun_face: "+Y"}
+    deployable: {cells: {"+X": 12, "-X": 12, "+Y": 36, "-Y": 12, "+Z": 0, "-Z": 0}, sun_face: "+Y", note: "Body panels plus two single-sided 6U wings lying in the plane of the +Y face."}
+attitudes: [tumbling, nadir, sun_pointing]
+battery:
+  class: "2S"
+  nominal_voltage_v: {value: 7.2, confidence: extracted, source: {title: "ISISPACE ICEPS2 datasheet, Type A: 2S1P, 7.2 V, 28.8 Wh (research note 01, section 2.4)"}}
+  bus_voltage_v: {min: 6.0, max: 8.4, confidence: confirmed, source: {title: "GenCube build brief, owner rulings: battery bus on H2-45/46 at 6.0 to 8.4 V"}}
+  capacities_wh: {value: [10.0, 20.0, 28.8, 40.0, 57.6, 80.0], confidence: assumed, note: "Grid axis. 28.8 Wh is the ISISPACE ICEPS2 Type A pack (extracted). 80 Wh is the size above which research note 03 records thermal-runaway propagation work for ISS."}
+  discharge_efficiency: {value: 0.90, confidence: assumed, note: "Battery to load, converters included."}
+  dod_limit: {value: 0.30, confidence: assumed, note: "Depth of discharge per eclipse kept at or below 30 % for cycle life over some 5 500 cycles a year. Replace with the cell maker's cycle-life curve."}
+  bus_pins: {value: 2, confidence: confirmed, source: {title: "GenCube profile GC-A: battery bus on H2-45 and H2-46"}}

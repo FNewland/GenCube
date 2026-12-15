@@ -1,0 +1,19 @@
+# Form factors used by the envelope analyses. Stream A owns data/form_factors/; this file holds only what the
+# analyses need (outer box, mass limit, reference masses) so that stream B does not depend on stream A's files.
+schema: gencube.envelope_input/1
+id: sizes
+provenance:
+  source: {title: "GenCube research note 03, section 1.3 (CubeSat Design Specification Rev 14.1 Tables 1 and 2; Exolaunch EXOpod Nova User Manual Rev 1.2 Table 1)", rev: "2026-12-15"}
+  confidence: extracted
+  note: "Read by text extraction; check against the PDF before quoting. Rail lengths settled in research note 14."
+sizes:
+  # box_mm is [x, y, z] with z along the rails. u is the nominal number of units.
+  "1U":  {u: 1,  box_mm: [100.0, 100.0, 113.5], cds_mass_max_kg: 2.0,  cog_limit_cm: [2.0, 2.0, 2.0]}
+  "2U":  {u: 2,  box_mm: [100.0, 100.0, 227.0], cds_mass_max_kg: 4.0,  cog_limit_cm: [2.0, 2.0, 4.5]}
+  "3U":  {u: 3,  box_mm: [100.0, 100.0, 340.5], cds_mass_max_kg: 6.0,  cog_limit_cm: [2.0, 2.0, 7.0]}
+  "6U":  {u: 6,  box_mm: [226.3, 100.0, 340.5], cds_mass_max_kg: 12.0, cog_limit_cm: [4.5, 2.0, 7.0]}
+  "12U": {u: 12, box_mm: [226.3, 226.3, 340.5], cds_mass_max_kg: 24.0, cog_limit_cm: [4.5, 4.5, 7.0]}
+reference_mass:
+  value_kg_per_u: 1.0
+  confidence: assumed
+  note: "Thermal mass used for the temperature swing over an orbit: 1.0 kg per unit, towards the low end of the CDS limits (2 kg per unit for 1U to 12U). A lighter spacecraft swings more."

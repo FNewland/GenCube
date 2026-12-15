@@ -1,0 +1,27 @@
+# Proposed qualification envelope of the platform: research note 03 section 5. Every level here is derived by
+# that note from extracted values, and is a proposal for the owner, not a decision.
+schema: gencube.provider/1
+id: platform-envelope
+name: {en: "GenCube platform qualification envelope (proposal)", fr: "Enveloppe de qualification de la plateforme GenCube (proposition)"}
+kind: envelope
+provenance:
+  source: {title: "GenCube research note 03, section 5: enveloping requirements table", rev: "2026-12-15"}
+  confidence: derived
+notes:
+  - "The composite ignores dispenser transmissibility: the provider spectra are defined at different interfaces."
+  - "Providers with no public numbers (D-Orbit, Momentus, ISILaunch, PSLV, Rocket Lab for random and quasi-static, Exolaunch's own figures) are outside the envelope."
+environments:
+  random:
+    reference: "Point-by-point maximum of GEVS qualification, NRCSD hard-mount and Ariane 6 flight x 2.25"
+    psd_g2_hz: [[20, 0.057], [50, 0.16], [800, 0.16], [1350, 0.056], [2000, 0.056]]
+    grms_stated: 14.6
+    duration_s_per_axis: 180
+    duration_note: "3 min per axis: LSP-REQ-317.01B qualification duration, the longest found."
+  sine: {level_g: 5.0, band_hz: [5, 125], sweep_oct_min: 2, note: "Ariane 6 flight 4.0 g x 1.25."}
+  quasi_static: {any_axis_g: 21.3, note: "SpaceX 17 g lateral x 1.25. Applying the dispenser-assembly figure at CubeSat level is an assumption of the research note."}
+  shock_srs_g: {points: [[100, 70.5], [2000, 2100], [10000, 2100]], hits_per_axis: 3, note: "Rocket Lab 50 g at 100 Hz x 1.41, rising to about 2100 g. Levels at the dispenser base; attenuation into the CubeSat is not credited."}
+  thermal_vacuum: {range_c: [-34, 71], cycles: 27, note: "SpaceX protoflight range widened by 10 degC each side. Covers the launch phase only; on-orbit thermal qualification is mission-specific."}
+  natural_frequency_min_hz: {value: 115, note: "CubeSat first mode well above 115 Hz so that the loaded deployer can meet its own limit."}
+  bakeout: {temperature_c: 70, dwell_h: 3, vacuum_torr: 1.0e-4, note: "LSP-REQ-317.01B; each flight unit."}
+acceptance_default:
+  note: "Level is per mission by definition. Default to the GEVS workmanship spectrum (6.8 grms) or the provider maximum predicted environment, whichever is higher at each frequency."

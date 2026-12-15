@@ -1,0 +1,171 @@
+# GenCube envelope table 'link'. Written by python -m gencube.analysis run; do not edit by hand.
+# Analysis only: the platform is qualified only when a qualification unit has been built and tested.
+schema: gencube.envelope/1
+id: link
+title: {en: Radio links, fr: Liaisons radio}
+status: analysis
+status_note: {en: Analysis only. The platform is qualified only when a qualification unit has been built and tested., fr: Analyse seulement. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.}
+provenance:
+  source: {title: 'GenCube envelope analysis gencube.analysis.link, model version 1'}
+  confidence: derived
+  note: Computed from the inputs in data/envelope/inputs and data/providers; each assumption below carries its own confidence.
+model: {en: 'Slant range of a circular orbit against elevation, free-space loss, stated path losses, and the gain-to-noise-temperature ratio of the receiving end give the carrier-to-noise density. The margin
+    is that figure less the bit rate in dB-Hz, the required Eb/N0 and the implementation loss.', fr: 'La distance oblique d''une orbite circulaire en fonction de l''élévation, l''affaiblissement en espace
+    libre, des pertes de trajet déclarées et le facteur de mérite du côté récepteur donnent le rapport porteuse sur densité de bruit. La marge est cette valeur diminuée du débit en dB-Hz, du Eb/N0 requis
+    et de la perte d''implémentation.'}
+second_check: {en: Free-space loss is compared with a hand-worked value; slant range must equal the altitude at zenith and the horizon distance at zero elevation; one table cell is rebuilt term by term.,
+  fr: L'affaiblissement en espace libre est comparé à une valeur calculée à la main ; la distance oblique doit égaler l'altitude au zénith et la distance à l'horizon à élévation nulle ; une cellule de la
+    table est reconstruite terme par terme.}
+assumptions:
+- id: geometry
+  text: {en: 'Spherical Earth, circular orbit, ground station at sea level.', fr: 'Terre sphérique, orbite circulaire, station sol au niveau de la mer.'}
+  confidence: assumed
+- id: losses
+  text: {en: Polarisation loss per band; the other path losses are in data/envelope/inputs/link.yaml., fr: Perte de polarisation par bande ; les autres pertes de trajet figurent dans data/envelope/inputs/link.yaml.}
+  value: {uhf: 3.0, s: 0.5, confidence: assumed, note: 'UHF: linear spacecraft antenna into a circular ground antenna gives 3.0 dB (closed form). S band: circular to circular with axial-ratio mismatch.'}
+  unit: dB
+  confidence: assumed
+- id: implementation
+  text: {en: Implementation loss., fr: Perte d'implémentation.}
+  value: 2.0
+  unit: dB
+  confidence: assumed
+- id: frequencies
+  text: {en: Band centre frequencies; placeholders until the regulator assigns frequencies., fr: Fréquences centrales des bandes ; valeurs provisoires jusqu'à l'assignation par l'autorité de régulation.}
+  value: {uhf: 437.0, s: 2245.0}
+  unit: MHz
+  confidence: assumed
+- id: station.uhf_yagi_x1
+  text: {en: 'One crossed Yagi, 435 to 438 MHz', fr: 'Une antenne Yagi croisée, 435 à 438 MHz'}
+  value: {antenna_gain_dbi: 14.0, line_loss_db: 1.5, system_noise_k: 800.0, tx_power_dbw: 17.0}
+  confidence: assumed
+- id: station.uhf_yagi_x4
+  text: {en: 'Array of four crossed Yagis, 435 to 438 MHz', fr: 'Réseau de quatre antennes Yagi croisées, 435 à 438 MHz'}
+  value: {antenna_gain_dbi: 19.5, line_loss_db: 1.5, system_noise_k: 800.0, tx_power_dbw: 17.0}
+  confidence: assumed
+- id: station.s_dish_2m4
+  text: {en: '2.4 m dish, 2200 to 2290 MHz', fr: 'Parabole de 2,4 m, 2200 à 2290 MHz'}
+  value: {dish_diameter_m: 2.4, aperture_efficiency: 0.55, line_loss_db: 0.5, system_noise_k: 150.0}
+  confidence: assumed
+- id: station.s_dish_3m7
+  text: {en: '3.7 m dish, 2200 to 2290 MHz', fr: 'Parabole de 3,7 m, 2200 à 2290 MHz'}
+  value: {dish_diameter_m: 3.7, aperture_efficiency: 0.55, line_loss_db: 0.5, system_noise_k: 150.0}
+  confidence: assumed
+- id: radio.uhf_down
+  text: {en: Reference radio uhf_down., fr: Radio de référence uhf_down.}
+  value: {tx_power_dbw: 0.0, antenna_gain_dbi: 0.0, line_loss_db: 1.0, data_rate_bps: 9600.0, required_ebn0_db: 13.5}
+  confidence: assumed
+  source: 'EnduroSat UHF Transceiver II, 2022 catalogue: 1 W (research note 01); ISISPACE TRXVU: 1200 to 9600 bit/s downlink (research note 01; data-rate columns jumbled in the source extraction)'
+- id: radio.uhf_up
+  text: {en: Reference radio uhf_up., fr: Radio de référence uhf_up.}
+  value: {antenna_gain_dbi: 0.0, line_loss_db: 1.0, system_noise_k: 600.0, data_rate_bps: 9600.0, required_ebn0_db: 13.5}
+  confidence: assumed
+- id: radio.s_down
+  text: {en: Reference radio s_down., fr: Radio de référence s_down.}
+  value: {tx_power_dbw: 3.0, antenna_gain_dbi: 6.5, line_loss_db: 1.0, data_rate_bps: 1000000.0, required_ebn0_db: 4.5}
+  confidence: assumed
+  source: 'ISISPACE TXS2: 33 dBm (research note 01); ISISPACE S-band patch: 6.5 dBic RHCP (research note 01)'
+axes:
+- name: link_case
+  values: [uhf_down_yagi_x1, uhf_down_yagi_x4, uhf_up_yagi_x1, uhf_up_yagi_x4, s_down_dish_2m4, s_down_dish_3m7]
+- name: altitude_km
+  unit: km
+  values: [400.0, 450.0, 500.0, 550.0, 600.0, 650.0]
+- name: elevation_deg
+  unit: deg
+  values: [5.0, 10.0, 15.0, 20.0, 30.0, 45.0, 60.0, 90.0]
+tables:
+  cn0_dbhz:
+    axes: [link_case, altitude_km, elevation_deg]
+    unit: dBHz
+    description: {en: Carrier-to-noise density with the reference radio, fr: Rapport porteuse sur densité de bruit avec la radio de référence}
+    values:
+    - - [54.537, 57.07, 59.021, 60.658, 63.234, 65.865, 67.49, 68.67]
+      - [53.888, 56.318, 58.191, 59.772, 62.282, 64.869, 66.476, 67.647]
+      - [53.312, 55.652, 57.456, 58.987, 61.436, 63.981, 65.571, 66.732]
+      - [52.793, 55.055, 56.798, 58.282, 60.674, 63.179, 64.752, 65.904]
+      - [52.321, 54.515, 56.202, 57.644, 59.982, 62.449, 64.006, 65.149]
+      - [51.888, 54.02, 55.657, 57.061, 59.349, 61.779, 63.32, 64.453]
+    - - [60.037, 62.57, 64.521, 66.158, 68.734, 71.365, 72.99, 74.17]
+      - [59.388, 61.818, 63.691, 65.272, 67.782, 70.369, 71.976, 73.147]
+      - [58.812, 61.152, 62.956, 64.487, 66.936, 69.481, 71.071, 72.232]
+      - [58.293, 60.555, 62.298, 63.782, 66.174, 68.679, 70.252, 71.404]
+      - [57.821, 60.015, 61.702, 63.144, 65.482, 67.949, 69.506, 70.649]
+      - [57.388, 59.52, 61.157, 62.561, 64.849, 67.279, 68.82, 69.953]
+    - - [72.786, 75.319, 77.271, 78.907, 81.484, 84.114, 85.739, 86.92]
+      - [72.138, 74.567, 76.44, 78.021, 80.532, 83.118, 84.726, 85.897]
+      - [71.561, 73.901, 75.706, 77.236, 79.685, 82.23, 83.82, 84.982]
+      - [71.042, 73.305, 75.047, 76.532, 78.923, 81.428, 83.002, 84.154]
+      - [70.57, 72.764, 74.451, 75.893, 78.231, 80.698, 82.255, 83.398]
+      - [70.138, 72.27, 73.907, 75.31, 77.598, 80.028, 81.569, 82.703]
+    - - [78.286, 80.819, 82.771, 84.407, 86.984, 89.614, 91.239, 92.42]
+      - [77.638, 80.067, 81.94, 83.521, 86.032, 88.618, 90.226, 91.397]
+      - [77.061, 79.401, 81.206, 82.736, 85.185, 87.73, 89.32, 90.482]
+      - [76.542, 78.805, 80.547, 82.032, 84.423, 86.928, 88.502, 89.654]
+      - [76.07, 78.264, 79.951, 81.393, 83.731, 86.198, 87.755, 88.898]
+      - [75.638, 77.77, 79.407, 80.81, 83.098, 85.528, 87.069, 88.203]
+    - - [78.784, 81.888, 84.029, 85.759, 88.428, 91.117, 92.768, 93.965]
+      - [78.135, 81.136, 83.199, 84.873, 87.476, 90.122, 91.755, 92.941]
+      - [77.558, 80.47, 82.464, 84.088, 86.63, 89.233, 90.849, 92.026]
+      - [77.039, 79.873, 81.805, 83.384, 85.868, 88.432, 90.031, 91.198]
+      - [76.567, 79.333, 81.209, 82.746, 85.176, 87.702, 89.284, 90.443]
+      - [76.135, 78.839, 80.665, 82.163, 84.543, 87.031, 88.598, 89.747]
+    - - [82.544, 85.648, 87.789, 89.519, 92.188, 94.877, 96.528, 97.724]
+      - [81.895, 84.896, 86.959, 88.633, 91.236, 93.881, 95.515, 96.701]
+      - [81.318, 84.23, 86.224, 87.848, 90.389, 92.993, 94.609, 95.786]
+      - [80.799, 83.633, 85.565, 87.144, 89.628, 92.191, 93.791, 94.958]
+      - [80.327, 83.092, 84.969, 86.505, 88.936, 91.461, 93.044, 94.203]
+      - [79.895, 82.598, 84.425, 85.922, 88.302, 90.791, 92.358, 93.507]
+  reference_margin_db:
+    axes: [link_case, altitude_km, elevation_deg]
+    unit: dB
+    description: {en: Margin with the reference radio and data rate, fr: Marge avec la radio et le débit de référence}
+    values:
+    - - [-0.78561, 1.7468, 3.6985, 5.3351, 7.9117, 10.542, 12.167, 13.348]
+      - [-1.4344, 0.99489, 2.8683, 4.4491, 6.9596, 9.5463, 11.154, 12.325]
+      - [-2.0111, 0.32924, 2.1335, 3.6638, 6.1129, 8.658, 10.248, 11.41]
+      - [-2.5301, -0.26755, 1.4751, 2.9594, 5.3511, 7.8563, 9.4296, 10.582]
+      - [-3.0019, -0.8082, 0.87894, 2.3212, 4.6593, 7.1262, 8.683, 9.826]
+      - [-3.4345, -1.3022, 0.33466, 1.7382, 4.0258, 6.456, 7.9968, 9.1307]
+    - - [4.7144, 7.2468, 9.1985, 10.835, 13.412, 16.042, 17.667, 18.848]
+      - [4.0656, 6.4949, 8.3683, 9.9491, 12.46, 15.046, 16.654, 17.825]
+      - [3.4889, 5.8292, 7.6335, 9.1638, 11.613, 14.158, 15.748, 16.91]
+      - [2.9699, 5.2324, 6.9751, 8.4594, 10.851, 13.356, 14.93, 16.082]
+      - [2.4981, 4.6918, 6.3789, 7.8212, 10.159, 12.626, 14.183, 15.326]
+      - [2.0655, 4.1978, 5.8347, 7.2382, 9.5258, 11.956, 13.497, 14.631]
+    - - [17.464, 19.996, 21.948, 23.584, 26.161, 28.791, 30.417, 31.597]
+      - [16.815, 19.244, 21.118, 22.698, 25.209, 27.796, 29.403, 30.574]
+      - [16.238, 18.579, 20.383, 21.913, 24.362, 26.907, 28.498, 29.659]
+      - [15.719, 17.982, 19.724, 21.209, 23.601, 26.106, 27.679, 28.831]
+      - [15.247, 17.441, 19.128, 20.571, 22.909, 25.376, 26.932, 28.075]
+      - [14.815, 16.947, 18.584, 19.988, 22.275, 24.705, 26.246, 27.38]
+    - - [22.964, 25.496, 27.448, 29.084, 31.661, 34.291, 35.917, 37.097]
+      - [22.315, 24.744, 26.618, 28.198, 30.709, 33.296, 34.903, 36.074]
+      - [21.738, 24.079, 25.883, 27.413, 29.862, 32.407, 33.998, 35.159]
+      - [21.219, 23.482, 25.224, 26.709, 29.101, 31.606, 33.179, 34.331]
+      - [20.747, 22.941, 24.628, 26.071, 28.409, 30.876, 32.432, 33.575]
+      - [20.315, 22.447, 24.084, 25.488, 27.775, 30.205, 31.746, 32.88]
+    - - [12.284, 15.388, 17.529, 19.259, 21.928, 24.617, 26.268, 27.465]
+      - [11.635, 14.636, 16.699, 18.373, 20.976, 23.622, 25.255, 26.441]
+      - [11.058, 13.97, 15.964, 17.588, 20.13, 22.733, 24.349, 25.526]
+      - [10.539, 13.373, 15.305, 16.884, 19.368, 21.932, 23.531, 24.698]
+      - [10.067, 12.833, 14.709, 16.246, 18.676, 21.202, 22.784, 23.943]
+      - [9.6349, 12.339, 14.165, 15.663, 18.043, 20.531, 22.098, 23.247]
+    - - [16.044, 19.148, 21.289, 23.019, 25.688, 28.377, 30.028, 31.224]
+      - [15.395, 18.396, 20.459, 22.133, 24.736, 27.381, 29.015, 30.201]
+      - [14.818, 17.73, 19.724, 21.348, 23.889, 26.493, 28.109, 29.286]
+      - [14.299, 17.133, 19.065, 20.644, 23.128, 25.691, 27.291, 28.458]
+      - [13.827, 16.592, 18.469, 20.005, 22.436, 24.961, 26.544, 27.703]
+      - [13.395, 16.098, 17.925, 19.422, 21.802, 24.291, 25.858, 27.007]
+  slant_range_km:
+    axes: [altitude_km, elevation_deg]
+    unit: km
+    description: {en: Slant range, fr: Distance oblique}
+    values:
+    - [1804.5, 1439.8, 1175.5, 984.18, 739.37, 549.9, 457.42, 400.0]
+    - [1944.5, 1570.0, 1293.3, 1089.9, 825.03, 616.68, 514.03, 450.0]
+    - [2078.0, 1695.1, 1407.5, 1193.0, 909.5, 683.09, 570.52, 500.0]
+    - [2205.9, 1815.7, 1518.4, 1293.8, 992.87, 749.14, 626.89, 550.0]
+    - [2329.0, 1932.3, 1626.2, 1392.4, 1075.2, 814.83, 683.16, 600.0]
+    - [2448.0, 2045.3, 1731.4, 1489.1, 1156.5, 880.19, 739.32, 650.0]

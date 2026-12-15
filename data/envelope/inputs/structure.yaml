@@ -1,0 +1,40 @@
+# Inputs of the stack structure screening.
+schema: gencube.envelope_input/1
+id: structure
+provenance:
+  source: {title: "GenCube stream B working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+board:
+  outline_mm: {value: [90.17, 95.89], confidence: confirmed, source: {title: "GenCube profile GC-A, mechanical"}}
+  hole_span_mm: {value: [80.01, 85.725], confidence: derived, note: "Largest spans between the four holes of the profile (85.09 - 5.08 and 90.805 - 5.08). The pattern is a trapezium; the larger spans are the lower-frequency case."}
+  thickness_mm: {value: 1.6, confidence: assumed}
+  modulus_gpa: {value: 22.0, confidence: assumed, note: "FR-4 in-plane flexural modulus, typical 18 to 24 GPa."}
+  density_kg_m3: {value: 1850.0, confidence: assumed}
+  poisson: {value: 0.3, confidence: assumed, note: "Value for which the plate coefficient below is tabulated; FR-4 is nearer 0.15, with a small effect."}
+  corner_plate_coefficient: {value: 7.12, confidence: assumed, note: "Frequency parameter of a square plate on four corner point supports (plate vibration handbooks), recalled. Not from the research set."}
+  amplification_q: {value: 30.0, confidence: second_hand, source: {title: "Brummitt, Cal Poly 2010: populated board Q about 29; published range 10 to 45 (research note 10 section A6.1)"}}
+rod:
+  diameter_mm: {value: 3.0, confidence: confirmed, source: {title: "GenCube build brief: four M3 rods"}}
+  modulus_gpa: {value: 193.0, confidence: assumed, note: "Austenitic stainless steel."}
+  yield_mpa: {value: 450.0, confidence: assumed, note: "Property class A2-70, 0.2 % proof stress; recalled from the fastener standard, to be replaced by the rod certificate."}
+  ultimate_mpa: {value: 700.0, confidence: assumed, note: "Property class A2-70."}
+  stress_area_mm2: {value: 5.03, confidence: assumed, note: "M3 coarse thread stress area."}
+spacer:
+  outer_mm: {value: 6.0, confidence: assumed, note: "Research note 11 assumption A6."}
+  bore_mm: {value: 3.2, confidence: assumed}
+  modulus_gpa: {value: 68.9, confidence: assumed, note: "Aluminium 6061."}
+pitch_mm: {value: 15.24, confidence: assumed, note: "The profile leaves the pitch undecided between 15.0, 15.24 and 16.0 mm; the middle value is used and the effect on the span is under 7 %."}
+safety_factors:
+  yield: 1.10
+  ultimate: 1.25
+  confidence: extracted
+  source: {title: "SpaceX Rideshare Payload User's Guide v11, Table 5-1 (research note 03 section 2.1)"}
+steinberg:
+  # allowable 3-sigma deflection Z = 0.00022 B / (C h r sqrt(L)), inches
+  confidence: extracted
+  source: {title: "vibrationdata.com tutorial on Steinberg's method, as recorded in research note 10 section A6.3", url: "https://www.vibrationdata.com/tutorials2/electronic_rd_n.pdf", note: "The source rebuilt the square root from worked examples and calls the result a rough estimate."}
+  reference_component: {constant_c: 1.75, length_mm: 15.0, position_r: 1.0, note: "A 15 mm ball-grid-array part at the board centre: the least favourable common case. Assumed."}
+axes:
+  stations: [1, 2, 3, 4, 5, 6, 8, 10]
+  mass_per_station_g: [50.0, 100.0, 150.0, 200.0, 300.0, 400.0]
+  load_g: [5.0, 10.0, 15.0, 21.3, 30.0]

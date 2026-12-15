@@ -1,0 +1,47 @@
+# Engineering file for the 3U example.
+schema: gencube.engineering/1
+mission: eng-example-3u
+provenance:
+  source: {title: "GenCube engineering example, working assumptions"}
+  confidence: assumed
+panel_layout: deployable
+attitude: nadir
+eclipse_mode: idle
+battery:
+  capacity_wh: {value: 28.8, confidence: extracted, source: {title: "ISISPACE ICEPS2 datasheet, Type A: 2S1P, 7.2 V, 28.8 Wh (research note 01)"}}
+parts:
+  eps:
+    mass: {value: 184, confidence: extracted, source: {title: "ISISPACE ICEPS2 datasheet, Type A (research note 01)"}}
+    thermal_class: T3
+    operating_c: [-40, 85]
+    power_default_w: 0.2
+  obc: {mass: 80, thermal_class: T0, operating_c: [-40, 85], power_default_w: 0.5}
+  radio: {mass: 90, thermal_class: T0, operating_c: [-40, 85], power_default_w: 0.5}
+  mtq: {mass: 200, thermal_class: T0, operating_c: [-40, 70], power_w: {safe: 0.2, idle: 0.4, imaging: 0.6, downlink: 0.6}}
+  stx:
+    mass: {value: 132, confidence: extracted, source: {title: "ISISPACE TXS2 (research note 01)"}}
+    thermal_class: T2
+    u_faces: 1.0
+    operating_c: [-20, 70]
+    power_w:
+      safe: 0.0
+      idle: 0.0
+      imaging: 0.0
+      downlink: {value: 13.5, confidence: extracted, source: {title: "ISISPACE TXS2: about 13 to 14 W at 33 dBm (research note 01)"}}
+  tray: {mass: 120}
+  payload: {operating_c: [-20, 40], power_w: {safe: 0.0, idle: 0.3, downlink: 0.5}}
+extras:
+  - {designator: structure, name: {en: "3U structure with rods and spacers", fr: "Structure 3U avec tiges et entretoises"}, category: structure, mass: 420, materials: "Aluminium 6061 or 7075, hard anodised rails; stainless steel rods"}
+  - {designator: panels, name: {en: "Body solar panels", fr: "Panneaux solaires de corps"}, category: solar_panel, quantity: 4, mass: {value: 150, confidence: extracted, source: {title: "ISISPACE solar panels page: 3U panel 150 g (research note 01)"}}}
+  - {designator: wings, name: {en: "Deployable 3U wings", fr: "Ailes 3U déployables"}, category: deployable, quantity: 2, mass: 220}
+  - {designator: antenna, name: {en: "UHF deployable antenna", fr: "Antenne UHF déployable"}, category: antenna, mass: 90}
+  - {designator: patch, name: {en: "S-band patch antenna", fr: "Antenne patch en bande S"}, category: antenna, mass: {value: 60, confidence: extracted, source: {title: "ISISPACE S-band patch: under 60 g (research note 01)"}}}
+  - {designator: harness, name: {en: "Harness and fasteners", fr: "Harnais et visserie"}, category: harness_adapter, mass: 150}
+data:
+  payload_mbit_per_day: 500.0
+  housekeeping_bps: 300
+  downlink: data-down
+ground:
+  station_class: {uhf: uhf_yagi_x4, s: s_dish_2m4}
+  min_elevation_deg: 10
+shielding_mm_al: 2.0

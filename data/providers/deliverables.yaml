@@ -1,0 +1,48 @@
+# Launch package deliverables and whether each is generic to the platform or produced per mission.
+# From GenCube research note 03 section 6. Due dates are those the note found in provider documents;
+# null means no provider document read gives a date.
+schema: gencube.provider/1
+id: deliverables
+name: {en: "Launch package deliverables", fr: "Livrables du dossier de lancement"}
+kind: deliverables
+provenance:
+  source: {title: "GenCube research note 03, section 6: deliverable documents", rev: "2026-12-15"}
+  confidence: extracted
+classes:
+  generic: "One controlled master for the platform, issued unchanged."
+  hybrid: "A generic body with mission fields filled per launch."
+  mission: "Produced for each launch or each serial number."
+deliverables:
+  - {id: icd_inputs, class: hybrid, due_months: 11, due_basis: "L-12 to L-10 months (Nanoracks L-11; SSMS kick-off L-12)"}
+  - {id: compliance_matrix, class: hybrid, due_months: null, due_basis: "With each ICD revision (NASA SMD rideshare guide)"}
+  - {id: cad_model, class: generic, due_months: null, due_basis: "Early; SpaceX as analysis input; SSMS with the application to use the launcher"}
+  - {id: dynamic_model, class: generic, due_months: null, due_basis: "SpaceX asks at dispenser level; rarely requested from the CubeSat developer"}
+  - {id: structural_analysis, class: generic, due_months: 7, due_basis: "Phase II for ISS (L-7); otherwise with ICD verification"}
+  - {id: venting_analysis, class: generic, due_months: 6, due_basis: "L-20 to L-6 months (NASA SMD rideshare guide)"}
+  - {id: mass_properties_predicted, class: hybrid, due_months: null, due_basis: "Early, +/-15 % (SpaceX)", template: mass_properties_sheet}
+  - {id: mass_properties_measured, class: mission, due_months: null, due_basis: "Before shipment; final +/-5 % under 10 kg (SpaceX)"}
+  - {id: materials_list, class: generic, due_months: 10, due_basis: "Among the first deliverables, about 10 months before delivery (NASA CubeSat 101); Phase I/II for ISS", template: materials_list, annex: payload}
+  - {id: battery_design, class: generic, due_months: null, due_basis: "Phase I/II for ISS", template: battery_inhibit_description}
+  - {id: battery_acceptance, class: mission, due_months: 4, due_basis: "Phase III for ISS (L-4)"}
+  - {id: inhibit_description, class: generic, due_months: null, due_basis: "Phase I/II for ISS", template: battery_inhibit_description}
+  - {id: inhibit_test_report, class: mission, due_months: null, due_basis: "Phase III; before the readiness review"}
+  - {id: safety_data_package, class: hybrid, due_months: 10, due_basis: "ISS only: L-10, L-7 and L-4 months (Nanoracks)", baseline: iss_deployment, template: hazard_summary}
+  - {id: range_safety, class: hybrid, due_months: 6, due_basis: "L-6 months (SpaceX)", template: hazard_summary}
+  - {id: ground_operations_plan, class: hybrid, due_months: 2, due_basis: "L-2 months (SpaceX)"}
+  - {id: environmental_test_plan, class: hybrid, due_months: null, due_basis: "SpaceX early; SSMS reviewed before L-2"}
+  - {id: qualification_report, class: generic, due_months: null, due_basis: "Once, referenced thereafter"}
+  - {id: acceptance_vibration_report, class: mission, due_months: 2, due_basis: "L-2 months (SpaceX); Phase III (Nanoracks)"}
+  - {id: bakeout_report, class: mission, due_months: null, due_basis: "With the test reports, before the readiness review"}
+  - {id: fit_check_report, class: mission, due_months: 5, due_basis: "L-5 months (Nanoracks); before integration (CDS 2.4.7)"}
+  - {id: licence_evidence, class: mission, due_months: 2, due_basis: "In place L-3.5 months (Nanoracks); copies L-2 months (SpaceX)", legal: true}
+  - {id: remote_sensing_licence, class: mission, due_months: null, due_basis: "Before shipment, where an imager is carried", legal: true, condition: remote_sensing}
+  - {id: licensing_letter, class: mission, due_months: 2, due_basis: "L-2 months, before shipment (SpaceX Appendix F)", legal: true}
+  - {id: debris_assessment, class: hybrid, due_months: null, due_basis: "Among the first drafts (NASA CubeSat 101)", legal: true}
+  - {id: registration, class: mission, due_months: 2, due_basis: "L-2 months (SpaceX coordination); state registration after launch", legal: true}
+  - {id: export_documents, class: hybrid, due_months: null, due_basis: "Before shipment to the integrator; no provider document gives a date", legal: true}
+  - {id: do_no_harm, class: hybrid, due_months: null, due_basis: "With ICD verification"}
+  - {id: compliance_certificate, class: mission, due_months: null, due_basis: "Last item, after tests (NASA CubeSat 101)"}
+  - {id: launch_readiness, class: mission, due_months: 2, due_basis: "L-5 to L-2 months (SSMS operations meetings; SpaceX training L-2)"}
+  - {id: orbit_selection, class: mission, due_months: null, due_basis: "L-5 months on SpaceX (orbit selection webform)"}
+  - {id: hardware_delivery, class: mission, due_months: null, due_basis: "Set by the provider: not earlier than 8 weeks before launch (SpaceX); about 30 days (Electron); L-3.5 to L-1.5 months (Nanoracks)"}
+  - {id: insurance, class: mission, due_months: null, due_basis: "As the contract asks", legal: true}

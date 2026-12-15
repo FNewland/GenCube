@@ -1,0 +1,71 @@
+# Engineering example, 6U on profile GC-B: two short stacks joined by a harness.
+# Example file; not a flight design.
+schema: gencube.mission/1
+id: eng-example-6u
+identity:
+  name: "Engineering example 6U"
+  short_name: ENG6
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 6U spacecraft with an imager on a radiating face. Example file; not a flight design."
+    fr: "Un satellite 6U avec un imageur monté sur une face rayonnante. Fichier d'exemple ; ce n'est pas une conception de vol."
+language: en
+size: "6U"
+profile: GC-B
+orbit:
+  type: sso
+  altitude_km: {value: 550, unit: km, confidence: assumed}
+  ltan: "06:00"
+  lifetime_years: {value: 3, unit: a, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  provider: null
+  qualification_route: fleet
+payload:
+  name: "Imager"
+  contract: 6u-gc-b
+  description: {en: "Imager with its processor, bolted to a radiating face.", fr: "Imageur avec son processeur, boulonné sur une face rayonnante."}
+  mass: {value: 3000, unit: g, confidence: assumed}
+  data_interfaces: [P3, P8]
+  thermal_class: T2
+parts:
+  - {designator: eps, part: gomspace.nanopower-p60-dock, stack: bus, position: 1}
+  - {designator: batt, part: gomspace.nanopower-bp4, stack: bus, position: 2, quantity: 2}
+  - {designator: obc, part: endurosat.obc-type-ii-2018, stack: bus, position: 3}
+  - {designator: radio, part: isispace.trxvu, stack: bus, position: 4}
+  - {designator: adcs, part: gomspace.nanodock-adcs-6, stack: avionics, position: 1}
+  - {designator: stx, part: isispace.txs-txs2-s-band-transmitter, stack: avionics, position: 2}
+harness:
+  - {id: W1, from: eps, to: adcs, port_class: P3, note: "Backbone link between the two stacks"}
+  - {id: W2, from: obc, to: payload, port_class: P3}
+  - {id: W3, from: payload, to: stx, port_class: P8}
+  - {id: W4, from: eps, to: structure, note: "Separation and remove-before-flight switch lines"}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.05, confidence: assumed}
+    idle:
+      name: {en: "Idle", fr: "Veille"}
+      duty: {value: 0.70, confidence: assumed}
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      duty: {value: 0.15, confidence: assumed}
+      power_w:
+        payload: {value: 8.0, unit: W, confidence: assumed}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.10, confidence: assumed}
+ground_stations:
+  - {name: "Example station", latitude_deg: 45.4, longitude_deg: -75.7, bands: [UHF, S]}
+radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: stx, direction: downlink, band: S, status: placeholder}
+  - {id: data-x, radio: null, direction: downlink, band: X, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

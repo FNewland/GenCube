@@ -1,0 +1,48 @@
+schema: gencube.generated/1
+document: battery_inhibit_description
+title:
+  en: Battery and inhibit description
+  fr: Description de la batterie et des inhibitions
+mission:
+  id: eng-example-3u
+  name: Engineering example 3U
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  battery_class: 2S
+  bus_voltage_v:
+  - 6.0
+  - 8.4
+  capacity_wh: 28.8
+  capacity_confidence: extracted
+  within_100_wh: true
+  within_80_wh: true
+  power_parts:
+  - eps
+  inhibit_lines:
+  - id: W3
+    from: eps
+    to: structure
+    port_class: null
+    note: Separation and remove-before-flight switch lines
+  uploads_needed:
+  - designator: eps
+    item: 'electrical_limits: electrical_limits'
+  - designator: eps
+    item: 'inhibits: inhibit_wiring'
+  cds_clauses:
+    2.3.1: Powered off from delivery to deployment
+    2.3.2: At least one deployment switch, actuated while integrated
+    2.3.4: Remove-before-flight pin cuts all power when inserted
+    2.3.6: Battery circuit protection against cell imbalance
+    2.3.7: Three independent RF inhibits; a timer does not count
+    2.3.8: Three independent inhibits for deployables
+    2.4.4: Deployables wait at least 30 min after deployment-switch activation
+    2.4.5: No signal generated or transmitted until at least 45 min after deployment

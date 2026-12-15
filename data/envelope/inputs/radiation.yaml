@@ -1,0 +1,23 @@
+# Inputs of the radiation screening. Every number is an engineering estimate: no transport run stands behind it.
+schema: gencube.envelope_input/1
+id: radiation
+provenance:
+  source: {title: "GenCube stream B engineering estimate", rev: "2026-12-15"}
+  confidence: assumed
+  note: "Order-of-magnitude anchors for total ionising dose in silicon behind a solid aluminium sphere, typical of published LEO dose-depth curves. Not taken from the GenCube research set. Replace with a run of a trapped-particle and solar-proton tool for the mission orbit."
+annual_dose_krad:
+  # sun-synchronous orbit at 500 km, by aluminium thickness
+  reference_orbit: sso
+  reference_altitude_km: 500.0
+  shield_mm: [0.5, 1.0, 2.0, 3.0, 5.0, 10.0]
+  dose: [20.0, 6.0, 2.0, 1.0, 0.5, 0.3]
+altitude_factor:
+  altitude_km: [400.0, 450.0, 500.0, 550.0, 600.0, 650.0]
+  factor: [0.5, 0.7, 1.0, 1.35, 1.8, 2.4]
+orbit_factor:
+  sso: 1.0
+  iss: 0.4
+uncertainty_factor: {value: 3.0, note: "The estimate may be wrong by a factor of three either way."}
+design_margin_factor: {value: 2.0, note: "Radiation design margin applied to the mission dose before comparing with a part's tolerance."}
+screening_tolerance_krad: {value: 5.0, note: "Screening level for commercial parts with no stated tolerance. Research note 01 records 10 krad for one commercial power system."}
+default_shield_mm: {value: 1.5, note: "Structure wall plus panel, before any box or neighbouring board."}

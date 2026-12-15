@@ -1,0 +1,48 @@
+# Engineering file for the 6U example. The adcs carrier is left without a thermal class and the launch provider
+# is not chosen, to show how unknown items and defaults appear in the outputs.
+schema: gencube.engineering/1
+mission: eng-example-6u
+provenance:
+  source: {title: "GenCube engineering example, working assumptions"}
+  confidence: assumed
+panel_layout: deployable
+attitude: sun_pointing
+eclipse_mode: idle
+battery:
+  capacity_wh: {value: 77.0, confidence: assumed, note: "Two packs of 38.5 Wh assumed; read the capacity from the vendor datasheet."}
+parts:
+  eps: {thermal_class: T0, operating_c: [-35, 85], power_default_w: 0.4}
+  batt: {mass: 270, thermal_class: T3, power_default_w: 0.0}
+  obc: {thermal_class: T0, operating_c: [-30, 85], power_default_w: 0.6}
+  radio:
+    mass: {value: 75, confidence: extracted, source: {title: "ISISPACE TRXVU (research note 01)"}}
+    thermal_class: T0
+    operating_c: [-20, 60]
+    power_w:
+      safe: {value: 0.48, confidence: extracted, source: {title: "ISISPACE TRXVU: 0.48 W receive (research note 01)"}}
+      idle: {value: 0.48, confidence: extracted, source: {title: "ISISPACE TRXVU: 0.48 W receive (research note 01)"}}
+      imaging: {value: 0.48, confidence: extracted, source: {title: "ISISPACE TRXVU: 0.48 W receive (research note 01)"}}
+      downlink: {value: 1.2, confidence: assumed, note: "4 W transmit (extracted) at an assumed 20 % transmit duty within the mode"}
+  adcs: {power_w: {safe: 0.5, idle: 1.5, imaging: 2.5, downlink: 2.0}}
+  stx:
+    mass: {value: 132, confidence: extracted, source: {title: "ISISPACE TXS2 (research note 01)"}}
+    thermal_class: T2
+    u_faces: 3.0
+    operating_c: [-20, 70]
+    power_w: {safe: 0.0, idle: 0.0, imaging: 0.0, downlink: {value: 13.5, confidence: extracted, source: {title: "ISISPACE TXS2: about 13 to 14 W at 33 dBm (research note 01)"}}}
+  payload: {operating_c: [-20, 40], u_faces: 3.0, power_w: {safe: 0.0, idle: 0.5, downlink: 1.0}}
+extras:
+  - {designator: structure, name: {en: "6U structure with two stack cages", fr: "Structure 6U avec deux cages d'empilement"}, category: structure, mass: 1100, materials: "Aluminium 6061 or 7075, hard anodised rails; stainless steel rods"}
+  - {designator: panels, name: {en: "Body solar panels", fr: "Panneaux solaires de corps"}, category: solar_panel, quantity: 1, mass: 900}
+  - {designator: wings, name: {en: "Deployable 6U wings", fr: "Ailes 6U déployables"}, category: deployable, quantity: 2, mass: 420}
+  - {designator: wheels, name: {en: "Reaction wheels and sensors", fr: "Roues de réaction et capteurs"}, category: adcs_integrated, mass: 600, thermal_class: T1, operating_c: [-20, 60], power_w: {safe: 0.0, idle: 1.0, imaging: 2.0, downlink: 1.5}}
+  - {designator: antennas, name: {en: "UHF antenna and S-band patch", fr: "Antenne UHF et patch en bande S"}, category: antenna, mass: 150}
+  - {designator: harness, name: {en: "Harness, backbone link and fasteners", fr: "Harnais, liaison d'épine dorsale et visserie"}, category: harness_adapter, mass: 350}
+data:
+  payload_mbit_per_day: 600.0
+  housekeeping_bps: 500
+  downlink: data-down
+ground:
+  station_class: {uhf: uhf_yagi_x4, s: s_dish_3m7}
+  min_elevation_deg: 10
+shielding_mm_al: 2.0

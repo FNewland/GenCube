@@ -1,0 +1,43 @@
+# Voyager (Nanoracks) NRCSD, ISS deployment, as recorded in GenCube research note 03 section 2.7.
+# ISS deployment is a later variant of GenCube; the file is here so that the variant has its data.
+schema: gencube.provider/1
+id: nanoracks-nrcsd
+name: {en: "Voyager (Nanoracks) NRCSD, ISS deployment", fr: "Voyager (Nanoracks) NRCSD, déploiement depuis l'ISS"}
+kind: deployer
+baseline: iss_deployment
+aliases: [nanoracks, voyager, nrcsd]
+provenance:
+  source: {title: "Nanoracks CubeSat Deployer Interface Definition Document NR-NRCSD-S0003", rev: "Initial release, 29 May 2018", url: "https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf"}
+  confidence: extracted
+notes:
+  - "A Voyager reissue of this document was not found; the numbers may have been updated."
+mass_limits_kg: {"1U": 2.40, "2U": 3.60, "3U": 4.80, "6U": 12.0, "12U": 18.0}
+mass_limits_note: "6U is 2 x 3U in the DoubleWide (NR-NRCSD-S0002 Rev A); 12U is 2 x 6U in line, a different shape from the CDS 12U."
+environments:
+  random:
+    reference: "Hard-mount profile: envelope of flight level + 3 dB and workmanship; 60 s per axis"
+    psd_g2_hz: [[20, 0.057], [153, 0.057], [190, 0.099], [250, 0.099], [750, 0.055], [2000, 0.018]]
+    grms_stated: 9.47
+  random_soft_stow:
+    reference: "Soft-stow profile (in foam, launched as cargo); 60 s per axis"
+    psd_g2_hz: [[20, 0.040], [50, 0.040], [125, 0.062], [200, 0.062], [2000, 0.0026]]
+    grms_stated: 5.76
+    grms_mismatch: true
+    grms_note: "The breakpoints recorded in research note 03 integrate to 5.4 grms, 7 % below the stated 5.76 grms. The source table probably has more points than were recorded. Check the table in the document before using this spectrum."
+  quasi_static: {axial_g: 7.0, lateral_g: 4.0, reference: "+/-7.0 g in X, +/-4.0 g in Y and Z"}
+  rail_end_load_n: 1200
+  depressurisation_kpa_s: 1.0
+verification:
+  reference: "NR-NRCSD-S0003"
+  approach: "Each flight unit is tested to the 60 s per axis profile. No shock test."
+  tests:
+    random: {status: required, acceptance: {margin_db: 0, duration_s_per_axis: 60}}
+    shock: {status: not_required}
+    inhibit_check: {status: required, note: "EPS inhibit functional test report."}
+deliverables:
+  - {id: icd_inputs, due_months: 11, note: "Baseline interface control agreement."}
+  - {id: safety_data_package, due_months: 10, note: "Phase 0/I package L-10, Phase II L-7, Phase III L-4."}
+  - {id: fit_check_report, due_months: 5, note: "Fit check and environmental testing."}
+  - {id: licence_evidence, due_months: 3.5}
+  - {id: hardware_delivery, due_months: 3.5, note: "Delivery to Nanoracks L-3.5 to L-1.5 months."}
+gaps: []

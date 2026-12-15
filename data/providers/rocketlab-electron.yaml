@@ -1,0 +1,25 @@
+# Rocket Lab Electron, as recorded in GenCube research note 03 section 2.6.
+schema: gencube.provider/1
+id: rocketlab-electron
+name: {en: "Rocket Lab Electron", fr: "Rocket Lab Electron"}
+kind: launch_provider
+baseline: rideshare_free_flyer
+aliases: [rocketlab, rocket-lab, electron]
+provenance:
+  source: {title: "Electron Payload User's Guide", rev: "v7.0, 1 November 2022", url: "https://rocketlabcorp.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf"}
+  confidence: extracted
+notes:
+  - "Quasi-static, sine and random levels are in graphs only; no numbers were read. The acceptance random level has to come from the mission ICD."
+  - "The CSD is a tab-based dispenser. A rail CubeSat does not fit a tab dispenser without redesign."
+environments:
+  shock_srs_g: {reference: "Q = 10", points: [[100, 50], [900, 700], [10000, 700]]}
+  acoustic_oaspl_db: {value: 122.9}
+  pressure_decay_kpa_s: {sustained: 2.0, excursion: 3.7, excursion_duration_s: 7}
+verification:
+  reference: "The guide recommends GSFC-STD-7000 margins and has no table of its own."
+  tests: {}
+deliverables:
+  - {id: hardware_delivery, due_months: 1, note: "CubeSat integration to the dispenser about 40 days before launch; spacecraft delivery typically 30 days before launch."}
+gaps:
+  - "Random, sine and quasi-static numbers (graphs only)."
+  - "Maxwell dispenser sizes, mass limits and rail details."

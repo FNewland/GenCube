@@ -1,0 +1,759 @@
+schema: gencube.generated/1
+document: envelope_check
+title:
+  en: Envelope check
+  fr: Vérification d'enveloppe
+mission:
+  id: eng-example-3u
+  name: Engineering example 3U
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  analyses:
+    orbit:
+      analysis: orbit
+      inside_grid: true
+      outside: []
+      status: ok
+      checks:
+      - key: check.orbit.period_min
+        value: 94.616
+        unit: min
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      - key: check.orbit.eclipse_max_min
+        value: 35.323
+        unit: min
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      - key: check.orbit.eclipse_min_min
+        value: 34.469
+        unit: min
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      - key: check.orbit.beta_abs_min_deg
+        value: 15.014
+        unit: deg
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      - key: check.orbit.beta_abs_max_deg
+        value: 25.153
+        unit: deg
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      needed: []
+      values:
+        period_min: 94.616
+        inclination_deg: 97.402
+        beta_abs_min_deg: 15.014
+        beta_abs_max_deg: 25.153
+        eclipse_fraction_max: 0.37333
+        eclipse_fraction_min: 0.3643
+        eclipse_fraction_mean: 0.36799
+        eclipse_max_min: 35.323
+        eclipse_min_min: 34.469
+        orbit_case: sso-1030
+    power:
+      analysis: power
+      inside_grid: true
+      outside: []
+      status: ok
+      checks:
+      - key: check.power.generation
+        value: 5.7798
+        unit: W
+        limit: 3.08
+        margin: 87.656
+        margin_unit: '%'
+        status: ok
+        confidence: derived
+        params:
+          policy: 20.0
+          layout: deployable
+          attitude: nadir
+        note_key: null
+      - key: check.power.eclipse_energy
+        value: 1.2429
+        unit: Wh
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: derived
+        params: {}
+        note_key: null
+      - key: check.power.dod
+        value: 4.3156
+        unit: '%'
+        limit: 30.0
+        margin: 25.684
+        margin_unit: '%'
+        status: ok
+        confidence: extracted
+        params: {}
+        note_key: null
+      - key: check.power.bus_current
+        value: 2.6333
+        unit: A
+        limit: 4.0
+        margin: 51.899
+        margin_unit: '%'
+        status: ok
+        confidence: assumed
+        params:
+          vmin: 6.0
+          pins: 2
+        note_key: note.power.bus_current
+      needed: []
+      values:
+        orbit_average_load_w: 3.08
+        unknown_power: []
+        gen_min_w: 5.7798
+        gen_mean_w: 6.0231
+        eclipse_load_w: 1.9
+        eclipse_energy_wh: 1.2429
+        peak_mode_power_w: 15.8
+    thermal:
+      analysis: thermal
+      inside_grid: true
+      outside: []
+      status: fail
+      checks:
+      - key: check.thermal.sink_hot
+        value: 24.711
+        unit: degC
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          raw: 9.7
+          unc: 15.0
+        note_key: null
+      - key: check.thermal.sink_cold
+        value: -41.567
+        unit: degC
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          raw: -26.6
+          unc: 15.0
+        note_key: null
+      - key: check.thermal.heater
+        value: 4.6567
+        unit: W
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          part: eps
+          cls: T3
+          raw: 3.16
+        note_key: note.thermal.heater
+      - key: check.thermal.part_hot
+        value: 27.378
+        unit: degC
+        limit: 45.0
+        margin: 12.622
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: eps
+          cls: T3
+        note_key: null
+      - key: check.thermal.capacity
+        value: 0.5
+        unit: W
+        limit: 1.0
+        margin: 0.5
+        margin_unit: W
+        status: ok
+        confidence: assumed
+        params:
+          part: obc
+          cls: T0
+        note_key: null
+      - key: check.thermal.part_hot
+        value: 31.378
+        unit: degC
+        limit: 85.0
+        margin: 48.622
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: obc
+          cls: T0
+          t_low: 31.4
+          t_high: 26.9
+          t_opt: 25.2
+        note_key: null
+      - key: check.thermal.part_cold
+        value: -41.567
+        unit: degC
+        limit: -40.0
+        margin: -6.5672
+        margin_unit: K
+        status: low
+        confidence: assumed
+        params:
+          part: obc
+          cls: T0
+          t_low: 31.4
+          t_high: 26.9
+          t_opt: 25.2
+        note_key: note.thermal.cold_unpowered
+      - key: check.thermal.capacity
+        value: 0.5
+        unit: W
+        limit: 1.0
+        margin: 0.5
+        margin_unit: W
+        status: ok
+        confidence: assumed
+        params:
+          part: radio
+          cls: T0
+        note_key: null
+      - key: check.thermal.part_hot
+        value: 31.378
+        unit: degC
+        limit: 85.0
+        margin: 48.622
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: radio
+          cls: T0
+          t_low: 31.4
+          t_high: 26.9
+          t_opt: 25.2
+        note_key: null
+      - key: check.thermal.part_cold
+        value: -41.567
+        unit: degC
+        limit: -40.0
+        margin: -6.5672
+        margin_unit: K
+        status: low
+        confidence: assumed
+        params:
+          part: radio
+          cls: T0
+          t_low: 31.4
+          t_high: 26.9
+          t_opt: 25.2
+        note_key: note.thermal.cold_unpowered
+      - key: check.thermal.capacity
+        value: 0.42
+        unit: W
+        limit: 1.0
+        margin: 0.58
+        margin_unit: W
+        status: ok
+        confidence: assumed
+        params:
+          part: mtq
+          cls: T0
+        note_key: null
+      - key: check.thermal.part_hot
+        value: 30.311
+        unit: degC
+        limit: 70.0
+        margin: 34.689
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: mtq
+          cls: T0
+          t_low: 30.3
+          t_high: 26.6
+          t_opt: 25.1
+        note_key: null
+      - key: check.thermal.part_cold
+        value: -41.567
+        unit: degC
+        limit: -40.0
+        margin: -6.5672
+        margin_unit: K
+        status: low
+        confidence: assumed
+        params:
+          part: mtq
+          cls: T0
+          t_low: 30.3
+          t_high: 26.6
+          t_opt: 25.1
+        note_key: note.thermal.cold_unpowered
+      - key: check.thermal.capacity
+        value: 0.945
+        unit: W
+        limit: 4.0
+        margin: 3.055
+        margin_unit: W
+        status: ok
+        confidence: assumed
+        params:
+          part: stx
+          cls: T2
+        note_key: null
+      - key: check.thermal.part_hot
+        value: 26.494
+        unit: degC
+        limit: 70.0
+        margin: 38.506
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: stx
+          cls: T2
+          t_low: 26.5
+          t_high: 24.8
+          t_opt: 24.8
+        note_key: null
+      - key: check.thermal.part_cold
+        value: -41.567
+        unit: degC
+        limit: -20.0
+        margin: -26.567
+        margin_unit: K
+        status: fail
+        confidence: assumed
+        params:
+          part: stx
+          cls: T2
+          t_low: 26.5
+          t_high: 24.8
+          t_opt: 24.8
+        note_key: note.thermal.cold_unpowered
+      - key: check.thermal.capacity
+        value: 0.515
+        unit: W
+        limit: 4.0
+        margin: 3.485
+        margin_unit: W
+        status: ok
+        confidence: assumed
+        params:
+          part: payload
+          cls: T1
+        note_key: null
+      - key: check.thermal.part_hot
+        value: 27.14
+        unit: degC
+        limit: 40.0
+        margin: 7.8598
+        margin_unit: K
+        status: ok
+        confidence: assumed
+        params:
+          part: payload
+          cls: T1
+          t_low: 27.1
+          t_high: 26.1
+          t_opt: 25.1
+        note_key: null
+      - key: check.thermal.part_cold
+        value: -41.567
+        unit: degC
+        limit: -20.0
+        margin: -26.567
+        margin_unit: K
+        status: fail
+        confidence: assumed
+        params:
+          part: payload
+          cls: T1
+          t_low: 27.1
+          t_high: 26.1
+          t_opt: 25.1
+        note_key: note.thermal.cold_unpowered
+      needed:
+      - key: need.thermal_gradients
+        params:
+          attitude: nadir
+      - key: need.thermal_margin
+        params:
+          part: obc
+      - key: need.thermal_margin
+        params:
+          part: radio
+      - key: need.thermal_spreading
+        params:
+          part: mtq
+      - key: need.thermal_margin
+        params:
+          part: mtq
+      - key: need.thermal_margin
+        params:
+          part: stx
+      - key: need.thermal_margin
+        params:
+          part: payload
+      values:
+        sink_hot_c: 9.711
+        sink_cold_c: -26.567
+        sink_hot_with_uncertainty_c: 24.711
+        sink_cold_with_uncertainty_c: -41.567
+        dissipation_hot_w: 3.08
+        dissipation_cold_w: 1.4
+        uncertainty_k: 15.0
+        heater_w:
+          eps: 4.6567
+    link:
+      analysis: link
+      inside_grid: true
+      outside: []
+      status: ok
+      checks:
+      - key: check.link.margin
+        value: 5.8293
+        unit: dB
+        limit: 3.0
+        margin: 2.8293
+        margin_unit: dB
+        status: ok
+        confidence: assumed
+        params:
+          link: ttc
+          direction: downlink
+          band: UHF
+          station: uhf_yagi_x4
+          rate: 9600.0
+          el: 10.0
+          closes: 5.0
+        note_key: null
+      - key: check.link.margin
+        value: 24.078
+        unit: dB
+        limit: 3.0
+        margin: 21.078
+        margin_unit: dB
+        status: ok
+        confidence: assumed
+        params:
+          link: ttc
+          direction: uplink
+          band: UHF
+          station: uhf_yagi_x4
+          rate: 9600.0
+          el: 10.0
+          closes: 5.0
+        note_key: null
+      - key: check.link.margin
+        value: 13.97
+        unit: dB
+        limit: 3.0
+        margin: 10.97
+        margin_unit: dB
+        status: ok
+        confidence: assumed
+        params:
+          link: data-down
+          direction: downlink
+          band: S
+          station: s_dish_2m4
+          rate: 1000000.0
+          el: 10.0
+          closes: 5.0
+        note_key: null
+      needed: []
+      values:
+        min_elevation_deg: 10.0
+        links:
+        - id: ttc
+          direction: downlink
+          band: UHF
+          case: uhf_down_yagi_x4
+          station: uhf_yagi_x4
+          margin_db: 5.8293
+          closes_above_deg: 5.0
+          data_rate_bps: 9600.0
+          overridden: []
+        - id: ttc
+          direction: uplink
+          band: UHF
+          case: uhf_up_yagi_x4
+          station: uhf_yagi_x4
+          margin_db: 24.078
+          closes_above_deg: 5.0
+          data_rate_bps: 9600.0
+          overridden: []
+        - id: data-down
+          direction: downlink
+          band: S
+          case: s_down_dish_2m4
+          station: s_dish_2m4
+          margin_db: 13.97
+          closes_above_deg: 5.0
+          data_rate_bps: 1000000.0
+          overridden: []
+    lifetime:
+      analysis: lifetime
+      inside_grid: true
+      outside: []
+      status: unknown
+      checks:
+      - key: check.lifetime.propulsion
+        value: 500.0
+        unit: km
+        limit: 600.0
+        margin: 100.0
+        margin_unit: km
+        status: ok
+        confidence: extracted
+        params:
+          propulsion: false
+        note_key: note.lifetime.rule_text
+      - key: check.lifetime.smallest_dimension
+        value: 10.0
+        unit: cm
+        limit: 10.0
+        margin: 0.0
+        margin_unit: cm
+        status: ok
+        confidence: extracted
+        params: {}
+        note_key: note.lifetime.rule_text
+      - key: check.lifetime.disposal
+        value: 15.879
+        unit: a
+        limit: 5.0
+        margin: -10.879
+        margin_unit: a
+        status: low
+        confidence: assumed
+        params:
+          low: 15.9
+          mean: 3.3
+          high: 1.3
+          bc: 55.7
+        note_key: note.lifetime.disposal
+      - key: check.lifetime.reliability
+        value: 90.0
+        unit: '%'
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: unknown
+        confidence: extracted
+        params: {}
+        note_key: note.lifetime.reliability
+      - key: check.lifetime.mission_life
+        value: 1.326
+        unit: a
+        limit: 2.0
+        margin: -0.674
+        margin_unit: a
+        status: low
+        confidence: assumed
+        params:
+          mean: 3.3
+        note_key: note.lifetime.mission_life
+      needed:
+      - key: need.lifetime_rule_text
+        params: {}
+      - key: need.lifetime_disposal
+        params: {}
+      values:
+        area_m2: 0.03905
+        cd: 2.2
+        mass_kg: 4.7816
+        ballistic_kg_m2: 55.658
+        lifetime_years:
+          low: 15.879
+          mean: 3.2884
+          high: 1.326
+    radiation:
+      analysis: radiation
+      inside_grid: true
+      outside: []
+      status: needs_analysis
+      checks:
+      - key: check.radiation.annual
+        value: 2.0
+        unit: krad/a
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          shield: 2.0
+          factor: 3.0
+        note_key: note.radiation.estimate
+      - key: check.radiation.mission
+        value: 8.0
+        unit: krad
+        limit: 5.0
+        margin: -37.5
+        margin_unit: '%'
+        status: needs_analysis
+        confidence: assumed
+        params:
+          years: 2.0
+          rdm: 2.0
+        note_key: note.radiation.estimate
+      needed:
+      - key: need.radiation_transport
+        params: {}
+      values:
+        annual_krad: 2.0
+        shield_mm: 2.0
+        uncertainty_factor: 3.0
+        mission_krad: 4.0
+        design_margin_factor: 2.0
+        screening_tolerance_krad: 5.0
+    structure:
+      analysis: structure
+      inside_grid: true
+      outside: []
+      status: needs_analysis
+      checks:
+      - key: check.structure.rod_bending
+        value: 0.81676
+        unit: ''
+        limit: 0.0
+        margin: 0.81676
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          stack: main
+          stations: 5
+          mass: 200.0
+          load: 21.3
+          with_spacers: 10.35
+        note_key: null
+      - key: check.structure.rod_tension
+        value: 38.405
+        unit: ''
+        limit: 0.0
+        margin: 38.405
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          stack: main
+          stations: 5
+          mass: 200.0
+          load: 21.3
+        note_key: null
+      - key: check.structure.stack_mode
+        value: 248.82
+        unit: Hz
+        limit: 115
+        margin: 133.82
+        margin_unit: Hz
+        status: low
+        confidence: assumed
+        params:
+          stack: main
+          stations: 5
+          mass: 200.0
+          rods_only: 100.0
+          minimum: 40
+        note_key: null
+      - key: check.structure.board_mode
+        value: 98.68
+        unit: Hz
+        limit: null
+        margin: null
+        margin_unit: ''
+        status: ok
+        confidence: assumed
+        params:
+          stack: main
+          stations: 5
+          mass: 200.0
+        note_key: note.structure.board_lower_bound
+      - key: check.structure.board_deflection
+        value: -0.8807
+        unit: ''
+        limit: 0.0
+        margin: -0.8807
+        margin_unit: ''
+        status: needs_analysis
+        confidence: assumed
+        params:
+          stack: main
+          stations: 5
+          mass: 200.0
+          spacex: -0.72
+          workmanship: -0.76
+        note_key: null
+      needed:
+      - key: need.structure_mid_tie
+        params:
+          stack: main
+          mode: 100
+          with_spacers: 249
+          target: 115
+      - key: need.structure_board
+        params:
+          stack: main
+      values:
+        load_g: 21.3
+        stacks:
+          main:
+            stations: 5
+            mass_per_station_g: 200.0
+            rod_bending_mos:
+              rods_only: 0.81676
+              rods_with_spacers: 10.354
+            stack_mode_hz:
+              rods_only: 99.529
+              rods_with_spacers: 248.82
+            rod_tension_mos: 38.405
+            board_mode_hz: 98.68
+            board_deflection_margin:
+              platform-envelope: -0.8807
+              spacex-qualification: -0.72417
+              gevs-workmanship: -0.76141
+legal_notice:
+  en: 'Notice: the information on rules, licences and export in this document is not guaranteed. Check it with the authority concerned. Filings and safety documents
+    produced from it are drafts for the regulator or the launch provider to assess.'
+  fr: 'Avis : les renseignements de ce document sur les règles, les licences et l''exportation ne sont pas garantis. Ils doivent être vérifiés auprès de l''autorité
+    concernée. Les dépôts et documents de sécurité qui en sont tirés sont des projets soumis à l''appréciation de l''autorité de régulation ou du fournisseur de lancement.'

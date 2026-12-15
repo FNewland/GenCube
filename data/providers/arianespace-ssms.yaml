@@ -1,0 +1,39 @@
+# Arianespace SSMS on Vega-C, as recorded in GenCube research note 03 section 2.9.
+schema: gencube.provider/1
+id: arianespace-ssms
+name: {en: "Arianespace SSMS on Vega-C", fr: "Arianespace SSMS sur Vega-C"}
+kind: launch_provider
+baseline: rideshare_free_flyer
+aliases: [ssms, vega-c, vega, arianespace]
+provenance:
+  source: {title: "SSMS Vega-C User's Manual", rev: "Issue 1 Rev 0, September 2020", url: "https://www.ariane.group/app/uploads/sites/4/2024/10/SSMS-Vega-C-UsersManual-Issue-1-Rev0-Sept2020.pdf"}
+  confidence: extracted
+notes:
+  - "Requirements address the loaded deployer (10 to 35 kg). The deployer supplier or aggregator flows them down to each CubeSat."
+  - "The manual predates the move of Vega-C commercial operation to Avio; whether it has been reissued is unknown."
+environments:
+  random:
+    reference: "Flight level, Hexa positions"
+    psd_g2_hz: [[20, 0.0071], [50, 0.0071], [100, 0.0142], [200, 0.0355], [500, 0.0355], [1000, 0.0142], [2000, 0.0071]]
+    grms_stated: 5.4
+    grms_mismatch: true
+    grms_note: "The breakpoints recorded in research note 03 integrate to 5.9 grms, 9 % above the stated 5.4 grms. One breakpoint was probably misread in the extraction. Check the table in the manual before using this spectrum."
+  quasi_static: {axial_g: 10.0, lateral_g: 10.0, reference: "+/-10 g lateral and longitudinal"}
+  sine: {reference: "Flight and acceptance", segments: [{band_hz: [5, 70], level_g: 2.0}, {band_hz: [70, 125], level_g: 1.0}]}
+  shock_srs_g: {reference: "Flight limit; the extraction labelled the unit dB and research note 03 read it as g", points: [[100, 30], [2000, 1500], [10000, 1500]], confidence_note: "partial"}
+  natural_frequency_min_hz: {value: 115, note: "Loaded deployer, both directions."}
+verification:
+  reference: "Test factors, both Arianespace manuals"
+  approach: "Qualification by heritage is accepted when the earlier model is shown representative. The SSMS test matrix puts sine and random as protoflight tests on the first flight model, with later flight models on heritage plus optional or full acceptance tests."
+  tests:
+    random: {status: required, qualification: {psd_factor: 2.25, duration_s_per_axis: 120}, protoflight: {psd_factor: 2.25, duration_s_per_axis: 60}, acceptance: {psd_factor: 1.0, duration_s_per_axis: 60}}
+    sine: {status: required, qualification: {factor: 1.25, sweep_oct_min: 2}, protoflight: {factor: 1.25, sweep_oct_min: 4}, acceptance: {factor: 1.0, sweep_oct_min: 4}}
+    static: {status: required, qualification: {factor: 1.25}}
+    shock: {status: required, qualification: {margin_db: 3}}
+deliverables:
+  - {id: icd_inputs, due_months: 12, note: "Kick-off."}
+  - {id: range_safety, due_months: 6, note: "Final mission analysis and safety submission inputs; deployer configuration frozen."}
+  - {id: acceptance_vibration_report, due_months: 2, note: "Environmental test plan, test report and compatibility status for flight readiness, about L-2 months."}
+  - {id: mass_properties_measured, due_months: null, note: "Measured mass properties of each CubeSat and the loaded deployer; loaded deployers ready at least 7 weeks before launch."}
+gaps:
+  - "Safety phase schedule truncated in the extraction."

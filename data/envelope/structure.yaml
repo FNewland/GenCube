@@ -1,0 +1,307 @@
+# GenCube envelope table 'structure'. Written by python -m gencube.analysis run; do not edit by hand.
+# Analysis only: the platform is qualified only when a qualification unit has been built and tested.
+schema: gencube.envelope/1
+id: structure
+title: {en: Stack structure, fr: Structure de l'empilement}
+status: analysis
+status_note: {en: Analysis only. The platform is qualified only when a qualification unit has been built and tested., fr: Analyse seulement. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.}
+provenance:
+  source: {title: 'GenCube envelope analysis gencube.analysis.structure, model version 1'}
+  confidence: derived
+  note: Computed from the inputs in data/envelope/inputs and data/providers; each assumption below carries its own confidence.
+model: {en: 'A stack of equal stations on four M3 rods, simply supported at the end adapters. Rod bending and stack first mode are computed for two stiffness models (rods only; rods with clamped spacers).
+    The board first mode is that of a plate on four corner supports with the station mass spread evenly; its response comes from Miles'' equation and is compared with Steinberg''s allowable deflection.',
+  fr: 'Un empilement de postes identiques sur quatre tiges M3, en appui simple sur les adaptateurs d''extrémité. La flexion des tiges et le premier mode de l''empilement sont calculés pour deux modèles
+    de raideur (tiges seules ; tiges avec entretoises serrées). Le premier mode d''une carte est celui d''une plaque sur quatre appuis d''angle, la masse du poste étant répartie uniformément ; sa réponse
+    vient de l''équation de Miles et est comparée à la flèche admissible de Steinberg.'}
+second_check: {en: Rod stress is compared with the hand formula for a simply supported beam under uniform load; the stack mode with the Rayleigh quotient of a sine shape; the bare-board mode with the published
+    test values; the overall level of every provider spectrum with the level its source states., fr: La contrainte dans la tige est comparée à la formule manuelle d'une poutre en appui simple sous charge
+    uniforme ; le mode de l'empilement au quotient de Rayleigh d'une déformée sinusoïdale ; le mode de la carte nue aux valeurs d'essai publiées ; le niveau global de chaque spectre de fournisseur au niveau
+    indiqué par sa source.}
+assumptions:
+- id: span
+  text: {en: 'Board pitch; the span is the number of stations plus one, times the pitch.', fr: 'Pas entre cartes ; la portée vaut le nombre de postes plus un, multiplié par le pas.'}
+  value: 15.24
+  unit: mm
+  confidence: assumed
+- id: simply_supported
+  text: {en: The stack is simply supported at its two end adapters; a mid-stack tie starts a new span., fr: L'empilement est en appui simple sur ses deux adaptateurs d'extrémité ; une attache intermédiaire
+      ouvre une nouvelle portée.}
+  confidence: assumed
+- id: two_models
+  text: {en: 'Two stiffness models bound the result: the rods alone, and the rods with their clamped spacers. Frame action between the four rods is not credited.', fr: 'Deux modèles de raideur encadrent
+      le résultat : les tiges seules, et les tiges avec leurs entretoises serrées. L''effet de portique entre les quatre tiges n''est pas pris en compte.'}
+  confidence: assumed
+- id: rod
+  text: {en: Rod diameter and material., fr: Diamètre et matériau des tiges.}
+  value: {diameter_mm: 3.0, yield_mpa: 450.0, modulus_gpa: 193.0}
+  confidence: assumed
+- id: spacer
+  text: {en: Spacer section and material., fr: Section et matériau des entretoises.}
+  value: {outer_mm: 6.0, bore_mm: 3.2, modulus_gpa: 68.9}
+  confidence: assumed
+- id: safety_factors
+  text: {en: Factors of safety., fr: Coefficients de sécurité.}
+  value: {yield: 1.1, ultimate: 1.25}
+  confidence: extracted
+  source: SpaceX Rideshare Payload User's Guide v11, Table 5-1 (research note 03 section 2.1)
+- id: board
+  text: {en: Board laminate properties and the plate coefficient for four corner supports., fr: Propriétés du stratifié de la carte et coefficient de plaque pour quatre appuis d'angle.}
+  value: {modulus_gpa: 22.0, thickness_mm: 1.6, coefficient: 7.12}
+  confidence: assumed
+- id: board_lower_bound
+  text: {en: 'The board mode is a lower bound: tests of real boards gave higher values.', fr: 'Le mode de la carte est une borne inférieure : les essais de cartes réelles ont donné des valeurs plus élevées.'}
+  confidence: second_hand
+  source: 'Brummitt, Cal Poly 2010 (research note 10 section A6.1): bare board 397.5 Hz, populated about 270 Hz, in test'
+- id: q
+  text: {en: Amplification factor of the board at resonance., fr: Facteur d'amplification de la carte à la résonance.}
+  value: 30.0
+  confidence: second_hand
+  source: 'Brummitt, Cal Poly 2010: populated board Q about 29; published range 10 to 45 (research note 10 section A6.1)'
+- id: steinberg
+  text: {en: Reference component of the Steinberg check., fr: Composant de référence de la vérification de Steinberg.}
+  value: {constant_c: 1.75, length_mm: 15.0, position_r: 1.0, note: 'A 15 mm ball-grid-array part at the board centre: the least favourable common case. Assumed.'}
+  confidence: extracted
+  source: vibrationdata.com tutorial on Steinberg's method, as recorded in research note 10 section A6.3
+- id: envelope_spectrum
+  text: {en: Random spectrum of the proposed platform qualification envelope., fr: Spectre aléatoire de l'enveloppe de qualification proposée pour la plateforme.}
+  value:
+  - [20, 0.057]
+  - [50, 0.16]
+  - [800, 0.16]
+  - [1350, 0.056]
+  - [2000, 0.056]
+  unit: g2/Hz
+  confidence: derived
+  source: 'GenCube research note 03, section 5: enveloping requirements table'
+- id: quasi_static
+  text: {en: Quasi-static load of the proposed platform qualification envelope., fr: Charge quasi statique de l'enveloppe de qualification proposée pour la plateforme.}
+  value: 21.3
+  unit: g
+  confidence: derived
+  source: 'GenCube research note 03, section 5: enveloping requirements table'
+- id: frequency_targets
+  text: {en: Natural frequency limits used in the lookup., fr: Limites de fréquence propre utilisées dans la consultation.}
+  value: {spacex_min_hz: 40, envelope_hz: 115}
+  unit: Hz
+  confidence: extracted
+axes:
+- name: stiffness_model
+  values: [rods_only, rods_with_spacers]
+- name: stations
+  values: [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]
+- name: mass_per_station_g
+  unit: g
+  values: [50.0, 100.0, 150.0, 200.0, 300.0, 400.0]
+- name: load_g
+  unit: g
+  values: [5.0, 10.0, 15.0, 21.3, 30.0]
+- name: spectrum
+  values: [platform-envelope, spacex-qualification, gevs-workmanship]
+tables:
+  rod_bending_mos:
+    axes: [stiffness_model, stations, mass_per_station_g, load_g]
+    unit: '1'
+    description: {en: Margin of safety on yield of a rod in bending, fr: Marge de sécurité à la limite élastique d'une tige en flexion}
+    values:
+    - - - [463.36, 231.18, 153.79, 108.01, 76.394]
+        - [231.18, 115.09, 76.394, 53.503, 37.697]
+        - [153.79, 76.394, 50.596, 35.335, 24.798]
+        - [115.09, 57.045, 37.697, 26.251, 18.348]
+        - [76.394, 37.697, 24.798, 17.168, 11.899]
+        - [57.045, 28.023, 18.348, 12.626, 8.6742]
+      - - [153.79, 76.394, 50.596, 35.335, 24.798]
+        - [76.394, 37.697, 24.798, 17.168, 11.899]
+        - [50.596, 24.798, 16.199, 11.112, 7.5993]
+        - [37.697, 18.348, 11.899, 8.0838, 5.4495]
+        - [24.798, 11.899, 7.5993, 5.0559, 3.2997]
+        - [18.348, 8.6742, 5.4495, 3.5419, 2.2247]
+      - - [76.394, 37.697, 24.798, 17.168, 11.899]
+        - [37.697, 18.348, 11.899, 8.0838, 5.4495]
+        - [24.798, 11.899, 7.5993, 5.0559, 3.2997]
+        - [18.348, 8.6742, 5.4495, 3.5419, 2.2247]
+        - [11.899, 5.4495, 3.2997, 2.0279, 1.1498]
+        - [8.6742, 3.8371, 2.2247, 1.2709, 0.61237]
+      - - [45.436, 22.218, 14.479, 9.9005, 6.7394]
+        - [22.218, 10.609, 6.7394, 4.4503, 2.8697]
+        - [14.479, 6.7394, 4.1596, 2.6335, 1.5798]
+        - [10.609, 4.8045, 2.8697, 1.7251, 0.93485]
+        - [6.7394, 2.8697, 1.5798, 0.81676, 0.2899]
+        - [4.8045, 1.9023, 0.93485, 0.36257, -0.032577]
+      - - [29.958, 14.479, 9.3192, 6.267, 4.1596]
+        - [14.479, 6.7394, 4.1596, 2.6335, 1.5798]
+        - [9.3192, 4.1596, 2.4397, 1.4223, 0.71986]
+        - [6.7394, 2.8697, 1.5798, 0.81676, 0.2899]
+        - [4.1596, 1.5798, 0.71986, 0.21117, -0.14007]
+        - [2.8697, 0.93485, 0.2899, -0.091621, -0.35505]
+      - - [21.113, 10.056, 6.3708, 4.1907, 2.6854]
+        - [10.056, 4.5281, 2.6854, 1.5954, 0.84271]
+        - [6.3708, 2.6854, 1.4569, 0.73025, 0.22847]
+        - [4.5281, 1.7641, 0.84271, 0.29768, -0.078644]
+        - [2.6854, 0.84271, 0.22847, -0.13488, -0.38576]
+        - [1.7641, 0.38203, -0.078644, -0.35116, -0.53932]
+      - - [11.899, 5.4495, 3.2997, 2.0279, 1.1498]
+        - [5.4495, 2.2247, 1.1498, 0.51396, 0.074915]
+        - [3.2997, 1.1498, 0.43322, 0.0093097, -0.28339]
+        - [2.2247, 0.61237, 0.074915, -0.24302, -0.46254]
+        - [1.1498, 0.074915, -0.28339, -0.49535, -0.6417]
+        - [0.61237, -0.19381, -0.46254, -0.62151, -0.73127]
+      - - [7.443, 3.2215, 1.8143, 0.98192, 0.40716]
+        - [3.2215, 1.1107, 0.40716, -0.0090413, -0.29642]
+        - [1.8143, 0.40716, -0.061892, -0.33936, -0.53095]
+        - [1.1107, 0.055371, -0.29642, -0.50452, -0.64821]
+        - [0.40716, -0.29642, -0.53095, -0.66968, -0.76547]
+        - [0.055371, -0.47231, -0.64821, -0.75226, -0.8241]
+    - - - [2901.2, 1450.1, 966.39, 680.26, 482.69]
+        - [1450.1, 724.54, 482.69, 339.63, 240.85]
+        - [966.39, 482.69, 321.46, 226.09, 160.23]
+        - [724.54, 361.77, 240.85, 169.31, 119.92]
+        - [482.69, 240.85, 160.23, 112.54, 79.616]
+        - [361.77, 180.39, 119.92, 84.157, 59.462]
+      - - [966.39, 482.69, 321.46, 226.09, 160.23]
+        - [482.69, 240.85, 160.23, 112.54, 79.616]
+        - [321.46, 160.23, 106.49, 74.695, 52.744]
+        - [240.85, 119.92, 79.616, 55.772, 39.308]
+        - [160.23, 79.616, 52.744, 36.848, 25.872]
+        - [119.92, 59.462, 39.308, 27.386, 19.154]
+      - - [482.69, 240.85, 160.23, 112.54, 79.616]
+        - [240.85, 119.92, 79.616, 55.772, 39.308]
+        - [160.23, 79.616, 52.744, 36.848, 25.872]
+        - [119.92, 59.462, 39.308, 27.386, 19.154]
+        - [79.616, 39.308, 25.872, 17.924, 12.436]
+        - [59.462, 29.231, 19.154, 13.193, 9.077]
+      - - [289.22, 144.11, 95.739, 67.126, 47.369]
+        - [144.11, 71.554, 47.369, 33.063, 23.185]
+        - [95.739, 47.369, 31.246, 21.709, 15.123]
+        - [71.554, 35.277, 23.185, 16.031, 11.092]
+        - [47.369, 23.185, 15.123, 10.354, 7.0616]
+        - [35.277, 17.139, 11.092, 7.5157, 5.0462]
+      - - [192.48, 95.739, 63.493, 44.417, 31.246]
+        - [95.739, 47.369, 31.246, 21.709, 15.123]
+        - [63.493, 31.246, 20.498, 14.139, 9.7488]
+        - [47.369, 23.185, 15.123, 10.354, 7.0616]
+        - [31.246, 15.123, 9.7488, 6.5695, 4.3744]
+        - [23.185, 11.092, 7.0616, 4.6772, 3.0308]
+      - - [137.2, 68.099, 45.066, 31.441, 22.033]
+        - [68.099, 33.55, 22.033, 15.22, 10.517]
+        - [45.066, 22.033, 14.355, 9.8136, 6.6777]
+        - [33.55, 16.275, 10.517, 7.1102, 4.7583]
+        - [22.033, 10.517, 6.6777, 4.4068, 2.8388]
+        - [16.275, 7.6374, 4.7583, 3.0551, 1.8791]
+      - - [79.616, 39.308, 25.872, 17.924, 12.436]
+        - [39.308, 19.154, 12.436, 8.4619, 5.718]
+        - [25.872, 12.436, 7.9573, 5.308, 3.4786]
+        - [19.154, 9.077, 5.718, 3.731, 2.359]
+        - [12.436, 5.718, 3.4786, 2.154, 1.2393]
+        - [9.077, 4.0385, 2.359, 1.3655, 0.67949]
+      - - [51.767, 25.383, 16.589, 11.387, 7.7944]
+        - [25.383, 12.192, 7.7944, 5.1933, 3.3972]
+        - [16.589, 7.7944, 4.863, 3.1288, 1.9315]
+        - [12.192, 5.5958, 3.3972, 2.0966, 1.1986]
+        - [7.7944, 3.3972, 1.9315, 1.0644, 0.46574]
+        - [5.5958, 2.2979, 1.1986, 0.54832, 0.099305]
+  rod_tension_mos:
+    axes: [stations, mass_per_station_g, load_g]
+    unit: '1'
+    description: {en: Margin of safety on yield of a rod in tension under an axial load, fr: Marge de sécurité à la limite élastique d'une tige en traction sous charge axiale}
+    values:
+    - - [3356.3, 1677.6, 1118.1, 787.09, 558.55]
+      - [1677.6, 838.32, 558.55, 393.05, 278.77]
+      - [1118.1, 558.55, 372.03, 261.7, 185.52]
+      - [838.32, 418.66, 278.77, 196.02, 138.89]
+      - [558.55, 278.77, 185.52, 130.35, 92.258]
+      - [418.66, 208.83, 138.89, 97.512, 68.943]
+    - - [1677.6, 838.32, 558.55, 393.05, 278.77]
+      - [838.32, 418.66, 278.77, 196.02, 138.89]
+      - [558.55, 278.77, 185.52, 130.35, 92.258]
+      - [418.66, 208.83, 138.89, 97.512, 68.943]
+      - [278.77, 138.89, 92.258, 64.674, 45.629]
+      - [208.83, 103.91, 68.943, 48.256, 33.972]
+    - - [1118.1, 558.55, 372.03, 261.7, 185.52]
+      - [558.55, 278.77, 185.52, 130.35, 92.258]
+      - [372.03, 185.52, 123.34, 86.566, 61.172]
+      - [278.77, 138.89, 92.258, 64.674, 45.629]
+      - [185.52, 92.258, 61.172, 42.783, 30.086]
+      - [138.89, 68.943, 45.629, 31.837, 22.314]
+    - - [838.32, 418.66, 278.77, 196.02, 138.89]
+      - [418.66, 208.83, 138.89, 97.512, 68.943]
+      - [278.77, 138.89, 92.258, 64.674, 45.629]
+      - [208.83, 103.91, 68.943, 48.256, 33.972]
+      - [138.89, 68.943, 45.629, 31.837, 22.314]
+      - [103.91, 51.457, 33.972, 23.628, 16.486]
+    - - [670.46, 334.73, 222.82, 156.62, 110.91]
+      - [334.73, 166.86, 110.91, 77.809, 54.955]
+      - [222.82, 110.91, 73.606, 51.54, 36.303]
+      - [166.86, 82.932, 54.955, 38.405, 26.977]
+      - [110.91, 54.955, 36.303, 25.27, 17.652]
+      - [82.932, 40.966, 26.977, 18.702, 12.989]
+    - - [558.55, 278.77, 185.52, 130.35, 92.258]
+      - [278.77, 138.89, 92.258, 64.674, 45.629]
+      - [185.52, 92.258, 61.172, 42.783, 30.086]
+      - [138.89, 68.943, 45.629, 31.837, 22.314]
+      - [92.258, 45.629, 30.086, 20.891, 14.543]
+      - [68.943, 33.972, 22.314, 15.419, 10.657]
+    - - [418.66, 208.83, 138.89, 97.512, 68.943]
+      - [208.83, 103.91, 68.943, 48.256, 33.972]
+      - [138.89, 68.943, 45.629, 31.837, 22.314]
+      - [103.91, 51.457, 33.972, 23.628, 16.486]
+      - [68.943, 33.972, 22.314, 15.419, 10.657]
+      - [51.457, 25.229, 16.486, 11.314, 7.7429]
+    - - [334.73, 166.86, 110.91, 77.809, 54.955]
+      - [166.86, 82.932, 54.955, 38.405, 26.977]
+      - [110.91, 54.955, 36.303, 25.27, 17.652]
+      - [82.932, 40.966, 26.977, 18.702, 12.989]
+      - [54.955, 26.977, 17.652, 12.135, 8.3258]
+      - [40.966, 19.983, 12.989, 8.8512, 5.9943]
+  stack_mode_hz:
+    axes: [stiffness_model, stations, mass_per_station_g]
+    unit: Hz
+    description: {en: First lateral mode of the stack, fr: Premier mode latéral de l'empilement}
+    values:
+    - - [2312.9, 1635.4, 1335.3, 1156.4, 944.22, 817.72]
+      - [890.22, 629.48, 513.97, 445.11, 363.43, 314.74]
+      - [472.11, 333.83, 272.57, 236.05, 192.74, 166.92]
+      - [292.56, 206.87, 168.91, 146.28, 119.44, 103.43]
+      - [199.06, 140.76, 114.93, 99.529, 81.265, 70.378]
+      - [144.2, 101.97, 83.255, 72.101, 58.87, 50.983]
+      - [85.661, 60.572, 49.457, 42.831, 34.971, 30.286]
+      - [56.703, 40.095, 32.737, 28.351, 23.149, 20.047]
+    - - [5782.0, 4088.5, 3338.3, 2891.0, 2360.5, 2044.3]
+      - [2225.5, 1573.7, 1284.9, 1112.8, 908.56, 786.84]
+      - [1180.3, 834.56, 681.42, 590.13, 481.84, 417.28]
+      - [731.38, 517.16, 422.26, 365.69, 298.58, 258.58]
+      - [497.64, 351.88, 287.31, 248.82, 203.16, 175.94]
+      - [360.5, 254.91, 208.13, 180.25, 147.17, 127.46]
+      - [214.15, 151.43, 123.64, 107.07, 87.426, 75.713]
+      - [141.75, 100.24, 81.842, 70.877, 57.871, 50.118]
+  board_mode_hz:
+    axes: [mass_per_station_g]
+    unit: Hz
+    description: {en: First mode of a board on four corner supports (lower bound), fr: Premier mode d'une carte sur quatre appuis d'angle (borne inférieure)}
+    values: [197.36, 139.56, 113.95, 98.68, 80.572, 69.778]
+  board_response_grms:
+    axes: [spectrum, mass_per_station_g]
+    unit: g
+    description: {en: Board response at its first mode (Miles), fr: Réponse de la carte à son premier mode (Miles)}
+    values:
+    - [38.575, 32.438, 29.311, 27.277, 24.648, 22.937]
+    - [16.684, 14.029, 12.677, 11.797, 10.66, 9.9203]
+    - [19.288, 16.219, 14.656, 13.638, 12.324, 10.711]
+  board_deflection_3sigma_mm:
+    axes: [spectrum, mass_per_station_g]
+    unit: mm
+    description: {en: Three-sigma board deflection at its first mode, fr: Flèche de la carte à trois sigma à son premier mode}
+    values:
+    - [0.73803, 1.2412, 1.6823, 2.0875, 2.8293, 3.5107]
+    - [0.3192, 0.53682, 0.72761, 0.90282, 1.2237, 1.5184]
+    - [0.36901, 0.6206, 0.84117, 1.0437, 1.4147, 1.6394]
+  board_deflection_margin:
+    axes: [spectrum, mass_per_station_g]
+    unit: '1'
+    description: {en: 'Steinberg allowable over three-sigma deflection, less one', fr: 'Flèche admissible de Steinberg rapportée à la flèche à trois sigma, moins un'}
+    values:
+    - [-0.66258, -0.79937, -0.85198, -0.8807, -0.91198, -0.92907]
+    - [-0.21984, -0.53611, -0.65775, -0.72417, -0.7965, -0.83599]
+    - [-0.32516, -0.59874, -0.70395, -0.76141, -0.82397, -0.8481]
+constants: {steinberg_allowable_mm: 0.249, bare_board_mass_g: 25.6}

@@ -1,0 +1,30 @@
+# JAXA J-SSOD, ISS deployment, as recorded in GenCube research notes 03 (section 2.8) and 14.
+schema: gencube.provider/1
+id: jaxa-jssod
+name: {en: "JAXA J-SSOD, ISS deployment", fr: "JAXA J-SSOD, déploiement depuis l'ISS"}
+kind: deployer
+baseline: iss_deployment
+aliases: [jaxa, j-ssod, jssod, kibocube]
+provenance:
+  source: {title: "JEM Payload Accommodation Handbook Vol. 8, JX-ESPC-101133-E", rev: "Revision E, April/May 2023", url: "https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf"}
+  confidence: extracted
+notes:
+  - "About half of the document was readable in the extraction."
+mass_limits_kg: {"1U": 1.33, "2U": 2.66, "3U": 3.99, "6U": 10.2}
+mass_limits_note: "0.13 to 1.33 kg per unit in line; W6U 10.2 kg at 340.5 mm and 10.8 kg at 366.0 mm (clause 2.1.5, settled in research note 14). 12U is not offered."
+ballistic_number_max_kg_m2: {value: 115, drag_coefficient: 2.0}
+environments:
+  random_grms: {reference: "Per cargo vehicle, 60 s per axis", "HTV-X": 4.05, "Dragon 2": 3.41, "Cygnus": 2.44, note: "Spectrum shapes were only partly read."}
+  quasi_static: {combined_g: 9.0, reference: "Quasi-static plus random combined, any direction; factors of safety 1.5 yield, 2.0 ultimate"}
+  natural_frequency_min_hz: {value: 30}
+  rail_preload_n: 46.6
+  depressurisation_kpa_s: 0.878
+verification:
+  reference: "JX-ESPC-101133-E"
+  approach: "Vibration test or workmanship validation on each flight unit; safety reviews in Phase 0/I, II and III by JAXA."
+  tests:
+    random: {status: required, acceptance: {margin_db: 0, duration_s_per_axis: 60}}
+deliverables:
+  - {id: hardware_delivery, due_months: 3.5, note: "KiboCUBE practice: handover 3 to 4 months before launch."}
+gaps:
+  - "Spectrum breakpoints per cargo vehicle and the full verification matrix."

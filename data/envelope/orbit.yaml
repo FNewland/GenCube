@@ -1,0 +1,154 @@
+# GenCube envelope table 'orbit'. Written by python -m gencube.analysis run; do not edit by hand.
+# Analysis only: the platform is qualified only when a qualification unit has been built and tested.
+schema: gencube.envelope/1
+id: orbit
+title: {en: Orbit and eclipse geometry, fr: Géométrie de l'orbite et des éclipses}
+status: analysis
+status_note: {en: Analysis only. The platform is qualified only when a qualification unit has been built and tested., fr: Analyse seulement. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.}
+provenance:
+  source: {title: 'GenCube envelope analysis gencube.analysis.orbit, model version 1'}
+  confidence: derived
+  note: Computed from the inputs in data/envelope/inputs and data/providers; each assumption below carries its own confidence.
+model: {en: 'Circular two-body orbits from 400 to 650 km. Sun-synchronous inclination from the J2 nodal rate; beta angle from the orbit normal and a low-precision solar ephemeris, sampled over a year; eclipse
+    from a cylindrical Earth shadow.', fr: 'Orbites circulaires képlériennes de 400 à 650 km. Inclinaison héliosynchrone tirée de la dérive du nœud due à J2 ; angle bêta calculé à partir de la normale à
+    l''orbite et d''éphémérides solaires de faible précision, échantillonné sur un an ; éclipse par une ombre terrestre cylindrique.'}
+second_check: {en: 'The closed-form eclipse fraction is compared with a point-by-point test of the orbit against the shadow cylinder; the sun-synchronous inclination is fed back into the J2 nodal rate,
+    which must return one revolution per tropical year; the period at 500 km is compared with the textbook figure.', fr: 'La fraction d''éclipse analytique est comparée à un test point par point de l''orbite
+    contre le cylindre d''ombre ; l''inclinaison héliosynchrone est réinjectée dans la dérive du nœud due à J2, qui doit rendre un tour par année tropique ; la période à 500 km est comparée à la valeur
+    des manuels.'}
+assumptions:
+- id: circular
+  text: {en: Circular orbit; altitude is height above the equatorial radius of 6378.137 km., fr: 'Orbite circulaire ; l''altitude est la hauteur au-dessus du rayon équatorial de 6378,137 km.'}
+  confidence: assumed
+- id: cylindrical_shadow
+  text: {en: 'Cylindrical Earth shadow, no penumbra, no atmospheric refraction, spherical Earth.', fr: 'Ombre terrestre cylindrique, sans pénombre ni réfraction atmosphérique, Terre sphérique.'}
+  confidence: assumed
+- id: j2_only
+  text: {en: Node drift from the second zonal harmonic only., fr: Dérive du nœud due au seul deuxième harmonique zonal.}
+  value: 0.0010826
+  confidence: confirmed
+  source: EGM-96 second zonal harmonic
+- id: iss_inclination
+  text: {en: 'The inclined case uses the ISS inclination; its node drifts through every local time, so beta is sampled over all nodes.', fr: 'Le cas incliné utilise l''inclinaison de l''ISS ; son nœud parcourt
+      toutes les heures locales, donc bêta est échantillonné sur tous les nœuds.'}
+  value: 51.64
+  unit: deg
+  confidence: assumed
+- id: ltan_fold
+  text: {en: 'A sun-synchronous mission is matched to the nearest tabulated local time of ascending node within this tolerance; afternoon nodes are folded onto morning ones (13:30 is read as 10:30).', fr: 'Une
+      mission héliosynchrone est rattachée à l''heure locale du nœud ascendant tabulée la plus proche, dans cette tolérance ; les nœuds d''après-midi sont ramenés à ceux du matin (13 h 30 est lu comme 10
+      h 30).'}
+  value: 0.76
+  unit: h
+  confidence: assumed
+- id: sun_model
+  text: {en: 'Low-precision solar ephemeris (mean longitude and equation of centre), sampled every five days of one year.', fr: 'Éphémérides solaires de faible précision (longitude moyenne et équation du
+      centre), échantillonnées tous les cinq jours sur un an.'}
+  confidence: assumed
+axes:
+- name: orbit_case
+  values: [sso-0600, sso-0730, sso-0900, sso-1030, sso-1200, iss]
+- name: altitude_km
+  unit: km
+  values: [400.0, 450.0, 500.0, 550.0, 600.0, 650.0]
+tables:
+  period_min:
+    axes: [orbit_case, altitude_km]
+    unit: min
+    description: {en: Orbital period, fr: Période orbitale}
+    values:
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+    - [92.56, 93.586, 94.616, 95.65, 96.687, 97.728]
+  inclination_deg:
+    axes: [orbit_case, altitude_km]
+    unit: deg
+    description: {en: Inclination, fr: Inclinaison}
+    values:
+    - [97.03, 97.214, 97.402, 97.593, 97.788, 97.986]
+    - [97.03, 97.214, 97.402, 97.593, 97.788, 97.986]
+    - [97.03, 97.214, 97.402, 97.593, 97.788, 97.986]
+    - [97.03, 97.214, 97.402, 97.593, 97.788, 97.986]
+    - [97.03, 97.214, 97.402, 97.593, 97.788, 97.986]
+    - [51.64, 51.64, 51.64, 51.64, 51.64, 51.64]
+  beta_abs_min_deg:
+    axes: [orbit_case, altitude_km]
+    unit: deg
+    description: {en: Smallest absolute beta angle over the year, fr: Plus petit angle bêta en valeur absolue sur l'année}
+    values:
+    - [59.528, 59.344, 59.156, 58.965, 58.77, 58.572]
+    - [51.765, 51.619, 51.47, 51.317, 51.162, 51.003]
+    - [35.036, 34.935, 34.832, 34.727, 34.62, 34.511]
+    - [15.159, 15.087, 15.014, 14.939, 14.862, 14.784]
+    - [0.19261, 0.14068, 0.075966, 0.010041, 0.057115, 0.12552]
+    - [0.028026, 0.028026, 0.028026, 0.028026, 0.028026, 0.028026]
+  beta_abs_max_deg:
+    axes: [orbit_case, altitude_km]
+    unit: deg
+    description: {en: Largest absolute beta angle over the year, fr: Plus grand angle bêta en valeur absolue sur l'année}
+    values:
+    - [89.323, 89.503, 89.684, 89.848, 89.859, 89.692]
+    - [68.479, 68.446, 68.424, 68.401, 68.375, 68.348]
+    - [46.436, 46.486, 46.536, 46.587, 46.638, 46.689]
+    - [25.043, 25.097, 25.153, 25.211, 25.272, 25.334]
+    - [5.891, 5.9449, 5.9999, 6.0558, 6.1127, 6.1705]
+    - [75.079, 75.079, 75.079, 75.079, 75.079, 75.079]
+  eclipse_fraction_max:
+    axes: [orbit_case, altitude_km]
+    unit: '1'
+    description: {en: Largest fraction of the orbit in eclipse over the year, fr: Plus grande fraction de l'orbite en éclipse sur l'année}
+    values:
+    - [0.26741, 0.2531, 0.23949, 0.22648, 0.21397, 0.20189]
+    - [0.31582, 0.305, 0.29482, 0.2852, 0.27607, 0.26738]
+    - [0.36436, 0.35657, 0.34928, 0.34241, 0.33591, 0.32975]
+    - [0.38596, 0.37944, 0.37333, 0.36757, 0.36213, 0.35696]
+    - [0.3901, 0.38379, 0.37788, 0.37231, 0.36704, 0.36202]
+    - [0.3901, 0.38379, 0.37788, 0.37231, 0.36704, 0.36202]
+  eclipse_fraction_min:
+    axes: [orbit_case, altitude_km]
+    unit: '1'
+    description: {en: Smallest fraction of the orbit in eclipse over the year, fr: Plus petite fraction de l'orbite en éclipse sur l'année}
+    values:
+    - [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    - [0.12608, 0.07576, 0.0, 0.0, 0.0, 0.0]
+    - [0.3366, 0.32648, 0.31686, 0.30765, 0.2988, 0.29024]
+    - [0.37814, 0.37101, 0.3643, 0.35795, 0.35192, 0.34616]
+    - [0.38949, 0.38313, 0.37717, 0.37155, 0.36623, 0.36116]
+    - [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  eclipse_fraction_mean:
+    axes: [orbit_case, altitude_km]
+    unit: '1'
+    description: {en: Yearly mean fraction of the orbit in eclipse, fr: Fraction moyenne annuelle de l'orbite en éclipse}
+    values:
+    - [0.067525, 0.060052, 0.054112, 0.048196, 0.043268, 0.038362]
+    - [0.22482, 0.20041, 0.16942, 0.14394, 0.12417, 0.10678]
+    - [0.34733, 0.33818, 0.32954, 0.32132, 0.31348, 0.30596]
+    - [0.3813, 0.37443, 0.36799, 0.36191, 0.35614, 0.35065]
+    - [0.38993, 0.38361, 0.37769, 0.3721, 0.36681, 0.36178]
+    - [0.34259, 0.33282, 0.32408, 0.31587, 0.3081, 0.30058]
+  eclipse_max_min:
+    axes: [orbit_case, altitude_km]
+    unit: min
+    description: {en: Longest eclipse, fr: Éclipse la plus longue}
+    values:
+    - [24.752, 23.686, 22.66, 21.663, 20.688, 19.73]
+    - [29.233, 28.543, 27.895, 27.279, 26.693, 26.131]
+    - [33.725, 33.37, 33.047, 32.751, 32.479, 32.226]
+    - [35.725, 35.51, 35.323, 35.158, 35.013, 34.885]
+    - [36.108, 35.918, 35.754, 35.611, 35.488, 35.38]
+    - [36.108, 35.918, 35.754, 35.611, 35.488, 35.38]
+  eclipse_min_min:
+    axes: [orbit_case, altitude_km]
+    unit: min
+    description: {en: Shortest eclipse, fr: Éclipse la plus courte}
+    values:
+    - [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    - [11.67, 7.0901, 0.0, 0.0, 0.0, 0.0]
+    - [31.156, 30.554, 29.98, 29.427, 28.89, 28.365]
+    - [35.0, 34.721, 34.469, 34.238, 34.026, 33.829]
+    - [36.051, 35.856, 35.687, 35.539, 35.41, 35.296]
+    - [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

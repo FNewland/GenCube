@@ -1,0 +1,362 @@
+schema: gencube.generated/1
+document: test_campaign
+title:
+  en: Test campaign
+  fr: Campagne d'essais
+mission:
+  id: eng-example-6u
+  name: Engineering example 6U
+  version: '0.1'
+  size: 6U
+  profile: GC-B
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  route: fleet
+  provider: null
+  acceptance_random:
+    provider: null
+    provider_id: null
+    psd_g2_hz: null
+    grms: null
+    duration_s_per_axis: 60
+    source: null
+    confidence: null
+    workmanship:
+      psd_g2_hz:
+      - - 20
+        - 0.01
+      - - 80
+        - 0.04
+      - - 500
+        - 0.04
+      - - 2000
+        - 0.01
+      grms: 6.7842
+      source: NASA GSFC-STD-7000B (GEVS), Table 2.4-4, minimum workmanship, components up to 45.4 kg, one minute per axis
+      confidence: extracted
+    basis: default
+  qualification_coverage:
+    envelope_grms: 14.55
+    provider_grms: null
+    covered: null
+    uncovered_hz: []
+  tests:
+  - order: 1
+    id: qual_functional
+    scope: platform_qualification
+    kind: functional
+    condition: null
+    level:
+      en: Full functional test, with the mode sequence of a day in the life
+      fr: Essai fonctionnel complet, avec l'enchaînement des modes d'une journée type
+    duration:
+      en: '-'
+      fr: '-'
+    source: NASA CubeSat 101; CDS Rev 14.1, 3.5.1
+    asked_by: CDS 3.5.1
+    confidence: extracted
+  - order: 2
+    id: qual_modal_survey
+    scope: platform_qualification
+    kind: natural_frequency
+    condition: null
+    level:
+      en: Low-level sine sweep; first mode to be well above 115 Hz
+      fr: Balayage sinus à bas niveau ; premier mode nettement au-dessus de 115 Hz
+    duration:
+      en: one sweep per axis
+      fr: un balayage par axe
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: SpaceX 6.7.1; J-SSOD; Arianespace
+    confidence: derived
+  - order: 3
+    id: qual_random
+    scope: platform_qualification
+    kind: random
+    condition: null
+    level:
+      en: '14.5 g rms; breakpoints in g2/Hz: 20 Hz: 0.057, 50 Hz: 0.16, 800 Hz: 0.16, 1350 Hz: 0.056, 2000 Hz: 0.056'
+      fr: '14,5 g eff. ; points de cassure en g2/Hz : 20 Hz: 0,057, 50 Hz: 0,16, 800 Hz: 0,16, 1350 Hz: 0,056, 2000 Hz: 0,056'
+    duration:
+      en: 180 s per axis
+      fr: 180 s par axe
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: SpaceX Table 6-2; GEVS Table 2.2-2; LSP-REQ-317.01B
+    confidence: derived
+  - order: 4
+    id: qual_sine
+    scope: platform_qualification
+    kind: sine
+    condition: null
+    level:
+      en: 5.0 g, 5 to 125 Hz
+      fr: 5,0 g, de 5 à 125 Hz
+    duration:
+      en: 2 octaves per minute
+      fr: 2 octaves par minute
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: Arianespace manuals
+    confidence: derived
+  - order: 5
+    id: qual_quasi_static
+    scope: platform_qualification
+    kind: quasi_static
+    condition: null
+    level:
+      en: 21.3 g in any axis, by sine burst or by analysis with a test-verified model
+      fr: 21,3 g selon tout axe, par salve sinus ou par analyse avec un modèle vérifié par essai
+    duration:
+      en: each axis
+      fr: chaque axe
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: SpaceX Table 4-1; Arianespace
+    confidence: derived
+  - order: 6
+    id: qual_shock
+    scope: platform_qualification
+    kind: shock
+    condition: null
+    level:
+      en: 'Shock response spectrum, Q = 10: 100 Hz: 70.5 g, 2000 Hz: 2100 g, 10000 Hz: 2100 g'
+      fr: 'Spectre de réponse au choc, Q = 10 : 100 Hz: 70,5 g, 2000 Hz: 2100 g, 10000 Hz: 2100 g'
+    duration:
+      en: 3 hits per axis
+      fr: 3 chocs par axe
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: SpaceX; Arianespace
+    confidence: derived
+  - order: 7
+    id: qual_thermal_vacuum
+    scope: platform_qualification
+    kind: thermal_vacuum
+    condition: null
+    level:
+      en: -34 to 71 degC
+      fr: de -34 à 71 degC
+    duration:
+      en: 27 cycles
+      fr: 27 cycles
+    source: 'GenCube research note 03, section 5: enveloping requirements table, 2026-12-15'
+    asked_by: SpaceX Table 6-2; ECSS-E-ST-10-03C
+    confidence: derived
+  - order: 8
+    id: qual_inhibits
+    scope: platform_qualification
+    kind: inhibit
+    condition: null
+    level:
+      en: Each inhibit shown to break its circuit; no power and no transmission in the stowed state; timers checked; state of charge as for flight
+      fr: Chaque inhibition montre qu'elle coupe son circuit ; ni alimentation ni émission en configuration de lancement ; temporisations vérifiées ; état de charge
+        de vol
+    duration:
+      en: '-'
+      fr: '-'
+    source: CDS Rev 14.1, 2.3.7 and 2.3.8; SpaceX RPUG v11, 6.7.7
+    asked_by: CDS 2.3.7, 2.3.8; SpaceX 6.7.7
+    confidence: extracted
+  - order: 9
+    id: qual_emc
+    scope: platform_qualification
+    kind: emc
+    condition: null
+    level:
+      en: Margin of 6 dB by test or 12 dB by analysis
+      fr: Marge de 6 dB par essai ou de 12 dB par analyse
+    duration:
+      en: '-'
+      fr: '-'
+    source: SpaceX RPUG v11, Table 6-2
+    asked_by: SpaceX Table 6-2
+    confidence: extracted
+  - order: 10
+    id: qual_deployables
+    scope: platform_qualification
+    kind: deployables
+    condition: null
+    level:
+      en: Release of each deployable from its restraint; hold time of 30 minutes checked
+      fr: Libération de chaque élément déployable de sa retenue ; attente de 30 minutes vérifiée
+    duration:
+      en: '-'
+      fr: '-'
+    source: CDS Rev 14.1, 2.2.4 and 2.4.4
+    asked_by: CDS 2.2.4, 2.4.4
+    confidence: extracted
+  - order: 1
+    id: fu_functional_initial
+    scope: flight_unit
+    kind: functional
+    condition: null
+    level:
+      en: Full functional test, with the mode sequence of a day in the life
+      fr: Essai fonctionnel complet, avec l'enchaînement des modes d'une journée type
+    duration:
+      en: '-'
+      fr: '-'
+    source: NASA CubeSat 101; CDS Rev 14.1, 3.5.1
+    asked_by: NASA CubeSat 101; Nanoracks
+    confidence: extracted
+  - order: 2
+    id: fu_signature_pre
+    scope: flight_unit
+    kind: signature_sweep
+    condition: null
+    level:
+      en: Low-level sine sweep before and after the random test; frequency shift below 10 %; first mode above 40 Hz
+      fr: Balayage sinus à bas niveau avant et après l'essai aléatoire ; décalage de fréquence inférieur à 10 % ; premier mode au-dessus de 40 Hz
+    duration:
+      en: one sweep per axis
+      fr: un balayage par axe
+    source: SpaceX Rideshare Payload User's Guide v11, 6.7.1
+    asked_by: SpaceX 6.7.1
+    confidence: extracted
+  - order: 3
+    id: fu_random
+    scope: flight_unit
+    kind: random
+    condition: null
+    level:
+      en: 'Default, no provider level available: minimum workmanship spectrum, 6.8 g rms; breakpoints in g2/Hz: 20 Hz: 0.01, 80 Hz: 0.04, 500 Hz: 0.04, 2000 Hz: 0.01'
+      fr: 'Valeur par défaut, faute de niveau du fournisseur : spectre minimal de contrôle de fabrication, 6,8 g eff. ; points de cassure en g2/Hz : 20 Hz: 0,01,
+        80 Hz: 0,04, 500 Hz: 0,04, 2000 Hz: 0,01'
+    duration:
+      en: 60 s per axis
+      fr: 60 s par axe
+    source: NASA GSFC-STD-7000B (GEVS), Table 2.4-4, minimum workmanship, components up to 45.4 kg, one minute per axis
+    asked_by: SpaceX Table 6-2; CDS 3.5.1; Arianespace; Nanoracks; JAXA
+    confidence: derived
+  - order: 4
+    id: fu_signature_post
+    scope: flight_unit
+    kind: signature_sweep
+    condition: null
+    level:
+      en: Low-level sine sweep before and after the random test; frequency shift below 10 %; first mode above 40 Hz
+      fr: Balayage sinus à bas niveau avant et après l'essai aléatoire ; décalage de fréquence inférieur à 10 % ; premier mode au-dessus de 40 Hz
+    duration:
+      en: one sweep per axis
+      fr: un balayage par axe
+    source: SpaceX Rideshare Payload User's Guide v11, 6.7.1
+    asked_by: SpaceX 6.7.1
+    confidence: extracted
+  - order: 5
+    id: fu_inhibits
+    scope: flight_unit
+    kind: inhibit
+    condition: null
+    level:
+      en: Each inhibit shown to break its circuit; no power and no transmission in the stowed state; timers checked; state of charge as for flight
+      fr: Chaque inhibition montre qu'elle coupe son circuit ; ni alimentation ni émission en configuration de lancement ; temporisations vérifiées ; état de charge
+        de vol
+    duration:
+      en: '-'
+      fr: '-'
+    source: CDS Rev 14.1, 2.3.7 and 2.3.8; SpaceX RPUG v11, 6.7.7
+    asked_by: SpaceX 6.7.7; Nanoracks NR-NRCSD-S0003
+    confidence: extracted
+  - order: 6
+    id: fu_functional_post
+    scope: flight_unit
+    kind: functional
+    condition: null
+    level:
+      en: Full functional test, with the mode sequence of a day in the life
+      fr: Essai fonctionnel complet, avec l'enchaînement des modes d'une journée type
+    duration:
+      en: '-'
+      fr: '-'
+    source: NASA CubeSat 101; CDS Rev 14.1, 3.5.1
+    asked_by: NASA CubeSat 101; Nanoracks
+    confidence: extracted
+  - order: 7
+    id: fu_bakeout
+    scope: flight_unit
+    kind: bakeout
+    condition: provider_asks
+    level:
+      en: At least 70 degC for at least 3 h in vacuum; fallback 60 degC for 6 h
+      fr: Au moins 70 degC pendant au moins 3 h sous vide ; à défaut 60 degC pendant 6 h
+    duration:
+      en: 3 h dwell, one cycle
+      fr: palier de 3 h, un cycle
+    source: NASA LSP-REQ-317.01 Rev B, 30 January 2014
+    asked_by: LSP-REQ-317.01B Table 1; CDS 3.2
+    confidence: extracted
+  - order: 8
+    id: fu_battery_acceptance
+    scope: flight_unit
+    kind: battery
+    condition: provider_asks
+    level:
+      en: Open-circuit voltage, mass, capacity, internal resistance, visual inspection; vibration and vacuum where the provider asks
+      fr: Tension à vide, masse, capacité, résistance interne, examen visuel ; vibrations et vide si le fournisseur le demande
+    duration:
+      en: '-'
+      fr: '-'
+    source: JSC 20793 Rev D, crewed space vehicle battery safety requirements
+    asked_by: JSC 20793; NASA CSLI
+    confidence: extracted
+  - order: 9
+    id: fu_mass_rail
+    scope: flight_unit
+    kind: measurement
+    condition: null
+    level:
+      en: Mass against the 12.00 kg limit; centre of gravity within 4.5/2/7 cm of the geometric centre; final mass known to 5 %; rail dimensions on the provider's
+        worksheet
+      fr: Masse comparée à la limite de 12,00 kg ; centre de gravité à moins de 4.5/2/7 cm du centre géométrique ; masse finale connue à 5 % ; dimensions des rails
+        sur la fiche du fournisseur
+    duration:
+      en: '-'
+      fr: '-'
+    source: CubeSat Design Specification Rev 14.1, February 2022
+    asked_by: CDS 2.2.10, 2.2.11; Exolaunch Nova manual; SSMS manual
+    confidence: extracted
+  - order: 10
+    id: fu_fit_check
+    scope: flight_unit
+    kind: fit_check
+    condition: null
+    level:
+      en: Fit check with the dispenser supplier, and a final one before integration
+      fr: Vérification d'ajustement avec le fournisseur du déployeur, puis une dernière avant l'intégration
+    duration:
+      en: '-'
+      fr: '-'
+    source: CDS Rev 14.1, 2.4.7
+    asked_by: CDS 2.4.7; Exolaunch; Nanoracks
+    confidence: extracted
+  - order: 11
+    id: fu_functional_final
+    scope: flight_unit
+    kind: functional
+    condition: null
+    level:
+      en: Full functional test, with the mode sequence of a day in the life
+      fr: Essai fonctionnel complet, avec l'enchaînement des modes d'une journée type
+    duration:
+      en: '-'
+      fr: '-'
+    source: NASA CubeSat 101; CDS Rev 14.1, 3.5.1
+    asked_by: NASA CubeSat 101
+    confidence: extracted
+  - order: 12
+    id: fu_penalty_vibration
+    scope: flight_unit
+    kind: random
+    condition: after_rework
+    level:
+      en: 'Default, no provider level available: minimum workmanship spectrum, 6.8 g rms; breakpoints in g2/Hz: 20 Hz: 0.01, 80 Hz: 0.04, 500 Hz: 0.04, 2000 Hz: 0.01'
+      fr: 'Valeur par défaut, faute de niveau du fournisseur : spectre minimal de contrôle de fabrication, 6,8 g eff. ; points de cassure en g2/Hz : 20 Hz: 0,01,
+        80 Hz: 0,04, 500 Hz: 0,04, 2000 Hz: 0,01'
+    duration:
+      en: 30 s per axis
+      fr: 30 s par axe
+    source: NASA GSFC-STD-7000B (GEVS), Table 2.4-4, minimum workmanship, components up to 45.4 kg, one minute per axis
+    asked_by: SpaceX; CDS 3.5.2
+    confidence: derived

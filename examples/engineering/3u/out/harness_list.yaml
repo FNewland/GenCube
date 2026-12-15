@@ -1,0 +1,48 @@
+schema: gencube.generated/1
+document: harness_list
+title:
+  en: Harness list by port class
+  fr: Liste des harnais par classe de port
+mission:
+  id: eng-example-3u
+  name: Engineering example 3U
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  harness:
+  - id: W1
+    from: obc
+    to: payload
+    port_class: P3
+    signals:
+    - P3V3
+    - P5V
+    - VBAT
+    - GND
+    - CAN_A_L
+    - CAN_A_H
+    note: CAN and power to the camera
+    ends_resolved: true
+  - id: W2
+    from: payload
+    to: stx
+    port_class: P8
+    signals:
+    - HS_DATA
+    note: Image data to the S-band transmitter
+    ends_resolved: true
+  - id: W3
+    from: eps
+    to: structure
+    port_class: null
+    signals: []
+    note: Separation and remove-before-flight switch lines
+    ends_resolved: true
+  payload_ports_without_harness: []
