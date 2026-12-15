@@ -23,7 +23,8 @@ spacer:
   outer_mm: {value: 6.0, confidence: assumed, note: "Research note 11 assumption A6."}
   bore_mm: {value: 3.2, confidence: assumed}
   modulus_gpa: {value: 68.9, confidence: assumed, note: "Aluminium 6061."}
-pitch_mm: {value: 15.24, confidence: assumed, note: "The profile leaves the pitch undecided between 15.0, 15.24 and 16.0 mm; the middle value is used and the effect on the span is under 7 %."}
+# The board pitch is read from data/profiles/gc-a.yaml (board_pitch); it is not restated here.
+# The first-mode target of the stack is read from data/mech/loads.yaml (targets.stack_lateral_first_mode_hz).
 safety_factors:
   yield: 1.10
   ultimate: 1.25

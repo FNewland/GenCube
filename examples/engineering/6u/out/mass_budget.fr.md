@@ -15,12 +15,12 @@ Masse de chaque élément avec le niveau de confiance de sa valeur. Un élément
 | adcs | GomSpace NanoDock ADCS-6 | 1 | 64 | extrait, pas encore vérifié dans le document | 10 % | 70 |
 | stx | ISISPACE TXS / TXS2 S-band transmitter | 1 | 132 | extrait, pas encore vérifié dans le document | 10 % | 145 |
 | payload | Imager | 1 | 3 000 | supposé | 20 % | 3 600 |
-| structure | 6U structure with two stack cages | 1 | 1 100 | supposé | 20 % | 1 320 |
-| panels | Body solar panels | 1 | 900 | supposé | 20 % | 1 080 |
-| wings | Deployable 6U wings | 2 | 420 | supposé | 20 % | 1 008 |
-| wheels | Reaction wheels and sensors | 1 | 600 | supposé | 20 % | 720 |
-| antennas | UHF antenna and S-band patch | 1 | 150 | supposé | 20 % | 180 |
-| harness | Harness, backbone link and fasteners | 1 | 350 | supposé | 20 % | 420 |
+| structure | Structure 6U avec deux cages d'empilement | 1 | 1 100 | supposé | 20 % | 1 320 |
+| panels | Panneaux solaires de corps | 1 | 900 | supposé | 20 % | 1 080 |
+| wings | Ailes 6U déployables | 2 | 420 | supposé | 20 % | 1 008 |
+| wheels | Roues de réaction et capteurs | 1 | 600 | supposé | 20 % | 720 |
+| antennas | Antenne UHF et patch en bande S | 1 | 150 | supposé | 20 % | 180 |
+| harness | Harnais, liaison d'épine dorsale et visserie | 1 | 350 | supposé | 20 % | 420 |
 | Total |  |  | 7 889 |  |  | 9 426 |
 
 ## Marge par rapport à la limite de masse au lancement

@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
-from .data import load, material, val
+from .data import load, material, profile_pitch_mm, val
 
 DENSITY_STEEL_NUT = 7950.0
 
@@ -288,7 +288,7 @@ def tie_plate_thickness(pitch_mm: float, height_above_mm: float = 7.0, height_be
     return pitch_mm - t - height_above_mm - height_below_mm - 2 * clearance_mm
 
 
-def mid_stack_tie(cells: int = 1, *, pitch_mm: float = 15.0, thickness: float | None = None, wall_gap: float = 0.215,
+def mid_stack_tie(cells: int = 1, *, pitch_mm: float | None = None, thickness: float | None = None, wall_gap: float = 0.215,
                   boss_height: float = 6.0, boss_length: float = 12.0, boss_y: tuple[float, float] = (20.0, 76.0),
                   half_envelope: float | None = None, part_id: str | None = None) -> PlatePart:
     """Mid-stack tie frame for one stack (1U to 3U) or for a bay of ``cells`` stacks side by side (6U and 12U).
@@ -296,6 +296,7 @@ def mid_stack_tie(cells: int = 1, *, pitch_mm: float = 15.0, thickness: float | 
     The plate lies in the free band between the parts of two facing boards. Blocks along the two x sides,
     outside the board outline, take screws through the structure wall.
     """
+    pitch_mm = profile_pitch_mm() if pitch_mm is None else pitch_mm
     cage = load("cage")
     b = cage["board"]
     bx, by = b["outline_mm"]
@@ -408,7 +409,7 @@ def panel_bracket(pattern_id: str = "generic-panel-2xm3", *, width: float = 16.0
 def stack_cage(boards: int = 6, *, pitch_mm: float | None = None, part_id: str | None = None) -> CageAssembly:
     cage = load("cage")
     b, sp = cage["board"], cage["spacer"]
-    pitch = load("pitch_options")["proposal"]["pitch_mm"] if pitch_mm is None else pitch_mm
+    pitch = profile_pitch_mm() if pitch_mm is None else pitch_mm
     fast = load("fasteners")["m3"]
     return CageAssembly(
         part_id=part_id or "gencube.mech.stack-cage.gc-a", title={"en": "Stack cage", "fr": "Cage d'empilement"},

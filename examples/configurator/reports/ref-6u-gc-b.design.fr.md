@@ -2,17 +2,17 @@
 
 Mission `ref-6u-gc-b`, taille 6U, profil GC-B, référence 0.1 du 2026-12-15.
 
-**État.** La conception est INCOMPLÈTE : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).
+**État.** La conception est INCOMPLÈTE : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).
 
-Constats : 0 erreur(s), 18 avertissement(s), 8 remarque(s).
+Constats : 0 erreur(s), 21 avertissement(s), 7 remarque(s).
 
 Ce rapport n'emploie que des données du niveau public.
 
 ## Paramètres et hypothèses
 
-- Pas entre cartes de 15,00 mm (supposé : le profil ne le fixe pas encore).
+- Pas entre cartes de 15,00 mm (tiré du profil).
 - Sur la longueur de rail, 20,0 mm au total sont comptés comme non utilisables à l'intérieur de la structure (butées de rail, cadres d'extrémité et panneaux aux deux bouts). Valeur supposée tant que la structure n'est pas choisie.
-- Un adaptateur dans l'empilement ajoute 10,0 mm sous sa carte (la hauteur d'un connecteur rehausseur). Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
+- Un adaptateur dans l'empilement ajoute 13,6 mm sous sa carte. La valeur est lue dans le bilan de hauteur de la carte vierge d'adaptateur (gencube hw height), où deux hauteurs de corps de connecteur sont des estimations.
 - Chaque adaptateur réalisé est compté pour 25,0 g. Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
 - Le harnais et la visserie sont comptés pour 5,0 % de la masse listée. Valeur supposée.
 - Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
@@ -41,12 +41,12 @@ Ordre donné par la mission : obc, adcs, mtq, radio. Ordre selon la règle : adc
 
 | Position | Désignateur | Pas | Hauteur d'après | Adaptateur | Hauteur (mm) | Depuis l'extrémité de référence (mm) |
 |---|---|---|---|---|---|---|
-| 1 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 25,00 | 0,00 |
-| 2 | adcs | 1 | un pas, supposé | carte vierge d'ordinateur | 25,00 | 25,00 |
-| 3 | mtq | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 50,00 |
-| 4 | radio | 1 | un pas, supposé | carte vierge de charge | 25,00 | 65,00 |
+| 1 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 28,60 | 5,00 |
+| 2 | adcs | 1 | un pas, supposé | carte vierge d'ordinateur | 28,60 | 33,60 |
+| 3 | mtq | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 62,20 |
+| 4 | radio | 1 | un pas, supposé | carte vierge de charge | 28,60 | 77,20 |
 
-Hauteur de l'empilement : 90,00 mm, dans la colonne 0.
+Longueur de l'empilement : 100,40 mm entre les faces intérieures des adaptateurs d'extrémité, dans la colonne 0. La vérification mécanique (gencube mech check-stack) donne la même longueur.
 
 ### Empilement payload
 
@@ -54,9 +54,9 @@ Ordre donné par la mission : xtx. Ordre selon la règle : xtx.
 
 | Position | Désignateur | Pas | Hauteur d'après | Adaptateur | Hauteur (mm) | Depuis l'extrémité de référence (mm) |
 |---|---|---|---|---|---|---|
-| 1 | xtx | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 0,00 |
+| 1 | xtx | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 5,00 |
 
-Hauteur de l'empilement : 15,00 mm, dans la colonne 1.
+Longueur de l'empilement : 14,60 mm entre les faces intérieures des adaptateurs d'extrémité, dans la colonne 1. La vérification mécanique (gencube mech check-stack) donne la même longueur.
 
 ### Empilement power
 
@@ -64,17 +64,17 @@ Ordre donné par la mission : battery, eps. Ordre selon la règle : battery, eps
 
 | Position | Désignateur | Pas | Hauteur d'après | Adaptateur | Hauteur (mm) | Depuis l'extrémité de référence (mm) |
 |---|---|---|---|---|---|---|
-| 1 | battery | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 90,00 |
-| 2 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 105,00 |
+| 1 | battery | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 105,40 |
+| 2 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 120,40 |
 
-Hauteur de l'empilement : 30,00 mm, dans la colonne 0.
+Longueur de l'empilement : 29,60 mm entre les faces intérieures des adaptateurs d'extrémité, dans la colonne 0. La vérification mécanique (gencube mech check-stack) donne la même longueur.
 
 Longueur de rail 366,0 mm, longueur utilisable à l'intérieur 346,0 mm, longueur de la charge utile 150,0 mm.
 
 | Colonne | Empilements (mm) | Charge utile (mm) | Marge (mm) | Convient |
 |---|---|---|---|---|
-| 0 | 120,00 | 0,0 | 226,00 | oui |
-| 1 | 15,00 | 150,0 | 181,00 | oui |
+| 0 | 130,00 | 0,0 | 216,00 | oui |
+| 1 | 14,60 | 150,0 | 181,40 | oui |
 
 ## Contrôle d'empilement des cartes nues
 
@@ -255,18 +255,18 @@ La liaison doit porter : CORE (broches non fixées); CAN_B (broches non fixées)
 
 | Par rapport à | Limite (kg) | Marge (kg) | Convient | Confiance |
 |---|---|---|---|---|
-| CubeSat Design Specification Rev 14.1 | 12,00 | 8,379 | oui | confirmé |
-| Exolaunch EXOpod Nova, emplacement 6U | 14,00 | 10,379 | oui | confirmé |
-| Exolaunch EXOpod Nova, emplacement 6U XL | 16,00 | 12,379 | oui | confirmé |
-| Déployeur DoubleWide de Voyager (Nanoracks), 6U, déploiement depuis l'ISS | 12,00 | 8,379 | oui | de seconde main |
-| JAXA J-SSOD, W6U de 340,5 mm, déploiement depuis l'ISS | 10,20 | 6,579 | oui | confirmé |
-| JAXA J-SSOD, W6U de 366,0 mm, déploiement depuis l'ISS | 10,80 | 7,179 | oui | confirmé |
+| CubeSat Design Specification Rev 14.1 | 12,00 | 8,379 | inconnu (borne inférieure 3,621 kg) | confirmé |
+| Exolaunch EXOpod Nova, emplacement 6U | 14,00 | 10,379 | inconnu (borne inférieure 3,621 kg) | confirmé |
+| Exolaunch EXOpod Nova, emplacement 6U XL | 16,00 | 12,379 | inconnu (borne inférieure 3,621 kg) | confirmé |
+| Déployeur DoubleWide de Voyager (Nanoracks), 6U, déploiement depuis l'ISS | 12,00 | 8,379 | inconnu (borne inférieure 3,621 kg) | de seconde main |
+| JAXA J-SSOD, W6U de 340,5 mm, déploiement depuis l'ISS | 10,20 | 6,579 | inconnu (borne inférieure 3,621 kg) | confirmé |
+| JAXA J-SSOD, W6U de 366,0 mm, déploiement depuis l'ISS | 10,80 | 7,179 | inconnu (borne inférieure 3,621 kg) | confirmé |
 | Distributeur CSD de Rocket Lab (Planetary Systems), 6U | inconnu | - | inconnu | inconnu |
-| ISISPACE DuoPack, 6U | 12,00 | 8,379 | oui | de seconde main |
+| ISISPACE DuoPack, 6U | 12,00 | 8,379 | inconnu (borne inférieure 3,621 kg) | de seconde main |
 
 ### Centre de gravité
 
-Estimation depuis le centre géométrique, X, Y, Z en mm : 28,8, 0,0, 53,2.
+Estimation depuis le centre géométrique, X, Y, Z en mm : 28,8, 0,0, 55,9.
 
 Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
 
@@ -287,12 +287,12 @@ Puissance consommée par mode, d'après la table des modes de la mission et, là
 
 | Mode | Fraction de temps | battery | eps | obc | adcs | mtq | radio | xtx | wheels | sun | payload | Total (W) | Bus batterie (A / limite) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Survie | 0,05 | 0,10 | 0,50 | 0,40 | 0,50 | 0,20 | 0,30 | 0,00 | 0,00 | 0,20 | 0,00 | 2,20 | - |
-| Nominal | 0,70 | 0,10 | 0,50 | 0,40 | 0,80 | 0,60 | 0,30 | 0,00 | 0,90 | 0,20 | 0,00 | 3,80 | - |
-| Prise de vue | 0,15 | 0,10 | 0,50 | 0,40 | 0,90 | 0,60 | 0,30 | 0,00 | 1,50 | 0,20 | 8,00 | 12,50 | - |
-| Vidage | 0,10 | 0,10 | 0,50 | 0,40 | 0,90 | 0,60 | 4,00 | 12,00 | 1,50 | 0,20 | 0,00 | 20,20 | - |
+| Survie | 0,05 | 0,10 | 0,50 | 0,40 | 0,50 | 0,20 | 0,30 | 0,00 | 0,00 | 0,80 | ? | 2,80 + | - |
+| Nominal | 0,70 | 0,10 | 0,50 | 0,40 | 0,80 | 0,60 | 0,30 | 0,00 | 2,70 | 0,80 | ? | 6,20 + | - |
+| Prise de vue | 0,15 | 0,10 | 0,50 | 0,40 | 0,90 | 0,60 | 0,30 | 0,00 | 4,50 | 0,80 | 8,00 | 16,10 | - |
+| Vidage | 0,10 | 0,10 | 0,50 | 0,40 | 0,90 | 0,60 | 4,00 | 12,00 | 4,50 | 0,80 | ? | 23,80 + | - |
 
-Moyenne orbitale : 6,67 W.
+Moyenne orbitale : 9,28 W.
 
 Le courant du bus batterie est vérifié par rapport à 2,0 A par broche d'empilement (supposé).
 
@@ -304,7 +304,7 @@ Le courant du bus batterie est vérifié par rapport à 2,0 A par broche d'empil
 | enveloppe de la charge utile | [190, 96, 150] | [200, 96, 150] | oui |
 | interfaces de données (classes de port) | ['P3', 'P8'] | ['P1', 'P2', 'P3', 'P7', 'P8'] | oui |
 | classe thermique | T2 | T2 | oui |
-| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 8.0 | 12.0 | oui |
+| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 8.0 | 12.0 | inconnu |
 
 ## Classes thermiques
 
@@ -338,8 +338,8 @@ La dissipation est la moyenne orbitale de chaque équipement.
 
 | Désignateur | Classe | Dissipation (W) | Capacité (W) | Convient |
 |---|---|---|---|---|
-| wheels | inconnu | 1,00 | - | - |
-| sun | inconnu | 0,20 | - | - |
+| wheels | inconnu | 3,02 | - | - |
+| sun | inconnu | 0,80 | - | - |
 | antenna | inconnu | inconnu | - | - |
 
 ## Classes de mise à la masse
@@ -360,7 +360,7 @@ Aucune pièce n'est signalée.
 
 ## Complétude
 
-**La conception est INCOMPLÈTE : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).**
+**La conception est INCOMPLÈTE : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).**
 
 - **gomspace.nanopower-bpx** (battery)
   - brochages: définir ou téléverser : brochages des autres connecteurs ; document : NanoPower BPX Datasheet ; à demander au fabricant
@@ -403,6 +403,7 @@ Aucune pièce n'est signalée.
   - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - limites thermiques: définir ou téléverser : plages de température et dissipation par mode ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - inhibitions: définir ou téléverser : câblage des interrupteurs d'arrêt, de retrait avant vol et de séparation ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
+  - définir ou téléverser : le rail de l'épine dorsale (5 V, 3,3 V ou bus batterie) qui alimente chaque broche d'alimentation de la carte (fonctions P5V, P3V3 ou VBAT à la place de P_OTHER dans le brochage)
   - définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm, height_below_mm)
   - définir ou téléverser : adresse I2C (buses[].address)
   - définir ou téléverser : masse (mechanical.mass)
@@ -483,8 +484,8 @@ Aucune pièce n'est signalée.
 ## Tous les constats
 
 - [avertissement] (général) Le profil GC-B ne fixe pas encore la classe de batterie ; la tension et le courant du bus batterie n'ont donc pas été vérifiés. Passer --battery-class pour en essayer une.
-- [avertissement] (empilement) Le profil ne fixe pas encore le pas entre cartes (candidats : 15.0, 15.24, 16.0 mm). La valeur de 15,0 mm est employée ici ; passer --pitch pour en essayer une autre.
 - [avertissement] (adaptateurs) eps : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
+- [avertissement] (adaptateurs) adcs : aucune entrée d'alimentation n'atteint un rail de l'épine dorsale avec cette réalisation d'adaptateur. Ses broches d'alimentation restent ouvertes et la fiche n'indique pas quel rail les alimente : H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). La conception est incomplète tant que ce point n'est pas défini.
 - [avertissement] (adaptateurs) mtq : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
 - [avertissement] (adaptateurs) Empilement avionics : l'empilement nu présente 12 erreur(s) de broche. Les adaptateurs proposés laissent ces broches ouvertes ; aucune carte nue ne doit être empilée avant le montage de son adaptateur.
 - [avertissement] (adaptateurs) xtx : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
@@ -497,14 +498,16 @@ Aucune pièce n'est signalée.
 - [avertissement] (bus) CAN-A : 0 terminaison(s) montée(s) de façon sûre (-), 2 nécessaires ; état inconnu ou au choix sur adcs, radio. Emplacements proposés : adcs, radio.
 - [avertissement] (harnais) Le profil GC-B n'a pas fixé le connecteur et les broches de la liaison entre empilements pour : CORE, CAN_B, SHUTDOWN, DEBUG_PORT. Le harnais de liaison est un plan et pas encore une réalisation.
 - [avertissement] (bilans) Le total de masse est une borne inférieure : 6 pièce(s) sans masse enregistrée (obc, adcs, mtq, radio, xtx, tray).
+- [avertissement] (bilans) Masse par rapport à la limite de 12,0 kg : inconnu. 3,62 kg est une borne inférieure tant que des masses manquent ; les définir ou les téléverser.
+- [avertissement] (bilans) La mission n'indique pas la puissance de la charge utile pour le ou les modes safe, nominal, downlink ; elle y est comptée comme inconnue, et les totaux sont des bornes inférieures. La définir dans le tableau des modes, 0 W compris.
+- [avertissement] (bilans) Les totaux de puissance sont des bornes inférieures : aucune charge n'est connue pour payload.
 - [avertissement] (thermique) Aucune classe thermique n'est enregistrée pour adcs, antenna, battery, eps, mtq, obc, radio, sun, wheels, xtx ; ils sont exclus des sommes thermiques.
 - [avertissement] (mise à la masse) Classe de mise à la masse inconnue pour battery, eps, obc, adcs, mtq, radio, xtx, wheels, sun, antenna. Mesurer la résistance et la capacité entre trous et 0 V au contrôle de réception, puis enregistrer la classe.
-- [avertissement] (complétude) La conception repose sur des données manquantes : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).
+- [avertissement] (complétude) La conception repose sur des données manquantes : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).
 - [note] (empilement) Empilement avionics : l'ordre de la mission (obc, adcs, mtq, radio) est employé. L'ordre selon la règle serait adcs, obc, mtq, radio.
-- [note] (empilement) Bilan de hauteur : 165,0 mm employés sur 346,0 mm utilisables.
+- [note] (empilement) Bilan de hauteur : 164,6 mm employés sur 346,0 mm utilisables.
 - [note] (bus) CAN-A : adcs n'a pas d'identifiant de nœud enregistré ; identifiant proposé 1.
 - [note] (bus) CAN-A : radio n'a pas d'identifiant de nœud enregistré ; identifiant proposé 2.
-- [note] (bilans) Masse de 3,62 kg pour une limite de spécification de 12,0 kg.
 - [note] (bilans) Placés au centre géométrique pour l'estimation du centre de gravité, faute de position : wheels, sun, antenna.
 - [note] (charge utile) Les valeurs du contrat 6u-gc-b sont provisoires et marquées comme supposées ; les analyses les remplaceront.
 - [note] (exportation) Aucune pièce de la mission n'appartient à une catégorie citée par la décision sur l'exportation ni n'est marquée comme contrôlée.

@@ -30,6 +30,7 @@ def _fill(parser, lang: str) -> None:
     chk = sub.add_parser("check", help=t("cli.help.check", lang))
     chk.add_argument("mission")
     chk.add_argument("-e", "--engineering", help=t("cli.help.engineering", lang))
+    chk.add_argument("--design", help=t("cli.help.design", lang))
     chk.add_argument("--yaml", action="store_true", help=t("cli.help.yaml", lang))
 
 
@@ -83,7 +84,7 @@ def _run(args, out=None) -> int:
         if missing:
             print(t("cli.missing_tables", lang, ids=", ".join(missing)), file=sys.stderr)
             return 2
-        design = resolve(args.mission, args.engineering)
+        design = resolve(args.mission, args.engineering, design_report=args.design)
         results = envelope.check(design, root)
         if args.yaml:
             yaml.safe_dump({k: v.as_dict() for k, v in results.items()}, out, sort_keys=False, allow_unicode=True)

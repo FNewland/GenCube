@@ -54,7 +54,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 180.0
   - designator: structure
-    name: 1U structure with rods and spacers
+    name:
+      en: 1U structure with rods and spacers
+      fr: Structure 1U avec tiges et entretoises
     part: null
     quantity: 1
     mass_g: 180.0
@@ -63,7 +65,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 216.0
   - designator: panels
-    name: Body solar panels
+    name:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
     part: null
     quantity: 4
     mass_g: 50.0
@@ -72,7 +76,9 @@ data:
     contingency: 0.1
     mass_with_contingency_g: 220.0
   - designator: antenna
-    name: UHF deployable antenna
+    name:
+      en: UHF deployable antenna
+      fr: Antenne UHF déployable
     part: null
     quantity: 1
     mass_g: 90.0
@@ -81,7 +87,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 108.0
   - designator: harness
-    name: Harness and fasteners
+    name:
+      en: Harness and fasteners
+      fr: Harnais et visserie
     part: null
     quantity: 1
     mass_g: 50.0

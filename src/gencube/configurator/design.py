@@ -18,7 +18,7 @@ from typing import Any
 
 from ..core import Catalogue, GencubeError, MissionProject, apply_options, check_boards, design_completeness, proposal_to_build
 from ..core.adapter import HarnessBreakout
-from ..core.check import ERROR, INFO, WARNING, StackCheckResult
+from ..core.check import ERROR, INFO, RAIL_FUNCTIONS, WARNING, StackCheckResult, supply_state
 from ..core.completeness import STACK_CHECK_GROUPS, format_upload, part_status
 from ..core.io import dump_model, read_yaml
 from ..core.part import PartRecord, stack_pin_names
@@ -74,7 +74,7 @@ class Parameters:
     """Working assumptions of one configurator run. Each is written into the report."""
 
     pitch_mm: float | None = None          # board pitch; None takes the profile value, or its first candidate while undecided
-    adapter_height_mm: float = 10.0        # height an in-stack adapter adds under its board
+    adapter_height_mm: float | None = None # height an in-stack adapter adds under its board; None reads the hardware design (gencube hw height)
     end_allowance_mm: float = 20.0         # rail length not usable inside: rail stand-offs, end frames, panels (both ends together)
     adapter_mass_g: float = 25.0           # mass of one built adapter
     harness_fraction: float = 0.05         # harness and fasteners as a fraction of the listed mass
@@ -297,10 +297,20 @@ class _Run:
         self.rail_mm, self.section_mm = rail, section
         internal = None if rail is None else rail - self.p.end_allowance_mm
         self.assume("end_allowance", self.p.end_allowance_mm, "mm")
-        self.assume("adapter_height", self.p.adapter_height_mm, "mm")
+        if self.p.adapter_height_mm is not None:
+            adapter_height, adapter_basis = float(self.p.adapter_height_mm), "parameter"
+            self.assume("adapter_height_parameter", adapter_height, "mm")
+        else:
+            from ..hw.layout import adapter_height_mm as hw_adapter_height   # the hardware design is the source of this value
+
+            adapter_height, known = hw_adapter_height("load_board", pitch)
+            adapter_basis = "hardware" if known else "hardware_estimate"
+            self.assume("adapter_height", adapter_height, "mm")
+        from ..mech.pitch import stack_layout   # one function gives the stack length here and in the mechanical check
+
         columns = self.columns()
         self.report["parameters"].update(
-            adapter_height_mm={"value": self.p.adapter_height_mm, "basis": "assumed"},
+            adapter_height_mm={"value": adapter_height, "basis": adapter_basis},
             end_allowance_mm={"value": self.p.end_allowance_mm, "basis": "assumed"},
         )
         z_lo = None if rail is None else -rail / 2 + self.p.end_allowance_mm / 2
@@ -309,13 +319,17 @@ class _Run:
         for index, name in enumerate(sorted(self.stacks)):
             column = index % len(columns)
             x, y = columns[column]
-            slots, height = [], 0.0
-            for position, unit in enumerate(self.stacks[name], 1):
+            slots, sized = [], []
+            for unit in self.stacks[name]:
                 n, basis = self.slot_height(unit, pitch)
                 build = self.builds.get(unit.designator)
-                adapter = self.p.adapter_height_mm if build is not None and build.blank != AdapterBlank.none else 0.0
+                adapter = adapter_height if build is not None and build.blank != AdapterBlank.none else 0.0
+                sized.append((unit, n, basis, build, adapter))
+            # board undersides above the inner face of the lower end adapter, and the length between the end adapters
+            board_z, height = stack_layout([(n, adapter) for _, n, _, _, adapter in sized], pitch)
+            for position, ((unit, n, basis, build, adapter), z) in enumerate(zip(sized, board_z), 1):
                 h = n * pitch + adapter
-                start = used_in_column[column] + height
+                start = used_in_column[column] + z - adapter
                 if z_lo is not None:
                     self.positions[unit.designator] = (x, y, z_lo + start + h / 2)
                 slots.append({
@@ -323,9 +337,8 @@ class _Run:
                     "adapter": str(build.blank) if build is not None else "none", "adapter_height_mm": adapter, "height_mm": round(h, 2),
                     "from_reference_end_mm": round(start, 2),
                 })
-                height += h
             used_in_column[column] += height
-            self.stack_plan[name].update(column=column, column_centre_mm=[x, y], slots=slots, height_mm=round(height, 2))
+            self.stack_plan[name].update(column=column, column_centre_mm=[x, y], slots=slots, height_mm=height)
         # payload and height budget
         payload = self.mission.payload
         payload_z = None
@@ -399,6 +412,20 @@ class _Run:
                 build = proposal_to_build(proposal, profile, dict(unit.sel.options))
                 build = self.complete_build(unit, proposal, build)
                 self.builds[unit.designator] = build
+                # the board must get a supply from the backbone through this build (or straight, when no adapter is needed)
+                on_rail = [m.board_pin for m in build.mapping if m.function in RAIL_FUNCTIONS]
+                supply, supply_pins = supply_state(unit.part, on_rail)
+                if supply not in ("powered", "source"):
+                    entry["supply"] = {"state": supply, "pins": supply_pins}
+                    names = ", ".join(f"{p} ({unit.part.stack.pins[p].vendor_name})" if unit.part.stack.pins[p].vendor_name else p for p in supply_pins)
+                    if supply == "open_rail":
+                        self.note("board_unpowered", ERROR, "adapters", unit.designator, designator=unit.designator, pins=names)
+                    elif supply == "open_unidentified":
+                        self.need(unit, "supply_rail")
+                        self.note("board_supply_undefined", WARNING, "adapters", unit.designator, designator=unit.designator, pins=names)
+                    elif supply == "no_supply_pin":
+                        self.need(unit, "supply_pins")
+                        self.note("board_supply_unknown", WARNING, "adapters", unit.designator, designator=unit.designator)
                 entry.update(
                     status="proposed" if proposal.blank != AdapterBlank.none else "none_needed",
                     build_id=build.id, mapped_pins=len(build.mapping), blocked_pins=len(build.blocked_pins),
@@ -790,9 +817,10 @@ class _Run:
             if build.blank != AdapterBlank.none and self.positions.get(designator):
                 for i in range(3):
                     moments[i] += self.p.adapter_mass_g * self.positions[designator][i]
-        payload_g = None
+        payload_g, payload_unknown = None, False
         if mission.payload is not None and mission.payload.part is None:
             payload_g = _val(mission.payload.mass)
+            payload_unknown = payload_g is None
             if payload_g is None:
                 self.note("payload_mass_unknown", WARNING, "budgets")
             else:
@@ -811,8 +839,8 @@ class _Run:
         cog = [round(m / total_g, 1) for m in moments] if total_g > 0 else None
         mass = {
             "parts": rows, "parts_known_g": round(known_g, 1), "unknown_mass": unknown, "adapters": {"count": adapters_n, "each_g": self.p.adapter_mass_g, "total_g": adapters_g},
-            "payload_g": payload_g, "harness_allowance_g": round(harness_g, 1), "total_g": round(total_g, 1), "total_kg": round(total_g / 1000, 3),
-            "is_lower_bound": bool(unknown), "limits": [],
+            "payload_g": payload_g, "payload_mass_unknown": payload_unknown, "harness_allowance_g": round(harness_g, 1), "total_g": round(total_g, 1), "total_kg": round(total_g / 1000, 3),
+            "is_lower_bound": bool(unknown) or payload_unknown, "limits": [],
         }
         if unknown:
             self.note("mass_lower_bound", WARNING, "budgets", count=len(unknown), units=", ".join(unknown))
@@ -828,6 +856,8 @@ class _Run:
         for key, name, mass_limit, cog_limit, disp in limits:
             limit = number(mass_limit)
             fits = None if limit is None else total_g / 1000 <= limit
+            if fits and mass["is_lower_bound"]:
+                fits = None   # a lower bound under the limit settles nothing: the answer is unknown until every mass is known
             mass["limits"].append({"against": key, "name": name if isinstance(name, dict) else {"en": name, "fr": name}, "limit_kg": limit, "confidence": _conf(mass_limit), "margin_kg": None if limit is None else round(limit - total_g / 1000, 3), "fits": fits,
                                    **({"launch": disp.launch, "retention": disp.retention} if disp is not None else {})})
             relevant = disp is None or disp.launch == "free_flyer" or chosen == key
@@ -844,6 +874,8 @@ class _Run:
                 self.note("tab_dispenser", ERROR, "budgets", dispenser=key)
         if mass["limits"] and mass["limits"][0]["fits"]:
             self.note("mass_ok", INFO, "budgets", total=total_g / 1000, limit=float(mass["limits"][0]["limit_kg"]))
+        elif mass["limits"] and mass["limits"][0]["fits"] is None and mass["is_lower_bound"]:
+            self.note("mass_fit_unknown", WARNING, "budgets", total=total_g / 1000, limit=float(mass["limits"][0]["limit_kg"]))
         self.report["budgets"] = {"mass": mass, "centre_of_gravity": {"estimate_mm": cog, "from_geometric_centre": True, "placed_at_centre": centred, "assumption": both("assumption.cog_positions", value=None), "limits": cog_rows}}
         if centred:
             self.note("cog_centred_units", INFO, "budgets", units=", ".join(centred))
@@ -853,7 +885,7 @@ class _Run:
     def load_for(self, unit: Unit, mode_id: str, mode) -> tuple[float | None, str]:
         given = mode.power_w.get(unit.designator)
         if given is not None and given.value is not None:
-            return float(given.value) , "mission"
+            return float(given.value) * unit.quantity, "mission"   # a mode power is for one unit, as in gencube.generate
         loads = unit.part.power.loads
         for key, basis in ((mode_id, "part_record"), ("nominal", "part_record_nominal"), ("idle", "part_record_idle")):
             if key in loads and loads[key].value is not None:
@@ -866,6 +898,7 @@ class _Run:
         passive = {Category.mechanical_adapter, Category.structure, Category.antenna, Category.solar_panel, Category.reference_backbone}
         self.mode_loads: dict[str, dict[str, float]] = {}
         fallback_used = set()
+        payload_unknown: list[str] = []
         for mode_id, mode in mission.operations.modes.items():
             rows, total, unknown = [], 0.0, []
             self.mode_loads[mode_id] = {}
@@ -883,10 +916,15 @@ class _Run:
                     if basis in ("part_record_nominal", "part_record_idle"):
                         fallback_used.add(unit.designator)
             payload = mode.power_w.get("payload")
-            payload_w = float(payload.value) if payload is not None and payload.value is not None else 0.0
+            payload_w = float(payload.value) if payload is not None and payload.value is not None else None
             if mission.payload is not None:
-                rows.append({"designator": "payload", "power_w": payload_w, "basis": "mission" if payload is not None else "not_stated_zero"})
-                total += payload_w
+                # a payload power the mission does not state for this mode is unknown, never taken as zero
+                rows.append({"designator": "payload", "power_w": payload_w, "basis": "mission" if payload_w is not None else "unknown"})
+                if payload_w is None:
+                    unknown.append("payload")
+                    payload_unknown.append(mode_id)
+                else:
+                    total += payload_w
             duty = _val(mode.duty)
             entry = {"name": mode.name, "duty": duty, "loads": rows, "total_w": round(total, 3), "unknown": unknown, "is_lower_bound": bool(unknown), "payload_w": payload_w}
             vbat = self.profile.electrical.rails.get(F.VBAT)
@@ -909,6 +947,8 @@ class _Run:
             self.note("no_duties", INFO, "budgets")
         if fallback_used:
             self.note("power_fallback", INFO, "budgets", units=", ".join(sorted(fallback_used)))
+        if payload_unknown:
+            self.note("payload_power_unknown", WARNING, "budgets", modes=", ".join(payload_unknown))
         unknown_all = sorted({u for m in modes_out.values() for u in m["unknown"]})
         if unknown_all:
             self.note("power_lower_bound", WARNING, "budgets", units=", ".join(unknown_all))
@@ -945,9 +985,13 @@ class _Run:
         average_offer = sum(float(v.value) for v in contract.power.values() if v.value is not None) or None
         modes = self.report["budgets"]["power"]["modes"]
         if modes:
-            worst = max(m["payload_w"] for m in modes.values())
+            stated = [m["payload_w"] for m in modes.values() if m["payload_w"] is not None]
+            worst = max(stated) if stated else None
             ceiling = peak_offer or average_offer
-            add("mode_power_peak" if peak_offer else "mode_power", worst, ceiling, None if ceiling is None else worst <= ceiling, "W")
+            ok = None if ceiling is None or worst is None else worst <= ceiling
+            if ok and len(stated) < len(modes):
+                ok = None   # some modes state no payload power: the largest stated value is not known to be the peak
+            add("mode_power_peak" if peak_offer else "mode_power", worst, ceiling, ok, "W")
         self.report["payload_contract"] = {"contract": contract.id, "found": True, "contract_confidence": str(contract.provenance.confidence or "unknown"), "checks": checks}
         if str(contract.provenance.confidence) == "assumed":
             self.note("contract_placeholder", INFO, "payload", contract=contract.id)
@@ -1122,6 +1166,8 @@ class _Run:
         self.report = {
             "schema": DESIGN_SCHEMA,
             "mission": {"id": mission.id, "name": mission.identity.name, "version": mission.identity.version, "date": mission.identity.date, "size": str(mission.size), "custom_size": mission.custom_size, "profile": mission.profile, "language": mission.language},
+            # the mission as read, so that the report can stand in for the mission file in gencube.analysis and gencube.generate
+            "mission_input": dump_model(mission),
             "generated_by": "gencube.configurator",
             "status": None,
             "summary": {},

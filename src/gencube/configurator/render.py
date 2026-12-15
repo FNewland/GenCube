@@ -161,10 +161,14 @@ def to_markdown(design: Design, lang: str | None = None) -> str:
     rows += [[T("row_adapters", count=mass["adapters"]["count"]), mass["adapters"]["count"], n(mass["adapters"]["each_g"]), t("confidence.assumed", lang)]]
     if mass["payload_g"] is not None:
         rows.append([T("row_payload"), 1, n(mass["payload_g"]), "-"])
+    elif mass.get("payload_mass_unknown"):
+        rows.append([T("row_payload"), 1, T("unknown"), "-"])
     rows.append([T("row_harness"), "", n(mass["harness_allowance_g"]), t("confidence.assumed", lang)])
     rows.append([f"**{T('row_total')}**", "", f"**{n(mass['total_g'])}**", T("lower_bound") if mass["is_lower_bound"] else ""])
     lines += _table([T("c_item"), T("c_quantity"), T("c_mass_g"), T("c_confidence")], rows) + [""]
-    rows = [[L(x["name"]), n(x["limit_kg"], 2) if x["limit_kg"] is not None else T("unknown"), n(x["margin_kg"], 3) if x["margin_kg"] is not None else "-", _yes(x["fits"], lang), t("confidence." + x["confidence"], lang)] for x in mass["limits"]]
+    rows = [[L(x["name"]), n(x["limit_kg"], 2) if x["limit_kg"] is not None else T("unknown"), n(x["margin_kg"], 3) if x["margin_kg"] is not None else "-",
+             T("fits_unknown_lower_bound", total=n(mass["total_kg"], 3)) if x["fits"] is None and mass["is_lower_bound"] and x["limit_kg"] is not None else _yes(x["fits"], lang),
+             t("confidence." + x["confidence"], lang)] for x in mass["limits"]]
     lines += _table([T("c_against"), T("c_limit_kg"), T("c_margin_kg"), T("c_fits"), T("c_confidence")], rows) + [""]
     cog = r["budgets"]["centre_of_gravity"]
     lines += [f"### {T('h_cog')}", "", T("cog", cog=", ".join(n(c) for c in cog["estimate_mm"]) if cog["estimate_mm"] else T("unknown")), "", L(cog["assumption"]), ""]

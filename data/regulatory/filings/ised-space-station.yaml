@@ -109,7 +109,7 @@ groups:
     clause: "s.5, Debris mitigation plan; Decision SMSE-009-26"
     fields:
       - {id: deorbit_method, label: {en: "De-orbit method, in operational detail", fr: "Méthode de désorbitation, décrite au niveau opérationnel"}, type: long_text, scope: generic, from: inputs.debris.disposal_method}
-      - {id: post_mission_lifetime, label: {en: "Time in orbit after end of operational life (years)", fr: "Durée en orbite après la fin de la vie opérationnelle (années)"}, type: number, scope: mission, from: inputs.debris.post_mission_lifetime_years}
+      - {id: post_mission_lifetime, label: {en: "Time in orbit after end of operational life (years)", fr: "Durée en orbite après la fin de la vie opérationnelle (années)"}, type: number, scope: mission, from: computed.debris.post_mission_lifetime_years}
       - {id: disposal_reliability, label: {en: "Probability of successful disposal", fr: "Probabilité de réussite de l'élimination"}, type: number, scope: generic, from: inputs.debris.disposal_reliability}
       - {id: environment_assessment, label: {en: "Orbital environment assessment: satellites within 30 km of the proposed orbit", fr: "Évaluation de l'environnement orbital : satellites à moins de 30 km de l'orbite proposée"}, type: long_text, scope: mission, from: inputs.debris.objects_within_30km}
       - {id: assessment_tool, label: {en: "Tool and version used for the assessment", fr: "Outil et version utilisés pour l'évaluation"}, type: text, scope: mission, from: inputs.debris.tool}

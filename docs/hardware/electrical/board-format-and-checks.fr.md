@@ -44,7 +44,7 @@ Un nœud s'écrit `CONNECTEUR.broche`, `PIECE.broche` ou par un nom de réseau. 
 | `ground_reference` | banc : une liaison relie le 0 V au châssis ; aucune autre liaison seule ne le fait ; les réseaux de trous des emplacements flottent à la livraison |
 | `mechanical` | contour, trous et positions des pastilles d'empilement suivent le profil ; les emplacements du banc tiennent dans le contour sans se chevaucher |
 | `link_area` | carte vierge : les positions tiennent dans la surface libre sur une grille simple. La place pour le routage n'est pas évaluée |
-| `hazard_coverage` | chaque risque a une réponse et chaque pièce ou groupe cité existe |
+| `hazard_coverage` | chaque risque a une réponse et chaque pièce ou groupe cité existe. Un risque dont la réponse est `not_addressed` laisse la vérification ouverte : il est listé, ce n'est pas une conformité, et `hw check` se termine avec le code 2 |
 
 Les essais de `tests/hw/test_boards.py` faussent une description à dessein (broche hors noyau câblée, liaison du noyau ouverte, réseau d'inhibition sur une carte vierge, sélecteur de rail, champ de puissance non doublé, deux emplacements reliés, seconde référence de masse, terminaison posée) et exigent l'échec de la vérification correspondante.
 
@@ -54,10 +54,10 @@ Les essais de `tests/hw/test_boards.py` faussent une description à dessein (bro
 
 1. Le champ `blank` du montage désigne la carte. Chaque entrée de `mapping` devient des positions de liaison : rien pour une broche à sa propre position du noyau ; les deux positions `PM` pour un rail amené sur une autre broche ; une ligne de service avec une position `SS` et une position `SM` pour un signal. Une entrée de `blocked_pins` sur une position du noyau retire les liaisons du noyau de cette broche. Une entrée de `harness_breakouts` prend une ligne de service par broche.
 2. La liste d'interconnexions obtenue est comparée à la demande, broche par broche : chaque broche supérieure est sur la fonction demandée, sur la broche de harnais demandée, ou ouverte ; le côté épine dorsale est intact.
-3. Avec la fiche de la carte visée (catalogue public, dépôt privé, ou `--part`), chaque connexion est comparée au brochage de la pièce : un rail sur une broche de signal, un signal sur une broche d'alimentation, deux rails différents, une plage de tension hors de celle du rail du profil, un courant supérieur à celui du trajet, et toute connexion à une broche que la fiche désigne comme borne d'inhibition sont des erreurs.
+3. Avec la fiche de la carte visée (catalogue public, dépôt privé, ou `--part`), chaque connexion est comparée au brochage de la pièce : un rail sur une broche de signal, un signal sur une broche d'alimentation, deux rails différents, une plage de tension hors de celle du rail du profil, un courant supérieur à celui du trajet, et toute connexion à une broche que la fiche désigne comme borne d'inhibition sont des erreurs. La carte doit aussi recevoir une alimentation : un montage qui laisse ouvertes toutes les entrées 5 V, 3,3 V ou batterie de la carte est une erreur, et un montage qui laisse ouvertes des broches d'alimentation dont la fiche n'identifie pas le rail (fonction `P_OTHER`) est incomplet, avec ce qu'il faut définir.
 4. Chaque liaison ouverte est fermée à son tour dans l'état monté, les broches d'alimentation de la pièce comptant comme réseaux d'alimentation. Un cas qui relie deux réseaux d'alimentation est une erreur. Les cas qui amènent une alimentation sur une ligne de signal sont comptés et signalés.
 
-Code de sortie 0 : aucune erreur et brochage complet. 2 : aucune erreur trouvée, mais brochage absent ou partiel, donc résultat incomplet. 1 : erreurs ; le montage ne doit pas être réalisé.
+Code de sortie 0 : aucune erreur et brochage complet. 2 : aucune erreur trouvée, mais brochage absent ou partiel, ou alimentation de la carte non démontrée, donc résultat incomplet. 1 : erreurs ; le montage ne doit pas être réalisé. 3 : le fichier de montage ou la fiche ne peut pas être lu ou ne respecte pas son schéma ; le message nomme les champs.
 
 Exemples dans `examples/hw/` : trois montages corrects et un montage dangereux à dessein.
 

@@ -63,8 +63,7 @@ def lookup(design, root=None) -> AnalysisResult:
     years = design.orbit.get("lifetime_years")
     shield = design.shielding_mm_al.value if design.shielding_mm_al.known else val(d["default_shield_mm"])
     if family is None or h is None:
-        res.inside = False
-        res.need("need.orbit_undecided" if family is None else "need.orbit_altitude")
+        res.need_input("need.orbit_undecided" if family is None else "need.orbit_altitude")
         return res
     try:
         annual = env.lookup("dose_krad_per_year", orbit_family=family, altitude_km=h, shield_mm=shield)

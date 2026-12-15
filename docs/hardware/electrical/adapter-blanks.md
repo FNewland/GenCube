@@ -98,7 +98,10 @@ For an on-board computer.
 | J10 | P4, UART with pulse per second | 3.3 V, 0 V, TX, RX, PPS, reset |
 | J11 | P2, RS-485 or RS-422 | 5 V, 0 V, A, B, Y, Z, reset, shield |
 | J12 | P1, small I2C port | 3.3 V, 5 V, 0 V, SDA, SCL, enable |
+| J13 | P3, CAN node | 3.3 V, 5 V, battery, 0 V, CAN low, CAN high |
 | J14 | none yet: debug port | reference voltage, 0 V, six lines assigned by the build |
+
+J13 takes a CAN unit on a harness, such as a payload on CAN (owner ruling of 15 December 2026). As on the load-board blank, it has two extra open links that tap the backbone CAN.
 
 J14 serves the external debug port that profile GC-B asks for. No port class covers it, so a build names the connector directly and the checker warns that the class differs.
 

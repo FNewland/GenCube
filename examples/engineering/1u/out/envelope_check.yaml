@@ -20,6 +20,7 @@ data:
     orbit:
       analysis: orbit
       inside_grid: true
+      missing_input: false
       outside: []
       status: ok
       checks:
@@ -88,16 +89,17 @@ data:
     power:
       analysis: power
       inside_grid: true
+      missing_input: false
       outside: []
-      status: low
+      status: fail
       checks:
       - key: check.power.generation
         value: 1.1805
         unit: W
-        limit: 1.05
-        margin: 12.429
+        limit: 1.26
+        margin: -6.3095
         margin_unit: '%'
-        status: low
+        status: fail
         confidence: derived
         params:
           policy: 20.0
@@ -105,20 +107,24 @@ data:
           attitude: tumbling
         note_key: null
       - key: check.power.eclipse_energy
-        value: 0.68866
+        value: 3.9424
         unit: Wh
         limit: null
         margin: null
         margin_unit: ''
         status: ok
         confidence: derived
-        params: {}
-        note_key: null
+        params:
+          basic: 1.05
+          cont: 1.26
+          heater: 4.75
+          total: 6.01
+        note_key: note.power.eclipse_load
       - key: check.power.dod
-        value: 3.4433
+        value: 19.712
         unit: '%'
         limit: 30.0
-        margin: 26.557
+        margin: 10.288
         margin_unit: '%'
         status: ok
         confidence: assumed
@@ -140,14 +146,21 @@ data:
       values:
         orbit_average_load_w: 1.05
         unknown_power: []
+        orbit_average_load_with_contingency_w: 1.26
         gen_min_w: 1.1805
         gen_mean_w: 1.1904
-        eclipse_load_w: 1.05
-        eclipse_energy_wh: 0.68866
+        eclipse_load_w: 6.011
+        eclipse_load_basic_w: 1.05
+        eclipse_load_with_contingency_w: 1.26
+        eclipse_heater_w: 4.751
+        eclipse_heater_missing: []
+        eclipse_unknown_power: []
+        eclipse_energy_wh: 3.9424
         peak_mode_power_w: 1.1
     thermal:
       analysis: thermal
       inside_grid: true
+      missing_input: false
       outside: []
       status: fail
       checks:
@@ -349,6 +362,7 @@ data:
     link:
       analysis: link
       inside_grid: true
+      missing_input: false
       outside: []
       status: ok
       checks:
@@ -411,6 +425,7 @@ data:
     lifetime:
       analysis: lifetime
       inside_grid: true
+      missing_input: false
       outside: []
       status: low
       checks:
@@ -448,6 +463,7 @@ data:
           mean: 1.1
           high: 0.5
           bc: 29.9
+          items: ''
         note_key: note.lifetime.disposal
       - key: check.lifetime.reliability
         value: 90.0
@@ -482,9 +498,11 @@ data:
           low: 4.8967
           mean: 1.1145
           high: 0.47667
+        mass_partial: false
     radiation:
       analysis: radiation
       inside_grid: true
+      missing_input: false
       outside: []
       status: needs_analysis
       checks:
@@ -525,14 +543,15 @@ data:
     structure:
       analysis: structure
       inside_grid: true
+      missing_input: false
       outside: []
       status: needs_analysis
       checks:
       - key: check.structure.rod_bending
-        value: 8.0838
+        value: 8.2291
         unit: ''
         limit: 0.0
-        margin: 8.0838
+        margin: 8.2291
         margin_unit: ''
         status: ok
         confidence: assumed
@@ -541,7 +560,7 @@ data:
           stations: 3
           mass: 100.0
           load: 21.3
-          with_spacers: 55.77
+          with_spacers: 56.68
         note_key: null
       - key: check.structure.rod_tension
         value: 130.35
@@ -558,10 +577,10 @@ data:
           load: 21.3
         note_key: null
       - key: check.structure.stack_mode
-        value: 834.56
+        value: 854.67
         unit: Hz
-        limit: 115
-        margin: 719.56
+        limit: 150.0
+        margin: 704.67
         margin_unit: Hz
         status: ok
         confidence: assumed
@@ -569,7 +588,7 @@ data:
           stack: main
           stations: 3
           mass: 100.0
-          rods_only: 334.0
+          rods_only: 342.0
           minimum: 40
         note_key: null
       - key: check.structure.board_mode
@@ -611,11 +630,11 @@ data:
             stations: 3
             mass_per_station_g: 100.0
             rod_bending_mos:
-              rods_only: 8.0838
-              rods_with_spacers: 55.772
+              rods_only: 8.2291
+              rods_with_spacers: 56.68
             stack_mode_hz:
-              rods_only: 333.83
-              rods_with_spacers: 834.56
+              rods_only: 341.88
+              rods_with_spacers: 854.67
             rod_tension_mos: 130.35
             board_mode_hz: 139.56
             board_deflection_margin:

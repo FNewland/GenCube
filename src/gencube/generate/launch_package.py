@@ -199,7 +199,7 @@ def materials_list(design: ResolvedDesign, engineering: dict | None = None, root
     for p in design.parts:
         material = (eng_parts.get(p.designator) or {}).get("materials")
         generic = p.kind != "payload"
-        rows.append([p.designator, p.name, material or T("materials.to_complete"), T("materials.unknown_value"), T("materials.unknown_value"),
+        rows.append([p.designator, Loc(p.name), material or T("materials.to_complete"), T("materials.unknown_value"), T("materials.unknown_value"),
                      T("materials.scope_platform") if generic else T("materials.scope_payload")])
         data.append({"designator": p.designator, "item": p.name, "materials": material, "tml_percent": None, "cvcm_percent": None,
                      "scope": "platform" if generic else "payload_annex"})
@@ -313,7 +313,7 @@ def envelope_report(design: ResolvedDesign, results: dict) -> Doc:
             return ta(self.key, lang, **self.params)
 
     doc.data["analyses"] = {}
-    summary = [[A(f"title.{aid}"), A(f"status.{res.worst}"), T("common.is_yes") if res.inside else T("common.is_no")] for aid, res in results.items()]
+    summary = [[A(f"title.{aid}"), A(f"status.{res.worst}"), T("common.unknown") if res.missing_input else T("common.is_yes") if res.inside else T("common.is_no")] for aid, res in results.items()]
     doc.table(["col.analysis", "col.result", "col.inside_grid"], summary)
     for aid, res in results.items():
         doc.blocks.append(("h", 2, A(f"title.{aid}")))

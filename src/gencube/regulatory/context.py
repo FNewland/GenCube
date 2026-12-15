@@ -235,6 +235,70 @@ def _links(mission: dict, inputs: dict, lang: str, root) -> dict[str, dict]:
     return out
 
 
+def analysis_lifetime(mission: MissionProject | str | Path, engineering=None, design_report=None, root: str | Path | None = None) -> dict:
+    """Orbital lifetime from deployment as gencube.analysis computes it, or the reason it is not available.
+
+    The longest of the solar-activity cases is taken. A design with a mass still unknown gives no figure:
+    a lighter body decays sooner, so a partial mass would understate the lifetime.
+    """
+    try:
+        from gencube.analysis import envelope as analysis_envelope
+        from gencube.analysis import lifetime as analysis_lifetime_model
+        from gencube.analysis.design import resolve
+
+        cat = Catalogue(root=root, use_private=False)
+        design = resolve(mission, engineering, cat, design_report=design_report)
+        mass, unknown = analysis_envelope.predicted_mass_kg(design, root)
+        if unknown:
+            return {"available": False, "reason": "mass_unknown", "items": ", ".join(unknown)}
+        result = analysis_lifetime_model.lookup(design, root, mass_kg=mass)
+        life = result.values.get("lifetime_years")
+        if not life:
+            return {"available": False, "reason": "no_result", "items": ""}
+        case = max(life, key=lambda k: life[k])
+        return {"available": True, "years": round(float(life[case]), 2), "case": case, "all": {k: round(float(v), 2) for k, v in life.items()}}
+    except (GencubeError, ValueError, KeyError, FileNotFoundError, ImportError) as exc:
+        return {"available": False, "reason": "no_result", "items": str(exc)[:120]}
+
+
+def post_mission_lifetime(mission_life: float | None, declared_orbital: float | None, declared_post: float | None, computed: dict | None) -> dict:
+    """Time in orbit after the end of operational life, for rule D10, with the basis of the figure.
+
+    The orbital lifetime is the one gencube.analysis computed when there is one, otherwise the figure typed
+    into the regulatory inputs (a declared figure). With an orbital lifetime and an operational life the
+    post-mission time is their difference; a typed post-mission figure that is smaller than that difference
+    does not replace it.
+    """
+    computed = computed or {"available": False, "reason": "not_run", "items": ""}
+    orbital = computed["years"] if computed.get("available") else declared_orbital
+    basis = "computed" if computed.get("available") else ("declared" if declared_orbital is not None else None)
+    out: dict[str, Any] = {"orbital_lifetime_years": orbital, "orbital_basis": basis, "operational_life_years": mission_life,
+                           "declared_post_mission_years": declared_post, "analysis": computed}
+    if orbital is not None and mission_life is not None:
+        derived = round(max(float(orbital) - float(mission_life), 0.0), 2)
+        out.update(post_mission_lifetime_years=derived, basis=f"{basis}_orbital")
+        if declared_post is not None and abs(float(declared_post) - derived) > 0.05:
+            out["inconsistent"] = True
+            out["post_mission_lifetime_years"] = max(derived, float(declared_post))
+    elif declared_post is not None:
+        out.update(post_mission_lifetime_years=float(declared_post), basis="declared_post")
+        if orbital is not None and float(declared_post) > float(orbital) + 0.05:
+            out["inconsistent"] = True
+    else:
+        out["post_mission_lifetime_years"] = Missing("mission.orbit.lifetime_years" if orbital is not None else "inputs.debris.post_mission_lifetime_years")
+        out["basis"] = None
+    key = "lifetime_inconsistent" if out.get("inconsistent") else (f"lifetime_{out['basis']}" if out.get("basis") else None)
+    if key:
+        params = {"orbital": orbital if orbital is not None else "-", "life": mission_life if mission_life is not None else "-",
+                  "declared": declared_post if declared_post is not None else "-", "case": computed.get("case") or "-"}
+        out["basis_text"] = {lang: t(f"debris.detail.{key}", lang, **params) for lang in ("en", "fr")}
+    else:
+        out["basis_text"] = Missing("inputs.debris.post_mission_lifetime_years")
+    if out["orbital_lifetime_years"] is None:
+        out["orbital_lifetime_years"] = Missing("inputs.debris.orbital_lifetime_years")
+    return out
+
+
 def build_context(
     mission: MissionProject,
     organisation: Organisation | None = None,
@@ -244,6 +308,7 @@ def build_context(
     variant: str | None = None,
     today: date | None = None,
     root: str | Path | None = None,
+    lifetime: dict | None = None,
 ) -> Context:
     inputs = inputs or RegulatoryInputs()
     lang = lang or mission.language
@@ -335,6 +400,8 @@ def build_context(
             "sdm": sdm,
             "constellation": (count > 1) if count else Missing("inputs.satellites.count"),
         },
+        "debris": post_mission_lifetime(_num((m.get("orbit") or {}).get("lifetime_years")), i["debris"].get("orbital_lifetime_years"),
+                                        i["debris"].get("post_mission_lifetime_years"), lifetime),
         "export": {"flagged_parts": Missing("mission.parts"), "unknown_parts": Missing("mission.parts")},
         "route": {"ised_category": Missing("inputs.purpose.categories"), "developmental": Missing("inputs.purpose.categories")},
     }
@@ -373,8 +440,12 @@ def _export_flags(ctx: Context, root) -> None:
     ctx.computed["export"] = {"flagged_parts": flagged or ["none"], "unknown_parts": unknown or ["none"]}
 
 
-def load_all(mission_path, org_path=None, inputs_path=None, *, private=None, lang=None, variant=None, today=None, root=None) -> Context:
+def load_all(mission_path, org_path=None, inputs_path=None, *, private=None, lang=None, variant=None, today=None, root=None,
+             engineering=None, design_report=None) -> Context:
+    """Load everything a pack needs. The orbital lifetime is taken from gencube.analysis when it can compute one
+    (``engineering`` and ``design_report`` give it the masses the catalogue lacks); otherwise the typed figure is used and labelled as declared."""
     mission = load_mission(mission_path, root)
     organisation = find_organisation(mission.organisation, private=private, explicit=org_path)
     inputs = load_inputs(inputs_path)
-    return build_context(mission, organisation, inputs, lang=lang, variant=variant, today=today, root=root)
+    lifetime = analysis_lifetime(mission, engineering, design_report, root)
+    return build_context(mission, organisation, inputs, lang=lang, variant=variant, today=today, root=root, lifetime=lifetime)

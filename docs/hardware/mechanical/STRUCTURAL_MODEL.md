@@ -8,7 +8,7 @@ Code: `src/gencube/mech/` (`board.py`, `beam.py`, `loads.py`, `stack.py`, `envel
 
 | Input | Value | Confidence and source |
 |---|---|---|
-| Random vibration | Composite qualification spectrum: 0.057 g²/Hz at 20 Hz, 0.16 from 50 to 800 Hz, 0.056 from 1350 to 2000 Hz; 14.55 g rms | derived; research note 03, section 4.6 (stated there as about 14.6) |
+| Random vibration | Composite qualification spectrum: 0.057 g²/Hz at 20 Hz, 0.16 from 50 to 800 Hz, 0.056 from 1350 to 2000 Hz; 14.5 g rms, computed from the breakpoints in `data/providers/platform-envelope.yaml` and stated to one decimal | derived; research note 03, section 4.6 (stated there as about 14.6) |
 | Quasi-static | 21.3 g in any axis | derived; 17 g (SpaceX, dispenser assembly) times 1.25. Applying it at CubeSat level is an assumption of note 03 |
 | Random response | Miles' equation at the first mode, three sigma | method |
 | Combination | Quasi-static plus three-sigma random, added | assumed; a root-sum-square is 10 to 20 % lower |

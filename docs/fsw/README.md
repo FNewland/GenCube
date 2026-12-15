@@ -32,7 +32,7 @@ Global options come first: `--lang en|fr`, `--private DIR`, `--public-only`, `--
 | `pus_mapping.yaml` | Rule that maps commands and reports onto PUS-C services |
 | `units/*.yaml` | Public unit records: synthetic units (one or more per protocol family, labelled as such) and open records |
 
-Open records in the repository: `pni.rm3100` and `st.lis3mdl` (register maps read from Apache-2.0 Zephyr drivers), `ublox.ubx-nav-pvt` (UBX frame and the NAV-PVT message, from an Apache-2.0 Zephyr header), `nmea0183.gga-rmc` (GGA and RMC sentences, from the gpsd project's public description). Their confidence is `second_hand`: check them against the manufacturer's document before flight use.
+Open records in the repository: `st.lis3mdl` (register map read from an Apache-2.0 Zephyr driver), `ublox.ubx-nav-pvt` (UBX frame and the NAV-PVT message, from an Apache-2.0 Zephyr header), `nmea0183.gga-rmc` (GGA and RMC sentences, from the gpsd project's public description). Their confidence is `second_hand`: check them against the manufacturer's document before flight use.
 
 ## How to describe a new unit
 
@@ -106,7 +106,7 @@ The numbers were written from background knowledge of ECSS-E-ST-70-41C and were 
 
 | Check | Status |
 |---|---|
-| Round trip of every public record through its generated simulator stub | Run in the tests (17 records) |
+| Round trip of every public record through its generated simulator stub | Run in the tests (16 records) |
 | Framing and checksum properties (round trip, stream cutting, resynchronisation, one flipped bit) | Run in the tests with `hypothesis`; standard check values for every CRC |
 | Validator: each kind of mistake of the test list is caught, with messages in both languages | Run in the tests |
 | XTCE against the XTCE 1.2 schema | Run when the schema file is on the machine (`GENCUBE_XTCE_XSD` or `~/.gencube/cache/xtce/SpaceSystemV1.2.xsd`, with `xml.xsd` beside it). The schema is not shipped in the repository. Structure tests always run |

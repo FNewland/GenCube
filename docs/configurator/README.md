@@ -42,8 +42,8 @@ A report made with the private store holds vendor pin data. Its first lines say 
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--pitch` | the profile value; 15.0 mm while the profile leaves it undecided | Board pitch of the stack cage. Candidates in the profile: 15.0, 15.24 and 16.0 mm. |
-| `--adapter-height` | 10 mm (assumed) | Height an in-stack adapter adds under its board. |
+| `--pitch` | the profile value, 15.0 mm (owner ruling of 15 December 2026) | Board pitch of the stack cage, to try another value. |
+| `--adapter-height` | the value of the adapter blank design, 13.6 mm (`gencube hw height`) | Height an in-stack adapter adds under its board, to try another value. |
 | `--end-allowance` | 20 mm (assumed) | Rail length that is not usable inside the structure, both ends together. |
 | `--adapter-mass` | 25 g (assumed) | Mass of one built adapter. |
 | `--harness-fraction` | 0.05 (assumed) | Harness and fasteners as a fraction of the listed mass. |
@@ -57,7 +57,7 @@ The profile holds three more assumed values that the checks use: 2.0 A per stack
 
 When every stack part has a `position`, that order is used and the rule-based order is shown beside it. The rule puts the battery and the power system at the reference end, then the computer, attitude units and payload boards, and the radios at the far end.
 
-A board takes one pitch, or more when its record gives component heights that need them. A board without recorded heights is taken as one pitch and its heights go on the list of things to define. A board that needs an adapter is that much taller. The sum of the stacks and the payload length is compared with the rail length less the end allowance.
+A board takes one pitch, or more when its record gives component heights that need them. A board without recorded heights is taken as one pitch and its heights go on the list of things to define. A board that needs an adapter is that much taller. The stack length is the distance between the inner faces of the two end adapters, computed by the same function as `gencube mech check-stack`, so the two state one figure for one stack. An adapter build that leaves every supply input of its board open is reported: as an error when the pin table names 5 V, 3.3 V or battery inputs, and as an item to define when the supply pins carry no identified rail. The sum of the stacks and the payload length is compared with the rail length less the end allowance.
 
 On GC-B each stack name in the mission is a short stack. The stacks are placed in columns across the rails (two for a 6U, four for a 12U), and the report adds a plan of the link between stacks: power as a star from the stack with the power system, the data buses as a chain, the debug port to the access port. The profile has not fixed the connector and pins of that link, so the plan is not a build.
 
@@ -89,11 +89,11 @@ Each unit outside the stack gets one harness entry per port, with its port class
 
 ## Budgets, thermal classes and grounding
 
-Mass is the sum of the recorded part masses, the adapters, the payload and the harness allowance. A part without a recorded mass makes the total a lower bound. The total is compared with the CubeSat Design Specification limit and with each dispenser.
+Mass is the sum of the recorded part masses, the adapters, the payload and the harness allowance. A part without a recorded mass makes the total a lower bound, and the answer against each limit is then "unknown (lower bound X kg)", never "yes"; a lower bound that already exceeds a limit is reported as over. The total is compared with the CubeSat Design Specification limit and with each dispenser.
 
 The centre-of-gravity estimate places each stack board at the middle of its slot, the payload at the +Z end, and anything without a position at the geometric centre. It is a first estimate and it is reported as a warning when it falls outside a limit.
 
-Power by mode comes from the mission's mode table; where the table says nothing for a part, the load of the part record is used. The battery bus current at its lowest voltage is checked against the pin rating. Generation and battery sizing belong to the power analysis.
+Power by mode comes from the mission's mode table; where the table says nothing for a part, the load of the part record is used. A mode power is for one unit and is multiplied by the quantity of the part, as in `gencube.generate`. A payload power that the table does not state for a mode is unknown, not zero, and makes the totals lower bounds. The battery bus current at its lowest voltage is checked against the pin rating. Generation and battery sizing belong to the power analysis.
 
 Thermal capacities per class are assumed values: 1 W for T0, 4 W for T1, 4 W per 1U face for T2, and the T0 figure for a battery (T3). The T0 and T1 figures rest on a joint conductance that has not been measured for the product-line spacer, and the report says so each time. T4 always asks for a full analysis.
 

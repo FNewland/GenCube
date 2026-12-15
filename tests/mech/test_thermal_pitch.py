@@ -64,13 +64,14 @@ def test_heights_and_boards_per_u():
 def test_adapter_blank_takes_one_slot():
     a = adapter_fit(15.0)
     assert a.fits and a.minimum_pair_pitch_mm == pytest.approx(28.6)        # research note 10, B1.4: 28 to 29 mm
-    assert a.pair_pitch_mm == 30.0
+    assert a.pair_pitch_mm == pytest.approx(28.6)        # ruling R3: one pitch plus the hardware design's 13.6 mm, no longer two pitches
     assert 3.68 <= a.lower_engagement_mm <= 6.35 and 4.34 <= a.upper_engagement_mm <= 7.24
-    assert a.lower_spacer_mm + 1.6 + a.upper_spacer_mm + 1.6 == pytest.approx(30.0)
+    assert a.lower_spacer_mm + 1.6 + a.upper_spacer_mm + 1.6 == pytest.approx(28.6)   # ruling R3: was 30.0 (two pitches)
     assert a.confidence == "unknown"                                         # rests on two body heights that were not read
-    assert not adapter_fit(13.0).fits
+    # ruling R3: the spacing with a blank is the hardware design's figure at any pitch, so a 13 mm pitch no longer fails for lack of room
+    assert adapter_fit(13.0).pair_pitch_mm == pytest.approx(28.6) and adapter_fit(16.0).pair_pitch_mm == pytest.approx(28.6)
 
 
 def test_proposal_is_a_proposal():
     p = proposal()
-    assert p["pitch_mm"] == 15.0 and "undecided" in p["status"]
+    assert p["pitch_mm"] == 15.0 and p["status"].startswith("decided")   # ruling R1: 15.0 mm, read from the profile

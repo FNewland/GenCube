@@ -15,7 +15,7 @@ Puissance consommée par chaque élément dans chaque mode, en watts, avec le ni
 | adcs | GomSpace NanoDock ADCS-6 | 0,50 · supposé | 1,50 · supposé | 2,50 · supposé | 2,00 · supposé |
 | stx | ISISPACE TXS / TXS2 S-band transmitter | 0,00 · supposé | 0,00 · supposé | 0,00 · supposé | 13,50 · extrait, pas encore vérifié dans le document |
 | payload | Imager | 0,00 · supposé | 0,50 · supposé | 8,00 · supposé | 1,00 · supposé |
-| wheels | Reaction wheels and sensors | 0,00 · supposé | 1,00 · supposé | 2,00 · supposé | 1,50 · supposé |
+| wheels | Roues de réaction et capteurs | 0,00 · supposé | 1,00 · supposé | 2,00 · supposé | 1,50 · supposé |
 | Total |  | 1,98 | 4,48 | 13,98 | 20,20 |
 | Total avec provision |  | 2,33 | 5,33 | 16,73 | 22,89 |
 | Rapport cyclique |  | 0,05 | 0,70 | 0,15 | 0,10 |

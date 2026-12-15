@@ -55,7 +55,7 @@ def electrical_icd(design: ResolvedDesign, cat: Catalogue | None = None) -> Doc:
         where = T("icd.where_stack", stack=p.stack, position=p.position if p.position is not None else "?") if p.stack else (p.slot or T("common.unknown"))
         state = T("icd.data_incomplete", n=len(p.missing)) if p.missing else (T("icd.data_custom") if p.part_id is None else T("icd.data_complete"))
         ports = list(p.ports) or (["P7"] if p.stack else [])
-        rows.append([p.designator, p.name, where, ", ".join(ports) or T("common.unknown"), state])
+        rows.append([p.designator, Loc(p.name), where, ", ".join(ports) or T("common.unknown"), state])
         units.append({"designator": p.designator, "part": p.part_id, "stack": p.stack, "position": p.position, "slot": p.slot,
                       "port_classes": ports, "missing": p.missing})
     doc.table(["col.designator", "col.item", "col.location", "col.port_classes", "col.data_state"], rows)

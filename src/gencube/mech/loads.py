@@ -56,7 +56,20 @@ def spectrum(name: str | None = None) -> Spectrum:
     table = load("loads")
     name = name or table["design_case"]["spectrum"]
     entry = table["random"][name]
-    return Spectrum(name, tuple((float(f), float(p)) for f, p in entry["breakpoints_hz_g2hz"]))
+    points = entry.get("breakpoints_hz_g2hz")
+    if points is None:
+        # the spectrum is defined once, in the provider file named here; this table does not restate it
+        import yaml
+
+        from .data import repo_root
+
+        with open(repo_root() / "data" / "providers" / f"{entry['breakpoints_from_provider']}.yaml", encoding="utf-8") as fh:
+            points = yaml.safe_load(fh)["environments"]["random"]["psd_g2_hz"]
+    return Spectrum(name, tuple((float(f), float(p)) for f, p in points))
+
+
+#: Rounding rule for an overall random level in every GenCube output: computed from the breakpoints, one decimal.
+GRMS_DECIMALS = 1
 
 
 def miles_grms(f_n: float, q: float, psd_g2hz: float) -> float:

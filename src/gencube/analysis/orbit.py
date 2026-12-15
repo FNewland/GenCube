@@ -186,13 +186,12 @@ def lookup(design, root=None) -> AnalysisResult:
     case, reason = orbit_case(design.orbit)
     h = design.orbit.get("altitude_km")
     if case is None:
-        res.inside = False
-        res.outside.append({"axis": "orbit_case", "value": design.orbit.get("ltan") or design.orbit.get("type"), "grid": list(CASES)})
-        res.need(reason or "need.orbit_undecided")
+        reason = reason or "need.orbit_undecided"
+        if reason not in res.MISSING_INPUT_KEYS:   # a stated orbit the grid does not hold; a missing input is not "outside the grid"
+            res.outside.append({"axis": "orbit_case", "value": design.orbit.get("ltan") or design.orbit.get("type"), "grid": list(CASES)})
+        res.no_table_entry(reason)
     if h is None:
-        res.inside = False
-        res.outside.append({"axis": "altitude_km", "value": None, "grid": [ALTITUDES_KM[0], ALTITUDES_KM[-1]]})
-        res.need("need.orbit_altitude")
+        res.need_input("need.orbit_altitude")
     if not res.inside:
         return res
     try:

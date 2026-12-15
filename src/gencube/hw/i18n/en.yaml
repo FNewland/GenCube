@@ -13,6 +13,7 @@ hw:
     warning: "warning"
     info: "note"
     incomplete: "cannot be checked"
+    open: "not addressed"
     no_path: "no path through links"
   cli:
     main: "Electrical hardware designs: bench motherboard and adapter blanks (checks, build files, generated outputs)."
@@ -36,6 +37,7 @@ hw:
     against: "against profile {profile}"
     summary_ok: "{id}: every check that applies passes for {profile}. This is a statement about the description, not about a built board."
     summary_bad: "{id}: {count} check(s) fail for {profile}."
+    summary_open: "{id}: no check fails for {profile}, but {open} hazard(s) are not addressed ({names}). This is not a pass: answer them by design, by the build file or by a procedure, or accept them in the design review. A statement about the description, not about a built board."
     build_title: "Build {build} on blank {board} (target part {part})"
     build_plan: "Link positions"
     build_none: "no link to fit or remove"
@@ -74,6 +76,10 @@ hw:
     mechanical: "Outline, holes and connector position follow the profile ({holes} holes, outline {outline} mm)"
     link_area: "Link positions fit the free area on a plain grid (top {top}, bottom {bottom}); routing space not assessed"
     hazard_coverage: "Every listed hazard has an answer ({hazards} hazards)"
+    hazard_coverage_open: "{open} of {hazards} listed hazards are answered 'not addressed' on this board: {names}. This is not a pass."
+  error:
+    invalid_file: "The file {file} cannot be used: it does not follow its schema or cannot be read.\n{problems}\nCorrect the file and run the command again."
+    no_height: "{id} is not an in-stack adapter blank: its description holds no height budget. Name one of the blanks (gencube hw boards lists them)."
   build:
     wrong_blank: "The build names blank {blank}; board {board} is not that blank."
     wrong_profile: "Board {board} is not described for profile {profile}."
@@ -112,5 +118,8 @@ hw:
     path_current: "Pin {pin}: the board states {need} A; the link path carries {have} A."
     path_current_note: "Pin {pin}: supply path through links rated {have} A (assumed, not measured)."
     power_on_service_line: "Pin {pin} is a {function} pin; this blank's service lines carry signals only."
+    board_unpowered: "No supply input of {part} reaches a backbone rail in this build: {pins} stay open. The board would not be powered. Map a supply pin to its rail in the build file."
+    board_supply_undefined: "No supply input of {part} reaches a backbone rail in this build. Its supply pins are left open and the part record does not say which rail feeds them: {pins}. Define or upload the rail of each pin, then map it in the build file."
+    board_supply_unknown: "The pin table of {part} shows no supply input, so the build cannot show that the board is powered. Define or upload its supply pins."
     single_link_short: "One link fitted in error would join two power nets: {detail}."
     single_link_power_on_signal: "{count} single-link errors would put a supply on a signal line. The continuity test before first power-on covers them."

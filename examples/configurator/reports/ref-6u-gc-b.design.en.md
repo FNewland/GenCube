@@ -2,17 +2,17 @@
 
 Mission `ref-6u-gc-b`, size 6U, profile GC-B, baseline 0.1 of 2026-12-15.
 
-**Status.** The design is INCOMPLETE: 106 item(s) to define or upload across 11 part(s).
+**Status.** The design is INCOMPLETE: 107 item(s) to define or upload across 11 part(s).
 
-Findings: 0 error(s), 18 warning(s), 8 note(s).
+Findings: 0 error(s), 21 warning(s), 7 note(s).
 
 This report uses public-tier data only.
 
 ## Parameters and assumptions
 
-- Board pitch 15.00 mm (assumed: the profile leaves it undecided).
+- Board pitch 15.00 mm (from the profile).
 - Of the rail length, 20.0 mm in all is taken as not usable inside the structure (rail stand-offs, end frames and panels at both ends). Assumed until the structure is chosen.
-- An in-stack adapter adds 10.0 mm under its board (the height of an extender socket). Assumed until the adapter blanks are designed.
+- An in-stack adapter adds 13.6 mm under its board. The value is read from the height budget of the adapter blank design (gencube hw height), where two connector body heights are estimates.
 - Each built adapter is counted at 25.0 g. Assumed until the adapter blanks are designed.
 - Harness and fasteners are counted as 5.0 % of the listed mass. Assumed.
 - Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the CAD mass properties.
@@ -41,12 +41,12 @@ Order as the mission gives it: obc, adcs, mtq, radio. Order by rule: adcs, obc, 
 
 | Position | Designator | Pitches | Height from | Adapter | Height (mm) | From reference end (mm) |
 |---|---|---|---|---|---|---|
-| 1 | obc | 1 | assumed one pitch | computer blank | 25.00 | 0.00 |
-| 2 | adcs | 1 | assumed one pitch | computer blank | 25.00 | 25.00 |
-| 3 | mtq | 1 | assumed one pitch | no adapter | 15.00 | 50.00 |
-| 4 | radio | 1 | assumed one pitch | load-board blank | 25.00 | 65.00 |
+| 1 | obc | 1 | assumed one pitch | computer blank | 28.60 | 5.00 |
+| 2 | adcs | 1 | assumed one pitch | computer blank | 28.60 | 33.60 |
+| 3 | mtq | 1 | assumed one pitch | no adapter | 15.00 | 62.20 |
+| 4 | radio | 1 | assumed one pitch | load-board blank | 28.60 | 77.20 |
 
-Stack height 90.00 mm, in column 0.
+Stack length 100.40 mm between the inner faces of the end adapters, in column 0. The mechanical check (gencube mech check-stack) states the same length.
 
 ### Stack payload
 
@@ -54,9 +54,9 @@ Order as the mission gives it: xtx. Order by rule: xtx.
 
 | Position | Designator | Pitches | Height from | Adapter | Height (mm) | From reference end (mm) |
 |---|---|---|---|---|---|---|
-| 1 | xtx | 1 | assumed one pitch | no adapter | 15.00 | 0.00 |
+| 1 | xtx | 1 | assumed one pitch | no adapter | 15.00 | 5.00 |
 
-Stack height 15.00 mm, in column 1.
+Stack length 14.60 mm between the inner faces of the end adapters, in column 1. The mechanical check (gencube mech check-stack) states the same length.
 
 ### Stack power
 
@@ -64,17 +64,17 @@ Order as the mission gives it: battery, eps. Order by rule: battery, eps.
 
 | Position | Designator | Pitches | Height from | Adapter | Height (mm) | From reference end (mm) |
 |---|---|---|---|---|---|---|
-| 1 | battery | 1 | assumed one pitch | no adapter | 15.00 | 90.00 |
-| 2 | eps | 1 | assumed one pitch | no adapter | 15.00 | 105.00 |
+| 1 | battery | 1 | assumed one pitch | no adapter | 15.00 | 105.40 |
+| 2 | eps | 1 | assumed one pitch | no adapter | 15.00 | 120.40 |
 
-Stack height 30.00 mm, in column 0.
+Stack length 29.60 mm between the inner faces of the end adapters, in column 0. The mechanical check (gencube mech check-stack) states the same length.
 
 Rail length 366.0 mm, usable inside 346.0 mm, payload length 150.0 mm.
 
 | Column | Stacks (mm) | Payload (mm) | Margin (mm) | Fits |
 |---|---|---|---|---|
-| 0 | 120.00 | 0.0 | 226.00 | yes |
-| 1 | 15.00 | 150.0 | 181.00 | yes |
+| 0 | 130.00 | 0.0 | 216.00 | yes |
+| 1 | 14.60 | 150.0 | 181.40 | yes |
 
 ## Stack check of the bare boards
 
@@ -255,18 +255,18 @@ The link must carry: CORE (pins not decided); CAN_B (pins not decided); SHUTDOWN
 
 | Against | Limit (kg) | Margin (kg) | Fits | Confidence |
 |---|---|---|---|---|
-| CubeSat Design Specification Rev 14.1 | 12.00 | 8.379 | yes | confirmed |
-| Exolaunch EXOpod Nova, 6U slot | 14.00 | 10.379 | yes | confirmed |
-| Exolaunch EXOpod Nova, 6U XL slot | 16.00 | 12.379 | yes | confirmed |
-| Voyager (Nanoracks) DoubleWide deployer, 6U, ISS deployment | 12.00 | 8.379 | yes | second hand |
-| JAXA J-SSOD, W6U at 340.5 mm, ISS deployment | 10.20 | 6.579 | yes | confirmed |
-| JAXA J-SSOD, W6U at 366.0 mm, ISS deployment | 10.80 | 7.179 | yes | confirmed |
+| CubeSat Design Specification Rev 14.1 | 12.00 | 8.379 | unknown (lower bound 3.621 kg) | confirmed |
+| Exolaunch EXOpod Nova, 6U slot | 14.00 | 10.379 | unknown (lower bound 3.621 kg) | confirmed |
+| Exolaunch EXOpod Nova, 6U XL slot | 16.00 | 12.379 | unknown (lower bound 3.621 kg) | confirmed |
+| Voyager (Nanoracks) DoubleWide deployer, 6U, ISS deployment | 12.00 | 8.379 | unknown (lower bound 3.621 kg) | second hand |
+| JAXA J-SSOD, W6U at 340.5 mm, ISS deployment | 10.20 | 6.579 | unknown (lower bound 3.621 kg) | confirmed |
+| JAXA J-SSOD, W6U at 366.0 mm, ISS deployment | 10.80 | 7.179 | unknown (lower bound 3.621 kg) | confirmed |
 | Rocket Lab (Planetary Systems) Canisterized Satellite Dispenser, 6U | not known | - | not known | unknown |
-| ISISPACE DuoPack, 6U | 12.00 | 8.379 | yes | second hand |
+| ISISPACE DuoPack, 6U | 12.00 | 8.379 | unknown (lower bound 3.621 kg) | second hand |
 
 ### Centre of gravity
 
-Estimate from the geometric centre, X, Y, Z in mm: 28.8, 0.0, 53.2.
+Estimate from the geometric centre, X, Y, Z in mm: 28.8, 0.0, 55.9.
 
 Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the CAD mass properties.
 
@@ -287,12 +287,12 @@ Power drawn by mode, from the mission's mode table and, where the table is silen
 
 | Mode | Duty | battery | eps | obc | adcs | mtq | radio | xtx | wheels | sun | payload | Total (W) | Battery bus (A / limit) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Safe | 0.05 | 0.10 | 0.50 | 0.40 | 0.50 | 0.20 | 0.30 | 0.00 | 0.00 | 0.20 | 0.00 | 2.20 | - |
-| Nominal | 0.70 | 0.10 | 0.50 | 0.40 | 0.80 | 0.60 | 0.30 | 0.00 | 0.90 | 0.20 | 0.00 | 3.80 | - |
-| Imaging | 0.15 | 0.10 | 0.50 | 0.40 | 0.90 | 0.60 | 0.30 | 0.00 | 1.50 | 0.20 | 8.00 | 12.50 | - |
-| Downlink | 0.10 | 0.10 | 0.50 | 0.40 | 0.90 | 0.60 | 4.00 | 12.00 | 1.50 | 0.20 | 0.00 | 20.20 | - |
+| Safe | 0.05 | 0.10 | 0.50 | 0.40 | 0.50 | 0.20 | 0.30 | 0.00 | 0.00 | 0.80 | ? | 2.80 + | - |
+| Nominal | 0.70 | 0.10 | 0.50 | 0.40 | 0.80 | 0.60 | 0.30 | 0.00 | 2.70 | 0.80 | ? | 6.20 + | - |
+| Imaging | 0.15 | 0.10 | 0.50 | 0.40 | 0.90 | 0.60 | 0.30 | 0.00 | 4.50 | 0.80 | 8.00 | 16.10 | - |
+| Downlink | 0.10 | 0.10 | 0.50 | 0.40 | 0.90 | 0.60 | 4.00 | 12.00 | 4.50 | 0.80 | ? | 23.80 + | - |
 
-Orbit average: 6.67 W.
+Orbit average: 9.28 W.
 
 Battery bus current is checked against 2.0 A per stack pin (assumed).
 
@@ -304,7 +304,7 @@ Battery bus current is checked against 2.0 A per stack pin (assumed).
 | payload envelope | [190, 96, 150] | [200, 96, 150] | yes |
 | data interfaces (port classes) | ['P3', 'P8'] | ['P1', 'P2', 'P3', 'P7', 'P8'] | yes |
 | thermal class | T2 | T2 | yes |
-| largest payload power in a mode, against the contract's orbit-average total | 8.0 | 12.0 | yes |
+| largest payload power in a mode, against the contract's orbit-average total | 8.0 | 12.0 | not known |
 
 ## Thermal classes
 
@@ -338,8 +338,8 @@ Dissipation is the orbit average of each unit.
 
 | Designator | Class | Dissipation (W) | Capacity (W) | Fits |
 |---|---|---|---|---|
-| wheels | not known | 1.00 | - | - |
-| sun | not known | 0.20 | - | - |
+| wheels | not known | 3.02 | - | - |
+| sun | not known | 0.80 | - | - |
 | antenna | not known | not known | - | - |
 
 ## Grounding classes
@@ -360,7 +360,7 @@ No part is flagged.
 
 ## Completeness
 
-**The design is INCOMPLETE: 106 item(s) to define or upload across 11 part(s).**
+**The design is INCOMPLETE: 107 item(s) to define or upload across 11 part(s).**
 
 - **gomspace.nanopower-bpx** (battery)
   - pin tables: define or upload: pin tables of the other connectors; held in: NanoPower BPX Datasheet; ask the maker for it
@@ -403,6 +403,7 @@ No part is flagged.
   - mechanical drawing: define or upload: dimensioned drawing with component heights; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
   - thermal limits: define or upload: temperature ranges and dissipation by mode; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
   - inhibits: define or upload: wiring of the kill, remove-before-flight and separation switches; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
+  - define or upload: which backbone rail (5 V, 3.3 V or battery bus) feeds each supply pin of the board (stack pin functions P5V, P3V3 or VBAT in place of P_OTHER)
   - define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)
   - define or upload: I2C address (buses[].address)
   - define or upload: mass (mechanical.mass)
@@ -483,8 +484,8 @@ No part is flagged.
 ## All findings
 
 - [warning] (general) Profile GC-B leaves the battery class undecided, so the battery bus voltage and current were not checked. Pass --battery-class to try one.
-- [warning] (stack) The profile leaves the board pitch undecided (candidates: 15.0, 15.24, 16.0 mm). 15.0 mm is used here; pass --pitch to try another.
 - [warning] (adapters) eps: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
+- [warning] (adapters) adcs: no supply input reaches a backbone rail with this adapter build. Its supply pins stay open and the part record does not say which rail feeds them: H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). The design is incomplete until that is defined.
 - [warning] (adapters) mtq: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
 - [warning] (adapters) Stack avionics: the bare stack has 12 pin error(s). The proposed adapters leave those pins open; no bare board may be stacked before its adapter is fitted.
 - [warning] (adapters) xtx: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
@@ -497,14 +498,16 @@ No part is flagged.
 - [warning] (buses) CAN-A: 0 terminator(s) known fitted (-), 2 needed; not known or selectable on adcs, radio. Proposed places: adcs, radio.
 - [warning] (harness) Profile GC-B has not fixed the connector and pins of the link between stacks for: CORE, CAN_B, SHUTDOWN, DEBUG_PORT. The link harness is a plan, not a build.
 - [warning] (budgets) Mass total is a lower bound: 6 part(s) have no recorded mass (obc, adcs, mtq, radio, xtx, tray).
+- [warning] (budgets) Mass against the limit of 12.0 kg: unknown. 3.62 kg is a lower bound while masses are missing; define or upload them.
+- [warning] (budgets) The mission states no payload power for mode(s) safe, nominal, downlink; it is counted as unknown there, and the totals are lower bounds. Define it in the mode table, 0 W included.
+- [warning] (budgets) Power totals are lower bounds: no load is known for payload.
 - [warning] (thermal) No thermal class is recorded for adcs, antenna, battery, eps, mtq, obc, radio, sun, wheels, xtx; they are left out of the thermal sums.
 - [warning] (grounding) Grounding class not known for battery, eps, obc, adcs, mtq, radio, xtx, wheels, sun, antenna. Measure hole-to-0 V resistance and capacitance at incoming inspection, then record the class.
-- [warning] (completeness) The design rests on missing data: 106 item(s) to define or upload across 11 part(s).
+- [warning] (completeness) The design rests on missing data: 107 item(s) to define or upload across 11 part(s).
 - [note] (stack) Stack avionics: the mission's order (obc, adcs, mtq, radio) is used. The rule-based order would be adcs, obc, mtq, radio.
-- [note] (stack) Height budget: 165.0 mm used of 346.0 mm usable.
+- [note] (stack) Height budget: 164.6 mm used of 346.0 mm usable.
 - [note] (buses) CAN-A: adcs has no recorded node id; proposed id 1.
 - [note] (buses) CAN-A: radio has no recorded node id; proposed id 2.
-- [note] (budgets) Mass 3.62 kg against the specification limit of 12.0 kg.
 - [note] (budgets) Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: wheels, sun, antenna.
 - [note] (payload) The values of contract 6u-gc-b are placeholders marked assumed; the analyses replace them.
 - [note] (export) No part of the mission is in a category named by the export ruling or marked as controlled.

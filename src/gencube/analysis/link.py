@@ -156,8 +156,7 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
     need_db = float(policy["link_margin_db"])
     h = design.orbit.get("altitude_km")
     if h is None:
-        res.inside = False
-        res.need("need.orbit_altitude")
+        res.need_input("need.orbit_altitude")
         return res
     el_min = float(design.ground.get("min_elevation_deg", 10.0))
     els = env.axes["elevation_deg"].values

@@ -4,20 +4,40 @@ English: [README.md](README.md)
 
 GenCube est un outil de gamme de produits CubeSat pour des satellites 1U, 2U, 3U, 6U et 12U (le 4U comme taille sur mesure). Une équipe choisit une taille, une charge utile et des pièces du catalogue ; GenCube renvoie une conception déjà analysée, avec les bilans, les données d'interface et de harnais, les fichiers de fabrication des adaptateurs, les tables du logiciel de vol, une campagne d'essais, un dossier de lancement et des projets de dossiers canadiens préremplis, soumis à l'appréciation de l'autorité. Le but est de ne dépendre d'aucun fabricant en particulier.
 
-Ce dépôt contient la phase 0 : le noyau commun. Les outils de catalogue, le configurateur, les analyses, la génération du logiciel de vol, les licences et le matériel s'appuient dessus.
+Ce dépôt contient le noyau commun et les paquets qui s'appuient dessus. Chaque résultat est une analyse ou une conception sur papier. Aucune carte, aucune cage ni aucun logiciel de vol décrit ici n'a été fabriqué, alimenté, mesuré ou mis en vol.
 
 ## Contenu
 
 | Chemin | Contenu |
 |---|---|
 | `src/gencube/core/` | Le paquet du noyau : modèles, vocabulaires, les deux niveaux de données, le contrôle de conflits d'empilement, les messages en anglais et en français. Importable seul ; dépend de `pydantic`, `pyyaml`, `jsonschema` |
-| `src/gencube/cli.py` | La commande `gencube` |
+| `src/gencube/configurator/` | À partir d'un fichier de mission : ordre d'empilement, réalisations d'adaptateur, adresses de bus, liste de harnais, cumul de masse et de puissance, rapport de conception (`gencube.design/1`) |
+| `src/gencube/analysis/` | Tables d'enveloppe précalculées (orbite, puissance, thermique, liaison, durée de vie, radiations, structure) et consultation d'une conception dans ces tables |
+| `src/gencube/generate/` | Bilans, document d'interface électrique, liste de harnais, campagne d'essais et dossier de lancement, en anglais et en français |
+| `src/gencube/regulatory/`, `src/gencube/spectrum/` | Projets de dossiers canadiens, contrôle des règles sur les débris, attributions de fréquences et désignations d'émission |
+| `src/gencube/fsw/` | Fiches de protocole d'équipement et générateurs de gestionnaires F Prime, de tables XTCE et PUS-C, de simulateurs |
+| `src/gencube/hw/`, `hardware/electrical/` | Carte mère de banc et trois cartes vierges d'adaptation sous forme de descriptions, vérifications de liste d'interconnexions et de fichiers de montage, fichiers générés |
+| `src/gencube/mech/`, `hardware/mechanical/` | Cage d'empilement, adaptateur d'extrémité, attache intermédiaire et plateau d'équipement sous forme de pièces paramétriques, avec le modèle structural de l'empilement |
+| `src/gencube/cli.py` | La commande `gencube` ; chaque paquet est une sous-commande |
 | `schemas/` | Schémas JSON de tous les types de fichiers |
-| `data/` | Profils d'épine dorsale GC-A et GC-B, classes de port, contrats de charge utile |
-| `catalogue/` | Fiches publiques de pièces : conceptions de matériel ouvert avec brochage, et fiches de base de pièces commerciales |
-| `examples/` | Un fichier de mission 1U et un 3U, un empilement avec conflit, une description de protocole |
+| `data/` | Profils d'épine dorsale GC-A et GC-B, classes de port, contrats de charge utile, tables d'enveloppe, niveaux des fournisseurs, données réglementaires et mécaniques |
+| `catalogue/` | Fiches publiques de pièces : conceptions de matériel ouvert avec brochage, pièces mécaniques GenCube, et fiches de base de pièces commerciales |
+| `examples/` | Fichiers de mission, les trois configurations de référence avec leurs rapports, et des exemples par paquet |
 | `tools/` | Outils d'alimentation des données et de documentation |
-| `docs/` | `CORE_SCHEMA.fr.md` (tous les modèles et champs), `DATA_TIERS.fr.md` (données publiques et privées, téléversements), `CONTRIBUTING.md`, `BUILD_BRIEF.md` |
+| `docs/` | `CORE_SCHEMA.fr.md`, `DATA_TIERS.fr.md`, `CONTRIBUTING.md`, `BUILD_BRIEF.md`, et un dossier par paquet |
+
+## État
+
+| Partie | État |
+|---|---|
+| Tables d'enveloppe et bilans | Analyse seulement. Chaque table donne ses hypothèses et leur niveau de confiance. La plateforme n'est qualifiée que lorsqu'une unité de qualification a été construite et essayée |
+| Modèle structural de l'empilement, pièces mécaniques | Analyse et conception paramétrique seulement. Rien n'a été usiné, assemblé ni soumis aux vibrations. La raideur et l'amortissement des joints sont supposés tant qu'ils ne sont pas mesurés |
+| Carte mère de banc et cartes vierges d'adaptation | Descriptions de cartes avec vérifications de liste d'interconnexions et fichiers de placement non routés. Ni schéma, ni carte routée, rien de fabriqué ni d'alimenté. Deux hauteurs de corps de connecteur du bilan de hauteur des adaptateurs sont des estimations |
+| Générateurs de logiciel de vol | Le FPP généré a été vérifié avec `fpp-check`. Le C++ généré n'a pas été compilé, et rien n'a tourné sur un processeur ni face à un équipement réel |
+| Données de protocole et de brochage | Lues dans les documents par extraction de texte, sauf mention contraire dans la fiche. Vérifier chacune dans le document du fabricant avant usage |
+| Sorties réglementaires | Projets soumis à l'appréciation de l'autorité. Les règles citées ne sont pas garanties et doivent être vérifiées auprès de l'autorité concernée |
+
+Une vérification conforme porte sur une description. Une valeur que personne n'a fournie est signalée comme inconnue, avec ce qu'il faut définir ou téléverser.
 
 ## Installation
 
@@ -37,9 +57,18 @@ gencube --lang fr data template PIÈCE -o piece.yaml          # fichier à rempl
 gencube --lang fr data import piece.yaml                     # ranger le fichier rempli dans le magasin privé
 gencube --lang fr data attach PIÈCE document.pdf             # conserver un document de fabricant dans le magasin privé
 gencube schema export                                        # réécrire schemas/
+
+gencube --lang fr configurator design MISSION -o SORTIE --adapters      # rapport de conception et fichiers de réalisation d'adaptateur
+gencube --lang fr analysis check SORTIE/ID.design.yaml -e INGENIERIE    # consulter la conception dans les tables d'enveloppe
+gencube generate SORTIE/ID.design.yaml -e INGENIERIE -o DOCUMENTS       # bilans, interfaces, campagne d'essais, dossier de lancement
+gencube --lang fr regulatory debris MISSION --inputs DONNEES            # contrôle des règles sur les débris ; pack écrit les projets de dossiers
+gencube --lang fr fsw mission MISSION --bindings RATTACHEMENTS -o SORTIE  # tables et squelettes du logiciel de vol
+gencube --lang fr hw check                                              # vérifications des descriptions de cartes
+gencube --lang fr hw build MONTAGE.yaml                                 # vérifier un fichier de montage d'adaptateur
+gencube --lang fr mech check-stack MISSION                              # contrôle structural de l'empilement
 ```
 
-`--public-only` fait ignorer le magasin privé. Les identifiants, les clés et les options de la ligne de commande restent en anglais.
+Chaque paquet a son guide dans `docs/`. `--public-only` fait ignorer le magasin privé. Les identifiants, les clés et les options de la ligne de commande restent en anglais.
 
 ## Données publiques et privées
 

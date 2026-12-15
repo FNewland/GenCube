@@ -42,8 +42,8 @@ Un rapport produit avec le magasin privé contient des données de brochage de f
 
 | Option | Valeur par défaut | Signification |
 |---|---|---|
-| `--pitch` | la valeur du profil ; 15,0 mm tant que le profil ne la fixe pas | Pas entre cartes de la cage d'empilement. Candidats du profil : 15,0, 15,24 et 16,0 mm. |
-| `--adapter-height` | 10 mm (supposée) | Hauteur qu'un adaptateur ajoute sous sa carte dans l'empilement. |
+| `--pitch` | la valeur du profil, 15,0 mm (décision du responsable du 15 décembre 2026) | Pas entre cartes de la cage d'empilement, pour essayer une autre valeur. |
+| `--adapter-height` | la valeur de la carte vierge d'adaptateur, 13,6 mm (`gencube hw height`) | Hauteur qu'un adaptateur ajoute sous sa carte dans l'empilement, pour essayer une autre valeur. |
 | `--end-allowance` | 20 mm (supposée) | Longueur de rail non utilisable à l'intérieur de la structure, les deux bouts ensemble. |
 | `--adapter-mass` | 25 g (supposée) | Masse d'un adaptateur réalisé. |
 | `--harness-fraction` | 0,05 (supposée) | Harnais et visserie en fraction de la masse listée. |
@@ -57,7 +57,7 @@ Le profil contient trois autres valeurs supposées dont les contrôles se serven
 
 Lorsque chaque pièce d'un empilement porte une `position`, cet ordre est employé et l'ordre selon la règle est affiché à côté. La règle place la batterie et le système d'alimentation à l'extrémité de référence, puis l'ordinateur, les équipements d'attitude et les cartes de charge utile, et les radios à l'autre extrémité.
 
-Une carte occupe un pas, ou davantage si sa fiche donne des hauteurs de composants qui l'exigent. Une carte sans hauteurs enregistrées est comptée pour un pas, et ses hauteurs passent dans la liste des éléments à définir. Une carte qui demande un adaptateur est plus haute d'autant. La somme des empilements et de la longueur de la charge utile est comparée à la longueur de rail diminuée de la marge d'extrémité.
+Une carte occupe un pas, ou davantage si sa fiche donne des hauteurs de composants qui l'exigent. Une carte sans hauteurs enregistrées est comptée pour un pas, et ses hauteurs passent dans la liste des éléments à définir. Une carte qui demande un adaptateur est plus haute d'autant. La longueur de l'empilement est la distance entre les faces intérieures des deux adaptateurs d'extrémité, calculée par la même fonction que `gencube mech check-stack` : les deux donnent donc une seule valeur pour un empilement. Une réalisation d'adaptateur qui laisse ouvertes toutes les entrées d'alimentation de sa carte est signalée : comme une erreur quand le brochage nomme des entrées 5 V, 3,3 V ou batterie, et comme un élément à définir quand les broches d'alimentation n'ont pas de rail identifié. La somme des empilements et de la longueur de la charge utile est comparée à la longueur de rail diminuée de la marge d'extrémité.
 
 Avec GC-B, chaque nom d'empilement de la mission est un empilement court. Les empilements sont placés en colonnes en travers des rails (deux pour un 6U, quatre pour un 12U), et le rapport ajoute un plan de la liaison entre empilements : l'alimentation en étoile depuis l'empilement qui porte le système d'alimentation, les bus de données en chaîne, le port de mise au point vers le port d'accès. Le profil n'a pas fixé le connecteur ni les broches de cette liaison ; le plan n'est donc pas une réalisation.
 
@@ -89,11 +89,11 @@ Chaque équipement hors de l'empilement reçoit une entrée de harnais par port,
 
 ## Bilans, classes thermiques et mise à la masse
 
-La masse est la somme des masses enregistrées des pièces, des adaptateurs, de la charge utile et de la provision pour harnais. Une pièce sans masse enregistrée fait du total une borne inférieure. Le total est comparé à la limite de la spécification CubeSat et à celle de chaque distributeur.
+La masse est la somme des masses enregistrées des pièces, des adaptateurs, de la charge utile et de la provision pour harnais. Une pièce sans masse enregistrée fait du total une borne inférieure, et la réponse face à chaque limite est alors « inconnu (borne inférieure X kg) », jamais « oui » ; une borne inférieure qui dépasse déjà une limite est signalée comme un dépassement. Le total est comparé à la limite de la spécification CubeSat et à celle de chaque distributeur.
 
 L'estimation du centre de gravité place chaque carte d'empilement au milieu de son emplacement, la charge utile à l'extrémité +Z, et tout élément sans position au centre géométrique. C'est une première estimation, signalée par un avertissement lorsqu'elle sort d'une limite.
 
-La puissance par mode vient de la table des modes de la mission ; là où la table ne dit rien pour une pièce, la charge de la fiche est employée. Le courant du bus batterie à sa tension la plus basse est comparé à la valeur admise par broche. La production et le dimensionnement de la batterie relèvent de l'analyse de puissance.
+La puissance par mode vient de la table des modes de la mission ; là où la table ne dit rien pour une pièce, la charge de la fiche est employée. Une puissance de mode vaut pour une unité et est multipliée par la quantité de la pièce, comme dans `gencube.generate`. Une puissance de charge utile que la table n'indique pas pour un mode est inconnue, et non nulle, et fait des totaux des bornes inférieures. Le courant du bus batterie à sa tension la plus basse est comparé à la valeur admise par broche. La production et le dimensionnement de la batterie relèvent de l'analyse de puissance.
 
 Les capacités thermiques par classe sont des valeurs supposées : 1 W pour T0, 4 W pour T1, 4 W par face de 1U pour T2, et la valeur de T0 pour une batterie (T3). Les valeurs de T0 et de T1 reposent sur une conductance de liaison qui n'a pas été mesurée pour l'entretoise de la gamme, et le rapport le rappelle à chaque fois. T4 demande toujours une analyse complète.
 

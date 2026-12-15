@@ -24,7 +24,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import providers
-from .common import G0, AnalysisResult, Assumption, Axis, Check, Envelope, OutsideGrid, build_envelope, conf, inputs, val
+from .common import G0, AnalysisResult, Assumption, Axis, Check, Envelope, OutsideGrid, build_envelope, conf, data_root, inputs, read_yaml, val
 from .i18n import t
 
 ID = "structure"
@@ -54,8 +54,21 @@ def section_stiffness_nm2(model: str, root=None) -> float:
     return float(ei)
 
 
+def pitch_mm(root=None) -> float:
+    """Board pitch, read from the backbone profile GC-A (``data/profiles/gc-a.yaml``), its only source."""
+    node = read_yaml(data_root(root) / "data" / "profiles" / "gc-a.yaml")["board_pitch"]
+    if node.get("value") is None:
+        raise ValueError("data/profiles/gc-a.yaml: board_pitch is undecided; define it in the profile")
+    return float(node["value"])
+
+
+def stack_mode_target_hz(root=None) -> float:
+    """First-mode target of the stack, read from the mechanical loads file (``data/mech/loads.yaml``), its only source."""
+    return float(val(read_yaml(data_root(root) / "data" / "mech" / "loads.yaml")["targets"]["stack_lateral_first_mode_hz"]))
+
+
 def span_m(stations, root=None) -> np.ndarray:
-    return (np.asarray(stations, dtype=float) + 1.0) * val(inputs("structure", root)["pitch_mm"]) / 1000.0
+    return (np.asarray(stations, dtype=float) + 1.0) * pitch_mm(root) / 1000.0
 
 
 def rod_bending_stress_pa(stations, mass_kg, load_g, model: str, root=None) -> np.ndarray:
@@ -107,7 +120,7 @@ def assumptions(root=None) -> list[dict]:
     d = inputs("structure", root)
     env = providers.load("platform-envelope", root)
     items = [
-        Assumption("span", val(d["pitch_mm"]), "mm", "assumed"),
+        Assumption("span", pitch_mm(root), "mm", "confirmed", "data/profiles/gc-a.yaml, board_pitch"),
         Assumption("simply_supported", confidence="assumed"),
         Assumption("two_models", confidence="assumed"),
         Assumption("rod", {"diameter_mm": val(d["rod"]["diameter_mm"]), "yield_mpa": val(d["rod"]["yield_mpa"]), "modulus_gpa": val(d["rod"]["modulus_gpa"])}, "", "assumed"),
@@ -120,7 +133,8 @@ def assumptions(root=None) -> list[dict]:
         Assumption("envelope_spectrum", env["environments"]["random"]["psd_g2_hz"], "g2/Hz", env["provenance"]["confidence"], env["provenance"]["source"]["title"]),
         Assumption("quasi_static", env["environments"]["quasi_static"]["any_axis_g"], "g", env["provenance"]["confidence"], env["provenance"]["source"]["title"]),
         Assumption("frequency_targets", {"spacex_min_hz": providers.load("spacex-rpug", root)["environments"]["natural_frequency_min_hz"]["value"],
-                                         "envelope_hz": env["environments"]["natural_frequency_min_hz"]["value"]}, "Hz", "extracted"),
+                                         "deployer_hz": env["environments"]["natural_frequency_min_hz"]["value"],
+                                         "stack_target_hz": stack_mode_target_hz(root)}, "Hz", "assumed"),
     ]
     return [a.as_dict(t.both(f"assume.structure.{a.id}")) for a in items]
 
@@ -170,7 +184,7 @@ def lookup(design, root=None) -> AnalysisResult:
     penv = providers.load("platform-envelope", root)["environments"]
     load = float(design.stack_options.get("load_g", penv["quasi_static"]["any_axis_g"]))
     f_min = providers.load("spacex-rpug", root)["environments"]["natural_frequency_min_hz"]["value"]
-    f_target = penv["natural_frequency_min_hz"]["value"]
+    f_target = stack_mode_target_hz(root)
     stacks = design.stacks()
     if not stacks:
         res.need("need.structure_no_stack")
@@ -215,7 +229,7 @@ def lookup(design, root=None) -> AnalysisResult:
         res.checks.append(Check("check.structure.stack_mode", f_hi, "Hz", limit=f_target, margin=f_hi - f_target, margin_unit="Hz", status=status,
                                 confidence="assumed", params=dict(params, rods_only=round(f_lo, 0), minimum=f_min)))
         if status != "ok":
-            res.need("need.structure_mid_tie", stack=name, mode=round(f_lo), with_spacers=round(f_hi), target=f_target)
+            res.need("need.structure_mid_tie", stack=name, mode=round(f_lo), with_spacers=round(f_hi), target=round(f_target))
         res.checks.append(Check("check.structure.board_mode", f_board, "Hz", status="ok", confidence="assumed", params=params, note_key="note.structure.board_lower_bound"))
         dm = defl["platform-envelope"]
         # the board model is a lower bound on frequency, so a negative margin calls for a test or an analysis, not a rejection

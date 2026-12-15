@@ -40,8 +40,9 @@ parts:
   - {designator: sun, part: solarmems.nanossoc-d60, slot: "side panels", quantity: 2}
   - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
   - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
-  - {designator: end-adapter, part: gencube.mech.end-adapter, slot: "stack ends", quantity: 2}
-  - {designator: mid-tie, part: gencube.mech.mid-stack-tie, slot: "mid stack"}
+  - {designator: end-adapter, part: gencube.mech.end-adapter.generic-midside-4xm3, slot: "stack end, nut side", note: "generic interface pattern until the structure vendor's pattern is uploaded"}
+  - {designator: end-adapter-fixed, part: gencube.mech.end-adapter.generic-midside-4xm3.tapped, slot: "stack end, fixed side"}
+  - {designator: mid-tie, part: gencube.mech.mid-stack-tie.gc-a, slot: "mid stack"}
 harness:
   - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the camera"}
   - {id: W2, from: obc, to: payload, port_class: P8, note: "image data"}

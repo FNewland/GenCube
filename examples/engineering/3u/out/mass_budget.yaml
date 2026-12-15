@@ -81,7 +81,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 1800.0
   - designator: structure
-    name: Structure 3U avec tiges et entretoises
+    name:
+      en: 3U structure with rods and spacers
+      fr: Structure 3U avec tiges et entretoises
     part: null
     quantity: 1
     mass_g: 420.0
@@ -90,7 +92,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 504.0
   - designator: panels
-    name: Panneaux solaires de corps
+    name:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
     part: null
     quantity: 4
     mass_g: 150.0
@@ -99,7 +103,9 @@ data:
     contingency: 0.1
     mass_with_contingency_g: 660.0
   - designator: wings
-    name: Ailes 3U déployables
+    name:
+      en: Deployable 3U wings
+      fr: Ailes 3U déployables
     part: null
     quantity: 2
     mass_g: 220.0
@@ -108,7 +114,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 528.0
   - designator: antenna
-    name: Antenne UHF déployable
+    name:
+      en: UHF deployable antenna
+      fr: Antenne UHF déployable
     part: null
     quantity: 1
     mass_g: 90.0
@@ -117,7 +125,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 108.0
   - designator: patch
-    name: Antenne patch en bande S
+    name:
+      en: S-band patch antenna
+      fr: Antenne patch en bande S
     part: null
     quantity: 1
     mass_g: 60.0
@@ -126,7 +136,9 @@ data:
     contingency: 0.1
     mass_with_contingency_g: 66.0
   - designator: harness
-    name: Harnais et visserie
+    name:
+      en: Harness and fasteners
+      fr: Harnais et visserie
     part: null
     quantity: 1
     mass_g: 150.0

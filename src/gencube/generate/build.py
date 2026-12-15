@@ -39,11 +39,15 @@ def build_all(design, engineering: dict | None = None, catalogue: Catalogue | No
     return {d.id: d for d in docs}
 
 
-def generate(mission, engineering=None, out_dir="out", langs=LANGS, only: list[str] | None = None, catalogue: Catalogue | None = None, root=None) -> list[Path]:
-    """Resolve a mission and write its documents. Returns the paths written."""
+def generate(mission, engineering=None, out_dir="out", langs=LANGS, only: list[str] | None = None, catalogue: Catalogue | None = None, root=None,
+             design_report=None) -> list[Path]:
+    """Resolve a mission and write its documents. Returns the paths written.
+
+    ``mission`` is a mission file or a configurator design report; ``design_report`` gives the report beside a mission file.
+    """
     cat = catalogue or Catalogue(use_private=False)
     eng = load_engineering(engineering) if not isinstance(engineering, dict) else engineering
-    design = resolve(mission, eng, cat)
+    design = resolve(mission, eng, cat, design_report=design_report)
     docs = build_all(design, eng, cat, root)
     paths = []
     for doc_id, doc in docs.items():

@@ -7,8 +7,8 @@
 <text x="145.6" y="323.33" fill="#2b6cb0">CL (core): 20</text>
 <rect x="140.0" y="332.43" width="571.20" height="136.50" fill="#2b6cb0" fill-opacity="0.12" stroke="#2b6cb0" stroke-width="1.26"/>
 <text x="145.6" y="464.03" fill="#2b6cb0">PM (power_map): 832</text>
-<rect x="140.0" y="473.13" width="78.40" height="12.60" fill="#2b6cb0" fill-opacity="0.12" stroke="#2b6cb0" stroke-width="1.26"/>
-<text x="145.6" y="480.83" fill="#2b6cb0">harness power, taps, terminator: 7</text>
+<rect x="140.0" y="473.13" width="134.40" height="12.60" fill="#2b6cb0" fill-opacity="0.12" stroke="#2b6cb0" stroke-width="1.26"/>
+<text x="145.6" y="480.83" fill="#2b6cb0">harness power, taps, terminator: 12</text>
 <rect x="202.79" y="196.59" width="458.50" height="67.34" fill="none" stroke="#22543d" stroke-width="1.26"/>
 <circle cx="209.79" cy="256.94" r="3.15" fill="#22543d"/>
 <circle cx="209.79" cy="239.16" r="3.15" fill="#22543d"/>
@@ -115,14 +115,16 @@
 <circle cx="654.29" cy="221.38" r="3.15" fill="#22543d"/>
 <circle cx="654.29" cy="203.59" r="3.15" fill="#22543d"/>
 <text x="202.79" y="282.13" fill="#22543d">J2: H1-1 (13.97, 83.185), H2-52 (77.47, 90.805), 2.54</text>
-<rect x="189.0" y="800.73" width="57.75" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
-<text x="189.0" y="795.13" fill="#553c9a">J10 P4</text>
-<rect x="315.0" y="800.73" width="75.25" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
-<text x="315.0" y="795.13" fill="#553c9a">J11 P2</text>
-<rect x="469.0" y="800.73" width="57.75" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
-<text x="469.0" y="795.13" fill="#553c9a">J12 P1</text>
-<rect x="609.0" y="800.73" width="75.25" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
-<text x="609.0" y="795.13" fill="#553c9a">J14 </text>
+<rect x="175.0" y="800.73" width="57.75" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
+<text x="175.0" y="795.13" fill="#553c9a">J10 P4</text>
+<rect x="273.0" y="800.73" width="75.25" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
+<text x="273.0" y="795.13" fill="#553c9a">J11 P2</text>
+<rect x="385.0" y="800.73" width="57.75" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
+<text x="385.0" y="795.13" fill="#553c9a">J12 P1</text>
+<rect x="490.0" y="800.73" width="57.75" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
+<text x="490.0" y="795.13" fill="#553c9a">J13 P3</text>
+<rect x="595.0" y="800.73" width="75.25" height="14.00" fill="none" stroke="#553c9a" stroke-width="1.26"/>
+<text x="595.0" y="795.13" fill="#553c9a">J14 </text>
 <rect x="385.0" y="773.43" width="36.40" height="14.00" fill="none" stroke="#742a2a" stroke-width="1.26"/>
 <text x="385.0" y="767.83" fill="#742a2a">RT1</text>
 <circle cx="147.56" cy="803.67" r="11.20" fill="#fff" stroke="#1a1a1a" stroke-width="1.26"/>
@@ -148,7 +150,7 @@
 <rect x="995.19" y="440.93" width="403.20" height="10.50" fill="#b7791f" fill-opacity="0.12" stroke="#b7791f" stroke-width="1.26"/>
 <text x="1000.79" y="446.53" fill="#b7791f">SS (service_source): 48</text>
 <rect x="995.19" y="455.63" width="571.20" height="31.50" fill="#b7791f" fill-opacity="0.12" stroke="#b7791f" stroke-width="1.26"/>
-<text x="1000.79" y="482.23" fill="#b7791f">HL (harness_select): 144</text>
+<text x="1000.79" y="482.23" fill="#b7791f">HL (harness_select): 160</text>
 <rect x="1057.98" y="196.59" width="458.50" height="67.34" fill="none" stroke="#22543d" stroke-width="1.26"/>
 <circle cx="1064.98" cy="256.94" r="3.15" fill="#22543d"/>
 <circle cx="1064.98" cy="239.16" r="3.15" fill="#22543d"/>

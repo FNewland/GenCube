@@ -9,7 +9,7 @@ The design looked up in each pre-analysed envelope. Inside the grid the tables g
 | Analysis | Result | Inside the grid |
 |---|---|---|
 | Orbit and eclipse geometry | meets | yes |
-| Power generation and battery | marginal | yes |
+| Power generation and battery | does not meet | yes |
 | Thermal: sink temperatures and thermal classes | does not meet | yes |
 | Radio links | meets | yes |
 | Orbital lifetime and disposal | marginal | yes |
@@ -30,9 +30,9 @@ The design looked up in each pre-analysed envelope. Inside the grid the tables g
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Orbit-average generation on the least favourable day, against the orbit-average load | 1.18 W | 1.05 W | 12.43 % | marginal | derived |
-| Energy drawn in the longest eclipse | 0.69 Wh |  |  | meets | derived |
-| Depth of discharge in the longest eclipse | 3.44 % | 30.00 % | 26.56 % | meets | assumed |
+| Orbit-average generation on the least favourable day, against the orbit-average load with contingency | 1.18 W | 1.26 W | -6.31 % | does not meet | derived |
+| Energy drawn in the longest eclipse, load with contingency and battery heater. Eclipse load 6.01 W: 1.05 W of loads, 1.26 W with contingency, plus 4.75 W of battery heater. | 3.94 Wh |  |  | meets | derived |
+| Depth of discharge in the longest eclipse | 19.71 % | 30.00 % | 10.29 % | meets | assumed |
 | Battery bus current in the highest-power mode at the lowest bus voltage. Two bus pins at the profile's working pin current; the peak is taken at 6.0 V. | 0.18 A | 4.00 A | 2 081.82 % | meets | assumed |
 
 ## Thermal: sink temperatures and thermal classes
@@ -95,9 +95,9 @@ Still needed:
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Stack main: margin of safety of a rod in bending, rods only | 8.08 | 0.00 | 8.08 | meets | assumed |
+| Stack main: margin of safety of a rod in bending, rods only | 8.23 | 0.00 | 8.23 | meets | assumed |
 | Stack main: margin of safety of a rod in tension | 130.35 | 0.00 | 130.35 | meets | assumed |
-| Stack main: first lateral mode with spacers | 834.56 Hz | 115.00 Hz | 719.56 Hz | meets | assumed |
+| Stack main: first lateral mode with spacers | 854.67 Hz | 150.00 Hz | 704.67 Hz | meets | assumed |
 | Stack main: first mode of the heaviest board. Lower bound from a plate on four corner supports; tests of real boards gave 270 to 500 Hz. | 139.56 Hz |  |  | meets | assumed |
 | Stack main: board deflection margin at the qualification envelope | -0.80 | 0.00 | -0.80 | analysis needed | assumed |
 

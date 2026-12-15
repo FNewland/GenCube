@@ -15,7 +15,7 @@ criteria:
 target_first_mode_hz: 150
 loads:
   spectrum: qualification_composite
-  grms: 14.55
+  grms: 14.5
   quasi_static_g: 21.3
   sigma: 3
   combination: sum

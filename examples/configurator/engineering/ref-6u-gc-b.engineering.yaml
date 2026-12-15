@@ -1,0 +1,19 @@
+# Engineering settings for the reference 6U configuration (ref-6u-gc-b): the few choices the mission file does not hold.
+# Masses, powers, thermal classes and the battery capacity are left out on purpose. They are vendor data or design
+# choices that nobody has made yet, so the analysis and the generated documents show them as unknown, with what to
+# define or upload. Add them here, or upload the vendor data, and run the chain again:
+#   gencube configurator design examples/configurator/ref-6u-gc-b.yaml -o OUT
+#   gencube analysis check OUT/ref-6u-gc-b.design.yaml -e examples/configurator/engineering/ref-6u-gc-b.engineering.yaml
+#   gencube generate OUT/ref-6u-gc-b.design.yaml -e examples/configurator/engineering/ref-6u-gc-b.engineering.yaml -o OUT/documents
+schema: gencube.engineering/1
+mission: ref-6u-gc-b
+provenance:
+  source: {title: "GenCube reference configuration, working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+panel_layout: deployable
+attitude: nadir
+eclipse_mode: safe
+ground:
+  min_elevation_deg: 10
+notes:
+  - "An example of how unknown values appear. Not a flight design."

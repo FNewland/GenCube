@@ -26,7 +26,7 @@ python -m gencube.mech parts                  # parts and masses
 python -m gencube.mech build                  # drawings, records, upload list, tables, STEP files
 ```
 
-Add `--lang fr` before the command for French output. `check-stack` returns 0 when the stack is inside the envelope and complete, 1 otherwise.
+Add `--lang fr` before the command for French output. `check-stack` returns 0 when the stack is inside the envelope and complete, 1 otherwise. For a mission file it takes the slot plan of the configurator (public catalogue): board pitch from the profile, 13.6 mm more under each board that needs an adapter (`gencube hw height`), so its stack length is the one the design report states.
 
 ## Where things are
 

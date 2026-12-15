@@ -208,6 +208,10 @@ def cmd_build(args, lang: str) -> int:
     if not args.out:
         from . import docsgen
 
+        # the catalogue holds a copy of each record, so that the configurator sees the masses (one source: this generator)
+        copies = records.write_records(repo_root() / "catalogue" / "parts")
+        print(t("build.records", lang, n=len(copies), path=str(repo_root() / "catalogue" / "parts")))
+
         records.write_upload_list(base)
         print(t("build.upload", lang, path=str(base / "UPLOAD_LIST.md")))
         docs = docsgen.write_all()
@@ -243,12 +247,12 @@ def _add_commands(sub, lang: str) -> None:
     p.add_argument("--mass", type=float, action="append", help=h("mass"))
     p = sub.add_parser("bolt", help=h("bolt"))
     p.add_argument("--torque", type=float, action="append", help=h("torque"))
-    p.add_argument("--pitch", type=float, default=15.0, help=h("pitch_opt"))
+    p.add_argument("--pitch", type=float, default=None, help=h("pitch_opt"))
     p.add_argument("--length", type=float, default=89.6, help=h("length"))
     p.add_argument("--boards", type=int, default=6, help=h("boards"))
     p = sub.add_parser("envelope", help=h("envelope"))
     p.add_argument("--write", action="store_true", help=h("write"))
-    p.add_argument("--pitch", type=float, default=15.0, help=h("pitch_opt"))
+    p.add_argument("--pitch", type=float, default=None, help=h("pitch_opt"))
     p.add_argument("--band", help=h("band"))
     p = sub.add_parser("check-stack", help=h("check"))
     p.add_argument("mission", nargs="?", help=h("mission"))

@@ -20,11 +20,15 @@ data:
   eclipse_max_min: 21.663
   generated_wh_per_orbit: 41.946
   used_wh_per_orbit: 13.78
-  eclipse_load_w: 4.48
-  eclipse_energy_wh: 1.7972
+  eclipse_load_w: 9.1048
+  eclipse_load_basic_w: 4.48
+  eclipse_load_with_contingency_w: 5.328
+  eclipse_heater_w: 3.7768
+  eclipse_lower_bound: false
+  eclipse_energy_wh: 3.6526
   battery_wh: 77.0
   battery_confidence: assumed
-  depth_of_discharge: 0.023341
+  depth_of_discharge: 0.047436
   dod_limit: 0.3
   heater_w:
     batt: 3.7768

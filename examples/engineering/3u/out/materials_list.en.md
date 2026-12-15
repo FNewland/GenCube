@@ -23,12 +23,12 @@ Skeleton of the materials list. Platform items form the generic list; payload it
 | stx | ISISPACE TXS / TXS2 S-band transmitter | to be completed from vendor data | to be entered | to be entered | platform list |
 | tray | GenCube Unit tray | to be completed from vendor data | to be entered | to be entered | platform list |
 | payload | Camera | to be completed from vendor data | to be entered | to be entered | payload annex |
-| structure | Structure 3U avec tiges et entretoises | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | to be entered | to be entered | platform list |
-| panels | Panneaux solaires de corps | to be completed from vendor data | to be entered | to be entered | platform list |
-| wings | Ailes 3U déployables | to be completed from vendor data | to be entered | to be entered | platform list |
-| antenna | Antenne UHF déployable | to be completed from vendor data | to be entered | to be entered | platform list |
-| patch | Antenne patch en bande S | to be completed from vendor data | to be entered | to be entered | platform list |
-| harness | Harnais et visserie | to be completed from vendor data | to be entered | to be entered | platform list |
+| structure | 3U structure with rods and spacers | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | to be entered | to be entered | platform list |
+| panels | Body solar panels | to be completed from vendor data | to be entered | to be entered | platform list |
+| wings | Deployable 3U wings | to be completed from vendor data | to be entered | to be entered | platform list |
+| antenna | UHF deployable antenna | to be completed from vendor data | to be entered | to be entered | platform list |
+| patch | S-band patch antenna | to be completed from vendor data | to be entered | to be entered | platform list |
+| harness | Harness and fasteners | to be completed from vendor data | to be entered | to be entered | platform list |
 
 List every non-metal exposed to vacuum: laminates, conformal coating, adhesives, wire insulation, connector bodies, tapes, labels, thermal pads.
 

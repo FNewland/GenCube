@@ -132,7 +132,7 @@ def test_profiles_follow_the_owner_ruling(public_cat):
     vbat = a.electrical.rails[SignalFunction.VBAT]
     assert (vbat.min, vbat.max) == (6.0, 8.4)
     assert a.electrical.pin_current_max.confidence == "assumed" and a.electrical.pin_current_max.source is not None
-    assert a.board_pitch.status == "undecided" and a.board_pitch.value is None
+    assert a.board_pitch.status == "decided" and a.board_pitch.value == 15.0   # owner ruling R1 of 15 December 2026
     assert (a.bus_rules.can_terminators_per_bus, a.bus_rules.i2c_pullup_sets_per_bus) == (2, 1)
     assert [(h.x, h.y) for h in a.mechanical.holes] == [(5.08, 5.08), (85.09, 5.08), (8.89, 90.805), (82.55, 90.805)]
     b = public_cat.profile("GC-B")

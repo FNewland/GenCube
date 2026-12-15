@@ -23,12 +23,12 @@ Trame de la liste des matériaux. Les éléments de la plateforme forment la lis
 | adcs | GomSpace NanoDock ADCS-6 | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 | stx | ISISPACE TXS / TXS2 S-band transmitter | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 | payload | Imager | à compléter à partir des données du fabricant | à saisir | à saisir | annexe de charge utile |
-| structure | 6U structure with two stack cages | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | à saisir | à saisir | liste de la plateforme |
-| panels | Body solar panels | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| wings | Deployable 6U wings | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| wheels | Reaction wheels and sensors | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| antennas | UHF antenna and S-band patch | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| harness | Harness, backbone link and fasteners | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| structure | Structure 6U avec deux cages d'empilement | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | à saisir | à saisir | liste de la plateforme |
+| panels | Panneaux solaires de corps | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| wings | Ailes 6U déployables | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| wheels | Roues de réaction et capteurs | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| antennas | Antenne UHF et patch en bande S | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| harness | Harnais, liaison d'épine dorsale et visserie | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 
 Lister tous les matériaux non métalliques exposés au vide : stratifiés, vernis de tropicalisation, adhésifs, isolants de fils, corps de connecteurs, rubans, étiquettes, interfaces thermiques.
 

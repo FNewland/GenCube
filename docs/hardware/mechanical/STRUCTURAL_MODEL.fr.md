@@ -8,7 +8,7 @@ Code : `src/gencube/mech/` (`board.py`, `beam.py`, `loads.py`, `stack.py`, `enve
 
 | Entrée | Valeur | Confiance et source |
 |---|---|---|
-| Vibrations aléatoires | Spectre de qualification composite : 0,057 g²/Hz à 20 Hz, 0,16 de 50 à 800 Hz, 0,056 de 1350 à 2000 Hz ; 14,55 g eff. | déduit ; note de recherche 03, section 4.6 (environ 14,6 dans la note) |
+| Vibrations aléatoires | Spectre de qualification composite : 0,057 g²/Hz à 20 Hz, 0,16 de 50 à 800 Hz, 0,056 de 1350 à 2000 Hz ; 14,5 g eff., calculé à partir des points de cassure de `data/providers/platform-envelope.yaml` et donné avec une décimale | déduit ; note de recherche 03, section 4.6 (environ 14,6 dans la note) |
 | Quasi-statique | 21,3 g selon tout axe | déduit ; 17 g (SpaceX, ensemble déployeur) fois 1,25. L'appliquer au niveau du CubeSat est une hypothèse de la note 03 |
 | Réponse aléatoire | Équation de Miles au premier mode, trois sigma | méthode |
 | Combinaison | Quasi-statique plus aléatoire à trois sigma, additionnés | supposé ; une somme quadratique est inférieure de 10 à 20 % |

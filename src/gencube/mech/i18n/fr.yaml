@@ -53,9 +53,9 @@ action:
 pitch:
   head: "  pas mm | entretoise mm | engagement des broches mm (catalogue 3,68 à 6,35) | dépassement du maximum mm | hauteur maximale des composants du dessus mm avec 4 mm dessous | hauteurs LibreCube admises | cartes par 1U | avec une carte d'adaptation | bande libre pour la plaque d'attache mm | carte d'adaptation"
   row: "  {pitch} | {spacer} | {eng} | {over} | {top} | {lc} | {n} | {n1} | {tie} | {blank}"
-  blank_fits: "tient dans deux pas ({pair} mm) : engagement dessous {low}, dessus {up} mm, broche de barrette {post} mm"
+  blank_fits: "cartes de part et d'autre à {pair} mm (conception matérielle) : engagement dessous {low}, dessus {up} mm, broche de barrette {post} mm"
   range: "Plage de pas qui garde l'engagement de l'ESQ-126-39 dans la ligne du catalogue : {lo} à {hi} mm. Aucune convention en usage n'y entre."
-  proposal: "Proposition pour le responsable : {pitch} mm. Le profil enregistre toujours le pas comme non décidé."
+  proposal: "Décision du responsable du 15 décembre 2026 : {pitch} mm, enregistrée dans le profil."
 thermal:
   result: "Attache intermédiaire comme équerre de classe T1, quatre coins d'une carte vers la paroi : {low} W/K avec le joint d'entretoise mesuré, {high} W/K avec les joints vissés du manuel, {ideal} W/K par la seule conduction. Pour une élévation de {rise} K : {wlow} à {whigh} W."
   check: "Contrôle de la méthode : l'équerre de la note de recherche 11 recalculée donne {value} W/K (valeur de la note 0,137)."

@@ -532,7 +532,7 @@ electrical:
   rails:
     VBAT: {min: 6.0, max: 8.4, unit: V}
 bus_rules: {can_terminators_per_bus: 2, i2c_pullup_sets_per_bus: 1}
-board_pitch: {status: undecided, value: null, unit: mm, candidates: [15.0, 15.24, 16.0]}
+board_pitch: {status: decided, value: 15.0, unit: mm, candidates: [15.0, 15.24, 16.0]}
 battery_voltage_class: {status: decided, value: "2S"}
 mechanical:
   outline_mm: [90.17, 95.89]

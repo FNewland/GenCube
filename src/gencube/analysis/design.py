@@ -23,6 +23,9 @@ from gencube.core import Catalogue, MissionProject, local
 from .common import read_yaml
 
 DESIGN_SCHEMA = "gencube.resolved_design/1"
+#: Schema of the configurator's design report, which can stand in for the mission file or be read beside it.
+CONFIGURATOR_SCHEMA = "gencube.design/1"
+REPORT_SOURCE = "configurator design report"
 ENGINEERING_SCHEMA = "gencube.engineering/1"
 
 _ENGINEERING_KEYS = {
@@ -80,7 +83,7 @@ class Quantity:
 class ResolvedPart:
     designator: str
     part_id: str | None
-    name: str
+    name: Any                        # text, or {en: ..., fr: ...}; rendered in the language of each document
     category: str
     kind: str = "catalogue"          # catalogue | payload | extra
     quantity: int = 1
@@ -150,6 +153,24 @@ class ResolvedDesign:
                 continue
             total += q.value * p.quantity
         return total, unknown
+
+    def mode_power_with_contingency(self, mode: str, table: dict) -> tuple[float, list[str]]:
+        """As :meth:`mode_power`, each load raised by the contingency of its confidence (margin policy table)."""
+        total, unknown = 0.0, []
+        for p in self.parts:
+            q = p.power_w.get(mode)
+            if q is None or q.value is None:
+                if p.category not in PASSIVE_CATEGORIES:
+                    unknown.append(p.designator)
+                continue
+            total += q.value * p.quantity * (1.0 + float(table.get(q.confidence, table["unknown"])))
+        return total, unknown
+
+    def orbit_average_power_with_contingency(self, table: dict) -> float | None:
+        duties = self.duties()
+        if duties is None:
+            return None
+        return sum(duty * self.mode_power_with_contingency(mode, table)[0] for mode, duty in duties.items())
 
     def duties(self) -> dict[str, float] | None:
         """Mode duties when every mode has one and they sum to 1 within 1 %; otherwise None."""
@@ -244,8 +265,66 @@ def load_engineering(path: str | Path | None) -> dict:
     return doc
 
 
-def _name(text: Any, lang: str) -> str:
-    return local(text, lang) if text is not None else ""
+def _name(text: Any, lang: str) -> Any:
+    """A name as given: a text in both languages stays so, and each document picks its own language."""
+    if isinstance(text, dict):
+        return {str(k): str(v) for k, v in text.items()}
+    return str(text) if text is not None else ""
+
+
+def load_design_report(path: str | Path | dict) -> dict:
+    """Read a configurator design report (``gencube.design/1``)."""
+    doc = path if isinstance(path, dict) else (read_yaml(path) or {})
+    if doc.get("schema") != CONFIGURATOR_SCHEMA:
+        raise ValueError(f"{path if not isinstance(path, dict) else 'design report'}: expected schema {CONFIGURATOR_SCHEMA}")
+    return doc
+
+
+def file_schema(path: str | Path) -> str | None:
+    doc = read_yaml(path)
+    return doc.get("schema") if isinstance(doc, dict) else None
+
+
+def _apply_design_report(design: "ResolvedDesign", report: dict) -> None:
+    """Take from the configurator's report what it settled: masses, mode powers, thermal classes, stack order, adapters.
+
+    Called after the catalogue and the engineering file: it fills values that are still unknown and never replaces
+    a known one. A value the report holds as unknown stays unknown here.
+    """
+    rid = (report.get("mission") or {}).get("id")
+    if rid != design.mission_id:
+        raise ValueError(f"design report is for mission {rid!r}, not {design.mission_id!r}")
+    budgets = report.get("budgets") or {}
+    mass = budgets.get("mass") or {}
+    for row in mass.get("parts") or []:
+        part = design.part(row.get("designator"))
+        if part is not None and row.get("mass_g") is not None and not part.mass.known:
+            part.mass = Quantity(float(row["mass_g"]), "g", str(row.get("confidence") or "unknown"), REPORT_SOURCE)
+    for mode_id, mode in ((budgets.get("power") or {}).get("modes") or {}).items():
+        if mode_id not in design.modes:
+            continue
+        for load in mode.get("loads") or []:
+            part = design.part(load.get("designator"))
+            if part is None or load.get("power_w") is None or part.power_w.get(mode_id, Quantity()).known:
+                continue
+            # the report gives the power of all units of a designator together; a resolved part holds it per unit
+            part.power_w[mode_id] = Quantity(float(load["power_w"]) / max(part.quantity, 1), "W", "derived", f"{REPORT_SOURCE} ({load.get('basis')})")
+    for group in ((report.get("thermal") or {}).get("groups") or {}).values():
+        for row in group.get("units") or []:
+            part = design.part(row.get("designator"))
+            if part is not None and part.thermal_class == "unknown" and row.get("thermal_class") not in (None, "unknown"):
+                part.thermal_class = str(row["thermal_class"])
+    for name, stack in (report.get("stacks") or {}).items():
+        for slot in stack.get("slots") or []:
+            part = design.part(slot.get("designator"))
+            if part is not None:
+                part.stack, part.position = name, int(slot["position"])
+    adapters = mass.get("adapters") or {}
+    if adapters.get("count") and design.part("adapters") is None:
+        design.parts.append(ResolvedPart(
+            designator="adapters", part_id=None, name={"en": "In-stack adapters", "fr": "Adaptateurs dans l'empilement"}, category="adapter_board", kind="extra",
+            quantity=int(adapters["count"]), mass=Quantity(float(adapters["each_g"]), "g", "assumed", REPORT_SOURCE),
+            power_w={m: Quantity(0.0, "W", "assumed", REPORT_SOURCE) for m in design.modes}, thermal_class="T0"))
 
 
 def _apply_override(part: ResolvedPart, entry: dict, modes: list[str], confidence: str, source: str | None) -> None:
@@ -276,9 +355,27 @@ def resolve(
     engineering: str | Path | dict | None = None,
     catalogue: Catalogue | None = None,
     lang: str | None = None,
+    design_report: str | Path | dict | None = None,
 ) -> ResolvedDesign:
-    """Build a :class:`ResolvedDesign` from a mission file, the catalogue and an optional engineering file."""
+    """Build a :class:`ResolvedDesign` from a mission file, the catalogue and an optional engineering file.
+
+    ``mission`` may also be a configurator design report (``gencube.design/1``): it carries the mission it was
+    made from. ``design_report`` gives the report beside a mission file. The report fills values that the
+    mission, the catalogue and the engineering file leave unknown; it never replaces a known value.
+    """
     cat = catalogue or Catalogue(use_private=False)
+    if isinstance(mission, (str, Path)) and file_schema(mission) == CONFIGURATOR_SCHEMA:
+        if design_report is not None:
+            raise ValueError("two design reports given: pass the mission file, or one design report")
+        design_report = load_design_report(mission)
+        embedded = design_report.get("mission_input")
+        if not embedded:
+            raise ValueError(f"{mission}: this design report does not carry its mission (mission_input); pass the mission file and add the report with --design")
+        from gencube.core.io import validate
+
+        mission = validate(cat._resolve_refs(embedded, "", set()), str(mission), "gencube.mission/1")
+    if design_report is not None:
+        design_report = load_design_report(design_report)
     if not isinstance(mission, MissionProject):
         mission = cat.load_file(mission, expect="gencube.mission/1") if _accepts_expect(cat) else cat.load_file(mission)
     if not isinstance(mission, MissionProject):
@@ -402,6 +499,10 @@ def resolve(
                             category=str(entry.get("category", "custom")), kind="extra")
         _apply_override(part, entry, modes, eng_conf, eng_source)
         design.parts.append(part)
+
+    # configurator design report, when given: masses, powers and thermal classes as the configurator settled them
+    if design_report is not None:
+        _apply_design_report(design, design_report)
 
     design.panel_layout = eng.get("panel_layout")
     design.attitude = eng.get("attitude")

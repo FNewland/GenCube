@@ -13,15 +13,18 @@ Energy over one orbit and through the longest eclipse of the year.
 | Energy generated per orbit, least favourable day | 1.85 Wh | generation times period |
 | Energy used per orbit, with contingency | 1.98 Wh | load times period |
 | Balance per orbit | -0.12 Wh |  |
-| Load in eclipse | 1.05 W | eclipse mode: - (orbit-average load when no mode is named) |
-| Energy drawn from the battery in the longest eclipse | 0.69 Wh | discharge efficiency 0.90 |
+| Loads in eclipse | 1.05 W | eclipse mode: - (orbit-average load when no mode is named) |
+| Loads in eclipse, with contingency | 1.26 W | margin policy |
+| Battery heater in eclipse | 4.75 W | thermal envelope, cold sink |
+| Load in eclipse used below | 6.01 W | loads with contingency plus heater |
+| Energy drawn from the battery in the longest eclipse | 3.94 Wh | discharge efficiency 0.90 |
 | Battery capacity | 20.0 Wh | assumed |
-| Depth of discharge | 3.4 % | policy: at most 30 % |
+| Depth of discharge | 19.7 % | policy: at most 30 % |
 | Result | meets |  |
 
 ## Battery heater
 
-Heater power sized by the thermal envelope against the cold sink. It is not part of the load above: add it to the eclipse load for the cold case.
+Heater power sized by the thermal envelope against the cold sink. It is included in the eclipse load above, and left out of the orbit-average load.
 
 | Designator | Heater power |
 |---|---|

@@ -51,7 +51,7 @@ def qualification_coverage(design: ResolvedDesign, root=None) -> dict:
     """Whether the platform envelope spectrum covers the provider's qualification spectrum at every breakpoint."""
     env = providers.load("platform-envelope", root)["environments"]["random"]
     prov = providers.find(design.launch.get("provider"), root)
-    out = {"envelope_grms": providers.psd_grms(env["psd_g2_hz"]), "provider_grms": None, "covered": None, "uncovered_hz": []}
+    out = {"envelope_grms": providers.grms_shown(env["psd_g2_hz"]), "provider_grms": None, "covered": None, "uncovered_hz": []}
     if prov is None:
         return out
     lev = providers.levels_provider(prov, root)
@@ -60,7 +60,7 @@ def qualification_coverage(design: ResolvedDesign, root=None) -> dict:
     if not random or "psd_g2_hz" not in random or not test:
         return out
     qual = providers.psd_scaled(random["psd_g2_hz"], test.get("margin_db", 0.0), test.get("psd_factor", 1.0))
-    out["provider_grms"] = providers.psd_grms(qual)
+    out["provider_grms"] = providers.grms_shown(qual)
     out["provider_duration_s_per_axis"] = test.get("duration_s_per_axis")
     bad = [f for f, a in qual if float(providers.psd_at(env["psd_g2_hz"], f)) < a * 0.999]
     out["covered"] = not bad
@@ -108,7 +108,7 @@ def build_campaign(design: ResolvedDesign, root=None) -> Doc:
             penalty = test.get("condition") == "after_rework"
             if acc["basis"] == "provider":
                 dur = 30 if penalty else acc["duration_s_per_axis"]
-                return (T("campaign.level_psd", grms=Num(acc["grms"], 2), psd=_psd_text(acc["psd_g2_hz"])), T("campaign.dur_axis", s=dur), acc["source"], acc["confidence"])
+                return (T("campaign.level_psd", grms=Num(acc["grms"], providers.GRMS_DECIMALS), psd=_psd_text(acc["psd_g2_hz"])), T("campaign.dur_axis", s=dur), acc["source"], acc["confidence"])
             w = acc["workmanship"]
             return (T("campaign.level_default", grms=Num(w["grms"], 1), psd=_psd_text(w["psd_g2_hz"])), T("campaign.dur_axis", s=30 if penalty else 60), w["source"], "derived")
         if kind == "sine":
@@ -176,7 +176,7 @@ def build_campaign(design: ResolvedDesign, root=None) -> Doc:
         else:
             if acc["basis"] == "provider":
                 f = acc["with_workmanship_floor"]
-                doc.p("campaign.floor_note", grms=Num(f["grms"], 2), work=Num(acc["workmanship"]["grms"], 1))
+                doc.p("campaign.floor_note", grms=Num(f["grms"], providers.GRMS_DECIMALS), work=Num(acc["workmanship"]["grms"], 1))
                 if acc.get("mismatch"):
                     doc.p("campaign.mismatch")
             elif acc["basis"] == "provider_without_numbers":

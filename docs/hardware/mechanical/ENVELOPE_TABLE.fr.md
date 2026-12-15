@@ -4,7 +4,7 @@ Généré par `python -m gencube.mech build` à partir des fichiers de `data/mec
 
 Statut de cette sortie : conception et analyse de matériel ouvert, non construit, non vérifié, pas pour le vol.
 
-Charges : qualification_composite (14.55 g eff.), quasi-statique 21.3 g, aléatoire à trois sigma par l'équation de Miles avec Q = 15, additionnés. Premier mode latéral visé : 150 Hz.
+Charges : qualification_composite (14.5 g eff.), quasi-statique 21.3 g, aléatoire à trois sigma par l'équation de Miles avec Q = 15, additionnés. Premier mode latéral visé : 150 Hz.
 
 Coefficients de sécurité : limite élastique 1.1, rupture 1.25 (ECSS-E-HB-32-23A) ; décollement 1.1, glissement 1.1 (supposés).
 

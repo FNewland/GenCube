@@ -36,7 +36,7 @@ The order follows the dependencies. The ISED application carries the debris plan
 python -m gencube.regulatory pack MISSION [--org FILE] [--inputs FILE] [-o FOLDER] [--variant res32_sdm]
 python -m gencube.regulatory route MISSION [--inputs FILE]
 python -m gencube.regulatory timeline MISSION [--inputs FILE] [--launch-date YYYY-MM-DD] [--today YYYY-MM-DD]
-python -m gencube.regulatory debris MISSION [--inputs FILE]
+python -m gencube.regulatory debris MISSION [--inputs FILE] [--engineering FILE | --design REPORT]
 python -m gencube.regulatory filings | fees | pending
 python -m gencube.regulatory organisation template | check FILE
 ```
@@ -81,7 +81,7 @@ The pack fills data. It does not write:
 - the ITU database itself: the ITU deliverable is captured in the BR software (SpaceCap, GIMS) and sent through e-Submission by way of ISED; the pack gives the data sheet to type from;
 - the IARU form itself (version 40), the launch provider's own letter template, and the export classification of each item.
 
-Lifetime, disposal reliability and collision probabilities come from the design analysis. `debris` compares them with each rule of the decision and reports met, not met, cannot be checked (with the path to complete), or not applicable.
+Disposal reliability and collision probabilities come from the design analysis and are typed into the regulatory inputs. The orbital lifetime is taken from `gencube.analysis` when it can compute one: pass `--engineering FILE` or `--design REPORT` so that it has the masses. A design with a mass still unknown gives no computed lifetime. Without a computed figure, the typed `inputs.debris.orbital_lifetime_years` is used and the output labels it as declared, not computed. The time in orbit after the end of operational life (rule D10) is the orbital lifetime less `mission.orbit.lifetime_years`; a typed `post_mission_lifetime_years` that disagrees with that difference is reported, and the larger figure is used. `debris` compares them with each rule of the decision and reports met, not met, cannot be checked (with the path to complete), or not applicable.
 
 ## Route
 

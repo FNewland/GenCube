@@ -35,7 +35,7 @@ def _add_commands(sub, lang: str) -> None:
     design.add_argument("mission")
     design.add_argument("-o", "--output", help=h("output_dir"))
     design.add_argument("--pitch", type=float, help=h("pitch"))
-    design.add_argument("--adapter-height", type=float, default=10.0, help=h("adapter_height"))
+    design.add_argument("--adapter-height", type=float, default=None, help=h("adapter_height"))
     design.add_argument("--end-allowance", type=float, default=20.0, help=h("end_allowance"))
     design.add_argument("--adapter-mass", type=float, default=25.0, help=h("adapter_mass"))
     design.add_argument("--harness-fraction", type=float, default=0.05, help=h("harness_fraction"))

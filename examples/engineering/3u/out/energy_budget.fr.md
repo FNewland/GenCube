@@ -13,15 +13,18 @@ Mission : Engineering example 3U (eng-example-3u), référence version 0.1, 3U, 
 | Énergie produite par orbite, jour le moins favorable | 9,11 Wh | production multipliée par la période |
 | Énergie consommée par orbite, avec provision | 5,68 Wh | charge multipliée par la période |
 | Solde par orbite | 3,44 Wh |  |
-| Charge en éclipse | 1,90 W | mode en éclipse : idle (charge moyenne sur l'orbite si aucun mode n'est nommé) |
-| Énergie tirée de la batterie pendant la plus longue éclipse | 1,24 Wh | rendement de décharge 0,90 |
+| Charges en éclipse | 1,90 W | mode en éclipse : idle (charge moyenne sur l'orbite si aucun mode n'est nommé) |
+| Charges en éclipse, avec provision | 2,28 W | politique de marges |
+| Réchauffeur de batterie en éclipse | 4,66 W | enveloppe thermique, puits froid |
+| Charge en éclipse retenue ci-dessous | 6,94 W | charges avec provision plus réchauffeur |
+| Énergie tirée de la batterie pendant la plus longue éclipse | 4,54 Wh | rendement de décharge 0,90 |
 | Capacité de la batterie | 28,8 Wh | extrait, pas encore vérifié dans le document |
-| Profondeur de décharge | 4,3 % | politique : au plus 30 % |
+| Profondeur de décharge | 15,8 % | politique : au plus 30 % |
 | Résultat | conforme |  |
 
 ## Réchauffeur de batterie
 
-Puissance de réchauffeur dimensionnée par l'enveloppe thermique contre le puits froid. Elle ne fait pas partie de la charge ci-dessus : l'ajouter à la charge en éclipse pour le cas froid.
+Puissance de réchauffeur dimensionnée par l'enveloppe thermique contre le puits froid. Elle est comprise dans la charge en éclipse ci-dessus, et exclue de la charge moyenne sur l'orbite.
 
 | Repère | Puissance du réchauffeur |
 |---|---|

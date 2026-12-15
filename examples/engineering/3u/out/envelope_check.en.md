@@ -30,9 +30,9 @@ The design looked up in each pre-analysed envelope. Inside the grid the tables g
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Orbit-average generation on the least favourable day, against the orbit-average load | 5.78 W | 3.08 W | 87.66 % | meets | derived |
-| Energy drawn in the longest eclipse | 1.24 Wh |  |  | meets | derived |
-| Depth of discharge in the longest eclipse | 4.32 % | 30.00 % | 25.68 % | meets | extracted, not yet checked against the document |
+| Orbit-average generation on the least favourable day, against the orbit-average load with contingency | 5.78 W | 3.60 W | 60.48 % | meets | derived |
+| Energy drawn in the longest eclipse, load with contingency and battery heater. Eclipse load 6.94 W: 1.9 W of loads, 2.28 W with contingency, plus 4.66 W of battery heater. | 4.54 Wh |  |  | meets | derived |
+| Depth of discharge in the longest eclipse | 15.76 % | 30.00 % | 14.24 % | meets | extracted, not yet checked against the document |
 | Battery bus current in the highest-power mode at the lowest bus voltage. Two bus pins at the profile's working pin current; the peak is taken at 6.0 V. | 2.63 A | 4.00 A | 51.90 % | meets | assumed |
 
 ## Thermal: sink temperatures and thermal classes
@@ -107,15 +107,15 @@ Still needed:
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Stack main: margin of safety of a rod in bending, rods only | 0.82 | 0.00 | 0.82 | meets | assumed |
+| Stack main: margin of safety of a rod in bending, rods only | 0.85 | 0.00 | 0.85 | meets | assumed |
 | Stack main: margin of safety of a rod in tension | 38.41 | 0.00 | 38.41 | meets | assumed |
-| Stack main: first lateral mode with spacers | 248.82 Hz | 115.00 Hz | 133.82 Hz | marginal | assumed |
+| Stack main: first lateral mode with spacers | 254.81 Hz | 150.00 Hz | 104.81 Hz | marginal | assumed |
 | Stack main: first mode of the heaviest board. Lower bound from a plate on four corner supports; tests of real boards gave 270 to 500 Hz. | 98.68 Hz |  |  | meets | assumed |
 | Stack main: board deflection margin at the qualification envelope | -0.88 | 0.00 | -0.88 | analysis needed | assumed |
 
 Still needed:
 
-- Stack main: first lateral mode 100 Hz for the rods alone (249 Hz with clamped spacers) against a target of 115 Hz. Add a mid-stack tie, or show by modal test that the spacers act with the rods.
+- Stack main: first lateral mode 102 Hz for the rods alone (255 Hz with clamped spacers) against a target of 150 Hz. Add a mid-stack tie, or show by modal test that the spacers act with the rods.
 - Stack main: the board deflection exceeds the Steinberg allowable at the qualification envelope. Add a centre support or stiffener, move large parts away from the board centre, or confirm by test.
 
 ---

@@ -98,7 +98,10 @@ Pour un ordinateur de bord.
 | J10 | P4, UART avec impulsion par seconde | 3,3 V, 0 V, TX, RX, PPS, remise à zéro |
 | J11 | P2, RS-485 ou RS-422 | 5 V, 0 V, A, B, Y, Z, remise à zéro, blindage |
 | J12 | P1, petit port I2C | 3,3 V, 5 V, 0 V, SDA, SCL, validation |
+| J13 | P3, nœud CAN | 3,3 V, 5 V, batterie, 0 V, CAN bas, CAN haut |
 | J14 | aucune pour l'instant : port de mise au point | tension de référence, 0 V, six lignes affectées par le montage |
+
+J13 reçoit un équipement CAN relié par harnais, par exemple une charge utile en CAN (décision du responsable du 15 décembre 2026). Comme sur la carte vierge pour carte de charge, il a deux liaisons ouvertes supplémentaires qui prélèvent le CAN de l'épine dorsale.
 
 J14 sert le port de mise au point externe que demande le profil GC-B. Aucune classe de port ne le couvre : un montage nomme donc le connecteur directement et le vérificateur signale que la classe diffère.
 

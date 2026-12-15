@@ -2,19 +2,92 @@
 schema: gencube.design/1
 mission: {id: ref-1u-gc-a, name: GenCube reference 1U, version: '0.1', date: '2026-12-15', size: 1U, custom_size: false, profile: GC-A,
   language: en}
+mission_input:
+  schema: gencube.mission/1
+  id: ref-1u-gc-a
+  identity:
+    name: GenCube reference 1U
+    short_name: REF1U
+    date: '2026-12-15'
+    description: {en: Reference 1U configuration for a small sensor payload. An example for the configurator; not a flight
+        design., fr: Configuration de référence 1U pour une petite charge utile de mesure. Exemple pour le configurateur ;
+        ce n'est pas une conception de vol.}
+  size: 1U
+  profile: GC-A
+  orbit:
+    type: sso
+    altitude_km: {confidence: assumed, value: 500, unit: km}
+    ltan: '10:30'
+  payload:
+    name: Sensor board
+    contract: 1u-gc-a
+    description: {en: 'A team-built sensor slice of 15 mm, connected by I2C.', fr: 'Une tranche de mesure de 15 mm réalisée
+        par l''équipe, reliée en I2C.'}
+    mass: {confidence: assumed, value: 200, unit: g}
+    volume_mm:
+      confidence: assumed
+      value: [90, 96, 15]
+      unit: mm
+    power:
+      P3V3: {confidence: assumed, value: 0.4, unit: W}
+    data_interfaces: [P1]
+    thermal_class: T0
+  parts:
+  - {designator: eps, part: gomspace.nanopower-p31u, stack: main, position: 1, note: power system with battery}
+  - {designator: obc, part: spacelab.obdh2, stack: main, position: 2}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
+  - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: +Z end}
+  - {designator: end-adapter, part: gencube.mech.end-adapter.generic-midside-4xm3, slot: 'stack end, nut side', note: generic
+      interface pattern until the structure vendor's pattern is uploaded}
+  - {designator: end-adapter-fixed, part: gencube.mech.end-adapter.generic-midside-4xm3.tapped, slot: 'stack end, fixed side'}
+  harness:
+  - {id: W1, from: obc, to: payload, port_class: P1, note: I2C and 3.3 V to the sensor board}
+  operations:
+    modes:
+      safe:
+        name: {en: Safe, fr: Survie}
+        duty: {confidence: assumed, value: 0.1}
+        power_w:
+          eps: {confidence: assumed, value: 0.2, unit: W}
+          obc: {confidence: assumed, value: 0.3, unit: W}
+          radio: {confidence: assumed, value: 0.3, unit: W}
+          antenna: {confidence: assumed, value: 0.0, unit: W}
+      nominal:
+        name: {en: Nominal, fr: Nominal}
+        duty: {confidence: assumed, value: 0.8}
+        power_w:
+          eps: {confidence: assumed, value: 0.2, unit: W}
+          obc: {confidence: assumed, value: 0.4, unit: W}
+          radio: {confidence: assumed, value: 0.3, unit: W}
+          antenna: {confidence: assumed, value: 0.0, unit: W}
+          payload: {confidence: assumed, value: 0.4, unit: W}
+      downlink:
+        name: {en: Downlink, fr: Vidage}
+        duty: {confidence: assumed, value: 0.1}
+        power_w:
+          eps: {confidence: assumed, value: 0.2, unit: W}
+          obc: {confidence: assumed, value: 0.4, unit: W}
+          radio: {confidence: assumed, value: 4.0, unit: W}
+          antenna: {confidence: assumed, value: 0.0, unit: W}
+    initial_mode: safe
+  radio_plan:
+  - {id: ttc, radio: radio, direction: both, band: UHF}
+  regulatory:
+    route: canada_v1
+    notes: [Filings generated from this file are drafts for the regulator to assess.]
 generated_by: gencube.configurator
 status: incomplete
-summary: {errors: 0, warnings: 13, notes: 6, complete: false, reference_design_ok: true}
+summary: {errors: 0, warnings: 15, notes: 5, complete: false, reference_design_ok: true}
 data_tiers:
   private_data_used: false
   text: {en: This report uses public-tier data only., fr: Ce rapport n'emploie que des données du niveau public.}
 parameters:
   board_pitch_mm:
     value: 15.0
-    basis: assumed
-    profile_status: undecided
+    basis: profile
+    profile_status: decided
     candidates: [15.0, 15.24, 16.0]
-  adapter_height_mm: {value: 10.0, basis: assumed}
+  adapter_height_mm: {value: 13.6, basis: hardware_estimate}
   end_allowance_mm: {value: 20.0, basis: assumed}
 parts:
 - designator: eps
@@ -83,20 +156,39 @@ parts:
       inhibits: none}
   open_hardware: false
 - designator: end-adapter
-  part: gencube.mech.end-adapter
-  quantity: 2
+  part: gencube.mech.end-adapter.generic-midside-4xm3
+  quantity: 1
   options: {}
   vendor: GenCube
-  model: End adapter
+  model: End adapter plate
   category: mechanical_adapter
-  revision: not designed
+  variant: generic-midside-4xm3
+  revision: A0 (design only, unbuilt)
   options_defaulted: {}
   options_open: []
-  placement: {slot: stack ends}
+  placement: {slot: 'stack end, nut side'}
   tiers:
     public_record: true
     private_data: false
-    groups: {pins: none, electrical_limits: none, grounding: none, command_set: none, mechanical_drawing: none, thermal_limits: none,
+    groups: {pins: none, electrical_limits: none, grounding: public, command_set: none, mechanical_drawing: public, thermal_limits: none,
+      inhibits: none}
+  open_hardware: true
+- designator: end-adapter-fixed
+  part: gencube.mech.end-adapter.generic-midside-4xm3.tapped
+  quantity: 1
+  options: {}
+  vendor: GenCube
+  model: End adapter plate
+  category: mechanical_adapter
+  variant: generic-midside-4xm3.tapped
+  revision: A0 (design only, unbuilt)
+  options_defaulted: {}
+  options_open: []
+  placement: {slot: 'stack end, fixed side'}
+  tiers:
+    public_record: true
+    private_data: false
+    groups: {pins: none, electrical_limits: none, grounding: public, command_set: none, mechanical_drawing: public, thermal_limits: none,
       inhibits: none}
   open_hardware: true
 stack_checks:
@@ -288,18 +380,18 @@ stacks:
     column_centre_mm: [0.0, 0.0]
     slots:
     - {position: 1, designator: eps, part: gomspace.nanopower-p31u, pitches: 1, height_basis: assumed, adapter: none, adapter_height_mm: 0.0,
-      height_mm: 15.0, from_reference_end_mm: 0.0}
-    - {position: 2, designator: obc, part: spacelab.obdh2, pitches: 1, height_basis: assumed, adapter: computer, adapter_height_mm: 10.0,
-      height_mm: 25.0, from_reference_end_mm: 15.0}
+      height_mm: 15.0, from_reference_end_mm: 5.0}
+    - {position: 2, designator: obc, part: spacelab.obdh2, pitches: 1, height_basis: assumed, adapter: computer, adapter_height_mm: 13.6,
+      height_mm: 28.6, from_reference_end_mm: 20.0}
     - {position: 3, designator: radio, part: libre-space.satnogs-comms.v0-3, pitches: 1, height_basis: assumed, adapter: load_board,
-      adapter_height_mm: 10.0, height_mm: 25.0, from_reference_end_mm: 40.0}
-    height_mm: 65.0
+      adapter_height_mm: 13.6, height_mm: 28.6, from_reference_end_mm: 48.6}
+    height_mm: 71.8
 height_budget:
   rail_length_mm: 113.5
   internal_length_mm: 93.5
   payload_length_mm: 15.0
   columns:
-  - {column: 0, stacks_mm: 65.0, payload_mm: 15.0, margin_mm: 13.5, fits: true}
+  - {column: 0, stacks_mm: 71.8, payload_mm: 15.0, margin_mm: 6.7, fits: true}
 buses:
   i2c:
     A:
@@ -390,7 +482,7 @@ budgets:
       quantity: 1
       mass_g: 100
       confidence: second_hand
-      position_mm: [0.0, 0.0, -39.2]
+      position_mm: [0.0, 0.0, -34.2]
     - {designator: obc, part: spacelab.obdh2, quantity: 1, mass_g: null, confidence: unknown}
     - {designator: radio, part: libre-space.satnogs-comms.v0-3, quantity: 1, mass_g: null, confidence: unknown}
     - designator: antenna
@@ -399,58 +491,70 @@ budgets:
       mass_g: 89
       confidence: extracted
       position_mm: [0.0, 0.0, 0.0]
-    - {designator: end-adapter, part: gencube.mech.end-adapter, quantity: 2, mass_g: null, confidence: unknown}
-    parts_known_g: 189.0
-    unknown_mass: [obc, radio, end-adapter]
+    - designator: end-adapter
+      part: gencube.mech.end-adapter.generic-midside-4xm3
+      quantity: 1
+      mass_g: 45.8
+      confidence: derived
+      position_mm: [0.0, 0.0, 0.0]
+    - designator: end-adapter-fixed
+      part: gencube.mech.end-adapter.generic-midside-4xm3.tapped
+      quantity: 1
+      mass_g: 45.9
+      confidence: derived
+      position_mm: [0.0, 0.0, 0.0]
+    parts_known_g: 280.7
+    unknown_mass: [obc, radio]
     adapters: {count: 2, each_g: 25.0, total_g: 50.0}
     payload_g: 200
-    harness_allowance_g: 22.0
-    total_g: 460.9
-    total_kg: 0.461
+    payload_mass_unknown: false
+    harness_allowance_g: 26.5
+    total_g: 557.2
+    total_kg: 0.557
     is_lower_bound: true
     limits:
     - against: cds
       name: {en: CubeSat Design Specification Rev 14.1, fr: CubeSat Design Specification Rev 14.1}
       limit_kg: 2.0
       confidence: confirmed
-      margin_kg: 1.539
-      fits: true
+      margin_kg: 1.443
+      fits: null
     - against: exolaunch-nova
       name: {en: 'Exolaunch EXOpod Nova, 1U slot', fr: 'Exolaunch EXOpod Nova, emplacement 1U'}
       limit_kg: 2.5
       confidence: confirmed
-      margin_kg: 2.039
-      fits: true
+      margin_kg: 1.943
+      fits: null
       launch: free_flyer
       retention: rail
     - against: nanoracks-nrcsd
       name: {en: 'Voyager (Nanoracks) NRCSD, 1U, ISS deployment', fr: 'Voyager (Nanoracks) NRCSD, 1U, déploiement depuis l''ISS'}
       limit_kg: 2.4
       confidence: confirmed
-      margin_kg: 1.939
-      fits: true
+      margin_kg: 1.843
+      fits: null
       launch: iss
       retention: rail
     - against: jssod
       name: {en: 'JAXA J-SSOD, 1U, ISS deployment', fr: 'JAXA J-SSOD, 1U, déploiement depuis l''ISS'}
       limit_kg: 1.33
       confidence: confirmed
-      margin_kg: 0.869
-      fits: true
+      margin_kg: 0.773
+      fits: null
       launch: iss
       retention: rail
     - against: isispace
       name: {en: 'ISISPACE ISIPOD, 1U', fr: 'ISISPACE ISIPOD, 1U'}
       limit_kg: 2
       confidence: second_hand
-      margin_kg: 1.539
-      fits: true
+      margin_kg: 1.443
+      fits: null
       launch: free_flyer
       retention: rail
   centre_of_gravity:
-    estimate_mm: [0.0, 0.0, 7.8]
+    estimate_mm: [0.0, 0.0, 8.1]
     from_geometric_centre: true
-    placed_at_centre: [antenna]
+    placed_at_centre: [antenna, end-adapter, end-adapter-fixed]
     assumption: {en: 'Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis
         of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside
         the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the
@@ -483,11 +587,11 @@ budgets:
         - {designator: eps, power_w: 0.2, basis: mission}
         - {designator: obc, power_w: 0.3, basis: mission}
         - {designator: radio, power_w: 0.3, basis: mission}
-        - {designator: payload, power_w: 0.0, basis: not_stated_zero}
+        - {designator: payload, power_w: null, basis: unknown}
         total_w: 0.8
-        unknown: []
-        is_lower_bound: false
-        payload_w: 0.0
+        unknown: [payload]
+        is_lower_bound: true
+        payload_w: null
         battery_bus: {current_a_at_min_voltage: 0.133, pins: 2, pin_current_a: 2.0, limit_a: 4.0, fits: true, confidence: assumed}
       nominal:
         name: {en: Nominal, fr: Nominal}
@@ -509,11 +613,11 @@ budgets:
         - {designator: eps, power_w: 0.2, basis: mission}
         - {designator: obc, power_w: 0.4, basis: mission}
         - {designator: radio, power_w: 4.0, basis: mission}
-        - {designator: payload, power_w: 0.0, basis: not_stated_zero}
+        - {designator: payload, power_w: null, basis: unknown}
         total_w: 4.6
-        unknown: []
-        is_lower_bound: false
-        payload_w: 0.0
+        unknown: [payload]
+        is_lower_bound: true
+        payload_w: null
         battery_bus: {current_a_at_min_voltage: 0.767, pins: 2, pin_current_a: 2.0, limit_a: 4.0, fits: true, confidence: assumed}
     orbit_average_w: 1.58
     note: {en: 'Power drawn by mode, from the mission''s mode table and, where the table is silent, from the load each part
@@ -540,7 +644,7 @@ payload_contract:
     unit: null
     fits: true
   - {item: thermal_class, payload: T0, contract: T0, unit: null, fits: true}
-  - {item: mode_power, payload: 0.4, contract: 1.5, unit: W, fits: true}
+  - {item: mode_power, payload: 0.4, contract: 1.5, unit: W, fits: null}
 thermal:
   capacities:
     T0:
@@ -617,9 +721,9 @@ export:
       ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}
 completeness:
   status: incomplete
-  text: {en: 'The design is INCOMPLETE: 43 item(s) to define or upload across 5 part(s).', fr: 'La conception est INCOMPLÈTE
-      : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).'}
-  items: 43
+  text: {en: 'The design is INCOMPLETE: 48 item(s) to define or upload across 6 part(s).', fr: 'La conception est INCOMPLÈTE
+      : 48 élément(s) à définir ou à téléverser pour 6 pièce(s).'}
+  items: 48
   parts:
   - part: gomspace.nanopower-p31u
     designators: [eps]
@@ -894,29 +998,90 @@ completeness:
     - item: grounding_class
       text: {en: 'define or upload: grounding class (grounding.grounding_class)', fr: 'définir ou téléverser : classe de mise
           à la masse (grounding.grounding_class)'}
-  - part: gencube.mech.end-adapter
+  - part: gencube.mech.end-adapter.generic-midside-4xm3
     designators: [end-adapter]
     uploads:
     - group: grounding
-      status: missing
-      item: grounding_scheme
+      status: partial
+      item: bonding_resistance
       vendor_document: null
-      how_to_obtain: unknown
-      text: {en: 'define or upload: grounding scheme and mounting-hole tie; held in: document not identified; how to obtain
-          it is not known (Bonding of the adapter to the structure is to be defined with the design.)', fr: 'définir ou téléverser
-          : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d''obtention inconnu
-          (La liaison électrique de l''adaptateur à la structure reste à définir avec la conception.)'}
+      how_to_obtain: measure
+      text: {en: 'define or upload: bonding_resistance; held in: document not identified; not documented; measure on the unit
+          (Bonding resistance from this part to the structure, four-wire, on first hardware (goal 2.5 mohm per joint, 20 mohm
+          to the ground reference point).)', fr: 'définir ou téléverser : bonding_resistance ; document : document non identifié
+          ; non documenté ; à mesurer sur l''équipement (Résistance de liaison de cette pièce à la structure, en quatre fils,
+          sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu''au point de référence de masse).)'}
     - group: mechanical_drawing
-      status: missing
-      item: mechanical_drawing
+      status: partial
+      item: stack_mount_holes
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: stack_mount_holes; held in: Structure interface control document of the chosen vendor;
+          ask the maker for it (Coordinates, size and thread of the holes that take the stack rods or standoffs in the end
+          ribs or base plate)', fr: 'définir ou téléverser : stack_mount_holes ; document : Structure interface control document
+          of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges
+          ou entretoises de l''empilement dans les nervures d''extrémité ou la plaque de base)'}
+    - group: mechanical_drawing
+      status: partial
+      item: internal_envelope
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: internal_envelope; held in: Structure interface control document of the chosen vendor;
+          ask the maker for it (Inside envelope per module and the usable stack length between the end frames)', fr: 'définir
+          ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander
+          au fabricant (Enveloppe intérieure par module et longueur d''empilement utilisable entre les cadres d''extrémité)'}
+    - group: mechanical_drawing
+      status: partial
+      item: rod_data
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: rod_data; held in: Structure interface control document of the chosen vendor; ask the
+          maker for it (Rod thread, length, material and the maker''s torque and locking instructions)', fr: 'définir ou téléverser
+          : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage,
+          longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)'}
+    define: []
+  - part: gencube.mech.end-adapter.generic-midside-4xm3.tapped
+    designators: [end-adapter-fixed]
+    uploads:
+    - group: grounding
+      status: partial
+      item: bonding_resistance
       vendor_document: null
-      how_to_obtain: unknown
-      text: {en: 'define or upload: dimensioned drawing with component heights; held in: document not identified; how to obtain
-          it is not known (Not designed yet.)', fr: 'définir ou téléverser : plan coté avec hauteurs des composants ; document
-          : document non identifié ; moyen d''obtention inconnu (Pas encore conçu.)'}
-    define:
-    - item: mass
-      text: {en: 'define or upload: mass (mechanical.mass)', fr: 'définir ou téléverser : masse (mechanical.mass)'}
+      how_to_obtain: measure
+      text: {en: 'define or upload: bonding_resistance; held in: document not identified; not documented; measure on the unit
+          (Bonding resistance from this part to the structure, four-wire, on first hardware (goal 2.5 mohm per joint, 20 mohm
+          to the ground reference point).)', fr: 'définir ou téléverser : bonding_resistance ; document : document non identifié
+          ; non documenté ; à mesurer sur l''équipement (Résistance de liaison de cette pièce à la structure, en quatre fils,
+          sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu''au point de référence de masse).)'}
+    - group: mechanical_drawing
+      status: partial
+      item: stack_mount_holes
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: stack_mount_holes; held in: Structure interface control document of the chosen vendor;
+          ask the maker for it (Coordinates, size and thread of the holes that take the stack rods or standoffs in the end
+          ribs or base plate)', fr: 'définir ou téléverser : stack_mount_holes ; document : Structure interface control document
+          of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges
+          ou entretoises de l''empilement dans les nervures d''extrémité ou la plaque de base)'}
+    - group: mechanical_drawing
+      status: partial
+      item: internal_envelope
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: internal_envelope; held in: Structure interface control document of the chosen vendor;
+          ask the maker for it (Inside envelope per module and the usable stack length between the end frames)', fr: 'définir
+          ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander
+          au fabricant (Enveloppe intérieure par module et longueur d''empilement utilisable entre les cadres d''extrémité)'}
+    - group: mechanical_drawing
+      status: partial
+      item: rod_data
+      vendor_document: Structure interface control document of the chosen vendor
+      how_to_obtain: vendor_request
+      text: {en: 'define or upload: rod_data; held in: Structure interface control document of the chosen vendor; ask the
+          maker for it (Rod thread, length, material and the maker''s torque and locking instructions)', fr: 'définir ou téléverser
+          : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage,
+          longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)'}
+    define: []
   unresolved_parts: []
 assumptions:
 - key: end_allowance
@@ -928,12 +1093,13 @@ assumptions:
       comptés comme non utilisables à l''intérieur de la structure (butées de rail, cadres d''extrémité et panneaux aux deux
       bouts). Valeur supposée tant que la structure n''est pas choisie.'}
 - key: adapter_height
-  value: 10.0
+  value: 13.6
   unit: mm
   confidence: assumed
-  text: {en: An in-stack adapter adds 10.0 mm under its board (the height of an extender socket). Assumed until the adapter
-      blanks are designed., fr: 'Un adaptateur dans l''empilement ajoute 10,0 mm sous sa carte (la hauteur d''un connecteur
-      rehausseur). Valeur supposée tant que les cartes vierges d''adaptateur ne sont pas conçues.'}
+  text: {en: 'An in-stack adapter adds 13.6 mm under its board. The value is read from the height budget of the adapter blank
+      design (gencube hw height), where two connector body heights are estimates.', fr: 'Un adaptateur dans l''empilement
+      ajoute 13,6 mm sous sa carte. La valeur est lue dans le bilan de hauteur de la carte vierge d''adaptateur (gencube hw
+      height), où deux hauteurs de corps de connecteur sont des estimations.'}
 - key: adapter_mass
   value: 25.0
   unit: g
@@ -965,12 +1131,6 @@ available_breakouts:
     P4: [H1-5, H1-6, H1-7, H1-8, H1-13, H1-15, H1-22, H1-24]
     P8: [H1-9, H1-10, H1-11, H1-12]
 findings:
-- code: pitch_undecided
-  severity: warning
-  section: stack
-  text: {en: 'The profile leaves the board pitch undecided (candidates: 15.0, 15.24, 16.0 mm). 15.0 mm is used here; pass
-      --pitch to try another.', fr: 'Le profil ne fixe pas encore le pas entre cartes (candidats : 15.0, 15.24, 16.0 mm).
-      La valeur de 15,0 mm est employée ici ; passer --pitch pour en essayer une autre.'}
 - code: adapter_unknown
   severity: warning
   section: adapters
@@ -986,7 +1146,7 @@ findings:
 - code: height_ok
   severity: info
   section: stack
-  text: {en: 'Height budget: 80.0 mm used of 93.5 mm usable.', fr: 'Bilan de hauteur : 80,0 mm employés sur 93,5 mm utilisables.'}
+  text: {en: 'Height budget: 86.8 mm used of 93.5 mm usable.', fr: 'Bilan de hauteur : 86,8 mm employés sur 93,5 mm utilisables.'}
 - code: i2c_address_unknown
   severity: warning
   section: buses
@@ -1029,18 +1189,32 @@ findings:
 - code: mass_lower_bound
   severity: warning
   section: budgets
-  text: {en: 'Mass total is a lower bound: 3 part(s) have no recorded mass (obc, radio, end-adapter).', fr: 'Le total de masse
-      est une borne inférieure : 3 pièce(s) sans masse enregistrée (obc, radio, end-adapter).'}
-- code: mass_ok
-  severity: info
+  text: {en: 'Mass total is a lower bound: 2 part(s) have no recorded mass (obc, radio).', fr: 'Le total de masse est une
+      borne inférieure : 2 pièce(s) sans masse enregistrée (obc, radio).'}
+- code: mass_fit_unknown
+  severity: warning
   section: budgets
-  text: {en: Mass 0.46 kg against the specification limit of 2.00 kg., fr: 'Masse de 0,46 kg pour une limite de spécification
-      de 2,00 kg.'}
+  text: {en: 'Mass against the limit of 2.00 kg: unknown. 0.56 kg is a lower bound while masses are missing; define or upload
+      them.', fr: 'Masse par rapport à la limite de 2,00 kg : inconnu. 0,56 kg est une borne inférieure tant que des masses
+      manquent ; les définir ou les téléverser.'}
 - code: cog_centred_units
   severity: info
   section: budgets
-  text: {en: 'Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: antenna.', fr: 'Placés
-      au centre géométrique pour l''estimation du centre de gravité, faute de position : antenna.'}
+  text: {en: 'Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: antenna, end-adapter,
+      end-adapter-fixed.', fr: 'Placés au centre géométrique pour l''estimation du centre de gravité, faute de position :
+      antenna, end-adapter, end-adapter-fixed.'}
+- code: payload_power_unknown
+  severity: warning
+  section: budgets
+  text: {en: 'The mission states no payload power for mode(s) safe, downlink; it is counted as unknown there, and the totals
+      are lower bounds. Define it in the mode table, 0 W included.', fr: 'La mission n''indique pas la puissance de la charge
+      utile pour le ou les modes safe, downlink ; elle y est comptée comme inconnue, et les totaux sont des bornes inférieures.
+      La définir dans le tableau des modes, 0 W compris.'}
+- code: power_lower_bound
+  severity: warning
+  section: budgets
+  text: {en: 'Power totals are lower bounds: no load is known for payload.', fr: 'Les totaux de puissance sont des bornes
+      inférieures : aucune charge n''est connue pour payload.'}
 - code: contract_placeholder
   severity: info
   section: payload
@@ -1065,8 +1239,8 @@ findings:
 - code: design_incomplete
   severity: warning
   section: completeness
-  text: {en: 'The design rests on missing data: 43 item(s) to define or upload across 5 part(s).', fr: 'La conception repose
-      sur des données manquantes : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).'}
+  text: {en: 'The design rests on missing data: 48 item(s) to define or upload across 6 part(s).', fr: 'La conception repose
+      sur des données manquantes : 48 élément(s) à définir ou à téléverser pour 6 pièce(s).'}
 legal_notice: {en: 'The regulatory, licensing and export information in this report is not guaranteed and must be checked
     with the authority concerned.', fr: 'Les renseignements de ce rapport en matière de réglementation, de licences et d''exportation
     ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}

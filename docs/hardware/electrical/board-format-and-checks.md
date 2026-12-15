@@ -44,7 +44,7 @@ A node is `CONNECTOR.pin`, `PART.pin` or a net name. Connectivity is computed fo
 | `ground_reference` | bench: one link joins 0 V and chassis; no other single link does; slot hole nets float as delivered |
 | `mechanical` | outline, holes and stack pad positions follow the profile; bench slots lie inside the outline and do not overlap |
 | `link_area` | blank: the positions fit the free area on a plain grid. Routing space is not assessed |
-| `hazard_coverage` | every hazard has an answer and every part or group the answer names exists |
+| `hazard_coverage` | every hazard has an answer and every part or group the answer names exists. A hazard answered `not_addressed` leaves the check open: it is listed, it is not a pass, and `hw check` ends with code 2 |
 
 The tests in `tests/hw/test_boards.py` break a description on purpose (a non-core pin wired, a core link open, an inhibit net on a blank, a rail selector, a power field that is not doubled, two slots joined, a second ground reference, a terminator fitted) and require the matching check to fail.
 
@@ -54,10 +54,10 @@ The tests in `tests/hw/test_boards.py` break a description on purpose (a non-cor
 
 1. The build's `blank` selects the board. Each `mapping` entry becomes link positions: nothing for a pin on its own core position; the two `PM` positions for a rail taken to another pin; a service line with one `SS` and one `SM` position for a signal. A `blocked_pins` entry on a core position removes that pin's core links. A `harness_breakouts` entry takes one service line per pin.
 2. The built netlist is compared with the request, pin by pin: each upper pin is on the asked function, on the asked harness pin, or open; the backbone side is untouched.
-3. With the part record of the target board (public catalogue, private store, or `--part`), each connection is compared with the part's pin table: a rail on a signal pin, a signal on a supply pin, two different rails, a voltage range outside the profile's rail, a current above the path rating, and any connection to a pin the record marks as an inhibit terminal are errors.
+3. With the part record of the target board (public catalogue, private store, or `--part`), each connection is compared with the part's pin table: a rail on a signal pin, a signal on a supply pin, two different rails, a voltage range outside the profile's rail, a current above the path rating, and any connection to a pin the record marks as an inhibit terminal are errors. The board must also get a supply: a build that leaves every 5 V, 3.3 V or battery input of the board open is an error, and a build that leaves open supply pins whose rail the record does not identify (function `P_OTHER`) is incomplete, with what to define.
 4. Every single open link is closed in turn in the built state, with the part's supply pins counted as supply nets. A case that joins two supply nets is an error. Cases that put a supply on a signal line are counted and reported.
 
-Exit code 0: no error and the pin table was complete. 2: no error found, but the pin table is missing or partial, so the result is incomplete. 1: errors; the file must not be built.
+Exit code 0: no error and the pin table was complete. 2: no error found, but the pin table is missing or partial, or the supply of the board cannot be shown, so the result is incomplete. 1: errors; the file must not be built. 3: the build file or the part file cannot be read or does not follow its schema; the message names the fields.
 
 Examples in `examples/hw/`: three correct builds and one unsafe on purpose.
 

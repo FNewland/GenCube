@@ -168,7 +168,7 @@ def test_generated_files_in_the_repository_are_current(boards, tmp_path):
 
 def test_cli_commands(capsys, tmp_path):
     assert main(["boards"]) == 0
-    assert main(["--lang", "fr", "check", "gc-blank-power", "--profile", "GC-B"]) == 0
+    assert main(["--lang", "fr", "check", "gc-blank-power", "--profile", "GC-B"]) == 2   # defect D16: no check fails, two hazards are not addressed; 2 is "not a pass"
     assert main(["height", "gc-blank-computer"]) == 0
     assert main(["generate", "-o", str(tmp_path)]) == 0
     out = capsys.readouterr().out

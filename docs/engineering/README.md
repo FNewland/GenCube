@@ -9,11 +9,11 @@ This part of GenCube holds the pre-analysed envelope (`gencube.analysis`) and th
 ```
 python -m gencube.analysis run                      # run every grid, write data/envelope/*.yaml (about 5 s)
 python -m gencube.analysis list                     # axes and tables of each envelope
-python -m gencube.analysis check MISSION -e ENGINEERING [--lang fr] [--yaml]
-python -m gencube.generate MISSION -e ENGINEERING -o OUT [--languages en|fr|both] [--doc mass_budget]
+python -m gencube.analysis check MISSION -e ENGINEERING [--design REPORT] [--lang fr] [--yaml]
+python -m gencube.generate MISSION -e ENGINEERING [--design REPORT] -o OUT [--languages en|fr|both] [--doc mass_budget]
 ```
 
-`MISSION` is a `gencube.mission/1` file. `ENGINEERING` is an optional `gencube.engineering/1` file (see below).
+`MISSION` is a `gencube.mission/1` file, or a configurator design report (`gencube.design/1`), which carries the mission it was made from. `--design REPORT` gives the design report beside a mission file. `ENGINEERING` is an optional `gencube.engineering/1` file (see below).
 
 ## Inputs
 
@@ -28,7 +28,7 @@ The generators work from a *resolved design* (`gencube.analysis.design.ResolvedD
 | `radios`, `ground`, `data` | Radio figures that differ from the reference radio; station class, latitude and minimum elevation; data volumes |
 | `shielding_mm_al`, `drag.cd`, `stack.load_g`, `launch` | Shielding, drag coefficient, quasi-static load, provider and date when the mission leaves them empty |
 
-A value nobody has supplied stays unknown. An unknown mass leaves the mass budget incomplete; it is never replaced by a guess. A resolved design can be saved and reloaded (`to_dict`, `from_dict`, schema `gencube.resolved_design/1`), so the configurator's design report can feed the generators directly.
+A value nobody has supplied stays unknown. An unknown mass leaves the mass budget incomplete; it is never replaced by a guess. A resolved design can be saved and reloaded (`to_dict`, `from_dict`, schema `gencube.resolved_design/1`). The configurator's design report (`gencube.design/1`) is accepted as input: it supplies the stack order, the adapters and their mass, and any mass, mode power or thermal class that the mission, the catalogue and the engineering file leave unknown. It never replaces a known value, and a value it holds as unknown stays unknown.
 
 ## Confidence
 
@@ -41,12 +41,12 @@ Each file under `data/envelope/` gives its axes, its tables, its assumptions wit
 | Table | What it means | Main assumptions |
 |---|---|---|
 | `orbit` | Period, sun-synchronous inclination, beta-angle range, shortest and longest eclipse for circular orbits from 400 to 650 km: sun-synchronous at five local times of ascending node, and the ISS inclination | Circular orbit, J2 node drift, cylindrical shadow. Afternoon nodes are folded onto morning ones; a mission is matched to a tabulated local time within 45 minutes |
-| `power` | Orbit-average generation on the least favourable day and as a yearly mean, by size, panel layout and attitude; energy drawn in the longest eclipse; depth of discharge by load and pack capacity | 1.23 W per cell (extracted), two cells per unit of face (assumed), loss factors 0.90 x 0.90 x 0.95 (assumed), no albedo, no shadowing. 2S battery bus 6.0 to 8.4 V for GC-A; the GC-B class is undecided, so its bus current is not checked |
+| `power` | Orbit-average generation on the least favourable day and as a yearly mean, by size, panel layout and attitude; energy drawn in the longest eclipse; depth of discharge by load and pack capacity | 1.23 W per cell (extracted), two cells per unit of face (assumed), loss factors 0.90 x 0.90 x 0.95 (assumed), no albedo, no shadowing. 2S battery bus 6.0 to 8.4 V for GC-A; the GC-B class is undecided, so its bus current is not checked. In a lookup the loads carry the contingency of the margin policy, and the eclipse load adds the battery heater power of the thermal lookup; a load or heater figure that is missing makes the eclipse result unknown |
 | `thermal` | Structure sink temperature, hot and cold, by size, orbit and dissipation, from a one-node model; conductance and power capacity of thermal classes T0 to T2 | Isothermal tumbling body; hot and cold environments from the AFRL guide (extracted); two surface property sets; 15 K model uncertainty and 5 K design margin (extracted). Class figures are those of research note 11, marked assumed. Corner-path conductance 0.0125 to 0.05 W/K by default, 0.26 W/K as the optimistic case |
 | `link` | Carrier-to-noise density and margin against elevation for UHF down, UHF up and S-band down, for two ground station classes each | Station classes and path losses are assumed and stated in the inputs; reference radio figures are extracted where the research has them. A mission's own radio figures are applied as differences in dB |
 | `lifetime` | Decay time by altitude, ballistic coefficient and solar activity case; model density | Static diffusion atmosphere with constants recalled from the literature (assumed), cross-checked against a textbook table; activity held constant over the decay; drag area one quarter of the body surface |
 | `radiation` | Annual total dose by orbit family, altitude and aluminium thickness | An engineering estimate with no transport run behind it, uncertain by about a factor of three. It can clear a design only at its pessimistic end |
-| `structure` | Rod bending and tension margins, stack first mode, board first mode, board response and deflection margin | Four M3 rods simply supported at the end adapters; two stiffness models (rods alone, rods with clamped spacers); board as a plate on four corner supports, a lower bound on frequency; proposed qualification envelope of research note 03 as the load |
+| `structure` | Rod bending and tension margins, stack first mode, board first mode, board response and deflection margin | Four M3 rods simply supported at the end adapters; two stiffness models (rods alone, rods with clamped spacers); board as a plate on four corner supports, a lower bound on frequency; proposed qualification envelope of research note 03 as the load. Board pitch read from the profile (15.0 mm); first-mode target of the stack read from `data/mech/loads.yaml` (150 Hz). Adapter blanks in the stack are not in this model |
 
 ### Reading a result
 
@@ -96,6 +96,14 @@ The tests compute the overall level of every spectrum from its breakpoints and c
 ## Examples
 
 `examples/engineering/1u`, `3u` and `6u` each hold a mission file, an engineering file and the generated documents in `out/`. They are examples of how the tables read, not flight designs: the 6U leaves its provider and one thermal class open, and carries an X-band link that the envelope does not cover, to show how unknown items and missing analyses appear.
+
+The chain from the configurator runs on the three reference configurations. `examples/configurator/engineering/` holds one engineering file per reference with the few settings a mission file does not hold; masses, thermal classes and the battery capacity are left out there, so the outputs show them as unknown:
+
+```
+gencube configurator design examples/configurator/ref-3u-gc-a.yaml -o OUT
+gencube analysis check OUT/ref-3u-gc-a.design.yaml -e examples/configurator/engineering/ref-3u-gc-a.engineering.yaml
+gencube generate OUT/ref-3u-gc-a.design.yaml -e examples/configurator/engineering/ref-3u-gc-a.engineering.yaml -o OUT/documents
+```
 
 ## Limits of this version
 

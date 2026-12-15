@@ -36,6 +36,16 @@ def load(name: str) -> dict[str, Any]:
     return doc
 
 
+def profile_pitch_mm(profile: str = "gc-a") -> float:
+    """The board pitch of a backbone profile (``data/profiles``). The profile is its only source."""
+    path = repo_root() / "data" / "profiles" / f"{profile.lower()}.yaml"
+    with open(path, encoding="utf-8") as fh:
+        node = yaml.safe_load(fh)["board_pitch"]
+    if node.get("value") is None:
+        raise ValueError(f"{path}: board_pitch is undecided; define it in the profile")
+    return float(node["value"])
+
+
 def val(node: Any) -> Any:
     """Return the bare value of a value-with-provenance node."""
     if isinstance(node, dict) and "value" in node:

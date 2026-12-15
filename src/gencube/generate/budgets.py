@@ -68,7 +68,7 @@ def mass_budget(design: ResolvedDesign, root=None) -> Doc:
     doc.p("mass.intro")
     rows = []
     for item, p in zip(m["items"], design.parts):
-        rows.append([p.designator, p.name, p.quantity, Num(item["mass_g"], 0), conf(item["confidence"]),
+        rows.append([p.designator, Loc(p.name), p.quantity, Num(item["mass_g"], 0), conf(item["confidence"]),
                      Num(100 * item["contingency"], 0, "%"), Num(item["mass_with_contingency_g"], 0)])
     rows.append([T("common.total"), "", "", Num(m["basic_g"], 0), "", "", Num(m["with_contingency_g"], 0)])
     doc.table(["col.designator", "col.item", "col.quantity", "col.mass_each_g", "col.confidence", "col.contingency", "col.mass_total_g"], rows)
@@ -125,7 +125,7 @@ def power_budget(design: ResolvedDesign, root=None) -> Doc:
     for p in design.parts:
         if p.category in PASSIVE_CATEGORIES and not any(q.known for q in p.power_w.values()):
             continue
-        row = [p.designator, p.name]
+        row = [p.designator, Loc(p.name)]
         for mode in mode_ids:
             q = p.power_w.get(mode)
             row.append(None if q is None or q.value is None else Join([Num(q.value * p.quantity, 2), conf(q.confidence)], sep=" · "))
@@ -195,6 +195,8 @@ def energy_budget(design: ResolvedDesign, results: dict, root=None) -> Doc:
     e_ecl = None if eclipse_load is None or ecl is None else eclipse_load * ecl / 60.0 / eff
     dod = None if e_ecl is None or not cap else e_ecl / cap
     heaters = res_t.values.get("heater_w", {})
+    heater_missing = res_p.values.get("eclipse_heater_missing") or []
+    incomplete = bool(heater_missing or res_p.values.get("eclipse_unknown_power"))
     doc.p("energy.intro")
     rows = [
         [T("energy.row_period"), Num(period, 1, "min"), T("power.src_envelope")],
@@ -202,14 +204,21 @@ def energy_budget(design: ResolvedDesign, results: dict, root=None) -> Doc:
         [T("energy.row_generated"), Num(e_gen, 2, "Wh"), T("energy.src_gen")],
         [T("energy.row_used"), Num(e_use, 2, "Wh"), T("energy.src_use")],
         [T("energy.row_balance"), Num(None if e_gen is None or e_use is None else e_gen - e_use, 2, "Wh"), ""],
-        [T("energy.row_eclipse_load"), Num(eclipse_load, 2, "W"), T("energy.src_eclipse_mode", mode=design.eclipse_mode or "-")],
+        [T("energy.row_eclipse_basic"), Num(res_p.values.get("eclipse_load_basic_w"), 2, "W"), T("energy.src_eclipse_mode", mode=design.eclipse_mode or "-")],
+        [T("energy.row_eclipse_contingency"), Num(res_p.values.get("eclipse_load_with_contingency_w"), 2, "W"), T("mass.src_policy")],
+        [T("energy.row_eclipse_heater"), Num(None if heater_missing else res_p.values.get("eclipse_heater_w"), 2, "W"), T("energy.src_heater")],
+        [T("energy.row_eclipse_load"), Num(eclipse_load, 2, "W"), T("energy.src_eclipse_sum")],
         [T("energy.row_eclipse_energy"), Num(e_ecl, 2, "Wh"), T("energy.src_efficiency", eff=Num(eff, 2))],
         [T("energy.row_capacity"), Num(cap, 1, "Wh"), conf(design.battery_wh.confidence)],
         [T("energy.row_dod"), Num(None if dod is None else 100 * dod, 1, "%"), T("energy.src_dod", limit=Num(100 * pol["dod_limit"], 0, "%"))],
     ]
     state = "unknown" if dod is None else ("ok" if dod <= pol["dod_limit"] else ("low" if dod <= 2 * pol["dod_limit"] else "fail"))
+    if incomplete and state != "fail":
+        state = "unknown"   # a load or a heater figure is missing: the eclipse energy is a lower bound
     rows.append([T("common.status"), status(state), ""])
     doc.table(["col.quantity_name", "col.value", "col.source"], rows)
+    if incomplete:
+        doc.p("energy.lower_bound", items=", ".join(list(res_p.values.get("eclipse_unknown_power") or []) + list(heater_missing)))
     if heaters:
         doc.h("energy.heater_heading")
         doc.p("energy.heater_note")
@@ -217,7 +226,9 @@ def energy_budget(design: ResolvedDesign, results: dict, root=None) -> Doc:
     if design.profile != "GC-A":
         doc.p("energy.gc_b")
     doc.data.update({"period_min": period, "eclipse_max_min": ecl, "generated_wh_per_orbit": e_gen, "used_wh_per_orbit": e_use,
-                     "eclipse_load_w": eclipse_load, "eclipse_energy_wh": e_ecl, "battery_wh": cap, "battery_confidence": design.battery_wh.confidence,
+                     "eclipse_load_w": eclipse_load, "eclipse_load_basic_w": res_p.values.get("eclipse_load_basic_w"),
+                     "eclipse_load_with_contingency_w": res_p.values.get("eclipse_load_with_contingency_w"), "eclipse_heater_w": res_p.values.get("eclipse_heater_w"),
+                     "eclipse_lower_bound": incomplete, "eclipse_energy_wh": e_ecl, "battery_wh": cap, "battery_confidence": design.battery_wh.confidence,
                      "depth_of_discharge": dod, "dod_limit": pol["dod_limit"], "heater_w": heaters, "status": state})
     return doc
 

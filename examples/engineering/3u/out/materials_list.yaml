@@ -69,37 +69,49 @@ data:
     cvcm_percent: null
     scope: payload_annex
   - designator: structure
-    item: Structure 3U avec tiges et entretoises
+    item:
+      en: 3U structure with rods and spacers
+      fr: Structure 3U avec tiges et entretoises
     materials: Aluminium 6061 or 7075, hard anodised rails; stainless steel rods
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: panels
-    item: Panneaux solaires de corps
+    item:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: wings
-    item: Ailes 3U déployables
+    item:
+      en: Deployable 3U wings
+      fr: Ailes 3U déployables
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: antenna
-    item: Antenne UHF déployable
+    item:
+      en: UHF deployable antenna
+      fr: Antenne UHF déployable
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: patch
-    item: Antenne patch en bande S
+    item:
+      en: S-band patch antenna
+      fr: Antenne patch en bande S
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: harness
-    item: Harnais et visserie
+    item:
+      en: Harness and fasteners
+      fr: Harnais et visserie
     materials: null
     tml_percent: null
     cvcm_percent: null

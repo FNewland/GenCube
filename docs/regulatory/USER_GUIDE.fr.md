@@ -36,7 +36,7 @@ L'ordre suit les dépendances. La demande à ISDE contient le plan sur les débr
 python -m gencube.regulatory pack MISSION [--org FICHIER] [--inputs FICHIER] [-o DOSSIER] [--variant res32_sdm]
 python -m gencube.regulatory route MISSION [--inputs FICHIER]
 python -m gencube.regulatory timeline MISSION [--inputs FICHIER] [--launch-date AAAA-MM-JJ] [--today AAAA-MM-JJ]
-python -m gencube.regulatory debris MISSION [--inputs FICHIER]
+python -m gencube.regulatory debris MISSION [--inputs FICHIER] [--engineering FICHIER | --design RAPPORT]
 python -m gencube.regulatory filings | fees | pending
 python -m gencube.regulatory organisation template | check FICHIER
 ```
@@ -81,7 +81,7 @@ Le dossier remplit des données. Il ne rédige pas :
 - la base de données UIT elle-même : le livrable UIT est saisi dans les logiciels du BR (SpaceCap, GIMS) et envoyé par e-Submission par l'intermédiaire d'ISDE ; le dossier fournit la fiche de données à saisir ;
 - le formulaire de l'IARU lui-même (version 40), le gabarit de lettre du fournisseur de lancement et le classement à l'exportation de chaque article.
 
-La durée de vie, la fiabilité de l'élimination et les probabilités de collision proviennent de l'analyse de conception. `debris` les compare à chaque règle de la décision et indique : respectée, non respectée, ne peut pas être vérifiée (avec le chemin à compléter) ou sans objet.
+La fiabilité de l'élimination et les probabilités de collision proviennent de l'analyse de conception et sont saisies dans les données réglementaires. La durée de vie orbitale est prise dans `gencube.analysis` quand celle-ci peut la calculer : passer `--engineering FICHIER` ou `--design RAPPORT` pour lui fournir les masses. Une conception dont une masse reste inconnue ne donne pas de durée calculée. Sans valeur calculée, la valeur saisie `inputs.debris.orbital_lifetime_years` est employée et la sortie l'indique comme déclarée, non calculée. La durée en orbite après la fin de la vie opérationnelle (règle D10) est la durée de vie orbitale moins `mission.orbit.lifetime_years` ; une valeur `post_mission_lifetime_years` saisie qui ne concorde pas avec cette différence est signalée, et la plus grande valeur est retenue. `debris` les compare à chaque règle de la décision et indique : respectée, non respectée, ne peut pas être vérifiée (avec le chemin à compléter) ou sans objet.
 
 ## Filière
 

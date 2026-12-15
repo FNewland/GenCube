@@ -303,3 +303,24 @@ def height_budget(board: Board) -> dict[str, Any]:
         "candidates_pitch_mm": list(board.profile.board_pitch.candidates),
         "extra_over_pitch_mm": {str(p): round(total - float(p), 2) for p in board.profile.board_pitch.candidates},
     }
+
+
+#: Board description of each adapter blank kind (core vocabulary ``AdapterBlank``).
+BLANK_BOARD = {"load_board": "gc-blank-load", "power_system": "gc-blank-power", "computer": "gc-blank-computer"}
+
+
+def adapter_height_mm(blank: str = "load_board", pitch_mm: float | None = None) -> tuple[float, bool]:
+    """Height an in-stack adapter blank adds to the stack beyond one board pitch, from the hardware design.
+
+    This is the figure ``gencube hw height`` prints. The second item is False while a connector body
+    height in the board description is an estimate. Other packages read the value here.
+    """
+    from .model import load_board
+
+    board = load_board(BLANK_BOARD.get(str(blank), str(blank)))
+    budget = height_budget(board)
+    if pitch_mm is None:
+        if board.profile.board_pitch.value is None:
+            raise ValueError("the profile leaves board_pitch undecided; define it in the profile")
+        pitch_mm = float(board.profile.board_pitch.value)
+    return round(budget["pitch_with_blank_mm"] - float(pitch_mm), 2), bool(budget["all_values_known"])

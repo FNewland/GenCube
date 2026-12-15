@@ -54,6 +54,15 @@ def levels_provider(doc: dict, root=None) -> dict:
     return doc
 
 
+#: Rounding rule for an overall random level in every GenCube output: computed from the breakpoints, one decimal.
+GRMS_DECIMALS = 1
+
+
+def grms_shown(points) -> float:
+    """Overall level as GenCube states it: :func:`psd_grms` of the breakpoints, rounded to one decimal."""
+    return round(psd_grms(points), GRMS_DECIMALS)
+
+
 def psd_grms(points) -> float:
     """Overall level of a random vibration spectrum given as [frequency, ASD] breakpoints.
 

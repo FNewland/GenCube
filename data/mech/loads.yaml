@@ -7,8 +7,9 @@ provenance:
 random:
   qualification_composite:
     description: {en: "Composite qualification spectrum: GEVS qualification, NRCSD hard-mount below 30 Hz, Ariane 6 qualification above about 1350 Hz", fr: "Spectre de qualification composite : qualification GEVS, NRCSD montage rigide sous 30 Hz, qualification Ariane 6 au-dessus d'environ 1350 Hz"}
-    breakpoints_hz_g2hz: [[20, 0.057], [50, 0.16], [800, 0.16], [1350, 0.056], [2000, 0.056]]
-    grms_stated: 14.6
+    # Breakpoints are read from data/providers/platform-envelope.yaml (environments.random.psd_g2_hz), their only source.
+    # The overall level is computed from them and stated to one decimal: 14.5 g rms.
+    breakpoints_from_provider: platform-envelope
     duration_s_per_axis: 180
     confidence: derived
   gevs_qualification:

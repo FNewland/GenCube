@@ -1,8 +1,8 @@
 # Board pitch: decision support
 
-**Status: proposal for the owner. Analysis only; unbuilt, unverified, not for flight.** Français : [PITCH_DECISION.fr.md](PITCH_DECISION.fr.md)
+**Status: decided by the owner on 15 December 2026 at 15.0 mm (recorded in `data/profiles/gc-a.yaml`); this note is kept as the reasoning. Analysis only; unbuilt, unverified, not for flight.** Français : [PITCH_DECISION.fr.md](PITCH_DECISION.fr.md)
 
-The profile `GC-A` records the board pitch as undecided with three candidates: 15, 15.24 and 16 mm. The numbers for each are in [PITCH_TABLE.md](PITCH_TABLE.md), computed by `python -m gencube.mech pitch` from `data/mech/pitch_options.yaml`. Connector values come from research note 10 (sections A1.3, A2 and B1.4).
+Before the ruling the profile `GC-A` listed three candidates: 15, 15.24 and 16 mm. The numbers for each are in [PITCH_TABLE.md](PITCH_TABLE.md), computed by `python -m gencube.mech pitch` from `data/mech/pitch_options.yaml`. Connector values come from research note 10 (sections A1.3, A2 and B1.4).
 
 ## The insertion-depth question
 
@@ -30,7 +30,7 @@ The count of six boards assumes 92 mm between the end adapters and that the rod 
 
 ## The pitch with an adapter blank inserted
 
-An adapter blank takes one board slot. The boards either side of it are two pitches apart, and the two spacers of that double gap are cut to place the blank. The smallest distance that holds a blank is 28.6 mm (research note 10 gives 28 to 29 mm), so 30.0, 30.48 and 32.0 mm all hold one. At 15 mm the blank sits with its header seated on the socket below; both engagements are 5.84 mm, inside the catalogue lines of both connectors. At 16 mm the blank has to be lifted by 0.5 mm and the upper engagement is at its minimum of 4.34 mm.
+An adapter blank sits between two boards. The distance between those two boards is read from the electrical hardware design (`gencube hw height`): 28.6 mm, which is one 15 mm pitch plus 13.6 mm (research note 10 gives 28 to 29 mm). The two spacers of that gap are cut to place the blank. The blank sits with its header seated on the socket below, with a lower engagement of 5.84 mm; the upper engagement is 7.24 mm, the catalogue maximum of the blank's socket. Two connector body heights in that budget are estimates.
 
 These figures rest on two connector body heights (2.5 mm for the TSM header, 8.5 mm for the SSM socket) that were not in the catalogue pages read. They are marked unknown in the data file. Measure both parts before cutting spacers.
 
@@ -40,7 +40,7 @@ These figures rest on two connector body heights (2.5 mm for the TSM header, 8.5
 
 - Most commercial stack boards are designed for it, and its height rules (7 mm above, 4 mm below) are the ones vendors print.
 - It gives six boards per U, or five with an adapter blank.
-- An adapter blank fits in exactly two pitches with the blank seated and both engagements inside the catalogue lines.
+- An adapter blank adds 13.6 mm to the stack (hardware design value), with the blank seated; the upper engagement is then at the catalogue maximum.
 - LibreCube boards still fit, with the smallest clearance.
 
 What it costs: the largest overshoot of the catalogue insertion depth (1.89 mm), the thinnest tie plate (2.0 mm in a 2.4 mm band), and no room for a board that uses the full 11 mm top height allowed by ISO 17981, which then has to go at the top of the stack.

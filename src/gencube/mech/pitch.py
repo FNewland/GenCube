@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict
 from typing import Any
 
-from .data import load, val
+from .data import load, profile_pitch_mm, val
 
 
 @dataclass
@@ -64,15 +64,46 @@ def pitch_for_engagement(engagement: float, data: dict | None = None) -> float:
     return c["tail_length_mm"] + c["body_height_mm"] - engagement
 
 
-def boards_per_height(pitch_mm: float, usable_mm: float, below_mm: float, above_mm: float, thickness_mm: float, extra_slots: int = 0) -> int:
+def boards_per_height(pitch_mm: float, usable_mm: float, below_mm: float, above_mm: float, thickness_mm: float, extra_mm: float = 0.0) -> int:
     n = 0
-    while below_mm + (n + extra_slots) * pitch_mm + thickness_mm + above_mm <= usable_mm + 1e-9:
+    while below_mm + n * pitch_mm + extra_mm + thickness_mm + above_mm <= usable_mm + 1e-9:
         n += 1
     return n
 
 
+def adapter_height_mm(pitch_mm: float | None = None, blank: str = "load_board") -> float:
+    """Height an adapter blank adds beyond one pitch, read from the hardware design (``gencube hw height``)."""
+    from gencube.hw.layout import adapter_height_mm as hw_height
+
+    return hw_height(blank, pitch_mm)[0]
+
+
+def stack_layout(slots: list[tuple[int, float]], pitch_mm: float | None = None, first_gap_mm: float | None = None,
+                 last_gap_mm: float | None = None) -> tuple[list[float], float]:
+    """Board heights and stack length for a list of slots, each ``(pitches, adapter height in mm)``.
+
+    A slot takes ``pitches`` times the pitch, plus the height of its adapter, which sits under the board.
+    Returns the underside of each board above the inner face of the lower end adapter, and the length
+    between the inner faces of the two end adapters. The configurator and the mechanical check both use
+    this function, so they state one length for one stack.
+    """
+    cage = load("cage")
+    pitch = profile_pitch_mm() if pitch_mm is None else float(pitch_mm)
+    first = val(cage["layout"]["first_gap_mm"]) if first_gap_mm is None else first_gap_mm
+    last = val(cage["layout"]["last_gap_mm"]) if last_gap_mm is None else last_gap_mm
+    z, start = [], float(first)
+    for pitches, adapter in slots:
+        z.append(round(start + float(adapter), 3))
+        start += int(pitches) * pitch + float(adapter)
+    if not slots:
+        return [], round(first + cage["board"]["thickness_mm"] + last, 3)
+    # the last board needs its own thickness and the end gap above it, not a whole pitch
+    length = start - pitch + cage["board"]["thickness_mm"] + last
+    return z, round(length, 3)
+
+
 def adapter_fit(pitch_mm: float, data: dict | None = None) -> AdapterFit:
-    """The adapter blank takes one board slot: the boards either side of it are two pitches apart."""
+    """The adapter blank between two boards: they are one pitch plus the adapter height apart (hardware design)."""
     d = data or load("pitch_options")
     c, a, t = d["stack_connector"], d["adapter_blank"], d["board_thickness_mm"]
     hdr, sock = val(a["lower_header"]["body_height_mm"]), val(a["upper_socket"]["body_height_mm"])
@@ -81,7 +112,7 @@ def adapter_fit(pitch_mm: float, data: dict | None = None) -> AdapterFit:
     ssm_lo, ssm_hi = a["upper_socket"]["insertion_depth_mm"]["min"], a["upper_socket"]["insertion_depth_mm"]["max"]
     seated_top = c["body_height_mm"] + hdr + a["thickness_mm"]            # blank top face, header body on the socket
     minimum = seated_top + sock + (exposed - ssm_hi) + t
-    pair = 2 * pitch_mm
+    pair = pitch_mm + adapter_height_mm(pitch_mm)
     e_up0 = exposed - (pair - t - seated_top - sock)                       # upper pin in the blank's socket, blank seated
     for post in sorted(a["lower_header"]["post_lengths_mm"]):
         lift_lo = max(0.0, ssm_lo - e_up0, post - ins_hi)
@@ -114,7 +145,7 @@ def pitch_row(pitch_mm: float, label: str | None = None, users: str = "", confid
         top_limit_with_4mm_below_mm=free - pk["bottom_mm"] - clr,
         tie_plate_band_mm=free - pk["top_mm"] - pk["bottom_mm"],
         boards_per_1u=boards_per_height(pitch_mm, usable, gaps["below_first_board"], gaps["above_last_board"], t) ,
-        boards_per_1u_with_one_blank=boards_per_height(pitch_mm, usable, gaps["below_first_board"], gaps["above_last_board"], t, extra_slots=1),
+        boards_per_1u_with_one_blank=boards_per_height(pitch_mm, usable, gaps["below_first_board"], gaps["above_last_board"], t, extra_mm=adapter_height_mm(pitch_mm)),
         adapter=adapter_fit(pitch_mm, d), users=users, confidence=confidence,
     )
 
@@ -130,6 +161,6 @@ def pitch_table() -> list[PitchRow]:
 
 def proposal() -> dict[str, Any]:
     d = load("pitch_options")
-    return {"pitch_mm": d["proposal"]["pitch_mm"], "status": d["proposal"]["status"],
+    return {"pitch_mm": profile_pitch_mm(), "status": d["proposal"]["status"],
             "catalogue_compliant_pitch_range_mm": (pitch_for_engagement(d["stack_connector"]["insertion_depth_mm"]["max"], d),
                                                    pitch_for_engagement(d["stack_connector"]["insertion_depth_mm"]["min"], d))}

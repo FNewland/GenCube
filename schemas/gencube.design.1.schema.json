@@ -62,6 +62,14 @@
         }
       }
     },
+    "mission_input": {
+      "type": "object",
+      "description": "The mission file as read (gencube.mission/1), so that the report can stand in for it in gencube.analysis and gencube.generate.",
+      "required": [
+        "schema",
+        "id"
+      ]
+    },
     "status": {
       "enum": [
         "complete",

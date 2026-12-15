@@ -203,7 +203,7 @@ def test_private_record_is_used_by_part_id_and_refused_inside_the_repository(tmp
 
 
 def test_command_line(tmp_path, capsys):
-    assert main(["--public-only", "validate", "synthetic.cmd-eps", "pni.rm3100"]) == 0
+    assert main(["--public-only", "validate", "synthetic.cmd-eps", "st.lis3mdl"]) == 0
     assert main(["--public-only", "--lang", "fr", "validate", "--strict", "ublox.ubx-nav-pvt"]) == 1
     assert "n'est pas rattaché" in capsys.readouterr().out
     assert main(["--public-only", "roundtrip", "synthetic.esc-adcs", str(REPO / "examples/fsw/new_unit_example.yaml")]) == 0

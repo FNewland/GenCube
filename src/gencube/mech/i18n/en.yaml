@@ -53,9 +53,9 @@ action:
 pitch:
   head: "  pitch mm | spacer mm | pin engagement mm (catalogue 3.68 to 6.35) | over maximum mm | top part limit mm with 4 mm below | LibreCube heights fit | boards per 1U | with one adapter blank | free band for the tie plate mm | adapter blank"
   row: "  {pitch} | {spacer} | {eng} | {over} | {top} | {lc} | {n} | {n1} | {tie} | {blank}"
-  blank_fits: "fits in two pitches ({pair} mm): engagement below {low}, above {up} mm, header post {post} mm"
+  blank_fits: "boards either side {pair} mm apart (hardware design): engagement below {low}, above {up} mm, header post {post} mm"
   range: "Pitch range that keeps the ESQ-126-39 engagement inside the catalogue line: {lo} to {hi} mm. No convention in use falls inside it."
-  proposal: "Proposal for the owner: {pitch} mm. The profile still records the pitch as undecided."
+  proposal: "Owner ruling of 15 December 2026: {pitch} mm, recorded in the profile."
 thermal:
   result: "Mid-stack tie as class T1 bracket, four corners of one board to the wall: {low} W/K with the measured spacer joint, {high} W/K with handbook screw joints, {ideal} W/K by conduction alone. At a {rise} K rise: {wlow} to {whigh} W."
   check: "Check of the method: the bracket of research note 11 recomputed gives {value} W/K (note value 0.137)."

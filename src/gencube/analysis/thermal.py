@@ -194,8 +194,7 @@ def lookup(design, root=None) -> AnalysisResult:
     case, reason = orbit.orbit_case(design.orbit)
     h = design.orbit.get("altitude_km")
     if case is None or h is None:
-        res.inside = False
-        res.need(reason or "need.orbit_altitude")
+        res.no_table_entry(reason or "need.orbit_altitude")
         return res
     # dissipation: orbit-average power in the hot case (highest mode power when duties are missing),
     # lowest mode power in the cold case; unknown power counts as zero and is reported by the power lookup

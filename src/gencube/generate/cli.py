@@ -23,6 +23,7 @@ def register(subparsers, lang: str = "en"):
 def _fill(parser, lang: str) -> None:
     parser.add_argument("mission", help=t("cli.help.mission", lang))
     parser.add_argument("-e", "--engineering", help=t("cli.help.engineering", lang))
+    parser.add_argument("--design", help=t("cli.help.design", lang))
     parser.add_argument("-o", "--output", default="out", help=t("cli.help.output", lang))
     parser.add_argument("--doc", action="append", choices=DOCUMENTS, help=t("cli.help.doc", lang))
     parser.add_argument("--languages", default="both", choices=["en", "fr", "both"], help=t("cli.help.languages", lang))
@@ -37,7 +38,7 @@ def _run(args, out=None) -> int:
         print(t("cli.missing_tables", lang, ids=", ".join(missing)), file=sys.stderr)
         return 2
     langs = LANGS if args.languages == "both" else (args.languages,)
-    paths = generate(args.mission, args.engineering, args.output, langs, args.doc, root=root)
+    paths = generate(args.mission, args.engineering, args.output, langs, args.doc, root=root, design_report=args.design)
     for path in paths:
         print(t("cli.wrote", lang, path=str(path)), file=out)
     print(t("cli.done", lang, n=len(paths), out=args.output), file=out)

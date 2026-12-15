@@ -33,7 +33,7 @@ def test_clean_design_is_complete_and_needs_no_adapter(box):
     r = design.report
     assert design.complete and r["status"] == "complete" and not design.errors
     assert [a["status"] for a in r["adapters"]] == ["none_needed"] * 3
-    assert r["stacks"]["main"]["height_mm"] == 45.0 and r["height_budget"]["columns"][0]["fits"]
+    assert r["stacks"]["main"]["height_mm"] == 44.6 and r["height_budget"]["columns"][0]["fits"]
     assert {"pullups_ok", "terminators_ok", "mass_ok", "ground_ok", "export_none", "design_complete"} <= codes(design)
     assert r["data_tiers"]["private_data_used"] is False
     assert r["buses"]["i2c"]["A"]["pullups"]["proposed_at"] == ["obc"]
@@ -78,7 +78,7 @@ def test_adapter_build_with_link_blocked_pins_and_checks(box):
     assert "Before the catalogue board is fitted" in text and "H1-45->H2-27" in text and "switch terminals" in text and "60 ohm" in text
     assert all(set(c) == {"en", "fr"} for c in build.checks_required)
     slot = next(s for s in design.report["stacks"]["main"]["slots"] if s["designator"] == "obc")
-    assert slot["adapter"] == "computer" and slot["height_mm"] == 25.0
+    assert slot["adapter"] == "computer" and slot["height_mm"] == 28.6
     assert design.report["budgets"]["mass"]["adapters"]["count"] == 1
 
 
@@ -154,11 +154,13 @@ def test_height_budget_and_pitch_parameter(box):
     mission = box.mission(parts + [{"designator": f"b{i}", "part": f"t.b{i}", "stack": "main", "position": 4 + i} for i in range(4)])
     design = configure(box.cat(), mission)
     assert "height_over" in codes(design, "error") and design.report["height_budget"]["internal_length_mm"] == 93.5
-    assert design.report["stacks"]["main"]["height_mm"] == 105.0
-    assert "pitch_undecided" in codes(design, "warning")
+    # length between the end adapters, as the mechanical check states it: 5 + 6 x 15 + 1.6 + 8 (rulings R1 and R3)
+    assert design.report["stacks"]["main"]["height_mm"] == 104.6
+    assert "pitch_undecided" not in codes(design)
+    assert design.report["parameters"]["board_pitch_mm"]["basis"] == "profile" and design.report["parameters"]["board_pitch_mm"]["value"] == 15.0
     wide = configure(box.cat(), mission, Parameters(pitch_mm=16.0))
-    assert wide.report["stacks"]["main"]["height_mm"] == 112.0 and "pitch_undecided" not in codes(wide)
-    assert wide.report["parameters"]["board_pitch_mm"] == {"value": 16.0, "basis": "parameter", "profile_status": "undecided", "candidates": [15.0, 15.24, 16.0]}
+    assert wide.report["stacks"]["main"]["height_mm"] == 110.6 and "pitch_undecided" not in codes(wide)
+    assert wide.report["parameters"]["board_pitch_mm"] == {"value": 16.0, "basis": "parameter", "profile_status": "decided", "candidates": [15.0, 15.24, 16.0]}
     roomy = configure(box.cat(), mission, Parameters(end_allowance_mm=5.0))
     assert "height_over" not in codes(roomy)
     tall = board("t.tall")

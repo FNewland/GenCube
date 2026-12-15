@@ -6,11 +6,11 @@ Status of this output: open-hardware design and analysis, unbuilt, unverified, n
 
 | Pitch (mm) | Spacer (mm) | Pin engagement (mm), catalogue 3.68 to 6.35 | Over the maximum (mm) | Tallest part above the board with 4 mm below (mm) | LibreCube heights fit | Boards per 1U | Boards per 1U with one adapter blank | Free band for the tie plate (mm) | Adapter blank |
 |---|---:|---:|---:|---:|---|---:|---:|---:|---|
-| 15 | 13.40 | 8.24 | +1.89 | 9.00 | yes | 6 | 5 | 2.40 | fits in two pitches (30.00 mm): engagement below 5.84, above 5.84 mm, header post 5.84 mm |
-| 15.24 | 13.64 | 8.00 | +1.65 | 9.24 | yes | 6 | 5 | 2.64 | fits in two pitches (30.48 mm): engagement below 5.84, above 5.36 mm, header post 5.84 mm |
-| 16 | 14.40 | 7.24 | +0.89 | 10.00 | yes | 5 | 4 | 3.40 | fits in two pitches (32.00 mm): engagement below 5.34, above 4.34 mm, header post 5.84 mm |
-| 16.84 (15.24 mm spacer) | 15.24 | 6.40 | +0.05 | 10.84 | yes | 5 | 4 | 4.24 | fits in two pitches (33.68 mm): engagement below 5.95, above 4.34 mm, header post 8.13 mm |
+| 15 | 13.40 | 8.24 | +1.89 | 9.00 | yes | 6 | 5 | 2.40 | boards either side 28.60 mm apart (hardware design): engagement below 5.84, above 7.24 mm, header post 5.84 mm |
+| 15.24 | 13.64 | 8.00 | +1.65 | 9.24 | yes | 6 | 5 | 2.64 | boards either side 28.60 mm apart (hardware design): engagement below 5.84, above 7.24 mm, header post 5.84 mm |
+| 16 | 14.40 | 7.24 | +0.89 | 10.00 | yes | 5 | 5 | 3.40 | boards either side 28.60 mm apart (hardware design): engagement below 5.84, above 7.24 mm, header post 5.84 mm |
+| 16.84 (15.24 mm spacer) | 15.24 | 6.40 | +0.05 | 10.84 | yes | 5 | 4 | 4.24 | boards either side 28.60 mm apart (hardware design): engagement below 5.84, above 7.24 mm, header post 5.84 mm |
 
 Pitch range that keeps the ESQ-126-39 engagement inside the catalogue line: 16.89 to 19.56 mm. No convention in use falls inside it.
 
-Proposal for the owner: 15.0 mm. The profile still records the pitch as undecided.
+Owner ruling of 15 December 2026: 15.0 mm, recorded in the profile.

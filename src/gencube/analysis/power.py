@@ -150,8 +150,12 @@ def run_grid(root=None) -> dict:
                           second_check=t.both("second_check.power"))
 
 
-def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
-    """Generation margin, eclipse energy, depth of discharge and battery bus current for one design."""
+def lookup(design, root=None, policy: dict | None = None, heater_w: dict | None = None) -> AnalysisResult:
+    """Generation margin, eclipse energy, depth of discharge and battery bus current for one design.
+
+    Loads carry the contingency of the margin policy. ``heater_w`` is the heater power per class T3 part from the
+    thermal lookup; it is added to the eclipse load. A design with a class T3 part and no heater figure gives unknown.
+    """
     res = AnalysisResult(ID)
     env = Envelope.load(ID, root)
     data = inputs("power", root)
@@ -159,8 +163,7 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
     case, reason = orbit.orbit_case(design.orbit)
     h = design.orbit.get("altitude_km")
     if case is None or h is None:
-        res.inside = False
-        res.need(reason or "need.orbit_altitude")
+        res.no_table_entry(reason or "need.orbit_altitude")
         return res
     load, unknown = design.orbit_average_power()
     res.values["orbit_average_load_w"] = load
@@ -168,6 +171,9 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
     if unknown:
         res.need("need.power_unknown", items=", ".join(unknown))
     margin_policy = float(policy["power_system_margin"])
+    table = policy["contingency_by_confidence"]
+    load_cont = design.orbit_average_power_with_contingency(table)
+    res.values["orbit_average_load_with_contingency_w"] = load_cont
 
     # generation
     layout, attitude = design.panel_layout, design.attitude
@@ -184,19 +190,29 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
             if load is None:
                 res.checks.append(Check("check.power.generation", gen_min, "W", status="unknown", note_key="note.power.no_duty"))
             else:
-                margin = gen_min / load - 1.0 if load > 0 else None
+                margin = gen_min / load_cont - 1.0 if load_cont > 0 else None
                 status = "unknown" if unknown else margin_status(margin, margin_policy)
-                res.checks.append(Check("check.power.generation", gen_min, "W", limit=load, margin=None if margin is None else 100 * margin,
+                res.checks.append(Check("check.power.generation", gen_min, "W", limit=load_cont, margin=None if margin is None else 100 * margin,
                                         margin_unit="%", status=status, params={"policy": 100 * margin_policy, "layout": layout, "attitude": attitude}))
         except OutsideGrid as exc:
             res.add_outside(exc)
             res.need("need.power_outside", axis=exc.axis, value=str(exc.value))
 
     # eclipse energy and depth of discharge
-    eclipse_load = load
+    eclipse_basic, eclipse_cont, eclipse_unknown = load, load_cont, list(unknown)
     if design.eclipse_mode and design.eclipse_mode in design.modes:
-        eclipse_load, _ = design.mode_power(design.eclipse_mode)
-    res.values["eclipse_load_w"] = eclipse_load
+        eclipse_basic, eclipse_unknown = design.mode_power(design.eclipse_mode)
+        eclipse_cont, _ = design.mode_power_with_contingency(design.eclipse_mode, table)
+    t3 = [p.designator for p in design.parts if p.thermal_class == "T3"]
+    heater_missing = [d for d in t3 if heater_w is None or d not in heater_w]
+    heater = sum(float(v) for v in (heater_w or {}).values())
+    eclipse_load = None if eclipse_cont is None else eclipse_cont + heater
+    # the load used for the eclipse checks: with contingency, plus the heater of each class T3 part
+    res.values.update(eclipse_load_w=eclipse_load, eclipse_load_basic_w=eclipse_basic, eclipse_load_with_contingency_w=eclipse_cont,
+                      eclipse_heater_w=heater, eclipse_heater_missing=heater_missing, eclipse_unknown_power=eclipse_unknown)
+    eclipse_incomplete = bool(eclipse_unknown or heater_missing)
+    if heater_missing:
+        res.need("need.power_heater", items=", ".join(heater_missing))
     cap = design.battery_wh.value
     if eclipse_load is None:
         res.checks.append(Check("check.power.dod", status="unknown", note_key="note.power.no_duty"))
@@ -205,7 +221,10 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
             x = min(max(eclipse_load, LOAD_AXIS_W[0]), 1e9)
             energy = env.lookup("eclipse_energy_wh", orbit_case=case, altitude_km=h, load_w=x) * (eclipse_load / x)
             res.values["eclipse_energy_wh"] = energy
-            res.checks.append(Check("check.power.eclipse_energy", energy, "Wh", status="ok"))
+            res.checks.append(Check("check.power.eclipse_energy", energy, "Wh", status="unknown" if eclipse_incomplete else "ok",
+                                    params={"basic": round(eclipse_basic, 2), "cont": round(eclipse_cont, 2), "heater": round(heater, 2),
+                                            "total": round(eclipse_load, 2)},
+                                    note_key="note.power.eclipse_lower_bound" if eclipse_incomplete else "note.power.eclipse_load"))
             if cap is None:
                 res.checks.append(Check("check.power.dod", status="unknown", note_key="note.power.no_battery"))
                 res.need("need.power_battery")
@@ -220,7 +239,8 @@ def lookup(design, root=None, policy: dict | None = None) -> AnalysisResult:
                     res.add_outside(OutsideGrid("capacity_wh", cap, grid))
                 status = "ok" if dod <= limit else ("low" if dod <= 2 * limit else "fail")
                 res.checks.append(Check("check.power.dod", 100 * dod, "%", limit=100 * limit, margin=100 * (limit - dod), margin_unit="%",
-                                        status=status if not unknown else "unknown", confidence=design.battery_wh.confidence))
+                                        status=status if not (unknown or eclipse_incomplete) or status == "fail" else "unknown",
+                                        confidence=design.battery_wh.confidence))
         except OutsideGrid as exc:
             res.add_outside(exc)
             res.need("need.power_outside", axis=exc.axis, value=str(exc.value))

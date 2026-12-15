@@ -26,7 +26,7 @@ python -m gencube.mech --lang fr parts                # pièces et masses
 python -m gencube.mech --lang fr build                # plans, fiches, liste de téléversement, tables, fichiers STEP
 ```
 
-`check-stack` renvoie 0 quand l'empilement est dans l'enveloppe et complet, 1 sinon. Les identifiants, les clés et les options restent en anglais.
+`check-stack` renvoie 0 quand l'empilement est dans l'enveloppe et complet, 1 sinon. Pour un fichier de mission, il reprend le plan d'emplacements du configurateur (catalogue public) : pas entre cartes lu dans le profil, 13,6 mm de plus sous chaque carte qui demande un adaptateur (`gencube hw height`) ; sa longueur d'empilement est donc celle du rapport de conception. Les identifiants, les clés et les options restent en anglais.
 
 ## Emplacements
 

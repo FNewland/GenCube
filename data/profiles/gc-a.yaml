@@ -43,11 +43,11 @@ bus_rules:
   can_terminators_per_bus: 2
   i2c_pullup_sets_per_bus: 1
 board_pitch:
-  status: undecided
-  value: null
+  status: decided
+  value: 15.0
   unit: mm
   candidates: [15.0, 15.24, 16.0]
-  note: "One pitch per stack cage. 15 mm (Pumpkin, ISISPACE), 15.24 mm (PC/104), 16 mm (LibreCube) are the conventions found."
+  note: "Owner ruling of 15 December 2026: 15.0 mm. One pitch per stack cage. 15 mm (Pumpkin, ISISPACE), 15.24 mm (PC/104), 16 mm (LibreCube) are the conventions found; the candidates are kept as a record."
 battery_voltage_class:
   status: decided
   value: "2S"

@@ -12,10 +12,10 @@ Masse de chaque élément avec le niveau de confiance de sa valeur. Un élément
 | obc | SpaceLab UFSC OBDH 2.0 | 1 | 60 | supposé | 20 % | 72 |
 | radio | Libre Space Foundation SatNOGS COMMS | 1 | 90 | supposé | 20 % | 108 |
 | payload | Sensor payload | 1 | 150 | supposé | 20 % | 180 |
-| structure | 1U structure with rods and spacers | 1 | 180 | supposé | 20 % | 216 |
-| panels | Body solar panels | 4 | 50 | extrait, pas encore vérifié dans le document | 10 % | 220 |
-| antenna | UHF deployable antenna | 1 | 90 | supposé | 20 % | 108 |
-| harness | Harness and fasteners | 1 | 50 | supposé | 20 % | 60 |
+| structure | Structure 1U avec tiges et entretoises | 1 | 180 | supposé | 20 % | 216 |
+| panels | Panneaux solaires de corps | 4 | 50 | extrait, pas encore vérifié dans le document | 10 % | 220 |
+| antenna | Antenne UHF déployable | 1 | 90 | supposé | 20 % | 108 |
+| harness | Harnais et visserie | 1 | 50 | supposé | 20 % | 60 |
 | Total |  |  | 920 |  |  | 1 074 |
 
 ## Marge par rapport à la limite de masse au lancement

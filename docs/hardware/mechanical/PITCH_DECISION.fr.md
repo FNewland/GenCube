@@ -1,8 +1,8 @@
 # Pas des cartes : aide à la décision
 
-**Statut : proposition pour le responsable. Analyse seulement ; non construit, non vérifié, pas pour le vol.** English: [PITCH_DECISION.md](PITCH_DECISION.md)
+**Statut : décidé par le responsable le 15 décembre 2026 à 15,0 mm (enregistré dans `data/profiles/gc-a.yaml`) ; cette note est conservée comme justification. Analyse seulement ; non construit, non vérifié, pas pour le vol.** English: [PITCH_DECISION.md](PITCH_DECISION.md)
 
-Le profil `GC-A` enregistre le pas des cartes comme non décidé, avec trois candidats : 15, 15,24 et 16 mm. Les chiffres de chacun sont dans [PITCH_TABLE.fr.md](PITCH_TABLE.fr.md), calculés par `python -m gencube.mech --lang fr pitch` à partir de `data/mech/pitch_options.yaml`. Les valeurs de connecteurs viennent de la note de recherche 10 (sections A1.3, A2 et B1.4).
+Avant la décision, le profil `GC-A` donnait trois candidats : 15, 15,24 et 16 mm. Les chiffres de chacun sont dans [PITCH_TABLE.fr.md](PITCH_TABLE.fr.md), calculés par `python -m gencube.mech --lang fr pitch` à partir de `data/mech/pitch_options.yaml`. Les valeurs de connecteurs viennent de la note de recherche 10 (sections A1.3, A2 et B1.4).
 
 ## La question de la profondeur d'insertion
 
@@ -30,7 +30,7 @@ Le compte de six cartes suppose 92 mm entre les adaptateurs d'extrémité et des
 
 ## Le pas avec une carte d'adaptation insérée
 
-Une carte d'adaptation occupe un emplacement de carte. Les cartes de part et d'autre sont à deux pas l'une de l'autre, et les deux entretoises de ce double intervalle sont coupées pour positionner la carte d'adaptation. La plus petite distance qui en loge une est de 28,6 mm (la note de recherche 10 donne 28 à 29 mm) ; 30,0, 30,48 et 32,0 mm conviennent donc. À 15 mm, la carte d'adaptation repose avec sa barrette en appui sur l'embase du dessous ; les deux engagements valent 5,84 mm, dans les lignes de catalogue des deux connecteurs. À 16 mm, elle doit être relevée de 0,5 mm et l'engagement supérieur est à son minimum de 4,34 mm.
+Une carte d'adaptation se place entre deux cartes. La distance entre ces deux cartes est lue dans la conception matérielle électrique (`gencube hw height`) : 28,6 mm, soit un pas de 15 mm plus 13,6 mm (la note de recherche 10 donne 28 à 29 mm). Les deux entretoises de cet intervalle sont coupées pour positionner la carte d'adaptation. Elle repose avec sa barrette en appui sur l'embase du dessous, avec un engagement inférieur de 5,84 mm ; l'engagement supérieur vaut 7,24 mm, le maximum du catalogue pour l'embase de la carte d'adaptation. Deux hauteurs de corps de connecteur de ce bilan sont des estimations.
 
 Ces chiffres reposent sur deux hauteurs de corps de connecteurs (2,5 mm pour la barrette TSM, 8,5 mm pour l'embase SSM) absentes des pages de catalogue lues. Elles sont marquées inconnues dans le fichier de données. Mesurer les deux pièces avant de couper des entretoises.
 
@@ -40,7 +40,7 @@ Ces chiffres reposent sur deux hauteurs de corps de connecteurs (2,5 mm pour la 
 
 - La plupart des cartes d'empilement du commerce sont conçues pour ce pas, et ses règles de hauteur (7 mm dessus, 4 mm dessous) sont celles qu'impriment les fabricants.
 - Il donne six cartes par U, ou cinq avec une carte d'adaptation.
-- Une carte d'adaptation tient dans exactement deux pas, en appui, avec les deux engagements dans les lignes du catalogue.
+- Une carte d'adaptation ajoute 13,6 mm à l'empilement (valeur de la conception matérielle), en appui ; l'engagement supérieur est alors au maximum du catalogue.
 - Les cartes LibreCube se montent encore, avec le jeu minimal.
 
 Ce qu'il coûte : le plus grand dépassement de la profondeur d'insertion du catalogue (1,89 mm), la plaque d'attache la plus mince (2,0 mm dans une bande de 2,4 mm), et pas de place pour une carte qui utilise les 11 mm de hauteur supérieure permis par l'ISO 17981, laquelle doit alors aller en haut de l'empilement.

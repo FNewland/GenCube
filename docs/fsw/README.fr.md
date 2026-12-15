@@ -32,7 +32,7 @@ Les options générales se placent en premier : `--lang en|fr`, `--private DOSSI
 | `pus_mapping.yaml` | Règle qui fait correspondre commandes et rapports aux services PUS-C |
 | `units/*.yaml` | Fiches publiques : équipements synthétiques (un ou plusieurs par famille de protocole, signalés comme tels) et fiches ouvertes |
 
-Fiches ouvertes du dépôt : `pni.rm3100` et `st.lis3mdl` (tables de registres lues dans des pilotes Zephyr sous licence Apache-2.0), `ublox.ubx-nav-pvt` (trame UBX et message NAV-PVT, d'après un en-tête Zephyr sous licence Apache-2.0), `nmea0183.gga-rmc` (phrases GGA et RMC, d'après la description publique du projet gpsd). Leur niveau de confiance est `second_hand` : les vérifier dans le document du fabricant avant tout usage en vol.
+Fiches ouvertes du dépôt : `st.lis3mdl` (table de registres lue dans un pilote Zephyr sous licence Apache-2.0), `ublox.ubx-nav-pvt` (trame UBX et message NAV-PVT, d'après un en-tête Zephyr sous licence Apache-2.0), `nmea0183.gga-rmc` (phrases GGA et RMC, d'après la description publique du projet gpsd). Leur niveau de confiance est `second_hand` : les vérifier dans le document du fabricant avant tout usage en vol.
 
 ## Décrire un nouvel équipement
 
@@ -106,7 +106,7 @@ Ces numéros ont été écrits de mémoire à partir de l'ECSS-E-ST-70-41C et n'
 
 | Vérification | État |
 |---|---|
-| Aller-retour de chaque fiche publique à travers son simulateur généré | Exécuté dans les tests (17 fiches) |
+| Aller-retour de chaque fiche publique à travers son simulateur généré | Exécuté dans les tests (16 fiches) |
 | Propriétés des tramages et des sommes de contrôle (aller-retour, découpage de flux, resynchronisation, un bit inversé) | Exécuté dans les tests avec `hypothesis` ; valeurs de contrôle normalisées pour chaque CRC |
 | Validateur : chaque genre d'erreur de la liste de test est détecté, avec des messages dans les deux langues | Exécuté dans les tests |
 | XTCE par rapport au schéma XTCE 1.2 | Exécuté quand le fichier de schéma est présent sur la machine (`GENCUBE_XTCE_XSD` ou `~/.gencube/cache/xtce/SpaceSystemV1.2.xsd`, avec `xml.xsd` à côté). Le schéma n'est pas livré dans le dépôt. Les tests de structure s'exécutent toujours |

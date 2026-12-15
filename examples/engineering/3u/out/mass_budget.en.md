@@ -15,12 +15,12 @@ Mass of each item with the confidence of its value. An item whose mass nobody ha
 | stx | ISISPACE TXS / TXS2 S-band transmitter | 1 | 132 | extracted, not yet checked against the document | 10 % | 145 |
 | tray | GenCube Unit tray | 1 | 120 | assumed | 20 % | 144 |
 | payload | Camera | 1 | 1 500 | assumed | 20 % | 1 800 |
-| structure | Structure 3U avec tiges et entretoises | 1 | 420 | assumed | 20 % | 504 |
-| panels | Panneaux solaires de corps | 4 | 150 | extracted, not yet checked against the document | 10 % | 660 |
-| wings | Ailes 3U déployables | 2 | 220 | assumed | 20 % | 528 |
-| antenna | Antenne UHF déployable | 1 | 90 | assumed | 20 % | 108 |
-| patch | Antenne patch en bande S | 1 | 60 | extracted, not yet checked against the document | 10 % | 66 |
-| harness | Harnais et visserie | 1 | 150 | assumed | 20 % | 180 |
+| structure | 3U structure with rods and spacers | 1 | 420 | assumed | 20 % | 504 |
+| panels | Body solar panels | 4 | 150 | extracted, not yet checked against the document | 10 % | 660 |
+| wings | Deployable 3U wings | 2 | 220 | assumed | 20 % | 528 |
+| antenna | UHF deployable antenna | 1 | 90 | assumed | 20 % | 108 |
+| patch | S-band patch antenna | 1 | 60 | extracted, not yet checked against the document | 10 % | 66 |
+| harness | Harness and fasteners | 1 | 150 | assumed | 20 % | 180 |
 | Total |  |  | 4 066 |  |  | 4 782 |
 
 ## Margin against the launch mass limit

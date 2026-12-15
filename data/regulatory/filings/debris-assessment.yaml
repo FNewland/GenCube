@@ -38,7 +38,7 @@ rules:
     text: {en: "A LEO satellite is at least 10 cm in its smallest dimension, deployables excluded.", fr: "Un satellite en orbite basse mesure au moins 10 cm dans sa plus petite dimension, éléments déployables exclus."}
   - id: D10
     kind: max
-    input: inputs.debris.post_mission_lifetime_years
+    input: computed.debris.post_mission_lifetime_years
     limit: 5
     unit: years
     text: {en: "A LEO satellite de-orbits as soon as practicable and no later than five years after the end of its operational life.", fr: "Un satellite en orbite basse est désorbité dès que possible et au plus tard cinq ans après la fin de sa vie opérationnelle."}
@@ -115,8 +115,9 @@ groups:
       - {id: mass, label: {en: "Mass (kg)", fr: "Masse (kg)"}, type: number, scope: mission, from: inputs.platform.mass_kg, clause: "D3"}
       - {id: area_to_mass, label: {en: "Area-to-mass ratio (m2/kg)", fr: "Rapport surface sur masse (m2/kg)"}, type: number, scope: mission, from: inputs.platform.area_to_mass_m2_per_kg, clause: "D3"}
       - {id: propulsion, label: {en: "Active propulsion fitted", fr: "Propulsion active installée"}, type: boolean, scope: generic, from: inputs.platform.propulsion, clause: "D15"}
-      - {id: orbital_lifetime, label: {en: "Orbital lifetime from deployment (years)", fr: "Durée de vie orbitale depuis le déploiement (années)"}, type: number, scope: mission, from: inputs.debris.orbital_lifetime_years, clause: "D10"}
-      - {id: post_mission_lifetime, label: {en: "Time in orbit after end of operational life (years)", fr: "Durée en orbite après la fin de la vie opérationnelle (années)"}, type: number, scope: mission, from: inputs.debris.post_mission_lifetime_years, clause: "D10"}
+      - {id: orbital_lifetime, label: {en: "Orbital lifetime from deployment (years)", fr: "Durée de vie orbitale depuis le déploiement (années)"}, type: number, scope: mission, from: computed.debris.orbital_lifetime_years, clause: "D10"}
+      - {id: post_mission_lifetime, label: {en: "Time in orbit after end of operational life (years)", fr: "Durée en orbite après la fin de la vie opérationnelle (années)"}, type: number, scope: mission, from: computed.debris.post_mission_lifetime_years, clause: "D10"}
+      - {id: lifetime_basis, label: {en: "Basis of the lifetime figures (computed by the analysis, or declared)", fr: "Origine des durées de vie (calculées par l'analyse, ou déclarées)"}, type: long_text, scope: mission, from: computed.debris.basis_text, clause: "D10"}
       - {id: disposal_method, label: {en: "Disposal method", fr: "Méthode d'élimination"}, type: long_text, scope: generic, from: inputs.debris.disposal_method, clause: "D10"}
       - {id: disposal_reliability, label: {en: "Probability of successful disposal", fr: "Probabilité de réussite de l'élimination"}, type: number, scope: generic, from: inputs.debris.disposal_reliability, clause: "D11"}
       - {id: collision_probability_large, label: {en: "Collision probability, objects larger than 10 cm", fr: "Probabilité de collision, objets de plus de 10 cm"}, type: number, scope: mission, from: inputs.debris.collision_probability_large, clause: "D6"}

@@ -30,6 +30,5 @@ clearance_mm: {value: 0.4, confidence: assumed, note: "Smallest gap kept between
 usable_stack_height_1u_mm: {value: 92.0, confidence: assumed, note: "See data/mech/cage.yaml."}
 end_gaps_mm: {below_first_board: 5.0, above_last_board: 8.0, confidence: assumed}
 proposal:
-  pitch_mm: 15.0
-  status: "proposal for the owner; data/profiles/gc-a.yaml still records board_pitch as undecided"
-  confidence: assumed
+  status: "decided by the owner on 15 December 2026; the value is in data/profiles/gc-a.yaml (board_pitch) and is read from there"
+  confidence: confirmed

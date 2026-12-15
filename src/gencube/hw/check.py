@@ -40,9 +40,13 @@ class CheckResult:
     passed: bool | None
     params: dict[str, Any] = field(default_factory=dict)
     details: list[str] = field(default_factory=list)
+    #: items the description itself leaves open (a hazard answered ``not_addressed``); such a check is not a pass
+    open_items: list[str] = field(default_factory=list)
 
     @property
     def status(self) -> str:
+        if self.open_items and self.passed is not False:
+            return "open"
         return {True: "pass", False: "fail", None: "not_applicable"}[self.passed]
 
 
@@ -513,7 +517,14 @@ def check_hazard_coverage(board: Board) -> CheckResult:
     extra = sorted(set(board.hazards) - set(HAZARDS))
     if extra:
         bad.append(f"unknown hazards {extra}")
-    return CheckResult("hazard_coverage", not bad, {"hazards": len(wanted)}, bad)
+    # an answer of not_addressed is recorded, and it is not a pass: the hazard stays open on this board
+    left_open = [h for h in wanted if (board.hazards.get(h) or {}).get("by") == "not_addressed"]
+    if bad:
+        return CheckResult("hazard_coverage", False, {"hazards": len(wanted)}, bad, left_open)
+    if left_open:
+        return CheckResult("hazard_coverage", None, {"hazards": len(wanted), "open": len(left_open), "names": ", ".join(left_open)},
+                           [f"{h}: {(board.hazards[h].get('note') or 'not addressed')}" for h in left_open], left_open)
+    return CheckResult("hazard_coverage", True, {"hazards": len(wanted)}, bad)
 
 
 def check_status(board: Board) -> CheckResult:

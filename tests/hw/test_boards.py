@@ -50,16 +50,23 @@ def test_blank_core_and_open_pins(boards, board_id):
 
 @pytest.mark.parametrize("board_id", BLANKS)
 def test_blank_applicable_checks_all_ran(boards, board_id):
-    ran = {r.code for r in check_board(boards[(board_id, "GC-A")]) if r.passed is True}
+    results = check_board(boards[(board_id, "GC-A")])
+    ran = {r.code for r in results if r.passed is True}
     assert {"core_continuity", "non_core_open", "no_inhibit_routing", "power_pin_current", "single_link_power_short",
-            "two_link_rule", "service_lines", "bus_rules", "mechanical", "link_area", "hazard_coverage", "status"} <= ran
+            "two_link_rule", "service_lines", "bus_rules", "mechanical", "link_area", "status"} <= ran
+    # defect D16: the blanks answer two hazards with not_addressed, so the hazard check is open, no longer a pass
+    hazards = next(r for r in results if r.code == "hazard_coverage")
+    assert hazards.status == "open" and hazards.passed is None and hazards.open_items == ["logic_levels", "i2c_multi_master"]
 
 
 def test_bench_applicable_checks_all_ran(boards):
-    ran = {r.code for r in check_board(boards[(BENCH, "GC-A")]) if r.passed is True}
+    results = check_board(boards[(BENCH, "GC-A")])
+    ran = {r.code for r in results if r.passed is True}
     assert {"non_core_open", "bench_default_isolated", "slot_isolation", "bench_core_bus", "no_inhibit_routing",
-            "power_pin_current", "single_link_power_short", "two_link_rule", "bus_rules", "ground_reference", "mechanical",
-            "hazard_coverage"} <= ran
+            "power_pin_current", "single_link_power_short", "two_link_rule", "bus_rules", "ground_reference", "mechanical"} <= ran
+    # defect D16: one hazard of the bench board is answered not_addressed, so the hazard check is open, no longer a pass
+    hazards = next(r for r in results if r.code == "hazard_coverage")
+    assert hazards.status == "open" and hazards.open_items == ["i2c_multi_master"]
 
 
 def test_bench_slots(boards):

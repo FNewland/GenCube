@@ -39,6 +39,8 @@ def _mission_args(p: argparse.ArgumentParser, lang: str) -> None:
     p.add_argument("--today", help=_h("today", lang))
     p.add_argument("--root", help=_h("root", lang))
     p.add_argument("--private", help=_h("private", lang))
+    p.add_argument("--engineering", help=_h("engineering", lang))
+    p.add_argument("--design", help=_h("design", lang))
 
 
 def _report_args(p: argparse.ArgumentParser, lang: str) -> None:
@@ -76,7 +78,8 @@ def _build(parser: argparse.ArgumentParser, lang: str) -> None:
 
 def _context(args):
     today = date.fromisoformat(args.today) if args.today else None
-    return load_all(args.mission, args.org, args.inputs, private=args.private, variant=args.variant, today=today, root=args.root)
+    return load_all(args.mission, args.org, args.inputs, private=args.private, variant=args.variant, today=today, root=args.root,
+                    engineering=getattr(args, "engineering", None), design_report=getattr(args, "design", None))
 
 
 def _emit(args, markdown: str, data: dict) -> None:

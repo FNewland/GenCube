@@ -410,6 +410,23 @@ def _verify(board: Board, build: AdapterBuild, part: PartRecord | None, result: 
         if stack_pins and pin not in stack_pins:
             add("mapped_pin_not_in_table", WARNING, pin=pin, function=function)
 
+    # 3b. the board must get a supply: a build that leaves every supply input open is never a pass
+    if part is not None and stack_pins:
+        from gencube.core.check import supply_state
+
+        on_rail = [pin for pin in stack_pins if pin in upper.pins and root_function.get(uf.find(upper.node(pin))) in RAILS]
+        state, pins = supply_state(part, on_rail)
+
+        def named(names: list[str]) -> str:
+            return ", ".join(f"{p} ({stack_pins[p].vendor_name})" if stack_pins[p].vendor_name else p for p in names)
+
+        if state == "open_rail":
+            add("board_unpowered", ERROR, part=part.id, pins=named(pins))
+        elif state == "open_unidentified":
+            add("board_supply_undefined", INCOMPLETE, part=part.id, pins=named(pins))
+        elif state == "no_supply_pin":
+            add("board_supply_unknown", INCOMPLETE, part=part.id)
+
     # 4. single-link errors in the built state, with the part's power pins as further power nets
     extra: dict[str, str] = {}
     for pin, assignment in stack_pins.items():

@@ -18,6 +18,7 @@ profile: GC-A
 orbit:
   type: sso
   altitude_km: {value: 500, unit: km, confidence: assumed}
+  ltan: "10:30"   # assumed, as for the 3U reference; without a local time the orbit, power and thermal lookups answer unknown
 launch:
   baseline: rideshare_free_flyer
   qualification_route: fleet
@@ -35,7 +36,8 @@ parts:
   - {designator: obc, part: spacelab.obdh2, stack: main, position: 2}
   - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 3}
   - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
-  - {designator: end-adapter, part: gencube.mech.end-adapter, slot: "stack ends", quantity: 2}
+  - {designator: end-adapter, part: gencube.mech.end-adapter.generic-midside-4xm3, slot: "stack end, nut side", note: "generic interface pattern until the structure vendor's pattern is uploaded"}
+  - {designator: end-adapter-fixed, part: gencube.mech.end-adapter.generic-midside-4xm3.tapped, slot: "stack end, fixed side"}
 harness:
   - {id: W1, from: obc, to: payload, port_class: P1, note: "I2C and 3.3 V to the sensor board"}
 operations:

@@ -110,7 +110,16 @@ def check(ctx, root: str | Path | None = None) -> DebrisReport:
                 detail = "meets_exactly"
             if ok and rule.encouraged is not None and value < rule.encouraged:
                 detail = "below_encouraged"
-            results.append(RuleResult(rule, "pass" if ok else "fail", value=value, detail_key=detail, detail_params={"encouraged": rule.encouraged}))
+            params: dict = {"encouraged": rule.encouraged}
+            if rule.input == "computed.debris.post_mission_lifetime_years":
+                # say where the figure comes from: computed by the analysis, or declared (typed in), never left implicit
+                d = ctx.computed["debris"]
+                detail = "lifetime_inconsistent" if d.get("inconsistent") else f"lifetime_{d['basis']}"
+                orbital = d["orbital_lifetime_years"]
+                params = {"orbital": orbital if isinstance(orbital, (int, float)) else "-", "life": d["operational_life_years"] if d["operational_life_years"] is not None else "-",
+                          "declared": d["declared_post_mission_years"] if d["declared_post_mission_years"] is not None else "-",
+                          "case": (d["analysis"] or {}).get("case") or "-"}
+            results.append(RuleResult(rule, "pass" if ok else "fail", value=value, detail_key=detail, detail_params=params))
         elif kind == "propulsion_above":
             apogee, path = _val(ctx, rule.input)
             if apogee is None:

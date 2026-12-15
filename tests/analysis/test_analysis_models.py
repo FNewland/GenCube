@@ -174,7 +174,7 @@ def test_radiation_table_reproduces_anchors_and_is_monotonic():
 # ---- structure --------------------------------------------------------------------------------
 def test_rod_stress_hand_formula():
     n, m, a = 4, 0.15, 21.3
-    L = 5 * 0.01524
+    L = 5 * 0.015                                    # ruling R1: 15.0 mm pitch, read from the profile
     M = n * m * a * G0 * L / 8                       # simply supported, uniform load
     I_rod = np.pi * 0.003**4 / 64
     sigma = M / 4 * 0.0015 / I_rod                   # four rods share the moment

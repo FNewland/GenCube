@@ -376,6 +376,41 @@ def check_stack(cat: Catalogue, profile_id: str, selections: list[tuple[str, dic
     return check_boards(profile, boards, completeness)
 
 
+#: Backbone rails a board can draw its supply from.
+RAIL_FUNCTIONS = {SignalFunction.P5V, SignalFunction.P3V3, SignalFunction.VBAT}
+#: Boards that feed the rails; their own supply is not judged here.
+SUPPLY_SOURCE_CATEGORIES = {Category.eps, Category.battery, Category.solar_panel}
+
+
+def supply_state(part: PartRecord, connected_pins) -> tuple[str, list[str]]:
+    """Whether a stack board gets a supply from the backbone, given the board pins that reach a backbone rail.
+
+    Returns a state and the supply input pins concerned:
+
+    * ``source``: the board feeds the rails (power system, battery); not judged.
+    * ``unknown``: no pin table, so nothing can be said.
+    * ``powered``: at least one supply input reaches a rail.
+    * ``open_rail``: the pin table names 5 V, 3.3 V or battery inputs and none reaches a rail. The build is wrong.
+    * ``open_unidentified``: the only supply pins are of function ``P_OTHER`` (rail not identified) and are left open.
+    * ``no_supply_pin``: the pin table shows no supply input at all.
+    """
+    if part.category in SUPPLY_SOURCE_CATEGORIES:
+        return "source", []
+    pins = part.stack.pins if part.stack is not None else {}
+    if not pins:
+        return "unknown", []
+    connected = set(connected_pins)
+    supply = {name: a for name, a in pins.items() if function_kind(a.function) == "power" and a.function != SignalFunction.SW_OUT and a.direction != Direction.out}
+    if any(name in connected for name in supply):
+        return "powered", sorted(n for n in supply if n in connected)
+    rails = sorted(n for n, a in supply.items() if a.function in RAIL_FUNCTIONS)
+    if rails:
+        return "open_rail", rails
+    if supply:
+        return "open_unidentified", sorted(supply)
+    return "no_supply_pin", []
+
+
 def proposal_to_build(proposal: AdapterProposal, profile: BackboneProfile, options: dict[str, str] | None = None) -> AdapterBuild:
     """Turn an adapter proposal into a draft AdapterBuild: core pins straight through, everything else open."""
     return AdapterBuild(

@@ -15,7 +15,7 @@ import math
 from dataclasses import dataclass, field, asdict
 
 from . import beam
-from .data import load, material, val
+from .data import load, material, profile_pitch_mm, val
 from .loads import G0, design_acceleration, factors, rigid_acceleration_g, spectrum, Spectrum
 
 N_COLUMNS = 4
@@ -25,7 +25,7 @@ N_COLUMNS = 4
 class Cage:
     """Geometry and materials of one stack cage."""
 
-    pitch_mm: float = 15.0
+    pitch_mm: float = field(default_factory=profile_pitch_mm)   # the profile is the source of the pitch
     board_thickness_mm: float = 1.6
     spacer_od_mm: float = 6.0
     spacer_bore_mm: float = 3.2
@@ -39,7 +39,7 @@ class Cage:
         cage = load("cage")
         fast = load("fasteners")
         args = dict(
-            pitch_mm=pitch_mm if pitch_mm is not None else 15.0,
+            pitch_mm=pitch_mm if pitch_mm is not None else profile_pitch_mm(),
             board_thickness_mm=cage["board"]["thickness_mm"],
             spacer_od_mm=cage["spacer"]["outer_diameter_mm"], spacer_bore_mm=cage["spacer"]["bore_mm"],
             spacer_material=cage["spacer"]["material"], rod_material=fast["proposal"]["rod_material"],

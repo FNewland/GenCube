@@ -2,17 +2,17 @@
 
 Mission `ref-1u-gc-a`, taille 1U, profil GC-A, référence 0.1 du 2026-12-15.
 
-**État.** La conception est INCOMPLÈTE : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).
+**État.** La conception est INCOMPLÈTE : 48 élément(s) à définir ou à téléverser pour 6 pièce(s).
 
-Constats : 0 erreur(s), 13 avertissement(s), 6 remarque(s).
+Constats : 0 erreur(s), 15 avertissement(s), 5 remarque(s).
 
 Ce rapport n'emploie que des données du niveau public.
 
 ## Paramètres et hypothèses
 
-- Pas entre cartes de 15,00 mm (supposé : le profil ne le fixe pas encore).
+- Pas entre cartes de 15,00 mm (tiré du profil).
 - Sur la longueur de rail, 20,0 mm au total sont comptés comme non utilisables à l'intérieur de la structure (butées de rail, cadres d'extrémité et panneaux aux deux bouts). Valeur supposée tant que la structure n'est pas choisie.
-- Un adaptateur dans l'empilement ajoute 10,0 mm sous sa carte (la hauteur d'un connecteur rehausseur). Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
+- Un adaptateur dans l'empilement ajoute 13,6 mm sous sa carte. La valeur est lue dans le bilan de hauteur de la carte vierge d'adaptateur (gencube hw height), où deux hauteurs de corps de connecteur sont des estimations.
 - Chaque adaptateur réalisé est compté pour 25,0 g. Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
 - Le harnais et la visserie sont comptés pour 5,0 % de la masse listée. Valeur supposée.
 - Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
@@ -25,7 +25,8 @@ Ce rapport n'emploie que des données du niveau public.
 | obc | SpaceLab UFSC OBDH 2.0 | obc | main / 2 | - | public |
 | radio | Libre Space Foundation SatNOGS COMMS | uhf_radio | main / 3 | - | public |
 | antenna | ISISPACE AntS deployable antenna system | antenna | +Z end | - | public |
-| end-adapter | GenCube End adapter | mechanical_adapter | stack ends | - | public |
+| end-adapter | GenCube End adapter plate | mechanical_adapter | stack end, nut side | - | public |
+| end-adapter-fixed | GenCube End adapter plate | mechanical_adapter | stack end, fixed side | - | public |
 
 ## Ordre d'empilement et plan des emplacements
 
@@ -35,17 +36,17 @@ Ordre donné par la mission : eps, obc, radio. Ordre selon la règle : eps, obc,
 
 | Position | Désignateur | Pas | Hauteur d'après | Adaptateur | Hauteur (mm) | Depuis l'extrémité de référence (mm) |
 |---|---|---|---|---|---|---|
-| 1 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 0,00 |
-| 2 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 25,00 | 15,00 |
-| 3 | radio | 1 | un pas, supposé | carte vierge de charge | 25,00 | 40,00 |
+| 1 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 5,00 |
+| 2 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 28,60 | 20,00 |
+| 3 | radio | 1 | un pas, supposé | carte vierge de charge | 28,60 | 48,60 |
 
-Hauteur de l'empilement : 65,00 mm, dans la colonne 0.
+Longueur de l'empilement : 71,80 mm entre les faces intérieures des adaptateurs d'extrémité, dans la colonne 0. La vérification mécanique (gencube mech check-stack) donne la même longueur.
 
 Longueur de rail 113,5 mm, longueur utilisable à l'intérieur 93,5 mm, longueur de la charge utile 15,0 mm.
 
 | Colonne | Empilements (mm) | Charge utile (mm) | Marge (mm) | Convient |
 |---|---|---|---|---|
-| 0 | 65,00 | 15,0 | 13,50 | oui |
+| 0 | 71,80 | 15,0 | 6,70 | oui |
 
 ## Contrôle d'empilement des cartes nues
 
@@ -155,23 +156,24 @@ Terminaisons : 2 nécessaires ; montées sur - ; état inconnu ou au choix sur r
 | obc | 1 | inconnu | inconnu |
 | radio | 1 | inconnu | inconnu |
 | antenna | 1 | 89,0 | extrait |
-| end-adapter | 2 | inconnu | inconnu |
+| end-adapter | 1 | 45,8 | calculé |
+| end-adapter-fixed | 1 | 45,9 | calculé |
 | Adaptateurs (2) | 2 | 25,0 | supposé |
 | Charge utile | 1 | 200,0 | - |
-| Provision pour harnais et visserie | - | 22,0 | supposé |
-| **Total** | - | **460,9** | borne inférieure |
+| Provision pour harnais et visserie | - | 26,5 | supposé |
+| **Total** | - | **557,2** | borne inférieure |
 
 | Par rapport à | Limite (kg) | Marge (kg) | Convient | Confiance |
 |---|---|---|---|---|
-| CubeSat Design Specification Rev 14.1 | 2,00 | 1,539 | oui | confirmé |
-| Exolaunch EXOpod Nova, emplacement 1U | 2,50 | 2,039 | oui | confirmé |
-| Voyager (Nanoracks) NRCSD, 1U, déploiement depuis l'ISS | 2,40 | 1,939 | oui | confirmé |
-| JAXA J-SSOD, 1U, déploiement depuis l'ISS | 1,33 | 0,869 | oui | confirmé |
-| ISISPACE ISIPOD, 1U | 2,00 | 1,539 | oui | de seconde main |
+| CubeSat Design Specification Rev 14.1 | 2,00 | 1,443 | inconnu (borne inférieure 0,557 kg) | confirmé |
+| Exolaunch EXOpod Nova, emplacement 1U | 2,50 | 1,943 | inconnu (borne inférieure 0,557 kg) | confirmé |
+| Voyager (Nanoracks) NRCSD, 1U, déploiement depuis l'ISS | 2,40 | 1,843 | inconnu (borne inférieure 0,557 kg) | confirmé |
+| JAXA J-SSOD, 1U, déploiement depuis l'ISS | 1,33 | 0,773 | inconnu (borne inférieure 0,557 kg) | confirmé |
+| ISISPACE ISIPOD, 1U | 2,00 | 1,443 | inconnu (borne inférieure 0,557 kg) | de seconde main |
 
 ### Centre de gravité
 
-Estimation depuis le centre géométrique, X, Y, Z en mm : 0,0, 0,0, 7,8.
+Estimation depuis le centre géométrique, X, Y, Z en mm : 0,0, 0,0, 8,1.
 
 Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
 
@@ -189,9 +191,9 @@ Puissance consommée par mode, d'après la table des modes de la mission et, là
 
 | Mode | Fraction de temps | eps | obc | radio | payload | Total (W) | Bus batterie (A / limite) |
 |---|---|---|---|---|---|---|---|
-| Survie | 0,10 | 0,20 | 0,30 | 0,30 | 0,00 | 0,80 | 0,13 / 4,0 |
+| Survie | 0,10 | 0,20 | 0,30 | 0,30 | ? | 0,80 + | 0,13 / 4,0 |
 | Nominal | 0,80 | 0,20 | 0,40 | 0,30 | 0,40 | 1,30 | 0,22 / 4,0 |
-| Vidage | 0,10 | 0,20 | 0,40 | 4,00 | 0,00 | 4,60 | 0,77 / 4,0 |
+| Vidage | 0,10 | 0,20 | 0,40 | 4,00 | ? | 4,60 + | 0,77 / 4,0 |
 
 Moyenne orbitale : 1,58 W.
 
@@ -206,7 +208,7 @@ Le courant du bus batterie est vérifié par rapport à 2,0 A par broche d'empil
 | puissance sur le rail 3,3 V | 0.4 | 0.5 | oui |
 | interfaces de données (classes de port) | ['P1'] | ['P1', 'P3', 'P7'] | oui |
 | classe thermique | T0 | T0 | oui |
-| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 0.4 | 1.5 | oui |
+| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 0.4 | 1.5 | inconnu |
 
 ## Classes thermiques
 
@@ -246,7 +248,7 @@ Aucune pièce n'est signalée.
 
 ## Complétude
 
-**La conception est INCOMPLÈTE : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).**
+**La conception est INCOMPLÈTE : 48 élément(s) à définir ou à téléverser pour 6 pièce(s).**
 
 - **gomspace.nanopower-p31u** (eps)
   - brochages: définir ou téléverser : brochage du connecteur d'empilement ; document : NanoPower P31u Datasheet ; à demander au fabricant
@@ -292,14 +294,19 @@ Aucune pièce n'est signalée.
   - limites thermiques: définir ou téléverser : plages de température et dissipation par mode ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié sur le site du fabricant
   - inhibitions: définir ou téléverser : câblage des interrupteurs d'arrêt, de retrait avant vol et de séparation ; document : Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001 ; publié sur le site du fabricant
   - définir ou téléverser : classe de mise à la masse (grounding.grounding_class)
-- **gencube.mech.end-adapter** (end-adapter)
-  - mise à la masse: définir ou téléverser : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d'obtention inconnu (La liaison électrique de l'adaptateur à la structure reste à définir avec la conception.)
-  - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : document non identifié ; moyen d'obtention inconnu (Pas encore conçu.)
-  - définir ou téléverser : masse (mechanical.mass)
+- **gencube.mech.end-adapter.generic-midside-4xm3** (end-adapter)
+  - mise à la masse: définir ou téléverser : bonding_resistance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Résistance de liaison de cette pièce à la structure, en quatre fils, sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu'au point de référence de masse).)
+  - plan mécanique: définir ou téléverser : stack_mount_holes ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges ou entretoises de l'empilement dans les nervures d'extrémité ou la plaque de base)
+  - plan mécanique: définir ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité)
+  - plan mécanique: définir ou téléverser : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage, longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)
+- **gencube.mech.end-adapter.generic-midside-4xm3.tapped** (end-adapter-fixed)
+  - mise à la masse: définir ou téléverser : bonding_resistance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Résistance de liaison de cette pièce à la structure, en quatre fils, sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu'au point de référence de masse).)
+  - plan mécanique: définir ou téléverser : stack_mount_holes ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges ou entretoises de l'empilement dans les nervures d'extrémité ou la plaque de base)
+  - plan mécanique: définir ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité)
+  - plan mécanique: définir ou téléverser : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage, longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)
 
 ## Tous les constats
 
-- [avertissement] (empilement) Le profil ne fixe pas encore le pas entre cartes (candidats : 15.0, 15.24, 16.0 mm). La valeur de 15,0 mm est employée ici ; passer --pitch pour en essayer une autre.
 - [avertissement] (adaptateurs) eps : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
 - [avertissement] (adaptateurs) Empilement main : l'empilement nu présente 7 erreur(s) de broche. Les adaptateurs proposés laissent ces broches ouvertes ; aucune carte nue ne doit être empilée avant le montage de son adaptateur.
 - [avertissement] (bus) I2C-A : l'adresse I2C de obc n'est pas enregistrée.
@@ -308,14 +315,16 @@ Aucune pièce n'est signalée.
 - [avertissement] (bus) I2C-B : l'adresse I2C de radio n'est pas enregistrée.
 - [avertissement] (bus) I2C-B : 0 jeu(x) de résistances de tirage monté(s) de façon sûre (-), 1 nécessaire(s) ; état inconnu ou au choix sur radio. Emplacement proposé : radio.
 - [avertissement] (bus) CAN-A : 0 terminaison(s) montée(s) de façon sûre (-), 2 nécessaires ; état inconnu ou au choix sur radio. Emplacements proposés : radio.
-- [avertissement] (bilans) Le total de masse est une borne inférieure : 3 pièce(s) sans masse enregistrée (obc, radio, end-adapter).
+- [avertissement] (bilans) Le total de masse est une borne inférieure : 2 pièce(s) sans masse enregistrée (obc, radio).
+- [avertissement] (bilans) Masse par rapport à la limite de 2,00 kg : inconnu. 0,56 kg est une borne inférieure tant que des masses manquent ; les définir ou les téléverser.
+- [avertissement] (bilans) La mission n'indique pas la puissance de la charge utile pour le ou les modes safe, downlink ; elle y est comptée comme inconnue, et les totaux sont des bornes inférieures. La définir dans le tableau des modes, 0 W compris.
+- [avertissement] (bilans) Les totaux de puissance sont des bornes inférieures : aucune charge n'est connue pour payload.
 - [avertissement] (thermique) Aucune classe thermique n'est enregistrée pour antenna, eps, obc, radio ; ils sont exclus des sommes thermiques.
 - [avertissement] (mise à la masse) Classe de mise à la masse inconnue pour eps, obc, radio, antenna. Mesurer la résistance et la capacité entre trous et 0 V au contrôle de réception, puis enregistrer la classe.
-- [avertissement] (complétude) La conception repose sur des données manquantes : 43 élément(s) à définir ou à téléverser pour 5 pièce(s).
-- [note] (empilement) Bilan de hauteur : 80,0 mm employés sur 93,5 mm utilisables.
+- [avertissement] (complétude) La conception repose sur des données manquantes : 48 élément(s) à définir ou à téléverser pour 6 pièce(s).
+- [note] (empilement) Bilan de hauteur : 86,8 mm employés sur 93,5 mm utilisables.
 - [note] (bus) CAN-A : radio n'a pas d'identifiant de nœud enregistré ; identifiant proposé 1.
-- [note] (bilans) Masse de 0,46 kg pour une limite de spécification de 2,00 kg.
-- [note] (bilans) Placés au centre géométrique pour l'estimation du centre de gravité, faute de position : antenna.
+- [note] (bilans) Placés au centre géométrique pour l'estimation du centre de gravité, faute de position : antenna, end-adapter, end-adapter-fixed.
 - [note] (charge utile) Les valeurs du contrat 1u-gc-a sont provisoires et marquées comme supposées ; les analyses les remplaceront.
 - [note] (exportation) Aucune pièce de la mission n'appartient à une catégorie citée par la décision sur l'exportation ni n'est marquée comme contrôlée.
 

@@ -8,7 +8,7 @@ in GenCube, so that other projects can import it on its own.
 
 from . import vocab
 from .adapter import AdapterBuild
-from .check import Finding, StackCheckResult, check_boards, check_stack, format_result, proposal_to_build
+from .check import Finding, StackCheckResult, check_boards, check_stack, format_result, proposal_to_build, supply_state
 from .completeness import (
     DesignCompleteness,
     PartStatus,

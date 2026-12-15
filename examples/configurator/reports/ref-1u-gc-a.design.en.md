@@ -2,17 +2,17 @@
 
 Mission `ref-1u-gc-a`, size 1U, profile GC-A, baseline 0.1 of 2026-12-15.
 
-**Status.** The design is INCOMPLETE: 43 item(s) to define or upload across 5 part(s).
+**Status.** The design is INCOMPLETE: 48 item(s) to define or upload across 6 part(s).
 
-Findings: 0 error(s), 13 warning(s), 6 note(s).
+Findings: 0 error(s), 15 warning(s), 5 note(s).
 
 This report uses public-tier data only.
 
 ## Parameters and assumptions
 
-- Board pitch 15.00 mm (assumed: the profile leaves it undecided).
+- Board pitch 15.00 mm (from the profile).
 - Of the rail length, 20.0 mm in all is taken as not usable inside the structure (rail stand-offs, end frames and panels at both ends). Assumed until the structure is chosen.
-- An in-stack adapter adds 10.0 mm under its board (the height of an extender socket). Assumed until the adapter blanks are designed.
+- An in-stack adapter adds 13.6 mm under its board. The value is read from the height budget of the adapter blank design (gencube hw height), where two connector body heights are estimates.
 - Each built adapter is counted at 25.0 g. Assumed until the adapter blanks are designed.
 - Harness and fasteners are counted as 5.0 % of the listed mass. Assumed.
 - Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the CAD mass properties.
@@ -25,7 +25,8 @@ This report uses public-tier data only.
 | obc | SpaceLab UFSC OBDH 2.0 | obc | main / 2 | - | public |
 | radio | Libre Space Foundation SatNOGS COMMS | uhf_radio | main / 3 | - | public |
 | antenna | ISISPACE AntS deployable antenna system | antenna | +Z end | - | public |
-| end-adapter | GenCube End adapter | mechanical_adapter | stack ends | - | public |
+| end-adapter | GenCube End adapter plate | mechanical_adapter | stack end, nut side | - | public |
+| end-adapter-fixed | GenCube End adapter plate | mechanical_adapter | stack end, fixed side | - | public |
 
 ## Stack order and slot plan
 
@@ -35,17 +36,17 @@ Order as the mission gives it: eps, obc, radio. Order by rule: eps, obc, radio.
 
 | Position | Designator | Pitches | Height from | Adapter | Height (mm) | From reference end (mm) |
 |---|---|---|---|---|---|---|
-| 1 | eps | 1 | assumed one pitch | no adapter | 15.00 | 0.00 |
-| 2 | obc | 1 | assumed one pitch | computer blank | 25.00 | 15.00 |
-| 3 | radio | 1 | assumed one pitch | load-board blank | 25.00 | 40.00 |
+| 1 | eps | 1 | assumed one pitch | no adapter | 15.00 | 5.00 |
+| 2 | obc | 1 | assumed one pitch | computer blank | 28.60 | 20.00 |
+| 3 | radio | 1 | assumed one pitch | load-board blank | 28.60 | 48.60 |
 
-Stack height 65.00 mm, in column 0.
+Stack length 71.80 mm between the inner faces of the end adapters, in column 0. The mechanical check (gencube mech check-stack) states the same length.
 
 Rail length 113.5 mm, usable inside 93.5 mm, payload length 15.0 mm.
 
 | Column | Stacks (mm) | Payload (mm) | Margin (mm) | Fits |
 |---|---|---|---|---|
-| 0 | 65.00 | 15.0 | 13.50 | yes |
+| 0 | 71.80 | 15.0 | 6.70 | yes |
 
 ## Stack check of the bare boards
 
@@ -155,23 +156,24 @@ Terminators: 2 needed; fitted on -; not known or selectable on radio; proposed p
 | obc | 1 | not known | unknown |
 | radio | 1 | not known | unknown |
 | antenna | 1 | 89.0 | extracted |
-| end-adapter | 2 | not known | unknown |
+| end-adapter | 1 | 45.8 | derived |
+| end-adapter-fixed | 1 | 45.9 | derived |
 | Adapters (2) | 2 | 25.0 | assumed |
 | Payload | 1 | 200.0 | - |
-| Harness and fasteners allowance | - | 22.0 | assumed |
-| **Total** | - | **460.9** | lower bound |
+| Harness and fasteners allowance | - | 26.5 | assumed |
+| **Total** | - | **557.2** | lower bound |
 
 | Against | Limit (kg) | Margin (kg) | Fits | Confidence |
 |---|---|---|---|---|
-| CubeSat Design Specification Rev 14.1 | 2.00 | 1.539 | yes | confirmed |
-| Exolaunch EXOpod Nova, 1U slot | 2.50 | 2.039 | yes | confirmed |
-| Voyager (Nanoracks) NRCSD, 1U, ISS deployment | 2.40 | 1.939 | yes | confirmed |
-| JAXA J-SSOD, 1U, ISS deployment | 1.33 | 0.869 | yes | confirmed |
-| ISISPACE ISIPOD, 1U | 2.00 | 1.539 | yes | second hand |
+| CubeSat Design Specification Rev 14.1 | 2.00 | 1.443 | unknown (lower bound 0.557 kg) | confirmed |
+| Exolaunch EXOpod Nova, 1U slot | 2.50 | 1.943 | unknown (lower bound 0.557 kg) | confirmed |
+| Voyager (Nanoracks) NRCSD, 1U, ISS deployment | 2.40 | 1.843 | unknown (lower bound 0.557 kg) | confirmed |
+| JAXA J-SSOD, 1U, ISS deployment | 1.33 | 0.773 | unknown (lower bound 0.557 kg) | confirmed |
+| ISISPACE ISIPOD, 1U | 2.00 | 1.443 | unknown (lower bound 0.557 kg) | second hand |
 
 ### Centre of gravity
 
-Estimate from the geometric centre, X, Y, Z in mm: 0.0, 0.0, 7.8.
+Estimate from the geometric centre, X, Y, Z in mm: 0.0, 0.0, 8.1.
 
 Centre-of-gravity estimate: each stack board is a point mass at the middle of its slot, on the axis of its stack column; position 1 sits at the -Z end of the usable length; the payload sits at the +Z end; a unit outside the stacks with no known position is placed at the geometric centre. This is a first estimate to be replaced by the CAD mass properties.
 
@@ -189,9 +191,9 @@ Power drawn by mode, from the mission's mode table and, where the table is silen
 
 | Mode | Duty | eps | obc | radio | payload | Total (W) | Battery bus (A / limit) |
 |---|---|---|---|---|---|---|---|
-| Safe | 0.10 | 0.20 | 0.30 | 0.30 | 0.00 | 0.80 | 0.13 / 4.0 |
+| Safe | 0.10 | 0.20 | 0.30 | 0.30 | ? | 0.80 + | 0.13 / 4.0 |
 | Nominal | 0.80 | 0.20 | 0.40 | 0.30 | 0.40 | 1.30 | 0.22 / 4.0 |
-| Downlink | 0.10 | 0.20 | 0.40 | 4.00 | 0.00 | 4.60 | 0.77 / 4.0 |
+| Downlink | 0.10 | 0.20 | 0.40 | 4.00 | ? | 4.60 + | 0.77 / 4.0 |
 
 Orbit average: 1.58 W.
 
@@ -206,7 +208,7 @@ Battery bus current is checked against 2.0 A per stack pin (assumed).
 | power on the 3.3 V rail | 0.4 | 0.5 | yes |
 | data interfaces (port classes) | ['P1'] | ['P1', 'P3', 'P7'] | yes |
 | thermal class | T0 | T0 | yes |
-| largest payload power in a mode, against the contract's orbit-average total | 0.4 | 1.5 | yes |
+| largest payload power in a mode, against the contract's orbit-average total | 0.4 | 1.5 | not known |
 
 ## Thermal classes
 
@@ -246,7 +248,7 @@ No part is flagged.
 
 ## Completeness
 
-**The design is INCOMPLETE: 43 item(s) to define or upload across 5 part(s).**
+**The design is INCOMPLETE: 48 item(s) to define or upload across 6 part(s).**
 
 - **gomspace.nanopower-p31u** (eps)
   - pin tables: define or upload: stack connector pin table; held in: NanoPower P31u Datasheet; ask the maker for it
@@ -292,14 +294,19 @@ No part is flagged.
   - thermal limits: define or upload: temperature ranges and dissipation by mode; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001; published on the maker's site
   - inhibits: define or upload: wiring of the kill, remove-before-flight and separation switches; held in: Antenna System Datasheet ISIS-ANTS-DSH-0001 + Option Sheet ISIS-ANTS-OS-0001; published on the maker's site
   - define or upload: grounding class (grounding.grounding_class)
-- **gencube.mech.end-adapter** (end-adapter)
-  - grounding: define or upload: grounding scheme and mounting-hole tie; held in: document not identified; how to obtain it is not known (Bonding of the adapter to the structure is to be defined with the design.)
-  - mechanical drawing: define or upload: dimensioned drawing with component heights; held in: document not identified; how to obtain it is not known (Not designed yet.)
-  - define or upload: mass (mechanical.mass)
+- **gencube.mech.end-adapter.generic-midside-4xm3** (end-adapter)
+  - grounding: define or upload: bonding_resistance; held in: document not identified; not documented; measure on the unit (Bonding resistance from this part to the structure, four-wire, on first hardware (goal 2.5 mohm per joint, 20 mohm to the ground reference point).)
+  - mechanical drawing: define or upload: stack_mount_holes; held in: Structure interface control document of the chosen vendor; ask the maker for it (Coordinates, size and thread of the holes that take the stack rods or standoffs in the end ribs or base plate)
+  - mechanical drawing: define or upload: internal_envelope; held in: Structure interface control document of the chosen vendor; ask the maker for it (Inside envelope per module and the usable stack length between the end frames)
+  - mechanical drawing: define or upload: rod_data; held in: Structure interface control document of the chosen vendor; ask the maker for it (Rod thread, length, material and the maker's torque and locking instructions)
+- **gencube.mech.end-adapter.generic-midside-4xm3.tapped** (end-adapter-fixed)
+  - grounding: define or upload: bonding_resistance; held in: document not identified; not documented; measure on the unit (Bonding resistance from this part to the structure, four-wire, on first hardware (goal 2.5 mohm per joint, 20 mohm to the ground reference point).)
+  - mechanical drawing: define or upload: stack_mount_holes; held in: Structure interface control document of the chosen vendor; ask the maker for it (Coordinates, size and thread of the holes that take the stack rods or standoffs in the end ribs or base plate)
+  - mechanical drawing: define or upload: internal_envelope; held in: Structure interface control document of the chosen vendor; ask the maker for it (Inside envelope per module and the usable stack length between the end frames)
+  - mechanical drawing: define or upload: rod_data; held in: Structure interface control document of the chosen vendor; ask the maker for it (Rod thread, length, material and the maker's torque and locking instructions)
 
 ## All findings
 
-- [warning] (stack) The profile leaves the board pitch undecided (candidates: 15.0, 15.24, 16.0 mm). 15.0 mm is used here; pass --pitch to try another.
 - [warning] (adapters) eps: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
 - [warning] (adapters) Stack main: the bare stack has 7 pin error(s). The proposed adapters leave those pins open; no bare board may be stacked before its adapter is fitted.
 - [warning] (buses) I2C-A: the I2C address of obc is not recorded.
@@ -308,14 +315,16 @@ No part is flagged.
 - [warning] (buses) I2C-B: the I2C address of radio is not recorded.
 - [warning] (buses) I2C-B: 0 pull-up set(s) known fitted (-), 1 needed; not known or selectable on radio. Proposed place: radio.
 - [warning] (buses) CAN-A: 0 terminator(s) known fitted (-), 2 needed; not known or selectable on radio. Proposed places: radio.
-- [warning] (budgets) Mass total is a lower bound: 3 part(s) have no recorded mass (obc, radio, end-adapter).
+- [warning] (budgets) Mass total is a lower bound: 2 part(s) have no recorded mass (obc, radio).
+- [warning] (budgets) Mass against the limit of 2.00 kg: unknown. 0.56 kg is a lower bound while masses are missing; define or upload them.
+- [warning] (budgets) The mission states no payload power for mode(s) safe, downlink; it is counted as unknown there, and the totals are lower bounds. Define it in the mode table, 0 W included.
+- [warning] (budgets) Power totals are lower bounds: no load is known for payload.
 - [warning] (thermal) No thermal class is recorded for antenna, eps, obc, radio; they are left out of the thermal sums.
 - [warning] (grounding) Grounding class not known for eps, obc, radio, antenna. Measure hole-to-0 V resistance and capacitance at incoming inspection, then record the class.
-- [warning] (completeness) The design rests on missing data: 43 item(s) to define or upload across 5 part(s).
-- [note] (stack) Height budget: 80.0 mm used of 93.5 mm usable.
+- [warning] (completeness) The design rests on missing data: 48 item(s) to define or upload across 6 part(s).
+- [note] (stack) Height budget: 86.8 mm used of 93.5 mm usable.
 - [note] (buses) CAN-A: radio has no recorded node id; proposed id 1.
-- [note] (budgets) Mass 0.46 kg against the specification limit of 2.00 kg.
-- [note] (budgets) Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: antenna.
+- [note] (budgets) Placed at the geometric centre for the centre-of-gravity estimate, for lack of a position: antenna, end-adapter, end-adapter-fixed.
 - [note] (payload) The values of contract 1u-gc-a are placeholders marked assumed; the analyses replace them.
 - [note] (export) No part of the mission is in a category named by the export ruling or marked as controlled.
 

@@ -11,8 +11,8 @@ No schematic exists yet, so no electrical-rule check was run.
 |---|---|---|---|---|---|---|---|---|---|
 | gc-bench-mb | yes | 247 | 1866 | 730 | 0 | 395.1 x 330.1 | 322 | 499 | yes |
 | | | | | | | | kinds: lib_footprint_issues 199, silk_over_copper 18, text_height 105, unconnected_items 499 | | |
-| gc-blank-computer | yes | 1894 | 4009 | 567 | 0 | 90.27 x 95.99 | 212 | 499 | yes |
-| | | | | | | | kinds: lib_footprint_issues 199, silk_over_copper 2, text_height 11, unconnected_items 499 | | |
+| gc-blank-computer | yes | 1916 | 4057 | 572 | 0 | 90.27 x 95.99 | 213 | 499 | yes |
+| | | | | | | | kinds: lib_footprint_issues 199, silk_over_copper 2, text_height 12, unconnected_items 499 | | |
 | gc-blank-load | yes | 1866 | 3951 | 565 | 0 | 90.27 x 95.99 | 212 | 499 | yes |
 | | | | | | | | kinds: lib_footprint_issues 199, silk_over_copper 2, text_height 11, unconnected_items 499 | | |
 | gc-blank-power | yes | 2726 | 5665 | 1462 | 0 | 90.27 x 95.99 | 212 | 499 | yes |

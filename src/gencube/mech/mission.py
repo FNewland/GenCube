@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from .data import load, val
 from .envelope import Station, StackCheckResult, check_stack, envelope
 
 BAND_OF_PROFILE = {"GC-A": "gc-a", "GC-B": "gc-b"}
@@ -17,14 +16,19 @@ def stations_from_mission(mission: Any, catalogue: Any, stack: str | None = None
     A part without a recorded mass keeps ``mass_g = None``; the check then assumes a mass and marks
     the result incomplete. Returns the stations, the stack length and details for the report.
     """
+    from gencube.configurator.design import configure  # the configurator's slot plan is the one description of the stack
+    from .pitch import stack_layout
+
     band_id = BAND_OF_PROFILE.get(mission.profile, "gc-a")
     band = envelope()["bands"][band_id]
     pitch = band["pitch_mm"]
-    cage = load("cage")
-    first, last = val(cage["layout"]["first_gap_mm"]), val(cage["layout"]["last_gap_mm"])
     stacks = sorted({p.stack for p in mission.parts if p.stack is not None})
     chosen = stack or (stacks[0] if stacks else None)
     parts = mission.stack_parts(chosen) if chosen else []
+    plan = configure(catalogue, mission).report.get("stacks", {}).get(chosen, {}) if chosen else {}
+    planned = {s["designator"]: (int(s["pitches"]), float(s["adapter_height_mm"])) for s in plan.get("slots", [])}
+    slots = [planned.get(sel.designator, (1, 0.0)) for sel in parts]   # a part the catalogue does not hold takes one pitch
+    heights, length = stack_layout(slots, pitch)
     stations: list[Station] = []
     for i, sel in enumerate(parts):
         mass = None
@@ -37,9 +41,9 @@ def stations_from_mission(mission: Any, catalogue: Any, stack: str | None = None
                 kind = "tray"
         except Exception:  # an unknown part is reported as a missing mass
             mass = None
-        stations.append(Station(name=sel.designator, z_mm=first + i * pitch, mass_g=mass, kind=kind))
-    length = first + max(len(parts) - 1, 0) * pitch + cage["board"]["thickness_mm"] + last
-    return stations, length, {"band": band_id, "stack": chosen, "stacks": stacks, "pitch_mm": pitch, "size": str(mission.size.value)}
+        stations.append(Station(name=sel.designator, z_mm=heights[i], mass_g=mass, kind=kind))
+    return stations, length, {"band": band_id, "stack": chosen, "stacks": stacks, "pitch_mm": pitch, "size": str(mission.size.value),
+                              "adapters": [sel.designator for sel, slot in zip(parts, slots) if slot[1] > 0]}
 
 
 def check_mission(mission_file: str | Path, *, root: str | Path | None = None, use_private: bool = False,

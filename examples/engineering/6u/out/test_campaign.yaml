@@ -41,7 +41,7 @@ data:
       confidence: extracted
     basis: default
   qualification_coverage:
-    envelope_grms: 14.55
+    envelope_grms: 14.5
     provider_grms: null
     covered: null
     uncovered_hz: []

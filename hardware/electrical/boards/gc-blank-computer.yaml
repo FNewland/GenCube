@@ -7,11 +7,14 @@ blank: computer
 title: {en: "GenCube adapter blank, computer", fr: "Carte vierge d'adaptation GenCube, ordinateur"}
 
 connectors:
-  J10: {kind: harness, port_class: P4, part: harness_6, face: top, at: [12.0, 4.5], pins: {P3V3: null, GND: GND, TX: null, RX: null, PPS: null, RST: null}}
-  J11: {kind: harness, port_class: P2, part: harness_8, face: top, at: [30.0, 4.5], pins: {P5V: null, GND: GND, A: null, B: null, Y: null, Z: null, RST: null, SH: null}}
-  J12: {kind: harness, port_class: P1, part: harness_6, face: top, at: [52.0, 4.5], pins: {P3V3: null, P5V: null, GND: GND, SDA: null, SCL: null, EN: null}}
+  J10: {kind: harness, port_class: P4, part: harness_6, face: top, at: [10.0, 4.5], pins: {P3V3: null, GND: GND, TX: null, RX: null, PPS: null, RST: null}}
+  J11: {kind: harness, port_class: P2, part: harness_8, face: top, at: [24.0, 4.5], pins: {P5V: null, GND: GND, A: null, B: null, Y: null, Z: null, RST: null, SH: null}}
+  J12: {kind: harness, port_class: P1, part: harness_6, face: top, at: [40.0, 4.5], pins: {P3V3: null, P5V: null, GND: GND, SDA: null, SCL: null, EN: null}}
+  # CAN node port for a harness-mounted unit (a payload on CAN, for example); same pins as J12 of the load-board blank.
+  # Owner ruling of 15 December 2026. The five connectors are spaced about 15 mm apart along the edge.
+  J13: {kind: harness, port_class: P3, part: harness_6, face: top, at: [55.0, 4.5], pins: {P3V3: null, P5V: null, VBAT: null, GND: GND, CAN_L: null, CAN_H: null}}
   # Debug and console lines of the computer, for the external debug port of profile GC-B. No port class covers it yet.
-  J14: {kind: harness, part: harness_8, face: top, at: [72.0, 4.5], pins: {VREF: null, GND: GND, D1: null, D2: null, D3: null, D4: null, D5: null, D6: null},
+  J14: {kind: harness, part: harness_8, face: top, at: [70.0, 4.5], pins: {VREF: null, GND: GND, D1: null, D2: null, D3: null, D4: null, D5: null, D6: null},
         note: "debug port; pins are assigned by the build file"}
 
 links:
@@ -19,14 +22,20 @@ links:
   HP.J11_P5V: {a: J11.P5V, b: P5V, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
   HP.J12_P3V3: {a: J12.P3V3, b: P3V3, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
   HP.J12_P5V: {a: J12.P5V, b: P5V, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J13_P3V3: {a: J13.P3V3, b: P3V3, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J13_P5V: {a: J13.P5V, b: P5V, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J13_VBAT: {a: J13.VBAT, b: VBAT, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
   HP.J14_VREF: {a: J14.VREF, b: P3V3, default: open, part: sj_open, rating_a: 0.5, group: harness_power}
+  # backbone CAN to the CAN node port, for a harness-mounted node; open as delivered
+  BT.J13_CAN_L: {a: J13.CAN_L, b: CAN_A_L, default: open, part: sj_open, rating_a: 0.5, group: backbone_tap}
+  BT.J13_CAN_H: {a: J13.CAN_H, b: CAN_A_H, default: open, part: sj_open, rating_a: 0.5, group: backbone_tap}
 
 generate:
   HL:
     type: matrix
     group: harness_select
     rows: [S1, S2, S3, S4, S5, S6, S7, S8]
-    columns: {nodes: [J10.TX, J10.RX, J10.PPS, J10.RST, J11.A, J11.B, J11.Y, J11.Z, J11.RST, J12.SDA, J12.SCL, J12.EN, J14.D1, J14.D2, J14.D3, J14.D4, J14.D5, J14.D6]}
+    columns: {nodes: [J10.TX, J10.RX, J10.PPS, J10.RST, J11.A, J11.B, J11.Y, J11.Z, J11.RST, J12.SDA, J12.SCL, J12.EN, J13.CAN_L, J13.CAN_H, J14.D1, J14.D2, J14.D3, J14.D4, J14.D5, J14.D6]}
     series: 1
     part: sj_open
     rating_a: 0.5

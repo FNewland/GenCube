@@ -13,7 +13,7 @@ python -m gencube.configurator families --counts-only   # the text below
 
 Adapter families on profile GC-A: which boards can share one adapter build
 
-85 parts considered: 27 stack boards need an adapter, 1 need none, 35 have no pin table loaded, 14 have no stack connector, 8 are reference or mechanical records.
+94 parts considered: 27 stack boards need an adapter, 1 need none, 35 have no pin table loaded, 14 have no stack connector, 17 are reference or mechanical records.
 Distinct builds for the 27 boards: 27 when blocked pins must match too; 26 when only the connections and links must match (an adapter blank is open by default, so its blocked pins are open on every build); 8 when one build may also close a connection that lands on a pin a board does not use.
 
 | Blank | Boards | Builds, strict | Builds, by connections | Builds, merged |

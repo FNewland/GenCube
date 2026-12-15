@@ -2,17 +2,17 @@
 
 Mission `ref-3u-gc-a`, taille 3U, profil GC-A, référence 0.1 du 2026-12-15.
 
-**État.** La conception est INCOMPLÈTE : 71 élément(s) à définir ou à téléverser pour 9 pièce(s).
+**État.** La conception est INCOMPLÈTE : 78 élément(s) à définir ou à téléverser pour 10 pièce(s).
 
-Constats : 0 erreur(s), 16 avertissement(s), 7 remarque(s).
+Constats : 0 erreur(s), 17 avertissement(s), 6 remarque(s).
 
 Ce rapport n'emploie que des données du niveau public.
 
 ## Paramètres et hypothèses
 
-- Pas entre cartes de 15,00 mm (supposé : le profil ne le fixe pas encore).
+- Pas entre cartes de 15,00 mm (tiré du profil).
 - Sur la longueur de rail, 20,0 mm au total sont comptés comme non utilisables à l'intérieur de la structure (butées de rail, cadres d'extrémité et panneaux aux deux bouts). Valeur supposée tant que la structure n'est pas choisie.
-- Un adaptateur dans l'empilement ajoute 10,0 mm sous sa carte (la hauteur d'un connecteur rehausseur). Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
+- Un adaptateur dans l'empilement ajoute 13,6 mm sous sa carte. La valeur est lue dans le bilan de hauteur de la carte vierge d'adaptateur (gencube hw height), où deux hauteurs de corps de connecteur sont des estimations.
 - Chaque adaptateur réalisé est compté pour 25,0 g. Valeur supposée tant que les cartes vierges d'adaptateur ne sont pas conçues.
 - Le harnais et la visserie sont comptés pour 5,0 % de la masse listée. Valeur supposée.
 - Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
@@ -28,8 +28,9 @@ Ce rapport n'emploie que des données du niveau public.
 | sun | SolarMEMS nanoSSOC-D60 | sun_sensor | side panels | - | public |
 | antenna | ISISPACE AntS deployable antenna system | antenna | +Z end | - | public |
 | tray | GenCube Unit tray | mechanical_adapter | payload bay | - | public |
-| end-adapter | GenCube End adapter | mechanical_adapter | stack ends | - | public |
-| mid-tie | GenCube Mid-stack tie | mechanical_adapter | mid stack | - | public |
+| end-adapter | GenCube End adapter plate | mechanical_adapter | stack end, nut side | - | public |
+| end-adapter-fixed | GenCube End adapter plate | mechanical_adapter | stack end, fixed side | - | public |
+| mid-tie | GenCube Mid-stack tie frame | mechanical_adapter | mid stack | - | public |
 
 ## Ordre d'empilement et plan des emplacements
 
@@ -39,18 +40,18 @@ Ordre donné par la mission : eps, obc, mtq, radio. Ordre selon la règle : eps,
 
 | Position | Désignateur | Pas | Hauteur d'après | Adaptateur | Hauteur (mm) | Depuis l'extrémité de référence (mm) |
 |---|---|---|---|---|---|---|
-| 1 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 0,00 |
-| 2 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 25,00 | 15,00 |
-| 3 | mtq | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 40,00 |
-| 4 | radio | 1 | un pas, supposé | carte vierge de charge | 25,00 | 55,00 |
+| 1 | eps | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 5,00 |
+| 2 | obc | 1 | un pas, supposé | carte vierge d'ordinateur | 28,60 | 20,00 |
+| 3 | mtq | 1 | un pas, supposé | pas d'adaptateur | 15,00 | 48,60 |
+| 4 | radio | 1 | un pas, supposé | carte vierge de charge | 28,60 | 63,60 |
 
-Hauteur de l'empilement : 80,00 mm, dans la colonne 0.
+Longueur de l'empilement : 86,80 mm entre les faces intérieures des adaptateurs d'extrémité, dans la colonne 0. La vérification mécanique (gencube mech check-stack) donne la même longueur.
 
 Longueur de rail 340,5 mm, longueur utilisable à l'intérieur 320,5 mm, longueur de la charge utile 120,0 mm.
 
 | Colonne | Empilements (mm) | Charge utile (mm) | Marge (mm) | Convient |
 |---|---|---|---|---|
-| 0 | 80,00 | 120,0 | 120,50 | oui |
+| 0 | 86,80 | 120,0 | 113,70 | oui |
 
 ## Contrôle d'empilement des cartes nues
 
@@ -160,33 +161,34 @@ Terminaisons : 2 nécessaires ; montées sur - ; état inconnu ou au choix sur o
 | sun | 2 | 6,2 | extrait |
 | antenna | 1 | 89,0 | extrait |
 | tray | 1 | inconnu | inconnu |
-| end-adapter | 2 | inconnu | inconnu |
-| mid-tie | 1 | inconnu | inconnu |
+| end-adapter | 1 | 45,8 | calculé |
+| end-adapter-fixed | 1 | 45,9 | calculé |
+| mid-tie | 1 | 24,0 | calculé |
 | Adaptateurs (2) | 2 | 25,0 | supposé |
 | Charge utile | 1 | 900,0 | - |
-| Provision pour harnais et visserie | - | 52,6 | supposé |
-| **Total** | - | **1104,0** | borne inférieure |
+| Provision pour harnais et visserie | - | 58,4 | supposé |
+| **Total** | - | **1225,5** | borne inférieure |
 
 | Par rapport à | Limite (kg) | Marge (kg) | Convient | Confiance |
 |---|---|---|---|---|
-| CubeSat Design Specification Rev 14.1 | 6,00 | 4,896 | oui | confirmé |
-| Exolaunch EXOpod Nova, emplacement 3U | 7,00 | 5,896 | oui | confirmé |
+| CubeSat Design Specification Rev 14.1 | 6,00 | 4,775 | inconnu (borne inférieure 1,225 kg) | confirmé |
+| Exolaunch EXOpod Nova, emplacement 3U | 7,00 | 5,775 | inconnu (borne inférieure 1,225 kg) | confirmé |
 | Exolaunch EXOpod Nova, emplacement 3U XL | inconnu | - | inconnu | inconnu |
-| Voyager (Nanoracks) NRCSD, 3U, déploiement depuis l'ISS | 4,80 | 3,696 | oui | confirmé |
-| JAXA J-SSOD, 3U, déploiement depuis l'ISS | 3,99 | 2,886 | oui | calculé |
+| Voyager (Nanoracks) NRCSD, 3U, déploiement depuis l'ISS | 4,80 | 3,575 | inconnu (borne inférieure 1,225 kg) | confirmé |
+| JAXA J-SSOD, 3U, déploiement depuis l'ISS | 3,99 | 2,765 | inconnu (borne inférieure 1,225 kg) | calculé |
 | Distributeur CSD de Rocket Lab (Planetary Systems), 3U | inconnu | - | inconnu | inconnu |
-| ISISPACE ISIPOD, 3U | 6,00 | 4,896 | oui | de seconde main |
+| ISISPACE ISIPOD, 3U | 6,00 | 4,775 | inconnu (borne inférieure 1,225 kg) | de seconde main |
 
 ### Centre de gravité
 
-Estimation depuis le centre géométrique, X, Y, Z en mm : 0,0, 0,0, 76,6.
+Estimation depuis le centre géométrique, X, Y, Z en mm : 0,0, 0,0, 69,4.
 
 Estimation du centre de gravité : chaque carte d'empilement est une masse ponctuelle au milieu de son emplacement, sur l'axe de la colonne de son empilement ; la position 1 se trouve à l'extrémité -Z de la longueur utilisable ; la charge utile se trouve à l'extrémité +Z ; un équipement hors des empilements sans position connue est placé au centre géométrique. C'est une première estimation, à remplacer par les propriétés de masse issues de la CAO.
 
 | Par rapport à | Limite de part et d'autre (mm) | Convient |
 |---|---|---|
-| cds | 20,0, 20,0, 70,0 | NON |
-| exolaunch-nova | 20,0, 20,0, 70,0 | NON |
+| cds | 20,0, 20,0, 70,0 | oui |
+| exolaunch-nova | 20,0, 20,0, 70,0 | oui |
 | exolaunch-nova-xl | inconnu | inconnu |
 | nanoracks-nrcsd | 20,0, 20,0, 60,0 | NON |
 | jssod | inconnu | inconnu |
@@ -199,12 +201,12 @@ Puissance consommée par mode, d'après la table des modes de la mission et, là
 
 | Mode | Fraction de temps | eps | obc | mtq | radio | sun | payload | Total (W) | Bus batterie (A / limite) |
 |---|---|---|---|---|---|---|---|---|---|
-| Survie | 0,05 | 0,30 | 0,50 | 0,20 | 0,30 | 0,10 | 0,00 | 1,40 | 0,23 / 4,0 |
-| Nominal | 0,75 | 0,30 | 0,80 | 0,60 | 0,30 | 0,10 | 0,00 | 2,10 | 0,35 / 4,0 |
-| Prise de vue | 0,10 | 0,30 | 0,90 | 0,60 | 0,30 | 0,10 | 2,50 | 4,70 | 0,78 / 4,0 |
-| Vidage | 0,10 | 0,30 | 0,80 | 0,60 | 5,00 | 0,10 | 0,00 | 6,80 | 1,13 / 4,0 |
+| Survie | 0,05 | 0,30 | 0,50 | 0,20 | 0,30 | 0,20 | ? | 1,50 + | 0,25 / 4,0 |
+| Nominal | 0,75 | 0,30 | 0,80 | 0,60 | 0,30 | 0,20 | ? | 2,20 + | 0,37 / 4,0 |
+| Prise de vue | 0,10 | 0,30 | 0,90 | 0,60 | 0,30 | 0,20 | 2,50 | 4,80 | 0,80 / 4,0 |
+| Vidage | 0,10 | 0,30 | 0,80 | 0,60 | 5,00 | 0,20 | ? | 6,90 + | 1,15 / 4,0 |
 
-Moyenne orbitale : 2,79 W.
+Moyenne orbitale : 2,90 W.
 
 Le courant du bus batterie est vérifié par rapport à 2,0 A par broche d'empilement (supposé).
 
@@ -217,7 +219,7 @@ Le courant du bus batterie est vérifié par rapport à 2,0 A par broche d'empil
 | puissance sur le rail 5 V | 2.5 | 3.0 | oui |
 | interfaces de données (classes de port) | ['P3', 'P8'] | ['P1', 'P2', 'P3', 'P7', 'P8'] | oui |
 | classe thermique | T1 | T1 | oui |
-| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 2.5 | 6.0 | oui |
+| plus forte puissance de la charge utile dans un mode, face au total en moyenne orbitale du contrat | 2.5 | 6.0 | inconnu |
 
 ## Classes thermiques
 
@@ -238,7 +240,7 @@ La dissipation est la moyenne orbitale de chaque équipement.
 
 | Désignateur | Classe | Dissipation (W) | Capacité (W) | Convient |
 |---|---|---|---|---|
-| sun | inconnu | 0,10 | - | - |
+| sun | inconnu | 0,20 | - | - |
 | antenna | inconnu | inconnu | - | - |
 
 ## Classes de mise à la masse
@@ -259,7 +261,7 @@ Aucune pièce n'est signalée.
 
 ## Complétude
 
-**La conception est INCOMPLÈTE : 71 élément(s) à définir ou à téléverser pour 9 pièce(s).**
+**La conception est INCOMPLÈTE : 78 élément(s) à définir ou à téléverser pour 10 pièce(s).**
 
 - **isispace.iceps2-ieps-compact-eps** (eps)
   - brochages: définir ou téléverser : brochage du connecteur d'empilement ; document : ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001 ; publié sur le site du fabricant
@@ -280,6 +282,7 @@ Aucune pièce n'est signalée.
   - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - limites thermiques: définir ou téléverser : plages de température et dissipation par mode ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - inhibitions: définir ou téléverser : câblage des interrupteurs d'arrêt, de retrait avant vol et de séparation ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
+  - définir ou téléverser : le rail de l'épine dorsale (5 V, 3,3 V ou bus batterie) qui alimente chaque broche d'alimentation de la carte (fonctions P5V, P3V3 ou VBAT à la place de P_OTHER dans le brochage)
   - définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm, height_below_mm)
   - définir ou téléverser : adresse I2C (buses[].address)
   - définir ou téléverser : masse (mechanical.mass)
@@ -333,19 +336,26 @@ Aucune pièce n'est signalée.
   - mise à la masse: définir ou téléverser : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d'obtention inconnu (La liaison électrique de l'adaptateur à la structure reste à définir avec la conception.)
   - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : document non identifié ; moyen d'obtention inconnu (Pas encore conçu.)
   - définir ou téléverser : masse (mechanical.mass)
-- **gencube.mech.end-adapter** (end-adapter)
-  - mise à la masse: définir ou téléverser : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d'obtention inconnu (La liaison électrique de l'adaptateur à la structure reste à définir avec la conception.)
-  - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : document non identifié ; moyen d'obtention inconnu (Pas encore conçu.)
-  - définir ou téléverser : masse (mechanical.mass)
-- **gencube.mech.mid-stack-tie** (mid-tie)
-  - mise à la masse: définir ou téléverser : schéma de masse et liaison des trous de fixation ; document : document non identifié ; moyen d'obtention inconnu (La liaison électrique de l'adaptateur à la structure reste à définir avec la conception.)
-  - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : document non identifié ; moyen d'obtention inconnu (Pas encore conçu.)
-  - définir ou téléverser : masse (mechanical.mass)
+- **gencube.mech.end-adapter.generic-midside-4xm3** (end-adapter)
+  - mise à la masse: définir ou téléverser : bonding_resistance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Résistance de liaison de cette pièce à la structure, en quatre fils, sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu'au point de référence de masse).)
+  - plan mécanique: définir ou téléverser : stack_mount_holes ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges ou entretoises de l'empilement dans les nervures d'extrémité ou la plaque de base)
+  - plan mécanique: définir ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité)
+  - plan mécanique: définir ou téléverser : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage, longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)
+- **gencube.mech.end-adapter.generic-midside-4xm3.tapped** (end-adapter-fixed)
+  - mise à la masse: définir ou téléverser : bonding_resistance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Résistance de liaison de cette pièce à la structure, en quatre fils, sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu'au point de référence de masse).)
+  - plan mécanique: définir ou téléverser : stack_mount_holes ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Coordonnées, diamètre et filetage des trous qui reçoivent les tiges ou entretoises de l'empilement dans les nervures d'extrémité ou la plaque de base)
+  - plan mécanique: définir ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité)
+  - plan mécanique: définir ou téléverser : rod_data ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Filetage, longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant)
+- **gencube.mech.mid-stack-tie.gc-a** (mid-tie)
+  - mise à la masse: définir ou téléverser : bonding_resistance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Résistance de liaison de cette pièce à la structure, en quatre fils, sur le premier matériel (objectif 2,5 mohm par joint, 20 mohm jusqu'au point de référence de masse).)
+  - plan mécanique: définir ou téléverser : internal_envelope ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité)
+  - plan mécanique: définir ou téléverser : mid_height_features ; document : Structure interface control document of the chosen vendor ; à demander au fabricant (Trous ou appuis sur les cadres latéraux, nervures ou rails à mi-hauteur pouvant recevoir une attache intermédiaire, avec leurs hauteurs)
+  - limites thermiques: définir ou téléverser : stack_joint_conductance ; document : document non identifié ; non documenté ; à mesurer sur l'équipement (Conductance de joint du chemin d'empilement sous vide pour l'entretoise, le traitement et le couple retenus (plage publiée de 0,05 à 1,04 W/K par carte).)
 
 ## Tous les constats
 
-- [avertissement] (empilement) Le profil ne fixe pas encore le pas entre cartes (candidats : 15.0, 15.24, 16.0 mm). La valeur de 15,0 mm est employée ici ; passer --pitch pour en essayer une autre.
 - [avertissement] (adaptateurs) eps : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
+- [avertissement] (adaptateurs) obc : aucune entrée d'alimentation n'atteint un rail de l'épine dorsale avec cette réalisation d'adaptateur. Ses broches d'alimentation restent ouvertes et la fiche n'indique pas quel rail les alimente : H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). La conception est incomplète tant que ce point n'est pas défini.
 - [avertissement] (adaptateurs) mtq : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
 - [avertissement] (bus) I2C-A : l'adresse I2C de obc n'est pas enregistrée.
 - [avertissement] (bus) I2C-A : l'adresse I2C de radio n'est pas enregistrée.
@@ -353,18 +363,18 @@ Aucune pièce n'est signalée.
 - [avertissement] (bus) I2C-B : l'adresse I2C de radio n'est pas enregistrée.
 - [avertissement] (bus) I2C-B : 0 jeu(x) de résistances de tirage monté(s) de façon sûre (-), 1 nécessaire(s) ; état inconnu ou au choix sur radio. Emplacement proposé : radio.
 - [avertissement] (bus) CAN-A : 0 terminaison(s) montée(s) de façon sûre (-), 2 nécessaires ; état inconnu ou au choix sur obc, radio. Emplacements proposés : obc, radio.
-- [avertissement] (bilans) Le total de masse est une borne inférieure : 7 pièce(s) sans masse enregistrée (eps, obc, mtq, radio, tray, end-adapter, mid-tie).
-- [avertissement] (bilans) L'estimation du centre de gravité (0.0, 0.0, 76.6 mm) sort de la limite de 20, 20, 70 mm de part et d'autre (cds).
-- [avertissement] (bilans) L'estimation du centre de gravité (0.0, 0.0, 76.6 mm) sort de la limite de 20, 20, 70 mm de part et d'autre (exolaunch-nova).
-- [avertissement] (bilans) L'estimation du centre de gravité (0.0, 0.0, 76.6 mm) sort de la limite de 20, 20, 60 mm de part et d'autre (nanoracks-nrcsd).
+- [avertissement] (bilans) Le total de masse est une borne inférieure : 5 pièce(s) sans masse enregistrée (eps, obc, mtq, radio, tray).
+- [avertissement] (bilans) L'estimation du centre de gravité (0.0, 0.0, 69.4 mm) sort de la limite de 20, 20, 60 mm de part et d'autre (nanoracks-nrcsd).
+- [avertissement] (bilans) Masse par rapport à la limite de 6,00 kg : inconnu. 1,23 kg est une borne inférieure tant que des masses manquent ; les définir ou les téléverser.
+- [avertissement] (bilans) La mission n'indique pas la puissance de la charge utile pour le ou les modes safe, nominal, downlink ; elle y est comptée comme inconnue, et les totaux sont des bornes inférieures. La définir dans le tableau des modes, 0 W compris.
+- [avertissement] (bilans) Les totaux de puissance sont des bornes inférieures : aucune charge n'est connue pour payload.
 - [avertissement] (thermique) Aucune classe thermique n'est enregistrée pour antenna, eps, mtq, obc, radio, sun ; ils sont exclus des sommes thermiques.
 - [avertissement] (mise à la masse) Classe de mise à la masse inconnue pour eps, obc, mtq, radio, sun, antenna. Mesurer la résistance et la capacité entre trous et 0 V au contrôle de réception, puis enregistrer la classe.
-- [avertissement] (complétude) La conception repose sur des données manquantes : 71 élément(s) à définir ou à téléverser pour 9 pièce(s).
-- [note] (empilement) Bilan de hauteur : 200,0 mm employés sur 320,5 mm utilisables.
+- [avertissement] (complétude) La conception repose sur des données manquantes : 78 élément(s) à définir ou à téléverser pour 10 pièce(s).
+- [note] (empilement) Bilan de hauteur : 206,8 mm employés sur 320,5 mm utilisables.
 - [note] (bus) CAN-A : obc n'a pas d'identifiant de nœud enregistré ; identifiant proposé 1.
 - [note] (bus) CAN-A : radio n'a pas d'identifiant de nœud enregistré ; identifiant proposé 2.
-- [note] (bilans) Masse de 1,10 kg pour une limite de spécification de 6,00 kg.
-- [note] (bilans) Placés au centre géométrique pour l'estimation du centre de gravité, faute de position : sun, antenna.
+- [note] (bilans) Placés au centre géométrique pour l'estimation du centre de gravité, faute de position : sun, antenna, end-adapter, end-adapter-fixed, mid-tie.
 - [note] (charge utile) Les valeurs du contrat 3u-gc-a sont provisoires et marquées comme supposées ; les analyses les remplaceront.
 - [note] (exportation) Aucune pièce de la mission n'appartient à une catégorie citée par la décision sur l'exportation ni n'est marquée comme contrôlée.
 

@@ -30,9 +30,9 @@ La conception consultée dans chaque enveloppe pré-analysée. Dans la grille, l
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite | 26,31 W | 7,35 W | 257,89 % | conforme | calculé |
-| Énergie tirée pendant la plus longue éclipse | 1,80 Wh |  |  | conforme | calculé |
-| Profondeur de décharge pendant la plus longue éclipse | 2,33 % | 30,00 % | 27,67 % | conforme | supposé |
+| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite avec provision | 26,31 W | 8,64 W | 204,39 % | conforme | calculé |
+| Énergie tirée pendant la plus longue éclipse, charge avec provision et réchauffeur de batterie. Charge en éclipse de 9.1 W : 4.48 W de charges, 5.33 W avec provision, plus 3.78 W de réchauffeur de batterie. | 3,65 Wh |  |  | conforme | calculé |
+| Profondeur de décharge pendant la plus longue éclipse | 4,74 % | 30,00 % | 25,26 % | conforme | supposé |
 
 Reste à faire :
 
@@ -126,19 +126,20 @@ Reste à faire :
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Empilement bus : marge de sécurité d'une tige en flexion, tiges seules | 1,09 | 0,00 | 1,09 | conforme | supposé |
+| Empilement bus : marge de sécurité d'une tige en flexion, tiges seules | 1,12 | 0,00 | 1,12 | conforme | supposé |
 | Empilement bus : marge de sécurité d'une tige en traction | 36,76 | 0,00 | 36,76 | conforme | supposé |
-| Empilement bus : premier mode latéral avec entretoises | 318,71 Hz | 115,00 Hz | 203,71 Hz | conforme | supposé |
+| Empilement bus : premier mode latéral avec entretoises | 326,40 Hz | 150,00 Hz | 176,40 Hz | marginal | supposé |
 | Empilement bus : premier mode de la carte la plus lourde. Borne inférieure tirée d'une plaque sur quatre appuis d'angle ; les essais de cartes réelles ont donné de 270 à 500 Hz. | 86,00 Hz |  |  | conforme | supposé |
 | Empilement bus : marge de flèche de la carte à l'enveloppe de qualification | -0,90 | 0,00 | -0,90 | analyse requise | supposé |
-| Empilement avionics : marge de sécurité d'une tige en flexion, tiges seules | 13,29 | 0,00 | 13,29 | conforme | supposé |
+| Empilement avionics : marge de sécurité d'une tige en flexion, tiges seules | 13,52 | 0,00 | 13,52 | conforme | supposé |
 | Empilement avionics : marge de sécurité d'une tige en traction | 153,99 | 0,00 | 153,99 | conforme | supposé |
-| Empilement avionics : premier mode latéral avec entretoises | 1 388,87 Hz | 115,00 Hz | 1 273,87 Hz | conforme | supposé |
+| Empilement avionics : premier mode latéral avec entretoises | 1 422,35 Hz | 150,00 Hz | 1 272,35 Hz | conforme | supposé |
 | Empilement avionics : premier mode de la carte la plus lourde. Borne inférieure tirée d'une plaque sur quatre appuis d'angle ; les essais de cartes réelles ont donné de 270 à 500 Hz. | 123,17 Hz |  |  | conforme | supposé |
 | Empilement avionics : marge de flèche de la carte à l'enveloppe de qualification | -0,83 | 0,00 | -0,83 | analyse requise | supposé |
 
 Reste à faire :
 
+- Empilement bus : premier mode latéral à 131 Hz pour les tiges seules (326 Hz avec entretoises serrées), pour une cible de 150 Hz. Ajouter une attache intermédiaire, ou montrer par un essai modal que les entretoises travaillent avec les tiges.
 - Empilement bus : la flèche de la carte dépasse l'admissible de Steinberg à l'enveloppe de qualification. Ajouter un appui central ou un raidisseur, éloigner les gros composants du centre de la carte, ou confirmer par essai.
 - Empilement avionics : la flèche de la carte dépasse l'admissible de Steinberg à l'enveloppe de qualification. Ajouter un appui central ou un raidisseur, éloigner les gros composants du centre de la carte, ou confirmer par essai.
 

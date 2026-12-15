@@ -15,9 +15,9 @@ extra_units:
     stand_in: true
     bus: {instance: A, address: 0x51}
   - designator: mag
-    protocol: pni.rm3100
-    bus: {instance: A, address: 0x20}
-    note: "Open record. The address is an example value: on the real board two pins set it."
+    protocol: st.lis3mdl
+    bus: {instance: A, address: 0x1C}
+    note: "Open record. The address is an example value: on the real board one pin sets it."
   - designator: gnss
     protocol: ublox.ubx-nav-pvt
     note: "Open record of the message only. Check the export status of the receiver chosen."

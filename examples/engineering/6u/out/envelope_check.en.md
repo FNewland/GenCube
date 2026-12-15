@@ -30,9 +30,9 @@ The design looked up in each pre-analysed envelope. Inside the grid the tables g
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Orbit-average generation on the least favourable day, against the orbit-average load | 26.31 W | 7.35 W | 257.89 % | meets | derived |
-| Energy drawn in the longest eclipse | 1.80 Wh |  |  | meets | derived |
-| Depth of discharge in the longest eclipse | 2.33 % | 30.00 % | 27.67 % | meets | assumed |
+| Orbit-average generation on the least favourable day, against the orbit-average load with contingency | 26.31 W | 8.64 W | 204.39 % | meets | derived |
+| Energy drawn in the longest eclipse, load with contingency and battery heater. Eclipse load 9.1 W: 4.48 W of loads, 5.33 W with contingency, plus 3.78 W of battery heater. | 3.65 Wh |  |  | meets | derived |
+| Depth of discharge in the longest eclipse | 4.74 % | 30.00 % | 25.26 % | meets | assumed |
 
 Still needed:
 
@@ -126,19 +126,20 @@ Still needed:
 
 | Check | Value | Limit | Margin | Result | Confidence |
 |---|---|---|---|---|---|
-| Stack bus: margin of safety of a rod in bending, rods only | 1.09 | 0.00 | 1.09 | meets | assumed |
+| Stack bus: margin of safety of a rod in bending, rods only | 1.12 | 0.00 | 1.12 | meets | assumed |
 | Stack bus: margin of safety of a rod in tension | 36.76 | 0.00 | 36.76 | meets | assumed |
-| Stack bus: first lateral mode with spacers | 318.71 Hz | 115.00 Hz | 203.71 Hz | meets | assumed |
+| Stack bus: first lateral mode with spacers | 326.40 Hz | 150.00 Hz | 176.40 Hz | marginal | assumed |
 | Stack bus: first mode of the heaviest board. Lower bound from a plate on four corner supports; tests of real boards gave 270 to 500 Hz. | 86.00 Hz |  |  | meets | assumed |
 | Stack bus: board deflection margin at the qualification envelope | -0.90 | 0.00 | -0.90 | analysis needed | assumed |
-| Stack avionics: margin of safety of a rod in bending, rods only | 13.29 | 0.00 | 13.29 | meets | assumed |
+| Stack avionics: margin of safety of a rod in bending, rods only | 13.52 | 0.00 | 13.52 | meets | assumed |
 | Stack avionics: margin of safety of a rod in tension | 153.99 | 0.00 | 153.99 | meets | assumed |
-| Stack avionics: first lateral mode with spacers | 1 388.87 Hz | 115.00 Hz | 1 273.87 Hz | meets | assumed |
+| Stack avionics: first lateral mode with spacers | 1 422.35 Hz | 150.00 Hz | 1 272.35 Hz | meets | assumed |
 | Stack avionics: first mode of the heaviest board. Lower bound from a plate on four corner supports; tests of real boards gave 270 to 500 Hz. | 123.17 Hz |  |  | meets | assumed |
 | Stack avionics: board deflection margin at the qualification envelope | -0.83 | 0.00 | -0.83 | analysis needed | assumed |
 
 Still needed:
 
+- Stack bus: first lateral mode 131 Hz for the rods alone (326 Hz with clamped spacers) against a target of 150 Hz. Add a mid-stack tie, or show by modal test that the spacers act with the rods.
 - Stack bus: the board deflection exceeds the Steinberg allowable at the qualification envelope. Add a centre support or stiffener, move large parts away from the board centre, or confirm by test.
 - Stack avionics: the board deflection exceeds the Steinberg allowable at the qualification envelope. Add a centre support or stiffener, move large parts away from the board centre, or confirm by test.
 

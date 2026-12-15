@@ -9,7 +9,7 @@ La conception consultée dans chaque enveloppe pré-analysée. Dans la grille, l
 | Analyse | Résultat | Dans la grille |
 |---|---|---|
 | Géométrie de l'orbite et des éclipses | conforme | oui |
-| Production d'énergie et batterie | marginal | oui |
+| Production d'énergie et batterie | non conforme | oui |
 | Thermique : températures de puits et classes thermiques | non conforme | oui |
 | Liaisons radio | conforme | oui |
 | Durée de vie orbitale et retrait de service | marginal | oui |
@@ -30,9 +30,9 @@ La conception consultée dans chaque enveloppe pré-analysée. Dans la grille, l
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite | 1,18 W | 1,05 W | 12,43 % | marginal | calculé |
-| Énergie tirée pendant la plus longue éclipse | 0,69 Wh |  |  | conforme | calculé |
-| Profondeur de décharge pendant la plus longue éclipse | 3,44 % | 30,00 % | 26,56 % | conforme | supposé |
+| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite avec provision | 1,18 W | 1,26 W | -6,31 % | non conforme | calculé |
+| Énergie tirée pendant la plus longue éclipse, charge avec provision et réchauffeur de batterie. Charge en éclipse de 6.01 W : 1.05 W de charges, 1.26 W avec provision, plus 4.75 W de réchauffeur de batterie. | 3,94 Wh |  |  | conforme | calculé |
+| Profondeur de décharge pendant la plus longue éclipse | 19,71 % | 30,00 % | 10,29 % | conforme | supposé |
 | Courant du bus batterie dans le mode le plus gourmand, à la tension de bus la plus basse. Deux broches de bus au courant de travail par broche du profil ; la pointe est prise à 6.0 V. | 0,18 A | 4,00 A | 2 081,82 % | conforme | supposé |
 
 ## Thermique : températures de puits et classes thermiques
@@ -95,9 +95,9 @@ Reste à faire :
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Empilement main : marge de sécurité d'une tige en flexion, tiges seules | 8,08 | 0,00 | 8,08 | conforme | supposé |
+| Empilement main : marge de sécurité d'une tige en flexion, tiges seules | 8,23 | 0,00 | 8,23 | conforme | supposé |
 | Empilement main : marge de sécurité d'une tige en traction | 130,35 | 0,00 | 130,35 | conforme | supposé |
-| Empilement main : premier mode latéral avec entretoises | 834,56 Hz | 115,00 Hz | 719,56 Hz | conforme | supposé |
+| Empilement main : premier mode latéral avec entretoises | 854,67 Hz | 150,00 Hz | 704,67 Hz | conforme | supposé |
 | Empilement main : premier mode de la carte la plus lourde. Borne inférieure tirée d'une plaque sur quatre appuis d'angle ; les essais de cartes réelles ont donné de 270 à 500 Hz. | 139,56 Hz |  |  | conforme | supposé |
 | Empilement main : marge de flèche de la carte à l'enveloppe de qualification | -0,80 | 0,00 | -0,80 | analyse requise | supposé |
 

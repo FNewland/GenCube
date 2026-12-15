@@ -43,12 +43,14 @@ def predicted_mass_kg(design, root=None) -> tuple[float | None, list[str]]:
 def check(design, root=None) -> dict[str, AnalysisResult]:
     """Look one design up in every envelope. Returns the results by analysis id."""
     mass, unknown = predicted_mass_kg(design, root)
+    thermal_result = thermal.lookup(design, root)
     results = {
         "orbit": orbit.lookup(design, root),
-        "power": power.lookup(design, root),
-        "thermal": thermal.lookup(design, root),
+        # the heater power of the thermal lookup is part of the eclipse load
+        "power": power.lookup(design, root, heater_w=thermal_result.values.get("heater_w")),
+        "thermal": thermal_result,
         "link": link.lookup(design, root),
-        "lifetime": lifetime.lookup(design, root, mass_kg=mass),
+        "lifetime": lifetime.lookup(design, root, mass_kg=mass, mass_unknown=unknown),
         "radiation": radiation.lookup(design, root),
         "structure": structure.lookup(design, root),
     }

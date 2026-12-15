@@ -322,6 +322,25 @@ class AnalysisResult:
     #: analyses the mission still needs, as (i18n key, params)
     needed: list[tuple[str, dict]] = field(default_factory=list)
     values: dict = field(default_factory=dict)
+    #: True when an input the lookup needs is not stated: the result is unknown, which is different from outside the grid
+    missing_input: bool = False
+
+    #: need keys that name an input the mission does not state
+    MISSING_INPUT_KEYS = ("need.orbit_ltan", "need.orbit_undecided", "need.orbit_altitude")
+
+    def need_input(self, key: str, **params) -> None:
+        """Record a missing input: the result is unknown and the message says what to define."""
+        self.inside = False
+        self.missing_input = True
+        self.need(key, **params)
+
+    def no_table_entry(self, key: str, **params) -> None:
+        """A lookup that cannot be made: a missing input gives unknown, anything else needs an analysis."""
+        if key in self.MISSING_INPUT_KEYS:
+            self.need_input(key, **params)
+        else:
+            self.inside = False
+            self.need(key, **params)
 
     def add_outside(self, exc: OutsideGrid) -> None:
         self.inside = False
@@ -337,7 +356,9 @@ class AnalysisResult:
     def worst(self) -> str:
         order = ["fail", "needs_analysis", "unknown", "low", "ok"]
         found = {c.status for c in self.checks}
-        if not self.inside:
+        if self.missing_input:
+            found.add("unknown")
+        if not self.inside and (self.outside or not self.missing_input):
             found.add("needs_analysis")
         for status in order:
             if status in found:
@@ -346,7 +367,7 @@ class AnalysisResult:
 
     def as_dict(self) -> dict:
         return _plain({
-            "analysis": self.analysis, "inside_grid": self.inside, "outside": self.outside, "status": self.worst,
+            "analysis": self.analysis, "inside_grid": self.inside, "missing_input": self.missing_input, "outside": self.outside, "status": self.worst,
             "checks": [c.as_dict() for c in self.checks],
             "needed": [{"key": k, "params": p} for k, p in self.needed],
             "values": self.values,

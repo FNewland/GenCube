@@ -9,11 +9,11 @@ Cette partie de GenCube contient l'enveloppe pré-analysée (`gencube.analysis`)
 ```
 python -m gencube.analysis run                      # lance toutes les grilles, écrit data/envelope/*.yaml (environ 5 s)
 python -m gencube.analysis list                     # axes et tables de chaque enveloppe
-python -m gencube.analysis --lang fr check MISSION -e INGENIERIE [--yaml]
-python -m gencube.generate MISSION -e INGENIERIE -o SORTIE [--languages en|fr|both] [--doc mass_budget]
+python -m gencube.analysis --lang fr check MISSION -e INGENIERIE [--design RAPPORT] [--yaml]
+python -m gencube.generate MISSION -e INGENIERIE [--design RAPPORT] -o SORTIE [--languages en|fr|both] [--doc mass_budget]
 ```
 
-`MISSION` est un fichier `gencube.mission/1`. `INGENIERIE` est un fichier `gencube.engineering/1` facultatif (voir ci-dessous). Les identifiants, les clés et les options restent en anglais.
+`MISSION` est un fichier `gencube.mission/1`, ou un rapport de conception du configurateur (`gencube.design/1`), qui contient la mission dont il est issu. `--design RAPPORT` fournit le rapport de conception avec un fichier de mission. `INGENIERIE` est un fichier `gencube.engineering/1` facultatif (voir ci-dessous). Les identifiants, les clés et les options restent en anglais.
 
 ## Données d'entrée
 
@@ -28,7 +28,7 @@ Les générateurs travaillent à partir d'une *conception résolue* (`gencube.an
 | `radios`, `ground`, `data` | Valeurs radio différentes de la radio de référence ; classe de station, latitude et élévation minimale ; volumes de données |
 | `shielding_mm_al`, `drag.cd`, `stack.load_g`, `launch` | Blindage, coefficient de traînée, charge quasi statique, fournisseur et date quand la mission les laisse vides |
 
-Une valeur que personne n'a fournie reste inconnue. Une masse inconnue laisse le bilan de masse incomplet ; elle n'est jamais remplacée par une estimation. Une conception résolue peut être enregistrée et relue (`to_dict`, `from_dict`, schéma `gencube.resolved_design/1`) : le rapport de conception du configurateur peut ainsi alimenter directement les générateurs.
+Une valeur que personne n'a fournie reste inconnue. Une masse inconnue laisse le bilan de masse incomplet ; elle n'est jamais remplacée par une estimation. Une conception résolue peut être enregistrée et relue (`to_dict`, `from_dict`, schéma `gencube.resolved_design/1`). Le rapport de conception du configurateur (`gencube.design/1`) est accepté en entrée : il apporte l'ordre d'empilement, les adaptateurs et leur masse, ainsi que toute masse, puissance par mode ou classe thermique que la mission, le catalogue et le fichier d'ingénierie laissent inconnue. Il ne remplace jamais une valeur connue, et une valeur qu'il donne comme inconnue reste inconnue.
 
 ## Niveau de confiance
 
@@ -41,12 +41,12 @@ Chaque fichier de `data/envelope/` donne ses axes, ses tables, ses hypothèses a
 | Table | Ce qu'elle signifie | Hypothèses principales |
 |---|---|---|
 | `orbit` | Période, inclinaison héliosynchrone, plage de l'angle bêta, éclipse la plus courte et la plus longue pour des orbites circulaires de 400 à 650 km : héliosynchrones à cinq heures locales du nœud ascendant, et inclinaison de l'ISS | Orbite circulaire, dérive du nœud due à J2, ombre cylindrique. Les nœuds d'après-midi sont ramenés à ceux du matin ; une mission est rattachée à une heure locale tabulée à 45 minutes près |
-| `power` | Production moyenne sur l'orbite le jour le moins favorable et en moyenne annuelle, par taille, configuration de panneaux et attitude ; énergie tirée pendant la plus longue éclipse ; profondeur de décharge selon la charge et la capacité | 1,23 W par cellule (extrait), deux cellules par unité de face (supposé), facteurs de perte 0,90 x 0,90 x 0,95 (supposés), ni albédo ni ombrage. Bus batterie 2S de 6,0 à 8,4 V pour GC-A ; la classe de GC-B n'est pas arrêtée, son courant de bus n'est donc pas vérifié |
+| `power` | Production moyenne sur l'orbite le jour le moins favorable et en moyenne annuelle, par taille, configuration de panneaux et attitude ; énergie tirée pendant la plus longue éclipse ; profondeur de décharge selon la charge et la capacité | 1,23 W par cellule (extrait), deux cellules par unité de face (supposé), facteurs de perte 0,90 x 0,90 x 0,95 (supposés), ni albédo ni ombrage. Bus batterie 2S de 6,0 à 8,4 V pour GC-A ; la classe de GC-B n'est pas arrêtée, son courant de bus n'est donc pas vérifié. Dans une consultation, les charges portent la provision de la politique de marges, et la charge en éclipse ajoute la puissance du réchauffeur de batterie issue de la consultation thermique ; une charge ou une puissance de réchauffeur manquante rend le résultat en éclipse inconnu |
 | `thermal` | Température du puits de structure, chaude et froide, par taille, orbite et dissipation, à partir d'un modèle à un nœud ; conductance et capacité en puissance des classes thermiques T0 à T2 | Corps isotherme en rotation libre ; environnements chaud et froid du guide de l'AFRL (extraits) ; deux jeux de propriétés de surface ; 15 K d'incertitude de modèle et 5 K de marge de conception (extraits). Les valeurs des classes sont celles de la note de recherche 11, marquées supposées. Conductance d'un chemin d'angle de 0,0125 à 0,05 W/K par défaut, 0,26 W/K pour le cas optimiste |
 | `link` | Rapport porteuse sur densité de bruit et marge en fonction de l'élévation pour l'UHF descendant, l'UHF montant et la bande S descendante, avec deux classes de station sol chacune | Les classes de station et les pertes de trajet sont supposées et déclarées dans les données d'entrée ; les valeurs de la radio de référence sont extraites quand la recherche les donne. Les valeurs radio propres à une mission sont appliquées comme des écarts en dB |
 | `lifetime` | Temps de décroissance selon l'altitude, le coefficient balistique et le cas d'activité solaire ; densité du modèle | Atmosphère à diffusion statique dont les constantes sont citées de mémoire (supposées), recoupées avec une table de manuel ; activité constante pendant la décroissance ; surface de traînée égale au quart de la surface du corps |
 | `radiation` | Dose totale annuelle selon la famille d'orbite, l'altitude et l'épaisseur d'aluminium | Estimation d'ingénierie sans calcul de transport, incertaine d'un facteur trois environ. Elle ne peut valider une conception qu'à son extrémité pessimiste |
-| `structure` | Marges des tiges en flexion et en traction, premier mode de l'empilement, premier mode d'une carte, réponse et marge de flèche d'une carte | Quatre tiges M3 en appui simple sur les adaptateurs d'extrémité ; deux modèles de raideur (tiges seules, tiges avec entretoises serrées) ; carte assimilée à une plaque sur quatre appuis d'angle, borne inférieure de la fréquence ; enveloppe de qualification proposée dans la note de recherche 03 comme chargement |
+| `structure` | Marges des tiges en flexion et en traction, premier mode de l'empilement, premier mode d'une carte, réponse et marge de flèche d'une carte | Quatre tiges M3 en appui simple sur les adaptateurs d'extrémité ; deux modèles de raideur (tiges seules, tiges avec entretoises serrées) ; carte assimilée à une plaque sur quatre appuis d'angle, borne inférieure de la fréquence ; enveloppe de qualification proposée dans la note de recherche 03 comme chargement. Pas entre cartes lu dans le profil (15,0 mm) ; premier mode visé pour l'empilement lu dans `data/mech/loads.yaml` (150 Hz). Les cartes vierges d'adaptation de l'empilement ne figurent pas dans ce modèle |
 
 ### Lire un résultat
 
@@ -96,6 +96,14 @@ Les tests calculent le niveau global de chaque spectre à partir de ses points d
 ## Exemples
 
 `examples/engineering/1u`, `3u` et `6u` contiennent chacun un fichier de mission, un fichier d'ingénierie et les documents produits dans `out/`. Ce sont des exemples de lecture des tables et non des conceptions de vol : le 6U laisse ouverts son fournisseur et une classe thermique, et porte une liaison en bande X que l'enveloppe ne couvre pas, pour montrer comment apparaissent les éléments inconnus et les analyses manquantes.
+
+La chaîne à partir du configurateur fonctionne sur les trois configurations de référence. `examples/configurator/engineering/` contient un fichier d'ingénierie par référence, avec les quelques réglages qu'un fichier de mission ne porte pas ; les masses, les classes thermiques et la capacité de batterie n'y figurent pas, et les sorties les donnent donc comme inconnues :
+
+```
+gencube configurator design examples/configurator/ref-3u-gc-a.yaml -o SORTIE
+gencube analysis check SORTIE/ref-3u-gc-a.design.yaml -e examples/configurator/engineering/ref-3u-gc-a.engineering.yaml
+gencube generate SORTIE/ref-3u-gc-a.design.yaml -e examples/configurator/engineering/ref-3u-gc-a.engineering.yaml -o SORTIE/documents
+```
 
 ## Limites de cette version
 

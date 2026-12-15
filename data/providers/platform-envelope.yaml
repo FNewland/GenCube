@@ -14,7 +14,8 @@ environments:
   random:
     reference: "Point-by-point maximum of GEVS qualification, NRCSD hard-mount and Ariane 6 flight x 2.25"
     psd_g2_hz: [[20, 0.057], [50, 0.16], [800, 0.16], [1350, 0.056], [2000, 0.056]]
-    grms_stated: 14.6
+    grms_stated: 14.5
+    grms_note: "Computed from the breakpoints above (14.55) and stated to one decimal, the rule for every GenCube output. Research note 03 writes about 14.6."
     duration_s_per_axis: 180
     duration_note: "3 min per axis: LSP-REQ-317.01B qualification duration, the longest found."
   sine: {level_g: 5.0, band_hz: [5, 125], sweep_oct_min: 2, note: "Ariane 6 flight 4.0 g x 1.25."}

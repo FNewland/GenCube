@@ -51,25 +51,33 @@ data:
     cvcm_percent: null
     scope: payload_annex
   - designator: structure
-    item: 1U structure with rods and spacers
+    item:
+      en: 1U structure with rods and spacers
+      fr: Structure 1U avec tiges et entretoises
     materials: Aluminium 6061 or 7075, hard anodised rails; stainless steel rods
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: panels
-    item: Body solar panels
+    item:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: antenna
-    item: UHF deployable antenna
+    item:
+      en: UHF deployable antenna
+      fr: Antenne UHF déployable
     materials: null
     tml_percent: null
     cvcm_percent: null
     scope: platform
   - designator: harness
-    item: Harness and fasteners
+    item:
+      en: Harness and fasteners
+      fr: Harnais et visserie
     materials: null
     tml_percent: null
     cvcm_percent: null

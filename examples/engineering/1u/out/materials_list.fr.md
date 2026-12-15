@@ -20,10 +20,10 @@ Trame de la liste des matériaux. Les éléments de la plateforme forment la lis
 | obc | SpaceLab UFSC OBDH 2.0 | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 | radio | Libre Space Foundation SatNOGS COMMS | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 | payload | Sensor payload | à compléter à partir des données du fabricant | à saisir | à saisir | annexe de charge utile |
-| structure | 1U structure with rods and spacers | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | à saisir | à saisir | liste de la plateforme |
-| panels | Body solar panels | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| antenna | UHF deployable antenna | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
-| harness | Harness and fasteners | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| structure | Structure 1U avec tiges et entretoises | Aluminium 6061 or 7075, hard anodised rails; stainless steel rods | à saisir | à saisir | liste de la plateforme |
+| panels | Panneaux solaires de corps | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| antenna | Antenne UHF déployable | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
+| harness | Harnais et visserie | à compléter à partir des données du fabricant | à saisir | à saisir | liste de la plateforme |
 
 Lister tous les matériaux non métalliques exposés au vide : stratifiés, vernis de tropicalisation, adhésifs, isolants de fils, corps de connecteurs, rubans, étiquettes, interfaces thermiques.
 

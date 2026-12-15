@@ -39,7 +39,10 @@ def test_reference_configuration_on_the_public_tier(public, name):
     assert r["data_tiers"]["private_data_used"] is False
     assert all(c["fits"] for c in r["height_budget"]["columns"])
     assert r["budgets"]["power"]["orbit_average_w"] is not None
-    assert r["budgets"]["mass"]["limits"][0]["fits"] is True
+    # ruling D8: these references have parts with no recorded mass, so the total is a lower bound and the answer is unknown, never "fits"
+    mass = r["budgets"]["mass"]
+    assert mass["is_lower_bound"] and mass["unknown_mass"] and mass["limits"][0]["fits"] is None
+    assert "mass_fit_unknown" in codes(design, "warning") and "mass_ok" not in codes(design)
     jsonschema.validate(yaml.safe_load(to_yaml(design)), SCHEMA)
     assert to_markdown(design, "en") and to_markdown(design, "fr")
 
@@ -72,6 +75,12 @@ def test_committed_reports_match_the_examples(public):
 @pytest.mark.parametrize("name", REFERENCES)
 def test_reference_configuration_with_the_private_store(name):
     design = configure(Catalogue(root=REPO, private=PRIVATE), EXAMPLES / f"{name}.yaml")
-    assert not design.errors, [n.text() for n in design.errors]
+    if name == "ref-1u-gc-a":
+        # Ruling R3 (adapter height 13.6 mm from the hardware design, was an assumed 10 mm): with the vendor pin tables the 1U
+        # reference needs three adapters, and its stack is then 100.4 mm long against 93.5 mm usable. That is the one error.
+        # For the owner: the 1U reference no longer fits once every board needs an adapter.
+        assert [(n.code, round(n.params["used"], 1), n.params["internal"]) for n in design.errors] == [("height_over", 100.4, 93.5)]
+    else:
+        assert not design.errors, [n.text() for n in design.errors]
     assert design.report["data_tiers"]["private_data_used"] and design.report["status"] == "incomplete"
     assert all(a["status"] != "no_pin_table" for a in design.report["adapters"] if a["designator"] in ("eps", "obc", "radio"))

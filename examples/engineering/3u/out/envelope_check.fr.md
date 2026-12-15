@@ -30,9 +30,9 @@ La conception consultée dans chaque enveloppe pré-analysée. Dans la grille, l
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite | 5,78 W | 3,08 W | 87,66 % | conforme | calculé |
-| Énergie tirée pendant la plus longue éclipse | 1,24 Wh |  |  | conforme | calculé |
-| Profondeur de décharge pendant la plus longue éclipse | 4,32 % | 30,00 % | 25,68 % | conforme | extrait, pas encore vérifié dans le document |
+| Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite avec provision | 5,78 W | 3,60 W | 60,48 % | conforme | calculé |
+| Énergie tirée pendant la plus longue éclipse, charge avec provision et réchauffeur de batterie. Charge en éclipse de 6.94 W : 1.9 W de charges, 2.28 W avec provision, plus 4.66 W de réchauffeur de batterie. | 4,54 Wh |  |  | conforme | calculé |
+| Profondeur de décharge pendant la plus longue éclipse | 15,76 % | 30,00 % | 14,24 % | conforme | extrait, pas encore vérifié dans le document |
 | Courant du bus batterie dans le mode le plus gourmand, à la tension de bus la plus basse. Deux broches de bus au courant de travail par broche du profil ; la pointe est prise à 6.0 V. | 2,63 A | 4,00 A | 51,90 % | conforme | supposé |
 
 ## Thermique : températures de puits et classes thermiques
@@ -107,15 +107,15 @@ Reste à faire :
 
 | Vérification | Valeur | Limite | Marge | Résultat | Confiance |
 |---|---|---|---|---|---|
-| Empilement main : marge de sécurité d'une tige en flexion, tiges seules | 0,82 | 0,00 | 0,82 | conforme | supposé |
+| Empilement main : marge de sécurité d'une tige en flexion, tiges seules | 0,85 | 0,00 | 0,85 | conforme | supposé |
 | Empilement main : marge de sécurité d'une tige en traction | 38,41 | 0,00 | 38,41 | conforme | supposé |
-| Empilement main : premier mode latéral avec entretoises | 248,82 Hz | 115,00 Hz | 133,82 Hz | marginal | supposé |
+| Empilement main : premier mode latéral avec entretoises | 254,81 Hz | 150,00 Hz | 104,81 Hz | marginal | supposé |
 | Empilement main : premier mode de la carte la plus lourde. Borne inférieure tirée d'une plaque sur quatre appuis d'angle ; les essais de cartes réelles ont donné de 270 à 500 Hz. | 98,68 Hz |  |  | conforme | supposé |
 | Empilement main : marge de flèche de la carte à l'enveloppe de qualification | -0,88 | 0,00 | -0,88 | analyse requise | supposé |
 
 Reste à faire :
 
-- Empilement main : premier mode latéral à 100 Hz pour les tiges seules (249 Hz avec entretoises serrées), pour une cible de 115 Hz. Ajouter une attache intermédiaire, ou montrer par un essai modal que les entretoises travaillent avec les tiges.
+- Empilement main : premier mode latéral à 102 Hz pour les tiges seules (255 Hz avec entretoises serrées), pour une cible de 150 Hz. Ajouter une attache intermédiaire, ou montrer par un essai modal que les entretoises travaillent avec les tiges.
 - Empilement main : la flèche de la carte dépasse l'admissible de Steinberg à l'enveloppe de qualification. Ajouter un appui central ou un raidisseur, éloigner les gros composants du centre de la carte, ou confirmer par essai.
 
 ---

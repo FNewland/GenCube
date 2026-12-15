@@ -8,7 +8,7 @@ from gencube.mech import beam
 from gencube.mech.loads import design_acceleration, factors, miles_grms, rigid_acceleration_g, sdof_response_grms, spectrum
 
 
-@pytest.mark.parametrize("name,stated", [("qualification_composite", 14.6), ("gevs_qualification", 14.1), ("gevs_acceptance", 10.0), ("gevs_workmanship", 6.8)])
+@pytest.mark.parametrize("name,stated", [("qualification_composite", 14.5), ("gevs_qualification", 14.1), ("gevs_acceptance", 10.0), ("gevs_workmanship", 6.8)])
 def test_grms_closed_form_numerical_and_stated(name, stated):
     s = spectrum(name)
     assert s.grms() == pytest.approx(s.grms_numerical(), rel=1e-4)

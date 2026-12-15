@@ -118,15 +118,18 @@ def run_grid(root=None) -> dict:
                           second_check=t.both("second_check.lifetime"))
 
 
-def lookup(design, root=None, mass_kg: float | None = None) -> AnalysisResult:
-    """Decay lifetime of a design in the three activity cases and the disposal checks."""
+def lookup(design, root=None, mass_kg: float | None = None, mass_unknown: list[str] | None = None) -> AnalysisResult:
+    """Decay lifetime of a design in the three activity cases and the disposal checks.
+
+    ``mass_unknown`` names the items left out of ``mass_kg``. A lighter body decays sooner, so with a mass
+    missing the decay time is a lower bound and the disposal check answers unknown unless it already fails.
+    """
     res = AnalysisResult(ID)
     env = Envelope.load(ID, root)
     rules = inputs("lifetime", root)["rules"]
     h = design.orbit.get("altitude_km")
     if h is None:
-        res.inside = False
-        res.need("need.orbit_altitude")
+        res.need_input("need.orbit_altitude")
         return res
     res.need("need.lifetime_rule_text")
     # rules that do not need the table
@@ -155,16 +158,21 @@ def lookup(design, root=None, mass_kg: float | None = None) -> AnalysisResult:
     res.values["lifetime_years"] = life
     limit = rules["D10_deorbit_years_after_end_of_life"]
     status = "ok" if life["low"] <= limit else ("low" if life["mean"] <= limit else "fail")
+    partial = bool(mass_unknown)
+    if partial and status != "fail":
+        status = "unknown"   # the real body is heavier and stays up longer: no pass on a partial mass
+    res.values["mass_partial"] = partial
     res.checks.append(Check("check.lifetime.disposal", life["low"], "a", limit=limit, margin=limit - life["low"], margin_unit="a", status=status,
-                            confidence="assumed", params={"low": round(life["low"], 1), "mean": round(life["mean"], 1), "high": round(life["high"], 1), "bc": round(bc, 1)},
-                            note_key="note.lifetime.disposal"))
+                            confidence="assumed", params={"low": round(life["low"], 1), "mean": round(life["mean"], 1), "high": round(life["high"], 1), "bc": round(bc, 1),
+                                                          "items": ", ".join(mass_unknown or [])},
+                            note_key="note.lifetime.disposal_partial" if partial else "note.lifetime.disposal"))
     res.checks.append(Check("check.lifetime.reliability", 100 * rules["D11_disposal_probability_min"], "%", status="ok" if status == "ok" else "unknown",
                             confidence=rules["confidence"], note_key="note.lifetime.reliability"))
     planned = design.orbit.get("lifetime_years")
     if planned is not None:
         m = life["high"] - planned
         res.checks.append(Check("check.lifetime.mission_life", life["high"], "a", limit=planned, margin=m, margin_unit="a",
-                                status="ok" if m >= 0 else ("low" if life["mean"] >= planned else "fail"), confidence="assumed",
+                                status="ok" if m >= 0 else ("unknown" if partial else "low" if life["mean"] >= planned else "fail"), confidence="assumed",
                                 params={"mean": round(life["mean"], 1)}, note_key="note.lifetime.mission_life"))
     if status != "ok":
         res.need("need.lifetime_disposal")

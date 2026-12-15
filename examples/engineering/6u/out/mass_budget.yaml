@@ -81,7 +81,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 3600.0
   - designator: structure
-    name: 6U structure with two stack cages
+    name:
+      en: 6U structure with two stack cages
+      fr: Structure 6U avec deux cages d'empilement
     part: null
     quantity: 1
     mass_g: 1100.0
@@ -90,7 +92,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 1320.0
   - designator: panels
-    name: Body solar panels
+    name:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
     part: null
     quantity: 1
     mass_g: 900.0
@@ -99,7 +103,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 1080.0
   - designator: wings
-    name: Deployable 6U wings
+    name:
+      en: Deployable 6U wings
+      fr: Ailes 6U déployables
     part: null
     quantity: 2
     mass_g: 420.0
@@ -108,7 +114,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 1008.0
   - designator: wheels
-    name: Reaction wheels and sensors
+    name:
+      en: Reaction wheels and sensors
+      fr: Roues de réaction et capteurs
     part: null
     quantity: 1
     mass_g: 600.0
@@ -117,7 +125,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 720.0
   - designator: antennas
-    name: UHF antenna and S-band patch
+    name:
+      en: UHF antenna and S-band patch
+      fr: Antenne UHF et patch en bande S
     part: null
     quantity: 1
     mass_g: 150.0
@@ -126,7 +136,9 @@ data:
     contingency: 0.2
     mass_with_contingency_g: 180.0
   - designator: harness
-    name: Harness, backbone link and fasteners
+    name:
+      en: Harness, backbone link and fasteners
+      fr: Harnais, liaison d'épine dorsale et visserie
     part: null
     quantity: 1
     mass_g: 350.0

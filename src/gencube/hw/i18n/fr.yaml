@@ -13,6 +13,7 @@ hw:
     warning: "avertissement"
     info: "remarque"
     incomplete: "vérification impossible"
+    open: "non traité"
     no_path: "aucun trajet par des liaisons"
   cli:
     main: "Conceptions électriques : carte mère de banc et cartes vierges d'adaptation (vérifications, fichiers de montage, sorties générées)."
@@ -36,6 +37,7 @@ hw:
     against: "par rapport au profil {profile}"
     summary_ok: "{id} : toutes les vérifications applicables sont conformes pour {profile}. Ce résultat porte sur la description, pas sur une carte fabriquée."
     summary_bad: "{id} : {count} vérification(s) en échec pour {profile}."
+    summary_open: "{id} : aucune vérification n'échoue pour {profile}, mais {open} risque(s) ne sont pas traités ({names}). Ce n'est pas une conformité : y répondre par la conception, par le fichier de montage ou par une procédure, ou les accepter en revue de conception. Cet énoncé porte sur la description, non sur une carte fabriquée."
     build_title: "Montage {build} sur la carte vierge {board} (pièce visée {part})"
     build_plan: "Positions de liaison"
     build_none: "aucune liaison à poser ni à retirer"
@@ -74,6 +76,10 @@ hw:
     mechanical: "Contour, trous et position du connecteur conformes au profil ({holes} trous, contour {outline} mm)"
     link_area: "Les positions de liaison tiennent dans la surface libre sur une grille simple (dessus {top}, dessous {bottom}) ; la place pour le routage n'est pas évaluée"
     hazard_coverage: "Chaque risque de la liste a une réponse ({hazards} risques)"
+    hazard_coverage_open: "{open} des {hazards} risques de la liste ont pour réponse « non traité » sur cette carte : {names}. Ce n'est pas une conformité."
+  error:
+    invalid_file: "Le fichier {file} est inutilisable : il ne respecte pas son schéma ou ne peut pas être lu.\n{problems}\nCorriger le fichier et relancer la commande."
+    no_height: "{id} n'est pas une carte vierge d'adaptation dans l'empilement : sa description ne contient pas de bilan de hauteur. Nommer une des cartes vierges (gencube hw boards en donne la liste)."
   build:
     wrong_blank: "Le montage cite la carte vierge {blank} ; la carte {board} n'est pas celle-là."
     wrong_profile: "La carte {board} n'est pas décrite pour le profil {profile}."
@@ -112,5 +118,8 @@ hw:
     path_current: "Broche {pin} : la carte indique {need} A ; le trajet par liaisons porte {have} A."
     path_current_note: "Broche {pin} : trajet d'alimentation par des liaisons prévues pour {have} A (hypothèse, non mesuré)."
     power_on_service_line: "La broche {pin} est une broche {function} ; les lignes de service de cette carte vierge ne portent que des signaux."
+    board_unpowered: "Aucune entrée d'alimentation de {part} n'atteint un rail de l'épine dorsale dans ce montage : {pins} restent ouvertes. La carte ne serait pas alimentée. Relier une broche d'alimentation à son rail dans le fichier de montage."
+    board_supply_undefined: "Aucune entrée d'alimentation de {part} n'atteint un rail de l'épine dorsale dans ce montage. Ses broches d'alimentation restent ouvertes et la fiche n'indique pas quel rail les alimente : {pins}. Définir ou téléverser le rail de chaque broche, puis la relier dans le fichier de montage."
+    board_supply_unknown: "Le brochage de {part} ne montre aucune entrée d'alimentation ; le montage ne peut donc pas montrer que la carte est alimentée. Définir ou téléverser ses broches d'alimentation."
     single_link_short: "Une liaison posée par erreur relierait deux réseaux d'alimentation : {detail}."
     single_link_power_on_signal: "{count} erreurs d'une seule liaison amèneraient une alimentation sur une ligne de signal. L'essai de continuité avant la première mise sous tension les couvre."
