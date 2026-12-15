@@ -25,11 +25,33 @@ from .core import (
 from .core.i18n import LANGS
 
 
+# Sub-packages with a command line of their own. `gencube <name> ...` hands the remaining arguments to that package,
+# which is imported only then, so the core commands run without numpy, scipy or the CAD libraries installed.
+PACKAGES = ("configurator", "analysis", "generate", "regulatory", "spectrum", "fsw", "hw", "mech")
+_GLOBAL_WITH_VALUE = ("--lang", "--root", "--private")
+
+
+def _package_call(argv: list[str]):
+    """Return (package, arguments for it) when the first positional argument names a sub-package, else None."""
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in _GLOBAL_WITH_VALUE:
+            i += 2
+        elif arg.startswith("-"):
+            i += 1
+        else:
+            return (arg, argv[:i] + argv[i + 1:]) if arg in PACKAGES else None
+    return None
+
+
 def build_parser(lang: str = "en") -> argparse.ArgumentParser:
     def h(key: str) -> str:
         return t(f"cli.help.{key}", lang)
 
-    parser = argparse.ArgumentParser(prog="gencube", description=h("main"))
+    parser = argparse.ArgumentParser(
+        prog="gencube", description=h("main"), epilog="gencube {" + ",".join(PACKAGES) + "} --help",
+    )
     parser.add_argument("--lang", choices=LANGS, default="en", help=h("lang"))
     parser.add_argument("--root", help=h("root"))
     parser.add_argument("--private", help=h("private"))
@@ -156,6 +178,11 @@ def _run(args, out) -> int:
 def main(argv: list[str] | None = None, out=None) -> int:
     out = out or sys.stdout
     argv = sys.argv[1:] if argv is None else list(argv)
+    call = _package_call(argv)
+    if call:
+        import importlib
+
+        return importlib.import_module(f"gencube.{call[0]}.cli").main(call[1])
     args = build_parser(_language(argv)).parse_args(argv)
     try:
         return _run(args, out)
