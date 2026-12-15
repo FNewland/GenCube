@@ -2,9 +2,9 @@
 
 Mission `ref-3u-gc-a`, size 3U, profile GC-A, baseline 0.1 of 2026-12-15.
 
-**Status.** The design is INCOMPLETE: 78 item(s) to define or upload across 10 part(s).
+**Status.** The design is INCOMPLETE: 77 item(s) to define or upload across 10 part(s).
 
-Findings: 0 error(s), 17 warning(s), 6 note(s).
+Findings: 0 error(s), 16 warning(s), 6 note(s).
 
 This report uses public-tier data only.
 
@@ -71,13 +71,13 @@ The check above is of the boards as delivered, stacked without adapters. The ada
 | Designator | Blank | Status | Pins connected | Pins left open | Hazard pins | Links | To confirm |
 |---|---|---|---|---|---|---|---|
 | eps | no adapter | pin table needed | - | - | - | - | - |
-| obc | computer blank | build proposed | 8 | 17 | - | - | - |
+| obc | computer blank | build proposed | 12 | 17 | - | H1-47->H2-27 (L1), H1-48->H2-28 (L2), H1-49->H2-27 (L3), H1-50->H2-28 (L4) | - |
 | mtq | no adapter | pin table needed | - | - | - | - | - |
 | radio | load-board blank | build proposed | 12 | 18 | - | - | - |
 
 ### Adapter for obc (`acubesat.obc-adcs.v2-5.gc-a`)
 
-Connected (backbone function and pin, then the board pin where it differs): CAN_A_L H1-1, CAN_A_H H1-3, I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32
+Connected (backbone function and pin, then the board pin where it differs): CAN_A_L H1-1, CAN_A_H H1-3, I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32, P3V3 H2-27->H1-47, P3V3 H2-28->H1-48, P3V3 H2-27->H1-49, P3V3 H2-28->H1-50
 Left open: H1-45, H1-46, H1-47, H1-48, H1-49, H1-50, H1-52, H2-1, H2-3, H2-17, H2-18, H2-19, H2-20, H2-47, H2-48, H2-49, H2-51
 Harness breakout, port class P3, connector -: H2-1, H2-3
 Open pins that could be brought out, by port class: P4: H2-17, H2-18, H2-19, H2-20
@@ -87,10 +87,11 @@ Checks before first power-on:
 1. Check the board's pin table against the vendor document before the adapter is built.
 2. Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.
 3. Before the catalogue board is fitted: power the stack with the adapter alone and measure 5 V, 3.3 V and the battery bus at the adapter's board-side pins. Every pin that is not mapped must read open.
-4. With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one pull-up set.
-5. With power off, measure about 60 ohm between CAN high and CAN low on the assembled stack (two 120 ohm terminators).
-6. Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers.
-7. Check each harness breakout pin against the port class definition before a unit is plugged in.
+4. Check each link for continuity and the unlinked side for isolation: H1-47->H2-27, H1-48->H2-28, H1-49->H2-27, H1-50->H2-28.
+5. With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one pull-up set.
+6. With power off, measure about 60 ohm between CAN high and CAN low on the assembled stack (two 120 ohm terminators).
+7. Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers.
+8. Check each harness breakout pin against the port class definition before a unit is plugged in.
 
 ### Adapter for radio (`libre-space.satnogs-comms.v0-3.gc-a`)
 
@@ -261,7 +262,7 @@ No part is flagged.
 
 ## Completeness
 
-**The design is INCOMPLETE: 78 item(s) to define or upload across 10 part(s).**
+**The design is INCOMPLETE: 77 item(s) to define or upload across 10 part(s).**
 
 - **isispace.iceps2-ieps-compact-eps** (eps)
   - pin tables: define or upload: stack connector pin table; held in: ICEPS Option Sheet ISIS-ICEPS2-OS-0001 + ICEPS2 Datasheet ISIS-ICEPS2-DSH-0001; published on the maker's site
@@ -282,7 +283,6 @@ No part is flagged.
   - mechanical drawing: define or upload: dimensioned drawing with component heights; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
   - thermal limits: define or upload: temperature ranges and dissipation by mode; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
   - inhibits: define or upload: wiring of the kill, remove-before-flight and separation switches; held in: AcubeSAT (SpaceDot) OBC/ADCS board repository; in the open design repository
-  - define or upload: which backbone rail (5 V, 3.3 V or battery bus) feeds each supply pin of the board (stack pin functions P5V, P3V3 or VBAT in place of P_OTHER)
   - define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)
   - define or upload: I2C address (buses[].address)
   - define or upload: mass (mechanical.mass)
@@ -355,7 +355,6 @@ No part is flagged.
 ## All findings
 
 - [warning] (adapters) eps: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
-- [warning] (adapters) obc: no supply input reaches a backbone rail with this adapter build. Its supply pins stay open and the part record does not say which rail feeds them: H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). The design is incomplete until that is defined.
 - [warning] (adapters) mtq: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.
 - [warning] (buses) I2C-A: the I2C address of obc is not recorded.
 - [warning] (buses) I2C-A: the I2C address of radio is not recorded.
@@ -370,7 +369,7 @@ No part is flagged.
 - [warning] (budgets) Power totals are lower bounds: no load is known for payload.
 - [warning] (thermal) No thermal class is recorded for antenna, eps, mtq, obc, radio, sun; they are left out of the thermal sums.
 - [warning] (grounding) Grounding class not known for eps, obc, mtq, radio, sun, antenna. Measure hole-to-0 V resistance and capacitance at incoming inspection, then record the class.
-- [warning] (completeness) The design rests on missing data: 78 item(s) to define or upload across 10 part(s).
+- [warning] (completeness) The design rests on missing data: 77 item(s) to define or upload across 10 part(s).
 - [note] (stack) Height budget: 206.8 mm used of 320.5 mm usable.
 - [note] (buses) CAN-A: obc has no recorded node id; proposed id 1.
 - [note] (buses) CAN-A: radio has no recorded node id; proposed id 2.

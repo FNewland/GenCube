@@ -153,13 +153,11 @@ def test_d5_a_board_with_unidentified_supply_pins_left_open_makes_the_design_inc
     assert "H1-49 (EPS_3V3_OBC)" in text
 
 
-def test_d5_reference_3u_obc_is_flagged_and_a_powered_board_is_not():
+def test_d5_reference_3u_obc_is_powered_by_the_3v3_default():
+    """Since the owner default of 15 December the computer's supply pins are on the 3.3 V rail; no board is left unpowered."""
     public = Catalogue(root=REPO, use_private=False)
     design = configure(public, EXAMPLES / "ref-3u-gc-a.yaml")
-    flagged = {n.part for n in design.notes if n.code == "board_supply_undefined"}
-    assert flagged == {"obc"}
-    text = next(n.text("en") for n in design.notes if n.code == "board_supply_undefined")
-    assert all(pin in text for pin in ("H1-47", "H1-48", "H1-49", "H1-50"))
+    assert not {n.part for n in design.notes if n.code in ("board_supply_undefined", "board_unpowered")}
 
 
 def test_d5_supply_state_cases():

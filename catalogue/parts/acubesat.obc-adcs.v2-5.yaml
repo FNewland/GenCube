@@ -24,10 +24,10 @@ stack:
     H1-43: {function: I2C_A_SCL, vendor_name: I2C_MTQ_SCK}
     H1-45: {function: GND, vendor_name: GND}
     H1-46: {function: GND, vendor_name: GND}
-    H1-47: {function: P_OTHER, vendor_name: EPS_3V3_ADCS}
-    H1-48: {function: P_OTHER, vendor_name: EPS_3V3_SU}
-    H1-49: {function: P_OTHER, vendor_name: EPS_3V3_OBC}
-    H1-50: {function: P_OTHER, vendor_name: EPS_3V3_RW}
+    H1-47: {function: P3V3, vendor_name: EPS_3V3_ADCS, direction: in, level: 3V3, confidence: assumed, note: "Owner default of 15 December 2026: fed from the 3.3 V backbone rail. The source names a separately switched 3.3 V channel; check the board's schematic before building."}
+    H1-48: {function: P3V3, vendor_name: EPS_3V3_SU, direction: in, level: 3V3, confidence: assumed, note: "Owner default of 15 December 2026: fed from the 3.3 V backbone rail. The source names a separately switched 3.3 V channel; check the board's schematic before building."}
+    H1-49: {function: P3V3, vendor_name: EPS_3V3_OBC, direction: in, level: 3V3, confidence: assumed, note: "Owner default of 15 December 2026: fed from the 3.3 V backbone rail. The source names a separately switched 3.3 V channel; check the board's schematic before building."}
+    H1-50: {function: P3V3, vendor_name: EPS_3V3_RW, direction: in, level: 3V3, confidence: assumed, note: "Owner default of 15 December 2026: fed from the 3.3 V backbone rail. The source names a separately switched 3.3 V channel; check the board's schematic before building."}
     H1-52: {function: P_OTHER, vendor_name: EPS_5V_SU}
     H2-1: {function: CAN_B_L, vendor_name: CAN2-}
     H2-3: {function: CAN_B_H, vendor_name: CAN2+}

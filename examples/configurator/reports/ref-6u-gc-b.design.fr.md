@@ -2,9 +2,9 @@
 
 Mission `ref-6u-gc-b`, taille 6U, profil GC-B, référence 0.1 du 2026-12-15.
 
-**État.** La conception est INCOMPLÈTE : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).
+**État.** La conception est INCOMPLÈTE : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).
 
-Constats : 0 erreur(s), 21 avertissement(s), 7 remarque(s).
+Constats : 0 erreur(s), 20 avertissement(s), 7 remarque(s).
 
 Ce rapport n'emploie que des données du niveau public.
 
@@ -120,7 +120,7 @@ Le contrôle ci-dessus porte sur les cartes telles que livrées, empilées sans 
 | battery | pas d'adaptateur | sans connecteur d'empilement | - | - | - | - | - |
 | eps | pas d'adaptateur | brochage nécessaire | - | - | - | - | - |
 | obc | carte vierge d'ordinateur | réalisation proposée | 10 | 30 | H1-7, H1-8, H1-9, H1-11, H1-12, H1-45, H1-46, H2-3, H2-11, H2-12, H2-49, H2-51 | H1-45->H2-27 (L1), H1-46->H2-28 (L2) | - |
-| adcs | carte vierge d'ordinateur | réalisation proposée | 8 | 17 | H1-45, H1-46, H2-3, H2-49, H2-51 | - | - |
+| adcs | carte vierge d'ordinateur | réalisation proposée | 12 | 17 | H1-45, H1-46, H2-3, H2-49, H2-51 | H1-47->H2-27 (L1), H1-48->H2-28 (L2), H1-49->H2-27 (L3), H1-50->H2-28 (L4) | - |
 | mtq | pas d'adaptateur | brochage nécessaire | - | - | - | - | - |
 | radio | carte vierge de charge | réalisation proposée | 12 | 18 | H1-7, H1-8, H1-9, H1-11, H1-12, H2-11, H2-12 | - | - |
 | xtx | pas d'adaptateur | brochage nécessaire | - | - | - | - | - |
@@ -143,7 +143,7 @@ Contrôles avant la première mise sous tension :
 
 ### Adaptateur de adcs (`acubesat.obc-adcs.v2-5.gc-b`)
 
-Reliées (fonction et broche de l'épine dorsale, puis broche de la carte si elle diffère) : CAN_A_L H1-1, CAN_A_H H1-3, I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32
+Reliées (fonction et broche de l'épine dorsale, puis broche de la carte si elle diffère) : CAN_A_L H1-1, CAN_A_H H1-3, I2C_A_SDA H1-41, I2C_A_SCL H1-43, GND H2-29, GND H2-30, GND H2-31, GND H2-32, P3V3 H2-27->H1-47, P3V3 H2-28->H1-48, P3V3 H2-27->H1-49, P3V3 H2-28->H1-50
 Laissées ouvertes : H1-45, H1-46, H1-47, H1-48, H1-49, H1-50, H1-52, H2-1, H2-3, H2-17, H2-18, H2-19, H2-20, H2-47, H2-48, H2-49, H2-51
 Broches ouvertes qui pourraient être sorties, par classe de port : P3: H2-1, H2-3; P4: H2-17, H2-18, H2-19, H2-20
 
@@ -153,9 +153,10 @@ Contrôles avant la première mise sous tension :
 2. Essai de continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.
 3. Avant de monter la carte du catalogue : alimenter l'empilement avec l'adaptateur seul et mesurer le 5 V, le 3,3 V et le bus batterie sur les broches de l'adaptateur côté carte. Toute broche non reliée doit être ouverte.
 4. Mesurer que chaque broche à risque est ouverte entre le côté carte et le côté épine dorsale : H1-45, H1-46, H2-3, H2-49, H2-51.
-5. Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l'empilement assemblé ; elle doit correspondre à un seul jeu de résistances de tirage.
-6. Hors tension, mesurer environ 60 ohms entre CAN haut et CAN bas sur l'empilement assemblé (deux terminaisons de 120 ohms).
-7. Mesurer la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des entretoises conductrices.
+5. Vérifier la continuité de chaque liaison et l'isolement du côté non relié : H1-47->H2-27, H1-48->H2-28, H1-49->H2-27, H1-50->H2-28.
+6. Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l'empilement assemblé ; elle doit correspondre à un seul jeu de résistances de tirage.
+7. Hors tension, mesurer environ 60 ohms entre CAN haut et CAN bas sur l'empilement assemblé (deux terminaisons de 120 ohms).
+8. Mesurer la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des entretoises conductrices.
 
 ### Adaptateur de radio (`libre-space.satnogs-comms.v0-3.gc-b`)
 
@@ -360,7 +361,7 @@ Aucune pièce n'est signalée.
 
 ## Complétude
 
-**La conception est INCOMPLÈTE : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).**
+**La conception est INCOMPLÈTE : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).**
 
 - **gomspace.nanopower-bpx** (battery)
   - brochages: définir ou téléverser : brochages des autres connecteurs ; document : NanoPower BPX Datasheet ; à demander au fabricant
@@ -403,7 +404,6 @@ Aucune pièce n'est signalée.
   - plan mécanique: définir ou téléverser : plan coté avec hauteurs des composants ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - limites thermiques: définir ou téléverser : plages de température et dissipation par mode ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
   - inhibitions: définir ou téléverser : câblage des interrupteurs d'arrêt, de retrait avant vol et de séparation ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans le dépôt ouvert de la conception
-  - définir ou téléverser : le rail de l'épine dorsale (5 V, 3,3 V ou bus batterie) qui alimente chaque broche d'alimentation de la carte (fonctions P5V, P3V3 ou VBAT à la place de P_OTHER dans le brochage)
   - définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm, height_below_mm)
   - définir ou téléverser : adresse I2C (buses[].address)
   - définir ou téléverser : masse (mechanical.mass)
@@ -485,7 +485,6 @@ Aucune pièce n'est signalée.
 
 - [avertissement] (général) Le profil GC-B ne fixe pas encore la classe de batterie ; la tension et le courant du bus batterie n'ont donc pas été vérifiés. Passer --battery-class pour en essayer une.
 - [avertissement] (adaptateurs) eps : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
-- [avertissement] (adaptateurs) adcs : aucune entrée d'alimentation n'atteint un rail de l'épine dorsale avec cette réalisation d'adaptateur. Ses broches d'alimentation restent ouvertes et la fiche n'indique pas quel rail les alimente : H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). La conception est incomplète tant que ce point n'est pas défini.
 - [avertissement] (adaptateurs) mtq : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
 - [avertissement] (adaptateurs) Empilement avionics : l'empilement nu présente 12 erreur(s) de broche. Les adaptateurs proposés laissent ces broches ouvertes ; aucune carte nue ne doit être empilée avant le montage de son adaptateur.
 - [avertissement] (adaptateurs) xtx : aucun brochage d'empilement n'est chargé ; aucune réalisation d'adaptateur ne peut donc être proposée. Téléverser le brochage.
@@ -503,7 +502,7 @@ Aucune pièce n'est signalée.
 - [avertissement] (bilans) Les totaux de puissance sont des bornes inférieures : aucune charge n'est connue pour payload.
 - [avertissement] (thermique) Aucune classe thermique n'est enregistrée pour adcs, antenna, battery, eps, mtq, obc, radio, sun, wheels, xtx ; ils sont exclus des sommes thermiques.
 - [avertissement] (mise à la masse) Classe de mise à la masse inconnue pour battery, eps, obc, adcs, mtq, radio, xtx, wheels, sun, antenna. Mesurer la résistance et la capacité entre trous et 0 V au contrôle de réception, puis enregistrer la classe.
-- [avertissement] (complétude) La conception repose sur des données manquantes : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).
+- [avertissement] (complétude) La conception repose sur des données manquantes : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).
 - [note] (empilement) Empilement avionics : l'ordre de la mission (obc, adcs, mtq, radio) est employé. L'ordre selon la règle serait adcs, obc, mtq, radio.
 - [note] (empilement) Bilan de hauteur : 164,6 mm employés sur 346,0 mm utilisables.
 - [note] (bus) CAN-A : adcs n'a pas d'identifiant de nœud enregistré ; identifiant proposé 1.

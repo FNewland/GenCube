@@ -1,6 +1,9 @@
 # Reference configuration: 1U on profile GC-A.
 # Open-hardware computer and radio; the power system and the antenna are commercial parts whose pin tables and limits
 # are vendor data, so the design is reported INCOMPLETE until that data is uploaded to the private store.
+# Finding of 15 December 2026: with the private pin data all three boards need an adapter, and the stack is then
+# 100.4 mm long against 93.5 mm usable. A 1U has room for the payload slice and three boards only if at most one of
+# them needs an in-stack adapter; this reference is kept as the worked case of that limit.
 # No part needs an export permit. Power figures in the mode table are assumed placeholders, marked as such.
 schema: gencube.mission/1
 id: ref-1u-gc-a

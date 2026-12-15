@@ -58,11 +58,25 @@ def test_r5_reference_3u_computer_build_finds_its_can_connector():
 
 
 def test_d5_build_that_leaves_the_supply_inputs_open_is_not_a_pass():
+    """The record as it stood before the 3.3 V default of 15 December: supply pins of unidentified rail, left open."""
     build, part = _obc_build()
+    pins = ("H1-47", "H1-48", "H1-49", "H1-50")
+    raw = part.model_dump(mode="json", by_alias=True, exclude_none=True)
+    for pin in pins:
+        raw["stack"]["pins"][pin] = {"function": "P_OTHER", "vendor_name": raw["stack"]["pins"][pin]["vendor_name"]}
+    part = PartRecord.model_validate(raw)
+    build = build.model_copy(update={"mapping": [m for m in build.mapping if m.board_pin not in pins]})
     built = apply_build(build, board_for(build), part)
     finding = next(f for f in built.findings if f.code == "board_supply_undefined")
-    assert finding.severity == "incomplete" and all(pin in finding.params["pins"] for pin in ("H1-47", "H1-48", "H1-49", "H1-50"))
+    assert finding.severity == "incomplete" and all(pin in finding.params["pins"] for pin in pins)
     assert built.safe and not built.verified          # reported as incomplete: never "no error found" on its own
+
+
+def test_reference_3u_computer_is_fed_from_the_3v3_rail_by_default():
+    build, part = _obc_build()
+    fed = {m.board_pin: (str(m.function), m.backbone_pin) for m in build.mapping if m.board_pin in ("H1-47", "H1-48", "H1-49", "H1-50")}
+    assert len(fed) == 4 and all(f == "P3V3" and b in ("H2-27", "H2-28") for f, b in fed.values())
+    assert all(str(part.stack.pins[p].confidence) == "assumed" for p in fed)
 
 
 def _synthetic(pins: dict, mapping=(), blocked=()):

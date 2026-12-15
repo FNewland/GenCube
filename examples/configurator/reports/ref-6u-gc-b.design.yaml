@@ -115,7 +115,7 @@ mission_input:
     notes: [Filings generated from this file are drafts for the regulator to assess.]
 generated_by: gencube.configurator
 status: incomplete
-summary: {errors: 0, warnings: 21, notes: 7, complete: false, reference_design_ok: true}
+summary: {errors: 0, warnings: 20, notes: 7, complete: false, reference_design_ok: true}
 data_tiers:
   private_data_used: false
   text: {en: This report uses public-tier data only., fr: Ce rapport n'emploie que des données du niveau public.}
@@ -484,16 +484,17 @@ adapters:
   part: acubesat.obc-adcs.v2-5
   stack: avionics
   blank: computer
-  supply:
-    state: open_unidentified
-    pins: [H1-47, H1-48, H1-49, H1-50, H1-52, H2-47, H2-48, H2-49, H2-51]
   status: proposed
   build_id: acubesat.obc-adcs.v2-5.gc-b
-  mapped_pins: 8
+  mapped_pins: 12
   blocked_pins: 17
   hazard_pins: [H1-45, H1-46, H2-3, H2-49, H2-51]
   confirm_pins: []
-  links: []
+  links:
+  - {link: L1, function: P3V3, backbone_pin: H2-27, board_pin: H1-47}
+  - {link: L2, function: P3V3, backbone_pin: H2-28, board_pin: H1-48}
+  - {link: L3, function: P3V3, backbone_pin: H2-27, board_pin: H1-49}
+  - {link: L4, function: P3V3, backbone_pin: H2-28, board_pin: H1-50}
   build:
     schema: gencube.adapter/1
     id: acubesat.obc-adcs.v2-5.gc-b
@@ -510,6 +511,10 @@ adapters:
     - {function: GND, backbone_pin: H2-30, board_pin: H2-30}
     - {function: GND, backbone_pin: H2-31, board_pin: H2-31}
     - {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+    - {function: P3V3, backbone_pin: H2-27, board_pin: H1-47, link: L1}
+    - {function: P3V3, backbone_pin: H2-28, board_pin: H1-48, link: L2}
+    - {function: P3V3, backbone_pin: H2-27, board_pin: H1-49, link: L3}
+    - {function: P3V3, backbone_pin: H2-28, board_pin: H1-50, link: L4}
     blocked_pins: [H1-45, H1-46, H1-47, H1-48, H1-49, H1-50, H1-52, H2-1, H2-3, H2-17, H2-18, H2-19, H2-20, H2-47, H2-48,
       H2-49, H2-51]
     checks_required:
@@ -524,6 +529,9 @@ adapters:
     - {en: 'Measure each hazard pin open between the board side and the backbone side: H1-45, H1-46, H2-3, H2-49, H2-51.',
       fr: 'Mesurer que chaque broche à risque est ouverte entre le côté carte et le côté épine dorsale : H1-45, H1-46, H2-3,
         H2-49, H2-51.'}
+    - {en: 'Check each link for continuity and the unlinked side for isolation: H1-47->H2-27, H1-48->H2-28, H1-49->H2-27,
+        H1-50->H2-28.', fr: 'Vérifier la continuité de chaque liaison et l''isolement du côté non relié : H1-47->H2-27, H1-48->H2-28,
+        H1-49->H2-27, H1-50->H2-28.'}
     - {en: 'With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one
         pull-up set.', fr: 'Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l''empilement
         assemblé ; elle doit correspondre à un seul jeu de résistances de tirage.'}
@@ -1152,9 +1160,9 @@ export:
       ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}
 completeness:
   status: incomplete
-  text: {en: 'The design is INCOMPLETE: 107 item(s) to define or upload across 11 part(s).', fr: 'La conception est INCOMPLÈTE
-      : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).'}
-  items: 107
+  text: {en: 'The design is INCOMPLETE: 106 item(s) to define or upload across 11 part(s).', fr: 'La conception est INCOMPLÈTE
+      : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).'}
+  items: 106
   parts:
   - part: gomspace.nanopower-bpx
     designators: [battery]
@@ -1415,11 +1423,6 @@ completeness:
           d''arrêt, de retrait avant vol et de séparation ; document : AcubeSAT (SpaceDot) OBC/ADCS board repository ; dans
           le dépôt ouvert de la conception'}
     define:
-    - item: supply_rail
-      text: {en: 'define or upload: which backbone rail (5 V, 3.3 V or battery bus) feeds each supply pin of the board (stack
-          pin functions P5V, P3V3 or VBAT in place of P_OTHER)', fr: 'définir ou téléverser : le rail de l''épine dorsale
-          (5 V, 3,3 V ou bus batterie) qui alimente chaque broche d''alimentation de la carte (fonctions P5V, P3V3 ou VBAT
-          à la place de P_OTHER dans le brochage)'}
     - item: component_heights
       text: {en: 'define or upload: tallest component above and below the board (mechanical.height_above_mm, height_below_mm)',
         fr: 'définir ou téléverser : composant le plus haut au-dessus et au-dessous de la carte (mechanical.height_above_mm,
@@ -1955,18 +1958,6 @@ findings:
   text: {en: 'eps: no stack pin table is loaded, so no adapter build can be proposed. Upload the pin table.', fr: 'eps : aucun
       brochage d''empilement n''est chargé ; aucune réalisation d''adaptateur ne peut donc être proposée. Téléverser le brochage.'}
   part: eps
-- code: board_supply_undefined
-  severity: warning
-  section: adapters
-  text: {en: 'adcs: no supply input reaches a backbone rail with this adapter build. Its supply pins stay open and the part
-      record does not say which rail feeds them: H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW),
-      H1-52 (EPS_5V_SU), H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). The design is
-      incomplete until that is defined.', fr: 'adcs : aucune entrée d''alimentation n''atteint un rail de l''épine dorsale
-      avec cette réalisation d''adaptateur. Ses broches d''alimentation restent ouvertes et la fiche n''indique pas quel rail
-      les alimente : H1-47 (EPS_3V3_ADCS), H1-48 (EPS_3V3_SU), H1-49 (EPS_3V3_OBC), H1-50 (EPS_3V3_RW), H1-52 (EPS_5V_SU),
-      H2-47 (EPS_5V_PANELS), H2-48 (EPS_5V_ADM), H2-49 (EPS_12V_SU), H2-51 (EPS_5V_ADM). La conception est incomplète tant
-      que ce point n''est pas défini.'}
-  part: adcs
 - code: adapter_unknown
   severity: warning
   section: adapters
@@ -2100,8 +2091,8 @@ findings:
 - code: design_incomplete
   severity: warning
   section: completeness
-  text: {en: 'The design rests on missing data: 107 item(s) to define or upload across 11 part(s).', fr: 'La conception repose
-      sur des données manquantes : 107 élément(s) à définir ou à téléverser pour 11 pièce(s).'}
+  text: {en: 'The design rests on missing data: 106 item(s) to define or upload across 11 part(s).', fr: 'La conception repose
+      sur des données manquantes : 106 élément(s) à définir ou à téléverser pour 11 pièce(s).'}
 legal_notice: {en: 'The regulatory, licensing and export information in this report is not guaranteed and must be checked
     with the authority concerned.', fr: 'Les renseignements de ce rapport en matière de réglementation, de licences et d''exportation
     ne sont pas garantis et doivent être vérifiés auprès de l''autorité concernée.'}
