@@ -1,0 +1,32 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family C with the
+# ascii_bracket_crc16_xmodem framing. Describes no real product.
+schema: gencube.protocol/1
+id: synthetic.ascii-camera
+unit_class: camera
+family: ascii
+summary:
+  en: "Synthetic camera with a bracketed text protocol on RS-422. Image transfer is left to a hand-written hook. Describes no real product."
+  fr: "Caméra synthétique à protocole texte entre chevrons sur RS-422. Le transfert d'image est laissé à un point d'extension écrit à la main. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: rs422, speed: {value: 115200, unit: bit/s}, settings: "115200 8N1"}
+framing: {style: ascii_bracket_crc16_xmodem, checksum: crc16_xmodem, params: {reply_separator: ":"}}
+timing: {min_gap_ms: 5, reply_delay_ms: 10, timeout_ms: 500, retries: 1}
+commands:
+  configure: {code: "W01:{mode}:{exposure_ms}", args: [{name: mode, type: "hex[2]"}, {name: exposure_ms, type: dec, unit: ms}], class_op: configure}
+  capture: {code: "C10", class_op: capture}
+  delete_image: {code: "C11:{image}", args: [{name: image, type: "hex[4]"}], class_op: delete_image}
+  reset: {code: "C00", class_op: reset}
+telemetry:
+  status:
+    request: "R20"
+    period_s: 10
+    fields:
+      - {name: image_count, type: "hex[4]", class_field: image_count}
+      - {name: busy, type: "hex[2]", class_field: busy}
+      - {name: temperature, type: dec, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: temperature}
+      - {name: error, type: "hex[4]", class_field: error_code}
+patterns:
+  - {use: custom, hook: image_block_transfer}
+class_interface: {ping: status, get_status: status, get_housekeeping: status, read_image_block: image_block_transfer}
+status: {status: complete}

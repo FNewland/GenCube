@@ -1,0 +1,139 @@
+# Closed lists used by every UnitProtocol record: framings, checksum rules, field types, families.
+# A framing that is not in this file is code: it is declared `custom` and names a hook.
+schema: gencube.fsw.framings/1
+provenance:
+  source: {title: "GenCube research note 09, sections 4, 8.1 and 10.2"}
+  confidence: derived
+checksums:
+  none: {bytes: 0, description: {en: "No checksum.", fr: "Aucune somme de contrôle."}}
+  sum8: {bytes: 1, description: {en: "Sum of the bytes, modulo 256.", fr: "Somme des octets, modulo 256."}}
+  xor8: {bytes: 1, description: {en: "Exclusive OR of the bytes.", fr: "OU exclusif des octets."}}
+  crc8: {bytes: 1, check: 0xF4, description: {en: "CRC-8, polynomial 0x07, start value 0.", fr: "CRC-8, polynôme 0x07, valeur initiale 0."}}
+  crc16_ccitt_false: {bytes: 2, check: 0x29B1, description: {en: "CRC-16, polynomial 0x1021, start value 0xFFFF, not reflected.", fr: "CRC-16, polynôme 0x1021, valeur initiale 0xFFFF, non réfléchi."}}
+  crc16_xmodem: {bytes: 2, check: 0x31C3, description: {en: "CRC-16/XMODEM, polynomial 0x1021, start value 0.", fr: "CRC-16/XMODEM, polynôme 0x1021, valeur initiale 0."}}
+  crc16_mcrf4xx: {bytes: 2, check: 0x6F91, description: {en: "CRC-16, reflected polynomial 0x8408, start value 0xFFFF, no final inversion.", fr: "CRC-16, polynôme réfléchi 0x8408, valeur initiale 0xFFFF, sans inversion finale."}}
+  crc16_x25: {bytes: 2, check: 0x906E, description: {en: "CRC-16/X-25, reflected polynomial 0x8408, start value 0xFFFF, final inversion.", fr: "CRC-16/X-25, polynôme réfléchi 0x8408, valeur initiale 0xFFFF, inversion finale."}}
+  crc32: {bytes: 4, check: 0xCBF43926, description: {en: "CRC-32 (ISO-HDLC), reflected polynomial 0xEDB88320.", fr: "CRC-32 (ISO-HDLC), polynôme réfléchi 0xEDB88320."}}
+  crc32c: {bytes: 4, check: 0xE3069283, description: {en: "CRC-32C (Castagnoli), reflected polynomial 0x82F63B78.", fr: "CRC-32C (Castagnoli), polynôme réfléchi 0x82F63B78."}}
+  fletcher8: {bytes: 2, description: {en: "Two-byte Fletcher sum used by UBX.", fr: "Somme de Fletcher sur deux octets, utilisée par UBX."}}
+  nmea_xor: {bytes: 1, description: {en: "Exclusive OR of the characters between $ and *, written as two hexadecimal digits.", fr: "OU exclusif des caractères entre $ et *, écrit en deux chiffres hexadécimaux."}}
+field_types:
+  binary: [u8, i8, u16, i16, u24, i24, u32, i32, u64, i64, f32, f64, bool, bitfield, bytes, string]
+  text: [hex, dec, float, text]
+  note: {en: "A binary type may carry a count, as in u16[6], bytes[8] or string[16]. hex carries a digit count, as in hex[4].", fr: "Un type binaire peut porter un nombre d'éléments, comme u16[6], bytes[8] ou string[16]. hex porte un nombre de chiffres, comme hex[4]."}
+families:
+  register_map: {letter: A, buses: [i2c, spi], framings: [none], executable: true}
+  command_response: {letter: B, buses: [i2c, spi, uart, rs422, rs485, can], framings: [none], executable: true}
+  ascii: {letter: C, buses: [uart, rs422, rs485, i2c, usb], framings: [none, ascii_line_crc32, ascii_bracket_crc16_xmodem, custom], executable: true}
+  csp: {letter: D, buses: [can, i2c, uart, rs422, rs485], framings: [csp], executable: true}
+  binary_framed: {letter: E, buses: [uart, rs422, rs485, i2c, spi, can, usb], framings: [slip_crc16_ccitt, esc_1f_som_eom, sync_len_crc32, ubx, custom], executable: true}
+  canopen: {letter: F, buses: [can], framings: [none], executable: partial}
+  analogue_discrete: {letter: G, buses: [analogue, discrete], framings: [none], executable: true}
+  unknown: {letter: "-", buses: [], framings: [], executable: false}
+framings:
+  none:
+    description:
+      en: "No frame around the message. The request is the command bytes followed by the packed arguments; the reply is read by length. A checksum byte or word can follow both. For a text protocol, a line terminator can be set."
+      fr: "Aucune trame autour du message. La requête est formée des octets de commande suivis des arguments ; la réponse est lue par longueur. Une somme de contrôle peut suivre l'une et l'autre. Pour un protocole texte, une fin de ligne peut être définie."
+    default_checksum: none
+    checksums: [none, sum8, xor8, crc8, crc16_ccitt_false, crc16_xmodem, crc16_mcrf4xx, crc32]
+    stream: false
+    params:
+      checksum_on: {type: enum, values: [both, request, reply], default: both, description: {en: "Which direction carries the checksum.", fr: "Sens qui porte la somme de contrôle."}}
+      read_flag: {type: int, default: 0, description: {en: "Register map: value ORed into the register address on a read (0x80 on many SPI parts).", fr: "Table de registres : valeur ajoutée par OU à l'adresse du registre en lecture (0x80 sur beaucoup de composants SPI)."}}
+      terminator: {type: text, default: "", description: {en: "Text protocol: characters that end a request.", fr: "Protocole texte : caractères qui terminent une requête."}}
+      reply_format: {type: enum, values: [text, binary], default: text, description: {en: "Text protocol: whether the reply is text or packed binary.", fr: "Protocole texte : réponse en texte ou en binaire."}}
+      reply_separator: {type: text, default: ",", description: {en: "Text reply: separator between fields.", fr: "Réponse texte : séparateur entre les champs."}}
+      reply_prefix: {type: text, default: "", description: {en: "Text reply: fixed characters at the start, checked and removed.", fr: "Réponse texte : caractères fixes en tête, vérifiés puis retirés."}}
+      adc_bits: {type: int, default: 12, description: {en: "Analogue input: converter resolution in bits.", fr: "Entrée analogique : résolution du convertisseur en bits."}}
+  slip_crc16_ccitt:
+    description:
+      en: "Message with destination, source and control byte, a CRC-16 sent low byte first, wrapped in SLIP (0xC0 at both ends, 0xDB 0xDC and 0xDB 0xDD escapes). The control byte carries the command in its low five bits, a poll bit (0x80) and an acknowledge bit (0x20)."
+      fr: "Message avec destination, source et octet de contrôle, CRC-16 émis octet faible en premier, encapsulé en SLIP (0xC0 aux deux bouts, échappements 0xDB 0xDC et 0xDB 0xDD). L'octet de contrôle porte la commande sur ses cinq bits faibles, un bit d'interrogation (0x80) et un bit d'acquittement (0x20)."
+    default_checksum: crc16_mcrf4xx
+    checksums: [crc16_mcrf4xx, crc16_x25, crc16_ccitt_false, crc16_xmodem]
+    stream: true
+    id_bytes: 1
+    params:
+      addressed: {type: bool, default: true, description: {en: "False when the frame has no destination and source bytes.", fr: "Faux quand la trame n'a pas d'octets de destination et de source."}}
+      src: {type: int, default: 0x11, description: {en: "Address of the host.", fr: "Adresse de l'hôte."}}
+      dst: {type: int, default: null, description: {en: "Address of the unit; the transport address when left out.", fr: "Adresse de l'équipement ; adresse du transport si absente."}}
+  esc_1f_som_eom:
+    description:
+      en: "Start mark 0x1F 0x7F, one identifier byte, data, end mark 0x1F 0xFF. A data byte 0x1F is sent twice."
+      fr: "Marque de début 0x1F 0x7F, un octet d'identifiant, données, marque de fin 0x1F 0xFF. Un octet de données 0x1F est émis deux fois."
+    default_checksum: none
+    checksums: [none, crc8, crc16_ccitt_false, crc16_xmodem]
+    stream: true
+    id_bytes: 1
+    params:
+      esc: {type: int, default: 0x1F, description: {en: "Escape byte.", fr: "Octet d'échappement."}}
+      som: {type: int, default: 0x7F, description: {en: "Byte after the escape that starts a frame.", fr: "Octet suivant l'échappement qui ouvre une trame."}}
+      eom: {type: int, default: 0xFF, description: {en: "Byte after the escape that ends a frame.", fr: "Octet suivant l'échappement qui ferme une trame."}}
+  sync_len_crc32:
+    description:
+      en: "Fixed sync bytes, a header that holds the message identifier and the payload length, the payload, and a CRC-32 over everything before it."
+      fr: "Octets de synchronisation fixes, en-tête contenant l'identifiant du message et la longueur de la charge utile, charge utile, puis CRC-32 sur tout ce qui précède."
+    default_checksum: crc32
+    checksums: [crc32, crc32c]
+    stream: true
+    params:
+      sync: {type: bytes, default: [0xAA, 0x44, 0x12], description: {en: "Sync bytes.", fr: "Octets de synchronisation."}}
+      header: {type: header, default: [{role: id, type: u16}, {role: length, type: u16}], description: {en: "Header fields in order. Each has a type and a role: id, length, header_length or const (with a value).", fr: "Champs de l'en-tête dans l'ordre. Chacun a un type et un rôle : id, length, header_length ou const (avec une valeur)."}}
+  ubx:
+    description:
+      en: "Sync 0xB5 0x62, class, identifier, 16-bit little-endian length, payload, two-byte Fletcher sum over class to payload."
+      fr: "Synchronisation 0xB5 0x62, classe, identifiant, longueur sur 16 bits petit-boutiste, charge utile, somme de Fletcher sur deux octets de la classe à la charge utile."
+    default_checksum: fletcher8
+    checksums: [fletcher8]
+    stream: true
+    id_bytes: 2
+    params: {}
+  ascii_line_crc32:
+    description:
+      en: "A text line, a space, eight upper-case hexadecimal digits of the CRC-32 of the text, then a terminator."
+      fr: "Une ligne de texte, une espace, huit chiffres hexadécimaux majuscules du CRC-32 du texte, puis une fin de ligne."
+    default_checksum: crc32
+    checksums: [crc32]
+    stream: true
+    params:
+      terminator: {type: text, default: "\r", description: {en: "Characters that end a line.", fr: "Caractères qui terminent une ligne."}}
+      reply_separator: {type: text, default: ",", description: {en: "Separator between reply fields.", fr: "Séparateur entre les champs de la réponse."}}
+      reply_prefix: {type: text, default: "", description: {en: "Fixed characters at the start of a reply.", fr: "Caractères fixes en tête de réponse."}}
+  ascii_bracket_crc16_xmodem:
+    description:
+      en: "Text between < and >, ending in a colon and four upper-case hexadecimal digits of the CRC-16/XMODEM of the text before that colon."
+      fr: "Texte entre < et >, terminé par un deux-points et quatre chiffres hexadécimaux majuscules du CRC-16/XMODEM du texte qui précède ce deux-points."
+    default_checksum: crc16_xmodem
+    checksums: [crc16_xmodem]
+    stream: true
+    params:
+      reply_separator: {type: text, default: ":", description: {en: "Separator between reply fields.", fr: "Séparateur entre les champs de la réponse."}}
+      reply_prefix: {type: text, default: "", description: {en: "Fixed characters at the start of a reply.", fr: "Caractères fixes en tête de réponse."}}
+  csp:
+    description:
+      en: "CubeSat Space Protocol version 1 packet: a four-byte header (priority, source, destination, destination port, source port, flags) and the payload, with an optional CRC-32C. The first command byte is the destination port."
+      fr: "Paquet CubeSat Space Protocol version 1 : en-tête de quatre octets (priorité, source, destination, port de destination, port source, drapeaux) et charge utile, avec CRC-32C facultatif. Le premier octet de commande est le port de destination."
+    default_checksum: crc32c
+    checksums: [none, crc32c]
+    stream: false
+    id_bytes: 1
+    params:
+      src_node: {type: int, default: 1, description: {en: "CSP node of the host.", fr: "Nœud CSP de l'hôte."}}
+      src_port: {type: int, default: 18, description: {en: "Source port used by the host.", fr: "Port source utilisé par l'hôte."}}
+      priority: {type: int, default: 2, description: {en: "CSP priority, 0 to 3.", fr: "Priorité CSP, de 0 à 3."}}
+  custom:
+    description:
+      en: "A framing outside this list. The record names a hook. Hooks that ship with the reference software are listed under builtin_hooks; any other hook is hand-written."
+      fr: "Un tramage hors de cette liste. La fiche nomme un point d'extension. Ceux fournis avec le logiciel de référence figurent sous builtin_hooks ; tout autre est écrit à la main."
+    default_checksum: none
+    checksums: [none, nmea_xor, sum8, xor8, crc8, crc16_ccitt_false, crc16_xmodem, crc16_mcrf4xx, crc16_x25, crc32, crc32c, fletcher8]
+    stream: true
+    params:
+      reply_separator: {type: text, default: ",", description: {en: "Separator between reply fields.", fr: "Séparateur entre les champs de la réponse."}}
+builtin_hooks:
+  nmea0183:
+    checksum: nmea_xor
+    description:
+      en: "NMEA 0183 sentence: $, comma-separated fields, *, two hexadecimal digits of the exclusive OR, carriage return and line feed. The first field is the sentence identifier."
+      fr: "Phrase NMEA 0183 : $, champs séparés par des virgules, *, deux chiffres hexadécimaux du OU exclusif, retour chariot et saut de ligne. Le premier champ est l'identifiant de la phrase."

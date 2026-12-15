@@ -1,0 +1,39 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family F (CANopen object dictionary).
+# Object indices describe no real product. The propulsion class is a proposal, and reference
+# designs do not use propulsion units.
+schema: gencube.protocol/1
+id: synthetic.canopen-propulsion
+unit_class: propulsion
+family: canopen
+summary:
+  en: "Synthetic thruster with a CANopen object dictionary, read and written by expedited SDO. Describes no real product."
+  fr: "Propulseur synthétique à dictionnaire d'objets CANopen, lu et écrit par SDO accéléré. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: can, address: 0x21, speed: {value: 1000000, unit: bit/s}}
+framing: {style: none, checksum: none, endian: little}
+timing: {min_gap_ms: 1, reply_delay_ms: 2, timeout_ms: 100, retries: 1}
+commands:
+  set_state: {code: [0x60, 0x00, 0x01], args: [{name: state, type: u8}], class_op: set_state}
+  set_setpoint: {code: [0x60, 0x00, 0x02], args: [{name: value, type: f32}], class_op: set_setpoint}
+  fire: {code: [0x60, 0x00, 0x03], args: [{name: duration_s, type: u16, unit: s, convert: {kind: linear, coefficients: [0.0, 0.1]}}], class_op: fire}
+  abort: {code: [0x60, 0x00, 0x04, 0x01], class_op: abort}
+  reset: {code: [0x60, 0x00, 0x05, 0x01], class_op: reset}
+telemetry:
+  state:
+    request: [0x61, 0x00, 0x01]
+    reply_len: 1
+    period_s: 1
+    fields: [{name: state, type: u8, class_field: state}]
+  fault_word:
+    request: [0x61, 0x00, 0x02]
+    reply_len: 4
+    period_s: 1
+    fields: [{name: fault_word, type: u32, class_field: fault_word}]
+  reservoir_temperature:
+    request: [0x61, 0x00, 0x03]
+    reply_len: 2
+    period_s: 10
+    fields: [{name: reservoir_temperature, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: reservoir_temperature}]
+class_interface: {ping: state, get_status: fault_word, get_housekeeping: state}
+status: {status: complete}

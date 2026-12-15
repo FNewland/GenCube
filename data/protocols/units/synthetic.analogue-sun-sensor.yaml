@@ -1,0 +1,36 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family G (analogue and discrete lines).
+# Channels and scale factors describe no real product.
+schema: gencube.protocol/1
+id: synthetic.analogue-sun-sensor
+unit_class: sun_sensor
+family: analogue_discrete
+summary:
+  en: "Synthetic four-quadrant analogue sun sensor read through converter channels, with one power line. Describes no real product."
+  fr: "Capteur solaire analogique synthétique à quatre quadrants, lu par des voies de convertisseur, avec une ligne d'alimentation. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: analogue}
+framing: {style: none, checksum: none, endian: little, params: {adc_bits: 12}}
+timing: {timeout_ms: 10}
+commands:
+  set_power: {code: "gpio:7", args: [{name: "on", type: u8}], description: {en: "Switch the sensor supply.", fr: "Commuter l'alimentation du capteur."}}
+telemetry:
+  quadrants:
+    request: "adc:0,1,2,3"
+    period_s: 1
+    fields:
+      - {name: q1, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.000805861]}, class_field: "raw_channel[0]"}
+      - {name: q2, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.000805861]}, class_field: "raw_channel[1]"}
+      - {name: q3, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.000805861]}, class_field: "raw_channel[2]"}
+      - {name: q4, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.000805861]}, class_field: "raw_channel[3]"}
+  temperature:
+    request: "adc:4"
+    period_s: 30
+    fields:
+      - {name: temperature, type: u16, unit: degC, convert: {kind: linear, coefficients: [-50.0, 0.0488]}, class_field: temperature}
+patterns:
+  - {use: custom, hook: sun_angles_from_quadrants}
+class_interface: {ping: quadrants, get_housekeeping: quadrants}
+status: {status: complete}
+notes:
+  - "The hook sun_angles_from_quadrants stands for the angle formula and the per-unit calibration, which are hand-written."

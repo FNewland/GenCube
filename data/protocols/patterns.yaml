@@ -1,0 +1,76 @@
+# Closed list of transaction patterns. A pattern is a short fixed sequence of commands and
+# telemetry requests. Each role names a command, a telemetry item or a field of the record.
+schema: gencube.fsw.patterns/1
+provenance:
+  source: {title: "GenCube research note 09, sections 8.2 and 10.2"}
+  confidence: derived
+patterns:
+  write_then_read:
+    description:
+      en: "Send the request, wait timing.reply_delay_ms, read the reply. This is the default for every telemetry item and every command with a reply."
+      fr: "Envoyer la requête, attendre timing.reply_delay_ms, lire la réponse. C'est le cas par défaut pour chaque télémesure et chaque commande avec réponse."
+    roles: {}
+    params: {}
+  poll_until_flag:
+    description:
+      en: "Send a command, then read a telemetry item until one of its fields takes the expected value, or the poll count runs out."
+      fr: "Envoyer une commande, puis lire une télémesure jusqu'à ce qu'un de ses champs prenne la valeur attendue, ou jusqu'à épuisement du nombre de lectures."
+    roles:
+      act: {kind: command, required: true, description: {en: "Command to send.", fr: "Commande à envoyer."}}
+      poll: {kind: telemetry, required: true, description: {en: "Telemetry item to read.", fr: "Télémesure à lire."}}
+      flag: {kind: field, of: poll, required: true, description: {en: "Field that reports completion.", fr: "Champ qui signale la fin."}}
+    params:
+      flag_value: {type: int, default: 1, description: {en: "Value that means done.", fr: "Valeur qui signifie terminé."}}
+      poll_period_ms: {type: number, default: 50, description: {en: "Time between reads.", fr: "Temps entre deux lectures."}}
+      max_polls: {type: int, default: 20, description: {en: "Reads before the transaction fails.", fr: "Nombre de lectures avant échec."}}
+  start_wait_fetch:
+    description:
+      en: "Send a start command, wait a fixed time, then read the result."
+      fr: "Envoyer une commande de démarrage, attendre une durée fixe, puis lire le résultat."
+    roles:
+      start: {kind: command, required: true, description: {en: "Command that starts the measurement.", fr: "Commande qui lance la mesure."}}
+      fetch: {kind: telemetry, required: true, description: {en: "Telemetry item that holds the result.", fr: "Télémesure qui contient le résultat."}}
+    params:
+      wait_ms: {type: number, default: 100, description: {en: "Time between start and fetch.", fr: "Temps entre le démarrage et la lecture."}}
+  read_modify_write:
+    description:
+      en: "Read a packed control word, change the named bit fields, write the word back."
+      fr: "Lire un mot de contrôle, modifier les champs de bits nommés, réécrire le mot."
+    roles:
+      read: {kind: telemetry, required: true, description: {en: "Telemetry item that returns the word.", fr: "Télémesure qui renvoie le mot."}}
+      write: {kind: command, required: true, description: {en: "Command that writes the word; its first argument takes the word.", fr: "Commande qui écrit le mot ; son premier argument reçoit le mot."}}
+      word: {kind: field, of: read, required: true, description: {en: "Field holding the whole word.", fr: "Champ contenant le mot entier."}}
+    params: {}
+  arm_then_act:
+    description:
+      en: "Send the arm command, check the armed flag when one is given, send the action, then read the verification item. The action is not sent when arming fails."
+      fr: "Envoyer la commande d'armement, vérifier le drapeau d'armement s'il est donné, envoyer l'action, puis lire la télémesure de vérification. L'action n'est pas envoyée si l'armement échoue."
+    roles:
+      arm: {kind: command, required: true, description: {en: "Arm command.", fr: "Commande d'armement."}}
+      act: {kind: command, required: true, description: {en: "Action command.", fr: "Commande d'action."}}
+      verify: {kind: telemetry, required: false, description: {en: "Telemetry item read before and after the action.", fr: "Télémesure lue avant et après l'action."}}
+      armed_flag: {kind: field, of: verify, required: false, description: {en: "Field that reads 1 when armed.", fr: "Champ qui vaut 1 quand l'équipement est armé."}}
+      disarm: {kind: command, required: false, description: {en: "Command sent after the action.", fr: "Commande envoyée après l'action."}}
+    params: {}
+  periodic_kick:
+    description:
+      en: "Send a command at a fixed period to service the unit's watchdog. The period is timing.watchdog_period_s divided by three unless period_s is given."
+      fr: "Envoyer une commande à période fixe pour entretenir le chien de garde de l'équipement. La période vaut timing.watchdog_period_s divisé par trois, sauf si period_s est donné."
+    roles:
+      kick: {kind: command, required: true, description: {en: "Command that services the watchdog.", fr: "Commande qui entretient le chien de garde."}}
+    params:
+      period_s: {type: number, default: null, description: {en: "Period between kicks.", fr: "Période entre deux envois."}}
+  stream_parse:
+    description:
+      en: "The unit sends messages without being asked. Bytes are read as they come, cut into frames, checked, and matched to telemetry items by their identifier. Bytes outside a valid frame are dropped."
+      fr: "L'équipement émet des messages sans y être invité. Les octets sont lus au fil de l'eau, découpés en trames, vérifiés, puis rattachés aux télémesures par leur identifiant. Les octets hors d'une trame valide sont écartés."
+    roles:
+      messages: {kind: telemetry_list, required: true, description: {en: "Telemetry items expected in the stream, separated by commas.", fr: "Télémesures attendues dans le flux, séparées par des virgules."}}
+      enable: {kind: command, required: false, description: {en: "Command that turns the stream on.", fr: "Commande qui active le flux."}}
+    params: {}
+  custom:
+    description:
+      en: "A sequence outside this list. The record names a hook, and the hook is hand-written."
+      fr: "Une séquence hors de cette liste. La fiche nomme un point d'extension, écrit à la main."
+    roles: {}
+    params: {}

@@ -1,0 +1,74 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: star_tracker
+status: adopted
+unit_classes: [star_tracker]
+name:
+  en: Star tracker
+  fr: "Viseur d'étoiles"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One public interface document, one open driver, the raw star tracker frame of one attitude control unit and the NOS3 generic_star_tracker component."
+  fr: "Un document d'interface public, un pilote ouvert, la trame brute du viseur d'un système de contrôle d'attitude et le composant generic_star_tracker de NOS3."
+operations:
+  set_time:
+    kind: action
+    required: true
+    args:
+    - name: seconds
+      type: f64
+      unit: s
+      description:
+        en: "Time, in the epoch the unit expects."
+        fr: "Temps, dans l'époque attendue par l'équipement."
+    description:
+      en: "Set the unit's clock."
+      fr: "Régler l'horloge de l'équipement."
+  set_mode:
+    kind: action
+    required: true
+    args:
+    - name: mode
+      type: u8
+      description:
+        en: "0 standby, 1 tracking."
+        fr: "0 veille, 1 poursuite."
+    description:
+      en: Change between standby and tracking.
+      fr: "Passer de la veille à la poursuite ou inversement."
+telemetry:
+  "quaternion[]":
+    type: f32
+    required: true
+    description:
+      en: "Attitude quaternion, inertial frame to sensor frame, four elements, scalar last."
+      fr: "Quaternion d'attitude, du repère inertiel au repère du capteur, quatre éléments, scalaire en dernier."
+  valid:
+    type: bool
+    required: true
+    description:
+      en: 1 when the attitude is valid.
+      fr: "1 quand l'attitude est valide."
+  time_tag:
+    type: f64
+    unit: s
+    required: true
+    description: {en: Time of the measurement., fr: Date de la mesure.}
+  temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Unit temperature.
+      fr: "Température de l'équipement."
+  "angular_rate[]":
+    type: f32
+    unit: rad/s
+    required: false
+    description:
+      en: Angular rate in the sensor frame.
+      fr: "Vitesse angulaire dans le repère du capteur."

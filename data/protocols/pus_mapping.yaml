@@ -1,0 +1,79 @@
+# Mapping of the generic unit interface onto PUS-C services (ECSS-E-ST-70-41C) at the ground boundary.
+# The rule is applied by gencube.fsw.pus to every unit of a mission.
+# Service and subservice numbers were written from background knowledge of the standard and were
+# not re-read against its text: confidence is "assumed" until someone checks each row against ECSS-E-ST-70-41C.
+schema: gencube.fsw.pus_mapping/1
+provenance:
+  source: {title: "ECSS-E-ST-70-41C, Telemetry and telecommand packet utilization (15 April 2016)", note: "Numbers not re-read against the standard; see GenCube research note 09, sections 5 and 12."}
+  confidence: assumed
+identifiers:
+  unit_number: {en: "Units are numbered from 1 in the order of the mission's unit list.", fr: "Les équipements sont numérotés à partir de 1 dans l'ordre de la liste des équipements de la mission."}
+  function_id: {rule: "unit_number * 256 + command_number", en: "Function identifier of TC[8,1]; commands are numbered from 1 in record order.", fr: "Identifiant de fonction de TC[8,1] ; les commandes sont numérotées à partir de 1 dans l'ordre de la fiche."}
+  structure_id: {rule: "unit_number * 256 + item_number", en: "Housekeeping structure identifier; telemetry items are numbered from 1 in record order.", fr: "Identifiant de structure de servitude ; les télémesures sont numérotées à partir de 1 dans l'ordre de la fiche."}
+  parameter_id: {rule: "unit_number * 4096 + field_number", en: "Parameter identifier; fields are numbered from 1 across the unit.", fr: "Identifiant de paramètre ; les champs sont numérotés à partir de 1 sur l'ensemble de l'équipement."}
+  device_id: {rule: "unit_number", en: "Device identifier used by the device access service.", fr: "Identifiant d'équipement utilisé par le service d'accès aux équipements."}
+rules:
+  telemetry_item:
+    en: "Each telemetry item of a unit is one housekeeping structure, reported periodically at the item's rate."
+    fr: "Chaque télémesure d'un équipement forme une structure de servitude, émise périodiquement à la cadence de l'élément."
+    report: {service: 3, subservice: 25, name: "housekeeping parameter report"}
+    requests:
+      - {service: 3, subservice: 5, name: "enable periodic generation"}
+      - {service: 3, subservice: 6, name: "disable periodic generation"}
+      - {service: 3, subservice: 27, name: "generate a one-shot report"}
+  operation_kinds:
+    test:
+      en: "A liveness check is a function request; its success is told by the verification reports."
+      fr: "Un test de présence est une demande de fonction ; son succès est donné par les rapports de vérification."
+      request: {service: 8, subservice: 1, name: "perform a function"}
+    action:
+      en: "A command with an effect on the unit is a function request."
+      fr: "Une commande ayant un effet sur l'équipement est une demande de fonction."
+      request: {service: 8, subservice: 1, name: "perform a function"}
+    parameter:
+      en: "A command that sets a stored value is also reachable as a parameter of the unit."
+      fr: "Une commande qui règle une valeur mémorisée est aussi accessible comme paramètre de l'équipement."
+      request: {service: 20, subservice: 3, name: "set parameter values"}
+      also: {service: 8, subservice: 1, name: "perform a function"}
+      report_request: {service: 20, subservice: 1, name: "report parameter values"}
+      report: {service: 20, subservice: 2, name: "parameter value report"}
+    query:
+      en: "A request for values is a one-shot report of the housekeeping structure that holds them."
+      fr: "Une demande de valeurs est un rapport unique de la structure de servitude qui les contient."
+      request: {service: 3, subservice: 27, name: "generate a one-shot report"}
+      report: {service: 3, subservice: 25, name: "housekeeping parameter report"}
+    raw:
+      en: "Raw pass-through goes through the device access service."
+      fr: "L'accès brut passe par le service d'accès aux équipements."
+      request: {service: 2, subservice: 7, name: "distribute physical device commands"}
+      report_request: {service: 2, subservice: 8, name: "acquire data from physical devices"}
+      report: {service: 2, subservice: 9, name: "physical device data report"}
+  unmapped_command:
+    en: "A unit command with no class operation is a function request in the unit's own range."
+    fr: "Une commande d'équipement sans opération de classe est une demande de fonction dans la plage propre à l'équipement."
+    request: {service: 8, subservice: 1, name: "perform a function"}
+  pattern:
+    en: "A multi-step transaction is one function request; the device manager runs the steps."
+    fr: "Une transaction en plusieurs étapes est une seule demande de fonction ; le gestionnaire d'équipement en exécute les étapes."
+    request: {service: 8, subservice: 1, name: "perform a function"}
+  verification:
+    en: "Every request is acknowledged by the request verification service."
+    fr: "Chaque demande est acquittée par le service de vérification des demandes."
+    reports:
+      - {service: 1, subservice: 1, name: "successful acceptance"}
+      - {service: 1, subservice: 2, name: "failed acceptance"}
+      - {service: 1, subservice: 7, name: "successful completion of execution"}
+      - {service: 1, subservice: 8, name: "failed completion of execution"}
+  events:
+    en: "Device manager events are event reports; the severity sets the subservice."
+    fr: "Les événements du gestionnaire d'équipement sont des rapports d'événement ; la gravité fixe le sous-service."
+    reports:
+      - {event: UnitRecovered, service: 5, subservice: 1, name: "informative event"}
+      - {event: ChecksumError, service: 5, subservice: 2, name: "low severity anomaly"}
+      - {event: CommandRefused, service: 5, subservice: 2, name: "low severity anomaly"}
+      - {event: HookMissing, service: 5, subservice: 3, name: "medium severity anomaly"}
+      - {event: UnitSilent, service: 5, subservice: 4, name: "high severity anomaly"}
+  monitoring:
+    en: "Limits of the FDIR table are parameter monitoring definitions."
+    fr: "Les limites de la table FDIR sont des définitions de surveillance de paramètres."
+    request: {service: 12, subservice: 5, name: "add parameter monitoring definitions"}

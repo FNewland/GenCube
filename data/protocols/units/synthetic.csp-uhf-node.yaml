@@ -1,0 +1,41 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family D: a radio that is a CSP network node,
+# with a housekeeping table and a ground watchdog. Describes no real product.
+schema: gencube.protocol/1
+id: synthetic.csp-uhf-node
+unit_class: uhf_radio
+family: csp
+summary:
+  en: "Synthetic UHF radio that routes CSP packets; state is read as a table. Describes no real product."
+  fr: "Radio UHF synthétique qui route des paquets CSP ; l'état se lit comme une table. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: can, address: 6, speed: {value: 1000000, unit: bit/s}}
+  i2c: {bus: i2c, address: 6, option: "interface=i2c"}
+framing: {style: csp, checksum: crc32c, endian: big}
+timing: {min_gap_ms: 1, reply_delay_ms: 5, timeout_ms: 200, retries: 1, watchdog_command: ground_watchdog_reset, watchdog_period_s: 3600}
+commands:
+  ping: {code: [1, 0xAA], reply: [{name: echo, type: u8}], reply_len: 1, class_op: ping}
+  reset: {code: [4, 0x80, 0x07, 0x80, 0x07], class_op: reset}
+  ground_watchdog_reset: {code: [9], pattern: periodic_kick, class_op: kick_watchdog}
+  set_beacon: {code: [10], args: [{name: period_s, type: u16, unit: s}, {name: data, type: "bytes[16]"}], class_op: set_beacon}
+  clear_beacon: {code: [11], class_op: clear_beacon}
+  set_tx_bitrate: {code: [7, 0x01, 0x00, 0x00, 0x10], args: [{name: bitrate, type: u32, unit: bit/s}], class_op: set_tx_bitrate, description: {en: "Table write of the bit rate.", fr: "Écriture en table du débit."}}
+telemetry:
+  hk_table:
+    request: [7, 0x00, 0x04, 0x00, 0x00, 0x18]
+    reply_len: 24
+    period_s: 10
+    fields:
+      - {name: rssi, type: i16, offset: 0, unit: dBm, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: rssi}
+      - {name: supply_voltage, type: u16, offset: 2, unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_voltage}
+      - {name: supply_current, type: u16, offset: 4, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_current}
+      - {name: pa_temperature, type: i16, offset: 6, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: pa_temperature}
+      - {name: board_temperature, type: i16, offset: 8, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: board_temperature}
+      - {name: status_word, type: u16, offset: 10, class_field: status_word}
+      - {name: rx_packet_count, type: u32, offset: 12, class_field: rx_packet_count}
+      - {name: tx_packet_count, type: u32, offset: 16, class_field: tx_packet_count}
+      - {name: uptime, type: u32, offset: 20, unit: s, class_field: uptime}
+patterns:
+  - {use: periodic_kick, roles: {kick: ground_watchdog_reset, period_s: "600"}}
+class_interface: {get_status: hk_table, get_housekeeping: hk_table}
+status: {status: complete}

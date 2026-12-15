@@ -1,0 +1,70 @@
+# OPEN RECORD. PNI RM3100 magnetometer, I2C register map (protocol family A).
+# Register addresses are facts read from open drivers; no code was copied. Check them against the
+# manufacturer's datasheet before flight use. The I2C address is set by two pins on the board and
+# is left to the part record.
+schema: gencube.protocol/1
+id: pni.rm3100
+unit_class: magnetometer
+family: register_map
+summary:
+  en: "PNI RM3100 three-axis magnetometer, I2C register map."
+  fr: "Magnétomètre trois axes PNI RM3100, table de registres I2C."
+provenance:
+  source:
+    title: "Zephyr RTOS driver drivers/sensor/pni/rm3100 (rm3100_reg.h)"
+    url: "https://github.com/zephyrproject-rtos/zephyr/tree/main/drivers/sensor/pni/rm3100"
+    rev: "main, read 2026-12-15"
+    licence: Apache-2.0
+    note: "Register addresses, identification value and default cycle count read from the driver header."
+  confidence: second_hand
+transports:
+  i2c: {bus: i2c}
+framing: {style: none, checksum: none, endian: big}
+timing: {timeout_ms: 100, retries: 1}
+commands:
+  set_continuous_mode:
+    code: [0x01]
+    args: [{name: cmm, type: u8}]
+    description: {en: "Write the continuous measurement mode register.", fr: "Écrire le registre du mode de mesure continue."}
+    note: "The University of Tokyo c2a-aobc driver (MIT) writes 0x7D to this register to start continuous measurement on three axes."
+  set_cycle_count_x: {code: [0x04], args: [{name: cycle_count, type: u16}], description: {en: "Cycle count of the x axis; 200 after reset.", fr: "Nombre de cycles de l'axe x ; 200 après réinitialisation."}}
+  set_cycle_count_y: {code: [0x06], args: [{name: cycle_count, type: u16}]}
+  set_cycle_count_z: {code: [0x08], args: [{name: cycle_count, type: u16}]}
+  set_update_rate: {code: [0x0B], args: [{name: tmrc, type: u8}], description: {en: "Write the continuous-mode update rate register.", fr: "Écrire le registre de cadence du mode continu."}}
+telemetry:
+  measurement:
+    request: [0x24]
+    reply_len: 9
+    period_s: 1
+    description: {en: "Measurement results, three bytes per axis, two's complement.", fr: "Résultats de mesure, trois octets par axe, complément à deux."}
+    fields:
+      - name: field_x
+        type: i24
+        unit: T
+        class_field: "field[0]"
+        convert: {kind: linear, coefficients: [0.0, 1.3333333e-08]}
+        source: {title: "Linux kernel driver drivers/iio/magnetometer/rm3100-core.c", licence: GPL-2.0, note: "The driver comment gives a gain of 75 counts per microtesla at the default cycle count of 200. The factor changes with the cycle count."}
+      - {name: field_y, type: i24, unit: T, class_field: "field[1]", convert: {kind: linear, coefficients: [0.0, 1.3333333e-08]}}
+      - {name: field_z, type: i24, unit: T, class_field: "field[2]", convert: {kind: linear, coefficients: [0.0, 1.3333333e-08]}}
+  status:
+    request: [0x34]
+    reply_len: 1
+    period_s: 1
+    fields:
+      - name: data_ready
+        bits: [7, 7]
+        class_field: data_ready
+        source: {title: "Linux kernel driver drivers/iio/magnetometer/rm3100-core.c", licence: GPL-2.0, note: "Bit 7 of the status register is the data-ready flag."}
+  revision:
+    request: [0x36]
+    reply_len: 1
+    period_s: 600
+    fields: [{name: revision_id, type: u8, description: {en: "Hardware revision; the driver expects 0x22.", fr: "Révision matérielle ; le pilote attend 0x22."}}]
+class_interface: {ping: revision, get_identity: revision, get_status: status, get_housekeeping: measurement}
+status:
+  status: partial
+  needs_upload:
+    - {item: "check of the register table against the datasheet", vendor_document: "RM3100 and RM2100 Sensor Suite User Manual", how_to_obtain: vendor_download}
+notes:
+  - "The chip has no reset command; the class operation reset is not mapped."
+  - "SPI access is not described here."

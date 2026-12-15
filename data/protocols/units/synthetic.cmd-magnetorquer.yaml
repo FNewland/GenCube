@@ -1,0 +1,57 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family B with the start_wait_fetch pattern.
+# Addresses, codes and scale factors describe no real product.
+schema: gencube.protocol/1
+id: synthetic.cmd-magnetorquer
+unit_class: magnetorquer
+family: command_response
+summary:
+  en: "Synthetic three-axis magnetorquer board on I2C. Every reply starts with the command code and a status byte. Describes no real product."
+  fr: "Carte synthétique de magnétocoupleurs trois axes sur I2C. Chaque réponse commence par le code de commande et un octet d'état. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: i2c, address: 0x1A, speed: {value: 100000, unit: bit/s}}
+framing: {style: none, checksum: sum8, endian: little, params: {checksum_on: reply}}
+timing: {min_gap_ms: 1, reply_delay_ms: 2, timeout_ms: 50, retries: 1}
+commands:
+  noop: {code: [0x02], reply: [{name: cmd_echo, type: u8}, {name: status, type: u8}], reply_len: 2, class_op: ping}
+  reset: {code: [0xBA, 0xB5], class_op: reset}
+  stop: {code: [0x03], class_op: stop}
+  start_measurement: {code: [0x04]}
+  set_dipole:
+    code: [0x06]
+    args:
+      - {name: x, type: i16, unit: "A m2", convert: {kind: linear, coefficients: [0.0, 0.0001]}}
+      - {name: y, type: i16, unit: "A m2", convert: {kind: linear, coefficients: [0.0, 0.0001]}}
+      - {name: z, type: i16, unit: "A m2", convert: {kind: linear, coefficients: [0.0, 0.0001]}}
+      - {name: duration_ms, type: u16, unit: ms}
+    class_op: set_dipole
+telemetry:
+  state:
+    request: [0x51]
+    reply_len: 4
+    period_s: 10
+    fields:
+      - {name: cmd_echo, type: u8}
+      - {name: status, type: u8, class_field: status_word}
+      - {name: mode, type: u8}
+      - {name: error, type: u8, class_field: error_code}
+  coil_currents:
+    request: [0x54]
+    reply_len: 8
+    period_s: 10
+    fields:
+      - {name: cmd_echo, type: u8}
+      - {name: status, type: u8}
+      - {name: coil_current, type: "i16[3]", unit: A, convert: {kind: linear, coefficients: [0.0, 0.0001]}, class_field: coil_current}
+  coil_temperatures:
+    request: [0x55]
+    reply_len: 8
+    period_s: 30
+    fields:
+      - {name: cmd_echo, type: u8}
+      - {name: status, type: u8}
+      - {name: coil_temperature, type: "i16[3]", unit: degC, convert: {kind: linear, coefficients: [0.0, 1.0]}, class_field: coil_temperature}
+patterns:
+  - {use: start_wait_fetch, roles: {start: start_measurement, fetch: coil_currents, wait_ms: "20"}}
+class_interface: {get_status: state, get_housekeeping: coil_currents}
+status: {status: complete}

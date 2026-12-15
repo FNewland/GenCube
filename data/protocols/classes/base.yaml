@@ -1,0 +1,124 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: base
+status: adopted
+unit_classes: []
+name:
+  en: Base set of every unit
+  fr: "Socle commun à tout équipement"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "Operations found in nearly every unit read: liveness check, reset, housekeeping request, status word, raw pass-through; watchdog service where the unit has one."
+  fr: "Opérations présentes sur presque tous les équipements étudiés : test de présence, réinitialisation, demande de télémesure de servitude, mot d'état, accès brut ; entretien du chien de garde quand\
+    \ l'équipement en a un."
+operations:
+  ping:
+    kind: test
+    required: true
+    args: []
+    description:
+      en: Exchange bytes with the unit and check the reply.
+      fr: "Échanger des octets avec l'équipement et vérifier la réponse."
+  reset:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Restart the unit (soft reset).
+      fr: "Redémarrer l'équipement (réinitialisation logicielle)."
+  hard_reset:
+    kind: action
+    required: false
+    args: []
+    description:
+      en: "Power-cycle or hard-reset the unit, where it offers one."
+      fr: "Couper puis rétablir l'alimentation ou réinitialiser matériellement l'équipement, s'il le permet."
+  get_identity:
+    kind: query
+    required: false
+    args: []
+    description:
+      en: "Read the firmware version and, where offered, the serial number."
+      fr: "Lire la version du micrologiciel et, s'il existe, le numéro de série."
+  get_status:
+    kind: query
+    required: true
+    args: []
+    description:
+      en: Read the status or error word.
+      fr: "Lire le mot d'état ou d'erreur."
+  get_housekeeping:
+    kind: query
+    required: true
+    args: []
+    description:
+      en: Read the housekeeping record of the class.
+      fr: "Lire l'enregistrement de servitude de la classe."
+  kick_watchdog:
+    kind: action
+    required: false
+    args: []
+    description:
+      en: "Service the unit's watchdog. The period comes from the unit record."
+      fr: "Entretenir le chien de garde de l'équipement. La période vient de la fiche de l'équipement."
+  raw:
+    kind: raw
+    required: true
+    args:
+    - name: data
+      type: bytes
+      description:
+        en: Bytes to send.
+        fr: "Octets à envoyer."
+    - name: read_len
+      type: u16
+      description:
+        en: Number of bytes to read back.
+        fr: "Nombre d'octets à relire."
+    description:
+      en: Send bytes to the unit unchanged and return what it answers. For ground use.
+      fr: "Envoyer des octets tels quels à l'équipement et renvoyer sa réponse. Pour usage depuis le sol."
+    provided_by: manager
+telemetry:
+  status_word:
+    type: u32
+    required: false
+    description:
+      en: Raw status or error word of the unit.
+      fr: "Mot d'état ou d'erreur brut de l'équipement."
+  error_code:
+    type: u16
+    required: false
+    description:
+      en: Last error code reported by the unit.
+      fr: "Dernier code d'erreur signalé par l'équipement."
+  firmware_version:
+    type: u32
+    required: false
+    description:
+      en: Firmware version as the unit reports it.
+      fr: "Version du micrologiciel telle que l'équipement la donne."
+  serial_number:
+    type: u32
+    required: false
+    description:
+      en: Serial number.
+      fr: "Numéro de série."
+  uptime:
+    type: u32
+    unit: s
+    required: false
+    description:
+      en: Time since the unit started.
+      fr: "Temps écoulé depuis le démarrage de l'équipement."
+  temperature:
+    type: f32
+    unit: degC
+    required: false
+    description:
+      en: Board temperature.
+      fr: "Température de la carte."

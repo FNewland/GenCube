@@ -1,0 +1,151 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: uhf_radio
+status: adopted
+unit_classes: [uhf_radio]
+name:
+  en: UHF or VHF transceiver
+  fr: "Émetteur-récepteur UHF ou VHF"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "Two frame modems, one network-node radio and the NOS3 generic_radio component. The two kinds differ in how frames reach the computer, so the class has two shapes."
+  fr: "Deux modems de trames, une radio nœud de réseau et le composant generic_radio de NOS3. Les deux genres diffèrent par la façon dont les trames parviennent à l'ordinateur ; la classe a donc deux formes."
+operations:
+  set_beacon:
+    kind: action
+    required: true
+    args:
+    - name: period_s
+      type: u16
+      unit: s
+      description: {en: Time between beacons., fr: Temps entre deux balises.}
+    - name: data
+      type: bytes
+      description: {en: Beacon content., fr: Contenu de la balise.}
+    description:
+      en: Set the beacon and its period.
+      fr: "Définir la balise et sa période."
+  clear_beacon:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Stop the beacon.
+      fr: "Arrêter la balise."
+  set_tx_bitrate:
+    kind: parameter
+    required: true
+    args:
+    - name: bitrate
+      type: u32
+      unit: bit/s
+      description:
+        en: Transmit bit rate.
+        fr: "Débit d'émission."
+    description:
+      en: Set the transmit bit rate or mode.
+      fr: "Régler le débit ou le mode d'émission."
+telemetry:
+  supply_voltage:
+    type: f32
+    unit: V
+    required: true
+    description:
+      en: Supply voltage.
+      fr: "Tension d'alimentation."
+  supply_current:
+    type: f32
+    unit: A
+    required: true
+    description:
+      en: Supply current.
+      fr: "Courant d'alimentation."
+  pa_temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Power amplifier temperature.
+      fr: "Température de l'amplificateur de puissance."
+  board_temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Board temperature.
+      fr: "Température de la carte."
+  rssi:
+    type: f32
+    unit: dBm
+    required: true
+    description:
+      en: "Received signal strength, or the signal measure of the last frame."
+      fr: "Niveau du signal reçu, ou mesure du signal de la dernière trame."
+  uptime:
+    type: u32
+    unit: s
+    required: true
+    description:
+      en: Time since the radio started.
+      fr: "Temps écoulé depuis le démarrage de la radio."
+shapes:
+  frame_modem:
+    name:
+      en: Frame modem polled by the computer
+      fr: "Modem de trames interrogé par l'ordinateur"
+    operations:
+      send_frame:
+        kind: action
+        required: true
+        args:
+        - name: data
+          type: bytes
+          description:
+            en: Frame to transmit.
+            fr: "Trame à émettre."
+        description:
+          en: Queue one frame for transmission.
+          fr: "Mettre une trame en file d'émission."
+      get_frame:
+        kind: query
+        required: true
+        args: []
+        description:
+          en: Read the oldest received frame.
+          fr: "Lire la plus ancienne trame reçue."
+      remove_frame:
+        kind: action
+        required: true
+        args: []
+        description:
+          en: "Remove the oldest received frame from the unit's queue."
+          fr: "Retirer la plus ancienne trame reçue de la file de l'équipement."
+    telemetry:
+      rx_frame_count:
+        type: u16
+        required: true
+        description:
+          en: Received frames waiting in the unit.
+          fr: "Trames reçues en attente dans l'équipement."
+  network_node:
+    name:
+      en: Network node that routes packets
+      fr: "Nœud de réseau qui route des paquets"
+    operations: {}
+    telemetry:
+      rx_packet_count:
+        type: u32
+        required: true
+        description:
+          en: Packets received from the ground.
+          fr: "Paquets reçus du sol."
+      tx_packet_count:
+        type: u32
+        required: true
+        description:
+          en: Packets sent to the ground.
+          fr: "Paquets émis vers le sol."

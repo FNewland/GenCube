@@ -1,0 +1,88 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: camera
+status: adopted
+unit_classes: [camera]
+name:
+  en: Camera or imaging payload
+  fr: "Caméra ou charge utile d'imagerie"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One camera module modelled in NOS3, the image commands of one attitude control unit and one payload controller. Block transfer of image data is a hand-written hook: no two makers share a transfer\
+    \ protocol."
+  fr: "Un module caméra modélisé dans NOS3, les commandes d'image d'un système de contrôle d'attitude et un contrôleur de charge utile. Le transfert par blocs des images est un point d'extension écrit à\
+    \ la main : aucun protocole de transfert n'est commun à deux fabricants."
+operations:
+  configure:
+    kind: parameter
+    required: true
+    args:
+    - name: mode
+      type: u8
+      description:
+        en: "Resolution or mode, as the unit codes it."
+        fr: "Résolution ou mode, selon le codage de l'équipement."
+    - name: exposure_ms
+      type: f32
+      unit: ms
+      description: {en: Exposure time., fr: Temps de pose.}
+    description:
+      en: Set the image mode and exposure.
+      fr: "Régler le mode d'image et la pose."
+  capture:
+    kind: action
+    required: true
+    args: []
+    description: {en: Take one image., fr: Prendre une image.}
+  delete_image:
+    kind: action
+    required: true
+    args:
+    - name: image
+      type: u16
+      description:
+        en: Image index.
+        fr: "Indice de l'image."
+    description:
+      en: Delete one stored image.
+      fr: "Supprimer une image enregistrée."
+  read_image_block:
+    kind: query
+    required: true
+    args:
+    - name: image
+      type: u16
+      description:
+        en: Image index.
+        fr: "Indice de l'image."
+    - name: block
+      type: u32
+      description:
+        en: Block number.
+        fr: "Numéro de bloc."
+    description:
+      en: Read one block of image data with its integrity check.
+      fr: "Lire un bloc de données d'image avec son contrôle d'intégrité."
+    hook: true
+telemetry:
+  image_count:
+    type: u16
+    required: true
+    description:
+      en: Images stored in the unit.
+      fr: "Images enregistrées dans l'équipement."
+  temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Unit temperature.
+      fr: "Température de l'équipement."
+  busy:
+    type: bool
+    required: false
+    description: {en: 1 while a capture is in progress., fr: 1 pendant une prise de vue.}

@@ -1,0 +1,111 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: gnss
+status: adopted
+unit_classes: [gnss]
+name:
+  en: GNSS receiver
+  fr: "Récepteur GNSS"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "Drivers for one receiver family in three frameworks, two more receiver families and one carrier module. The pulse-per-second output is a discrete line and is not a data item."
+  fr: "Pilotes d'une famille de récepteurs dans trois cadres logiciels, deux autres familles de récepteurs et un module porteur. La sortie d'impulsion par seconde est une ligne discrète et non une donnée."
+operations: {}
+telemetry:
+  "position_ecef[]":
+    type: f64
+    unit: m
+    required: true
+    description:
+      en: Position in the Earth-fixed frame.
+      fr: "Position dans le repère terrestre."
+  "velocity_ecef[]":
+    type: f64
+    unit: m/s
+    required: true
+    description:
+      en: Velocity in the Earth-fixed frame.
+      fr: "Vitesse dans le repère terrestre."
+  solution_status:
+    type: u8
+    required: true
+    description:
+      en: "Solution status, as the receiver codes it."
+      fr: "État de la solution, selon le codage du récepteur."
+  gps_week:
+    type: u16
+    required: true
+    description:
+      en: GPS week number.
+      fr: "Numéro de semaine GPS."
+    one_of: time
+  gps_seconds:
+    type: f64
+    unit: s
+    required: false
+    description: {en: Seconds into the GPS week., fr: Secondes dans la semaine GPS.}
+  utc_year:
+    type: u16
+    required: true
+    description:
+      en: UTC year.
+      fr: "Année UTC."
+    one_of: time
+  utc_month:
+    type: u8
+    required: false
+    description: {en: UTC month., fr: Mois UTC.}
+  utc_day:
+    type: u8
+    required: false
+    description: {en: UTC day., fr: Jour UTC.}
+  utc_hour:
+    type: u8
+    required: false
+    description: {en: UTC hour., fr: Heure UTC.}
+  utc_minute:
+    type: u8
+    required: false
+    description: {en: UTC minute., fr: Minute UTC.}
+  utc_second:
+    type: f32
+    unit: s
+    required: false
+    description: {en: UTC second., fr: Seconde UTC.}
+  satellites_used:
+    type: u8
+    required: true
+    description:
+      en: Satellites used in the solution.
+      fr: "Satellites utilisés dans la solution."
+  receiver_status:
+    type: u32
+    required: true
+    description:
+      en: Receiver status word.
+      fr: "Mot d'état du récepteur."
+  latitude:
+    type: f64
+    unit: deg
+    required: false
+    description:
+      en: "Geodetic latitude, for receivers that give no Earth-fixed position."
+      fr: "Latitude géodésique, pour les récepteurs sans position terrestre cartésienne."
+  longitude:
+    type: f64
+    unit: deg
+    required: false
+    description:
+      en: Geodetic longitude.
+      fr: "Longitude géodésique."
+  altitude:
+    type: f64
+    unit: m
+    required: false
+    description:
+      en: "Height above the ellipsoid or mean sea level, as the receiver states."
+      fr: "Hauteur au-dessus de l'ellipsoïde ou du niveau moyen de la mer, selon le récepteur."

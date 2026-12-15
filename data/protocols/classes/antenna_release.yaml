@@ -1,0 +1,88 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: antenna_release
+status: adopted
+unit_classes: [antenna_release, deployable]
+name:
+  en: Antenna release
+  fr: "Libération d'antenne"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: One antenna release unit with two open drivers.
+  fr: "Un système de libération d'antenne, avec deux pilotes ouverts."
+operations:
+  arm:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Arm the release drivers.
+      fr: "Armer les pilotes de libération."
+  disarm:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Disarm the release drivers.
+      fr: "Désarmer les pilotes de libération."
+  deploy:
+    kind: action
+    required: true
+    args:
+    - name: element
+      type: u8
+      description:
+        en: "Element index, from 0."
+        fr: "Indice de l'élément, à partir de 0."
+    - name: burn_time_s
+      type: u8
+      unit: s
+      description:
+        en: Longest burn time.
+        fr: "Durée maximale de chauffe."
+    description:
+      en: Deploy one element with a burn time limit.
+      fr: "Déployer un élément avec une durée de chauffe limitée."
+  cancel:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Stop any burn in progress.
+      fr: "Arrêter toute chauffe en cours."
+telemetry:
+  armed:
+    type: bool
+    required: true
+    description:
+      en: 1 when armed.
+      fr: "1 quand l'équipement est armé."
+  "element[].stowed":
+    type: bool
+    required: true
+    description:
+      en: 1 while the element is not deployed.
+      fr: "1 tant que l'élément n'est pas déployé."
+  "element[].burn_active":
+    type: bool
+    required: true
+    description:
+      en: "1 while the element's burn circuit is on."
+      fr: "1 tant que le circuit de chauffe de l'élément est actif."
+  "element[].timed_out":
+    type: bool
+    required: true
+    description:
+      en: 1 when the burn stopped on the time limit.
+      fr: "1 quand la chauffe s'est arrêtée sur la limite de temps."
+  temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Unit temperature.
+      fr: "Température de l'équipement."

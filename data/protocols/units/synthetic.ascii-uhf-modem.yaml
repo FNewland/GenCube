@@ -1,0 +1,46 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family C (text protocol) with the
+# ascii_line_crc32 framing and the read_modify_write pattern. Describes no real product.
+schema: gencube.protocol/1
+id: synthetic.ascii-uhf-modem
+unit_class: uhf_radio
+family: ascii
+summary:
+  en: "Synthetic UHF frame modem with a text protocol on UART. Describes no real product."
+  fr: "Modem de trames UHF synthétique à protocole texte sur UART. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: uart, speed: {value: 115200, unit: bit/s}, settings: "115200 8N1"}
+framing: {style: ascii_line_crc32, checksum: crc32, params: {reply_prefix: "OK+", reply_separator: ","}}
+timing: {min_gap_ms: 5, reply_delay_ms: 5, timeout_ms: 200, retries: 1}
+commands:
+  write_control: {code: "UM+W00{word}", args: [{name: word, type: "hex[4]"}], reply: [{name: result, type: text}]}
+  send_frame: {code: "UM+TX{data}", args: [{name: data, type: text}], reply: [{name: result, type: text}], class_op: send_frame}
+  get_frame: {code: "UM+RX", reply: [{name: frame, type: text}], class_op: get_frame}
+  remove_frame: {code: "UM+DL", reply: [{name: result, type: text}], class_op: remove_frame}
+  set_beacon: {code: "UM+WB{period_s}:{data}", args: [{name: period_s, type: "hex[4]", unit: s}, {name: data, type: text}], reply: [{name: result, type: text}], class_op: set_beacon}
+  clear_beacon: {code: "UM+WC", reply: [{name: result, type: text}], class_op: clear_beacon}
+  set_tx_bitrate: {code: "UM+WR{bitrate}", args: [{name: bitrate, type: dec, unit: bit/s}], reply: [{name: result, type: text}], class_op: set_tx_bitrate}
+  reset: {code: "UM+RST", class_op: reset}
+telemetry:
+  control:
+    request: "UM+R00"
+    period_s: 10
+    fields:
+      - {name: word, type: "hex[4]", offset: 0, class_field: status_word}
+      - {name: pipe_on, type: "hex[4]", offset: 0, bits: [5, 5]}
+      - {name: beacon_on, type: "hex[4]", offset: 0, bits: [6, 6]}
+  hk:
+    request: "UM+RHK"
+    period_s: 10
+    fields:
+      - {name: uptime, type: dec, unit: s, class_field: uptime}
+      - {name: rx_frame_count, type: dec, class_field: rx_frame_count}
+      - {name: supply_voltage, type: dec, unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_voltage}
+      - {name: supply_current, type: dec, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_current}
+      - {name: pa_temperature, type: dec, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: pa_temperature}
+      - {name: board_temperature, type: dec, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: board_temperature}
+      - {name: rssi, type: dec, unit: dBm, class_field: rssi}
+patterns:
+  - {use: read_modify_write, roles: {read: control, write: write_control, word: word}}
+class_interface: {ping: control, get_status: control, get_housekeeping: hk}
+status: {status: complete}

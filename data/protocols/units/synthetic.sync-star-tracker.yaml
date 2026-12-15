@@ -1,0 +1,43 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family E with the sync_len_crc32 framing
+# and the start_wait_fetch pattern. Sync bytes, identifiers and layouts describe no real product.
+# The accuracy of this made-up unit is not stated; it stands for no controlled part.
+schema: gencube.protocol/1
+id: synthetic.sync-star-tracker
+unit_class: star_tracker
+family: binary_framed
+summary:
+  en: "Synthetic star tracker with sync-and-length frames and a CRC-32 on RS-422. Describes no real product."
+  fr: "Viseur d'étoiles synthétique à trames à synchronisation et longueur, avec CRC-32, sur RS-422. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: rs422, speed: {value: 115200, unit: bit/s}, settings: "115200 8N1"}
+framing:
+  style: sync_len_crc32
+  checksum: crc32
+  endian: little
+  params:
+    sync: [0x5A, 0xA5, 0x3C]
+    header: [{role: header_length, type: u8}, {role: id, type: u16}, {role: const, type: u8, value: 0}, {role: length, type: u16}]
+timing: {min_gap_ms: 2, reply_delay_ms: 5, timeout_ms: 1000, retries: 1}
+commands:
+  ping: {code: [0x00, 0x00], reply_len: 0, class_op: ping}
+  reset: {code: [0x00, 0x01], class_op: reset}
+  set_mode: {code: [0x00, 0x0B], args: [{name: mode, type: u8}], class_op: set_mode}
+  set_time: {code: [0x00, 0x14], args: [{name: seconds, type: f64, unit: s}], class_op: set_time}
+  start_solution: {code: [0x00, 0x12], reply_len: 0}
+telemetry:
+  solution:
+    request: [0x00, 0x0D]
+    reply_len: 43
+    period_s: 1
+    fields:
+      - {name: quaternion, type: "f32[4]", class_field: quaternion}
+      - {name: angular_rate, type: "f32[3]", unit: rad/s, class_field: angular_rate}
+      - {name: valid, type: u8, class_field: valid}
+      - {name: time_tag, type: f64, unit: s, class_field: time_tag}
+      - {name: temperature, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.01]}, class_field: temperature}
+      - {name: status_word, type: u32, class_field: status_word}
+patterns:
+  - {use: start_wait_fetch, roles: {start: start_solution, fetch: solution, wait_ms: "500"}}
+class_interface: {get_status: solution, get_housekeeping: solution}
+status: {status: complete}

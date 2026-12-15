@@ -1,0 +1,60 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: sun_sensor
+status: adopted
+unit_classes: [sun_sensor]
+name: {en: Sun sensor, fr: Capteur solaire}
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One digital sensor, two analogue heads and two NOS3 components. For an analogue head the description is a list of converter channels; the angle formula and the per-unit calibration are a hand-written\
+    \ hook."
+  fr: "Un capteur numérique, deux têtes analogiques et deux composants NOS3. Pour une tête analogique, la fiche est une liste de voies de convertisseur ; la formule d'angle et l'étalonnage par exemplaire\
+    \ sont un point d'extension écrit à la main."
+operations: {}
+telemetry:
+  sun_angle_alpha:
+    type: f32
+    unit: rad
+    required: true
+    description:
+      en: First sun angle in the sensor frame.
+      fr: "Premier angle solaire dans le repère du capteur."
+    one_of: direction
+  sun_angle_beta:
+    type: f32
+    unit: rad
+    required: false
+    description:
+      en: Second sun angle in the sensor frame.
+      fr: "Second angle solaire dans le repère du capteur."
+  "sun_vector[]":
+    type: f32
+    required: true
+    description:
+      en: Unit vector to the sun in the sensor frame.
+      fr: "Vecteur unitaire vers le Soleil dans le repère du capteur."
+    one_of: direction
+  "raw_channel[]":
+    type: f32
+    unit: V
+    required: true
+    description:
+      en: Raw channel values of a coarse or analogue sensor.
+      fr: "Valeurs brutes des voies d'un capteur grossier ou analogique."
+    one_of: direction
+  valid:
+    type: bool
+    required: true
+    description: {en: 1 when the sun is in view and the measurement is usable., fr: 1 quand le Soleil est en vue et la mesure exploitable.}
+    one_of: validity
+  error_code:
+    type: u16
+    required: true
+    description:
+      en: "Error code: no sun, albedo, out of field of view."
+      fr: "Code d'erreur : pas de Soleil, albédo, hors du champ de vue."
+    one_of: validity

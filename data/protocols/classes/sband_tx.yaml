@@ -1,0 +1,135 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: sband_tx
+status: adopted
+unit_classes: [sband_tx, xband_tx]
+name:
+  en: S-band or X-band transmitter
+  fr: "Émetteur en bande S ou X"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One register-map transmitter, one text-protocol transceiver handler and the API shape of a third. The payload data path is a separate link and is not part of this command interface."
+  fr: "Un émetteur à table de registres, un gestionnaire d'émetteur-récepteur à protocole texte et la forme de l'API d'un troisième. La voie des données de charge utile est une liaison distincte, hors de\
+    \ cette interface de commande."
+operations:
+  set_mode:
+    kind: action
+    required: true
+    args:
+    - name: mode
+      type: u8
+      description:
+        en: "0 standby or configuration, 1 idle carrier or synchronisation, 2 data."
+        fr: "0 veille ou configuration, 1 porteuse seule ou synchronisation, 2 données."
+    description:
+      en: Set the transmitter mode.
+      fr: "Régler le mode de l'émetteur."
+  set_pa_enable:
+    kind: action
+    required: true
+    args:
+    - name: 'on'
+      type: bool
+      description:
+        en: 1 enables the power amplifier.
+        fr: "1 active l'amplificateur de puissance."
+    description:
+      en: Enable or disable the power amplifier.
+      fr: "Activer ou désactiver l'amplificateur de puissance."
+  set_output_power:
+    kind: parameter
+    required: true
+    args:
+    - name: power
+      type: f32
+      unit: dBm
+      description: {en: Output power., fr: Puissance de sortie.}
+    description:
+      en: Set the RF output power.
+      fr: "Régler la puissance RF de sortie."
+  set_frequency:
+    kind: parameter
+    required: true
+    args:
+    - name: frequency
+      type: f64
+      unit: Hz
+      description:
+        en: Centre frequency.
+        fr: "Fréquence centrale."
+    description:
+      en: Set the frequency or channel.
+      fr: "Régler la fréquence ou le canal."
+  set_modulation:
+    kind: parameter
+    required: true
+    args:
+    - name: scheme
+      type: u8
+      description:
+        en: "Modulation and coding choice, as the unit codes it."
+        fr: "Choix de modulation et de codage, selon le codage de l'équipement."
+    description: {en: Select modulation and coding., fr: Choisir la modulation et le codage.}
+telemetry:
+  mode:
+    type: u8
+    required: true
+    description: {en: Current mode., fr: Mode courant.}
+  pll_locked:
+    type: bool
+    required: true
+    description:
+      en: Synthesiser lock flag.
+      fr: "Drapeau de verrouillage du synthétiseur."
+  tx_ready:
+    type: bool
+    required: true
+    description:
+      en: Ready-to-transmit flag.
+      fr: "Drapeau prêt à émettre."
+  pa_temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Power amplifier temperature.
+      fr: "Température de l'amplificateur de puissance."
+  board_temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Board temperature.
+      fr: "Température de la carte."
+  supply_voltage:
+    type: f32
+    unit: V
+    required: true
+    description:
+      en: Supply voltage.
+      fr: "Tension d'alimentation."
+  supply_current:
+    type: f32
+    unit: A
+    required: true
+    description:
+      en: Supply current.
+      fr: "Courant d'alimentation."
+  rf_output_power:
+    type: f32
+    unit: dBm
+    required: true
+    description:
+      en: Measured RF output power.
+      fr: "Puissance RF de sortie mesurée."
+  buffer_fill:
+    type: u32
+    unit: byte
+    required: false
+    description:
+      en: Fill level of the data buffer.
+      fr: "Niveau de remplissage du tampon de données."

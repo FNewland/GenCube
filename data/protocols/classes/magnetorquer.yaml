@@ -1,0 +1,101 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: magnetorquer
+status: adopted
+unit_classes: [magnetorquer]
+name:
+  en: Magnetorquer
+  fr: "Magnétocoupleur"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One three-axis board, the torquer command of one attitude control unit, direct-drive rods and the NOS3 generic_torquer component."
+  fr: "Une carte trois axes, la commande de magnétocoupleurs d'un système de contrôle d'attitude, des barreaux à commande directe et le composant generic_torquer de NOS3."
+operations:
+  set_dipole:
+    kind: action
+    required: true
+    args:
+    - name: x
+      type: f32
+      unit: A m2
+      description:
+        en: Dipole along x.
+        fr: "Dipôle selon x."
+    - name: y
+      type: f32
+      unit: A m2
+      description:
+        en: Dipole along y.
+        fr: "Dipôle selon y."
+    - name: z
+      type: f32
+      unit: A m2
+      description:
+        en: Dipole along z.
+        fr: "Dipôle selon z."
+    - name: duration_ms
+      type: u16
+      unit: ms
+      description:
+        en: Actuation time.
+        fr: "Durée d'actionnement."
+    description:
+      en: Command a dipole on three axes for a duration. For units with a calibration.
+      fr: "Commander un dipôle sur trois axes pendant une durée. Pour les équipements étalonnés."
+    one_of: actuate
+  set_duty:
+    kind: action
+    required: true
+    args:
+    - name: x
+      type: f32
+      unit: "%"
+      description:
+        en: "Duty cycle along x, signed."
+        fr: "Rapport cyclique selon x, signé."
+    - name: y
+      type: f32
+      unit: "%"
+      description:
+        en: "Duty cycle along y, signed."
+        fr: "Rapport cyclique selon y, signé."
+    - name: z
+      type: f32
+      unit: "%"
+      description:
+        en: "Duty cycle along z, signed."
+        fr: "Rapport cyclique selon z, signé."
+    - name: duration_ms
+      type: u16
+      unit: ms
+      description:
+        en: Actuation time.
+        fr: "Durée d'actionnement."
+    description:
+      en: Command a signed duty cycle on three axes for a duration.
+      fr: "Commander un rapport cyclique signé sur trois axes pendant une durée."
+    one_of: actuate
+  stop:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Stop actuation.
+      fr: "Arrêter l'actionnement."
+telemetry:
+  "coil_current[]":
+    type: f32
+    unit: A
+    required: true
+    description: {en: Coil currents., fr: Courants des bobines.}
+  "coil_temperature[]":
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Coil temperatures.
+      fr: "Températures des bobines."

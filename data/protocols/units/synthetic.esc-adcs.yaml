@@ -1,0 +1,68 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family E with the esc_1f_som_eom framing
+# and the poll_until_flag pattern. Identifiers and layouts describe no real product.
+schema: gencube.protocol/1
+id: synthetic.esc-adcs
+unit_class: adcs_integrated
+family: binary_framed
+summary:
+  en: "Synthetic integrated attitude control unit on UART. A command is confirmed by polling an acknowledge item. Describes no real product."
+  fr: "Système intégré de contrôle d'attitude synthétique sur UART. Une commande se confirme en interrogeant une télémesure d'acquittement. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: uart, speed: {value: 115200, unit: bit/s}, settings: "115200 8N1"}
+framing: {style: esc_1f_som_eom, checksum: none, endian: little}
+timing: {min_gap_ms: 5, reply_delay_ms: 5, timeout_ms: 200, retries: 1}
+commands:
+  reset: {code: [1, 0x5A], class_op: reset}
+  set_time: {code: [2], args: [{name: seconds, type: u32, unit: s}], class_op: set_time}
+  set_run_state: {code: [10], args: [{name: state, type: u8}], class_op: set_run_state}
+  set_control_mode: {code: [13], args: [{name: mode, type: u8}], class_op: set_control_mode}
+  set_target_attitude: {code: [15], args: [{name: q, type: "i16[4]", convert: {kind: linear, coefficients: [0.0, 0.0001]}}], class_op: set_target_attitude}
+  load_orbit: {code: [45], args: [{name: elements, type: "bytes[32]"}], class_op: load_orbit}
+telemetry:
+  identification:
+    request: [128]
+    reply_len: 8
+    period_s: 600
+    fields:
+      - {name: node_type, type: u8}
+      - {name: interface_version, type: u8}
+      - {name: firmware_version, type: u16, class_field: firmware_version}
+      - {name: uptime, type: u32, unit: s, class_field: uptime}
+  state:
+    request: [190]
+    reply_len: 17
+    period_s: 1
+    fields:
+      - {name: attitude_quaternion, type: "i16[4]", convert: {kind: linear, coefficients: [0.0, 0.0001]}, class_field: attitude_quaternion}
+      - {name: body_rate, type: "i16[3]", unit: rad/s, convert: {kind: linear, coefficients: [0.0, 0.0001]}, class_field: body_rate}
+      - {name: control_mode, type: u8, class_field: control_mode}
+      - {name: error_flags, type: u16, class_field: error_flags}
+  actuators:
+    request: [192]
+    reply_len: 12
+    period_s: 1
+    fields:
+      - {name: wheel_speed, type: "i16[3]", unit: rad/s, convert: {kind: linear, coefficients: [0.0, 0.10471975512]}, class_field: wheel_speed}
+      - {name: torquer_command, type: "i16[3]", unit: "A m2", convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: torquer_command}
+  power:
+    request: [195]
+    reply_len: 4
+    period_s: 10
+    fields:
+      - {name: supply_current, type: u16, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_current}
+      - {name: temperature, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: temperature}
+  command_acknowledge:
+    request: [240]
+    reply_len: 3
+    fields:
+      - {name: last_command, type: u8, offset: 0}
+      - {name: processed, bits: [0, 0], offset: 1}
+      - {name: command_error, type: u8, offset: 2, class_field: error_code}
+patterns:
+  - {use: poll_until_flag, roles: {act: set_control_mode, poll: command_acknowledge, flag: processed, poll_period_ms: "20", max_polls: "10"}}
+  - {use: custom, hook: reach_control_mode}
+class_interface: {ping: identification, get_identity: identification, get_status: command_acknowledge, get_housekeeping: state}
+status: {status: complete}
+notes:
+  - "The hook reach_control_mode stands for the sequence of estimator and controller modes a real unit needs; it is hand-written per unit."

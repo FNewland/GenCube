@@ -1,0 +1,69 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family A (register map).
+# Addresses, codes and scale factors describe no real product.
+schema: gencube.protocol/1
+id: synthetic.reg-sband-tx
+unit_class: sband_tx
+family: register_map
+summary:
+  en: "Synthetic S-band transmitter with an I2C register map. Describes no real product."
+  fr: "Émetteur en bande S synthétique à table de registres I2C. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: i2c, address: 0x40, speed: {value: 400000, unit: bit/s}}
+framing: {style: none, checksum: none, endian: big}
+timing: {min_gap_ms: 1, reply_delay_ms: 0, timeout_ms: 50, retries: 1}
+commands:
+  set_mode: {code: [0x00], args: [{name: mode, type: u8}], class_op: set_mode, description: {en: "Write the mode register.", fr: "Écrire le registre de mode."}}
+  set_pa_enable: {code: [0x01], args: [{name: "on", type: u8}], class_op: set_pa_enable}
+  set_output_power: {code: [0x03], args: [{name: power, type: u8, unit: dBm, convert: {kind: linear, coefficients: [20.0, 0.5]}}], class_op: set_output_power}
+  set_frequency: {code: [0x04], args: [{name: frequency, type: u32, unit: Hz, convert: {kind: linear, coefficients: [2200000000.0, 1000.0]}}], class_op: set_frequency}
+  set_modulation: {code: [0x08], args: [{name: scheme, type: u8}], class_op: set_modulation}
+  soft_reset: {code: [0x05, 0xA5], class_op: reset}
+telemetry:
+  control:
+    request: [0x00]
+    reply_len: 2
+    period_s: 10
+    fields:
+      - {name: mode, type: u8, class_field: mode}
+      - {name: "on", type: u8}
+  firmware:
+    request: [0x11]
+    reply_len: 1
+    period_s: 600
+    fields: [{name: firmware_version, type: u8, class_field: firmware_version}]
+  status:
+    request: [0x12]
+    reply_len: 1
+    period_s: 10
+    fields:
+      - {name: status_word, type: u8, offset: 0, class_field: status_word}
+      - {name: pll_locked, bits: [0, 0], offset: 0, class_field: pll_locked}
+      - {name: tx_ready, bits: [1, 1], offset: 0, class_field: tx_ready}
+      - {name: fault, bits: [7, 7], offset: 0}
+  buffer:
+    request: [0x18]
+    reply_len: 2
+    period_s: 1
+    fields: [{name: buffer_fill, type: u16, unit: byte, class_field: buffer_fill}]
+  rf:
+    request: [0x1A]
+    reply_len: 2
+    period_s: 10
+    fields: [{name: rf_output_power, type: u16, unit: dBm, convert: {kind: linear, coefficients: [0.0, 0.01]}, class_field: rf_output_power}]
+  temperatures:
+    request: [0x1C]
+    reply_len: 4
+    period_s: 30
+    fields:
+      - {name: pa_temperature, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.0625]}, class_field: pa_temperature}
+      - {name: board_temperature, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.0625]}, class_field: board_temperature}
+  supply:
+    request: [0x22]
+    reply_len: 4
+    period_s: 10
+    fields:
+      - {name: supply_current, type: u16, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_current}
+      - {name: supply_voltage, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: supply_voltage}
+class_interface: {ping: firmware, get_identity: firmware, get_status: status, get_housekeeping: supply}
+status: {status: complete}

@@ -1,0 +1,132 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: adcs_integrated
+status: adopted
+unit_classes: [adcs_integrated]
+name:
+  en: Integrated attitude control unit
+  fr: "Système intégré de contrôle d'attitude"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "One unit with two open drivers, the attitude commands of one flight computer interface document and one older unit. Mode lists differ between makers: the class gives named modes, and the sequence\
+    \ that reaches a mode is a hand-written hook per unit."
+  fr: "Un système avec deux pilotes ouverts, les commandes d'attitude d'un document d'interface d'ordinateur de bord et un système plus ancien. Les listes de modes diffèrent selon les fabricants : la classe\
+    \ donne des modes nommés, et la séquence qui mène à un mode est un point d'extension écrit à la main pour chaque équipement."
+operations:
+  set_run_state:
+    kind: action
+    required: true
+    args:
+    - name: state
+      type: u8
+      description:
+        en: "0 off, 1 enabled."
+        fr: "0 arrêt, 1 actif."
+    description:
+      en: Set the run or power state.
+      fr: "Régler l'état de marche ou d'alimentation."
+  set_control_mode:
+    kind: action
+    required: true
+    args:
+    - name: mode
+      type: u8
+      description:
+        en: "0 off, 1 detumble, 2 sun pointing, 3 nadir pointing, 4 target tracking."
+        fr: "0 arrêt, 1 réduction des vitesses, 2 pointage solaire, 3 pointage nadir, 4 poursuite de cible."
+    description:
+      en: Set the control mode.
+      fr: "Régler le mode de contrôle."
+  set_target_attitude:
+    kind: action
+    required: true
+    args:
+    - name: q
+      type: "f32[4]"
+      description:
+        en: "Target quaternion, scalar last."
+        fr: "Quaternion cible, scalaire en dernier."
+    description:
+      en: Set the target attitude.
+      fr: "Régler l'attitude cible."
+  set_time:
+    kind: action
+    required: true
+    args:
+    - name: seconds
+      type: f64
+      unit: s
+      description:
+        en: "Time, in the epoch the unit expects."
+        fr: "Temps, dans l'époque attendue par l'équipement."
+    description:
+      en: "Set the unit's clock."
+      fr: "Régler l'horloge de l'équipement."
+  load_orbit:
+    kind: action
+    required: true
+    args:
+    - name: elements
+      type: bytes
+      description:
+        en: "Orbit elements or state vector, in the unit's format."
+        fr: "Éléments orbitaux ou vecteur d'état, au format de l'équipement."
+    description:
+      en: Load orbit elements.
+      fr: "Charger les éléments orbitaux."
+telemetry:
+  "attitude_quaternion[]":
+    type: f32
+    required: true
+    description:
+      en: "Estimated attitude, four elements, scalar last."
+      fr: "Attitude estimée, quatre éléments, scalaire en dernier."
+  "body_rate[]":
+    type: f32
+    unit: rad/s
+    required: true
+    description:
+      en: Estimated body rates.
+      fr: "Vitesses angulaires estimées."
+  control_mode:
+    type: u8
+    required: true
+    description:
+      en: Current control mode.
+      fr: "Mode de contrôle courant."
+  error_flags:
+    type: u32
+    required: true
+    description:
+      en: Mode and error flags.
+      fr: "Drapeaux de mode et d'erreur."
+  "wheel_speed[]":
+    type: f32
+    unit: rad/s
+    required: true
+    description: {en: Wheel speeds., fr: Vitesses des roues.}
+  "torquer_command[]":
+    type: f32
+    unit: A m2
+    required: true
+    description:
+      en: Commanded dipoles.
+      fr: "Dipôles commandés."
+  supply_current:
+    type: f32
+    unit: A
+    required: true
+    description:
+      en: Supply current.
+      fr: "Courant d'alimentation."
+  temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Unit temperature.
+      fr: "Température de l'équipement."

@@ -1,0 +1,74 @@
+# OPEN RECORD. u-blox UBX protocol, the navigation solution message NAV-PVT (protocol family E).
+# The frame and the message layout are facts read from an open driver; no code was copied. Check them
+# against the interface description of the receiver used. A receiver that works above the altitude and
+# speed limits of export rules may need a permit; this record describes the message only.
+schema: gencube.protocol/1
+id: ublox.ubx-nav-pvt
+unit_class: gnss
+family: binary_framed
+summary:
+  en: "u-blox receivers: UBX frame and the NAV-PVT position, velocity and time message."
+  fr: "Récepteurs u-blox : trame UBX et message NAV-PVT de position, vitesse et temps."
+provenance:
+  source:
+    title: "Zephyr RTOS header include/zephyr/modem/ubx/protocol.h"
+    url: "https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/modem/ubx/protocol.h"
+    rev: "main, read 2026-12-15"
+    licence: Apache-2.0
+    note: "Sync characters, class and message identifiers and the NAV-PVT field order, types and scale factors read from the header."
+  confidence: second_hand
+transports:
+  uart: {bus: uart}
+framing: {style: ubx, checksum: fletcher8, endian: little}
+timing: {timeout_ms: 1500, retries: 0}
+telemetry:
+  nav_pvt:
+    request: [0x01, 0x07]
+    reply_len: 92
+    period_s: 1
+    description: {en: "Navigation position, velocity and time solution.", fr: "Solution de navigation : position, vitesse et temps."}
+    fields:
+      - {name: itow, type: u32, offset: 0, unit: ms}
+      - {name: year, type: u16, offset: 4, class_field: utc_year}
+      - {name: month, type: u8, offset: 6, class_field: utc_month}
+      - {name: day, type: u8, offset: 7, class_field: utc_day}
+      - {name: hour, type: u8, offset: 8, class_field: utc_hour}
+      - {name: minute, type: u8, offset: 9, class_field: utc_minute}
+      - {name: second, type: u8, offset: 10, unit: s, class_field: utc_second}
+      - {name: valid, type: u8, offset: 11, description: {en: "Bit 0 valid date, bit 1 valid time, bit 2 time of day fully resolved, bit 3 valid magnetic declination.", fr: "Bit 0 date valide, bit 1 heure valide, bit 2 heure entièrement résolue, bit 3 déclinaison magnétique valide."}}
+      - {name: time_accuracy, type: u32, offset: 12}
+      - {name: nano, type: i32, offset: 16}
+      - {name: fix_type, type: u8, offset: 20, class_field: solution_status, description: {en: "0 no fix, 1 dead reckoning, 2 two-dimensional, 3 three-dimensional, 4 combined, 5 time only.", fr: "0 pas de solution, 1 estime, 2 deux dimensions, 3 trois dimensions, 4 combinée, 5 temps seul."}}
+      - {name: flags, type: u8, offset: 21, description: {en: "Bit 0: fix within limits.", fr: "Bit 0 : solution dans les limites."}}
+      - {name: flags2, type: u8, offset: 22}
+      - {name: num_sv, type: u8, offset: 23, class_field: satellites_used}
+      - {name: longitude, type: i32, offset: 24, unit: deg, convert: {kind: linear, coefficients: [0.0, 1.0e-07]}, class_field: longitude}
+      - {name: latitude, type: i32, offset: 28, unit: deg, convert: {kind: linear, coefficients: [0.0, 1.0e-07]}, class_field: latitude}
+      - {name: height, type: i32, offset: 32, unit: m, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: altitude}
+      - {name: height_msl, type: i32, offset: 36, unit: m, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: horizontal_accuracy, type: u32, offset: 40, unit: m, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: vertical_accuracy, type: u32, offset: 44, unit: m, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: velocity_north, type: i32, offset: 48, unit: m/s, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: velocity_east, type: i32, offset: 52, unit: m/s, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: velocity_down, type: i32, offset: 56, unit: m/s, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: ground_speed, type: i32, offset: 60, unit: m/s, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: heading_of_motion, type: i32, offset: 64, unit: deg, convert: {kind: linear, coefficients: [0.0, 1.0e-05]}}
+      - {name: speed_accuracy, type: u32, offset: 68, unit: m/s, convert: {kind: linear, coefficients: [0.0, 0.001]}}
+      - {name: heading_accuracy, type: u32, offset: 72, unit: deg, convert: {kind: linear, coefficients: [0.0, 1.0e-05]}}
+      - {name: pdop, type: u16, offset: 76, convert: {kind: linear, coefficients: [0.0, 0.01]}}
+      - {name: flags3, type: u16, offset: 78}
+      - {name: reserved, type: u32, offset: 80}
+      - {name: heading_of_vehicle, type: i32, offset: 84}
+      - {name: magnetic_declination, type: i16, offset: 88}
+      - {name: magnetic_declination_accuracy, type: u16, offset: 90}
+patterns:
+  - {use: stream_parse, roles: {messages: nav_pvt}}
+  - {use: custom, hook: geodetic_to_ecef}
+class_interface: {ping: nav_pvt, get_housekeeping: nav_pvt}
+status:
+  status: partial
+  needs_upload:
+    - {item: "configuration messages, Earth-fixed position and velocity messages, receiver status", vendor_document: "u-blox interface description of the receiver generation used", how_to_obtain: vendor_download}
+notes:
+  - "A frame with this class and identifier and an empty payload asks the receiver for the message once; receivers also send it periodically when configured to."
+  - "The class asks for position and velocity in the Earth-fixed frame. This message gives latitude, longitude, height and north, east, down velocity; the conversion is the hand-written hook geodetic_to_ecef."

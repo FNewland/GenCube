@@ -1,0 +1,108 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: propulsion
+status: proposal
+unit_classes: [propulsion]
+name: {en: Propulsion (proposal), fr: Propulsion (proposition)}
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: assumed
+evidence:
+  en: "Datasheet statements and one unit with two discrete lines. No command set could be read, so this class is a proposal by analogy and a propulsion unit is hand-written per maker until an interface\
+    \ document is in hand. Propulsion units may need an export permit; reference designs do not use them."
+  fr: "Mentions de fiches techniques et un équipement à deux lignes discrètes. Aucun jeu de commandes n'a pu être lu : cette classe est une proposition par analogie, et un équipement de propulsion s'écrit\
+    \ à la main pour chaque fabricant tant qu'un document d'interface n'est pas disponible. Les équipements de propulsion peuvent exiger un permis d'exportation ; les conceptions de référence n'en utilisent\
+    \ pas."
+operations:
+  set_state:
+    kind: action
+    required: true
+    args:
+    - name: state
+      type: u8
+      description:
+        en: "0 off, 1 standby, 2 preheat or hot standby, 3 firing."
+        fr: "0 arrêt, 1 veille, 2 préchauffage ou veille chaude, 3 poussée."
+    description:
+      en: Request a state of the thruster.
+      fr: "Demander un état du propulseur."
+  set_setpoint:
+    kind: parameter
+    required: false
+    args:
+    - name: value
+      type: f32
+      description:
+        en: "Thrust or power set-point, in the unit's own unit."
+        fr: "Consigne de poussée ou de puissance, dans l'unité de l'équipement."
+    description:
+      en: Set the thrust or power set-point.
+      fr: "Régler la consigne de poussée ou de puissance."
+  fire:
+    kind: action
+    required: true
+    args:
+    - name: duration_s
+      type: f32
+      unit: s
+      description:
+        en: Firing time.
+        fr: "Durée de poussée."
+    description:
+      en: Fire for a duration.
+      fr: "Pousser pendant une durée."
+  abort:
+    kind: action
+    required: true
+    args: []
+    description:
+      en: Stop firing and return to standby.
+      fr: "Arrêter la poussée et revenir en veille."
+telemetry:
+  state:
+    type: u8
+    required: true
+    description:
+      en: Current state.
+      fr: "État courant."
+  fault_word:
+    type: u32
+    required: true
+    description:
+      en: Fault word.
+      fr: "Mot de défauts."
+  reservoir_temperature:
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Reservoir or tank temperature.
+      fr: "Température du réservoir."
+  "heater_temperature[]":
+    type: f32
+    unit: degC
+    required: false
+    description:
+      en: Heater or emitter temperatures.
+      fr: "Températures des réchauffeurs ou des émetteurs."
+  bus_voltage:
+    type: f32
+    unit: V
+    required: false
+    description:
+      en: Supply voltage.
+      fr: "Tension d'alimentation."
+  bus_current:
+    type: f32
+    unit: A
+    required: false
+    description:
+      en: Supply current.
+      fr: "Courant d'alimentation."
+  propellant_remaining:
+    type: f32
+    unit: "%"
+    required: false
+    description: {en: Propellant remaining., fr: Ergol restant.}

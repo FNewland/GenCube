@@ -1,0 +1,43 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family D (CSP with fixed ports and a table read).
+# Node, ports and layouts describe no real product.
+schema: gencube.protocol/1
+id: synthetic.csp-battery
+unit_class: battery
+family: csp
+summary:
+  en: "Synthetic battery pack reached through CSP on CAN, with fixed ports. Describes no real product."
+  fr: "Batterie synthétique jointe par CSP sur CAN, à ports fixes. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: can, address: 9, speed: {value: 1000000, unit: bit/s}}
+framing: {style: csp, checksum: crc32c, endian: big}
+timing: {min_gap_ms: 1, reply_delay_ms: 5, timeout_ms: 200, retries: 1}
+commands:
+  ping: {code: [1, 0x55], reply: [{name: echo, type: u8}], reply_len: 1, class_op: ping}
+  reset: {code: [4, 0x80, 0x07, 0x80, 0x07], class_op: reset}
+  set_heater: {code: [20], args: [{name: mode, type: u8}], class_op: set_heater}
+telemetry:
+  hk:
+    request: [9]
+    reply_len: 18
+    period_s: 30
+    fields:
+      - {name: pack_voltage, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: pack_voltage}
+      - {name: pack_current, type: i16, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: pack_current}
+      - {name: pack_temperature, type: "i16[4]", unit: degC, convert: {kind: linear, coefficients: [0.0, 0.01]}, class_field: pack_temperature}
+      - {name: heater_on, type: u8, class_field: heater_on}
+      - {name: state_of_charge, type: u8, unit: "%", class_field: state_of_charge}
+      - {name: status_word, type: u16, class_field: status_word}
+      - {name: cycle_count, type: u16, class_field: cycle_count}
+  config_table:
+    request: [7, 0x00, 0x01, 0x00, 0x00, 0x04]
+    reply_len: 4
+    period_s: 600
+    description: {en: "Table read: action, table number, address (two bytes), length.", fr: "Lecture de table : action, numéro de table, adresse (deux octets), longueur."}
+    fields:
+      - {name: heater_low_limit, type: i8, offset: 0, unit: degC}
+      - {name: heater_high_limit, type: i8, offset: 1, unit: degC}
+      - {name: heater_mode, type: u8, offset: 2}
+      - {name: table_version, type: u8, offset: 3}
+class_interface: {get_status: hk, get_housekeeping: hk}
+status: {status: complete}

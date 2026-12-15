@@ -1,0 +1,50 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family B with the arm_then_act pattern.
+# Addresses, codes and timing describe no real product.
+schema: gencube.protocol/1
+id: synthetic.cmd-antenna-release
+unit_class: antenna_release
+family: command_response
+summary:
+  en: "Synthetic two-element antenna release unit on I2C with two controllers. Describes no real product."
+  fr: "Système synthétique de libération d'antenne à deux éléments sur I2C, avec deux contrôleurs. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: i2c, address: 0x51, speed: {value: 100000, unit: bit/s}}
+  redundant: {bus: i2c, address: 0x52, speed: {value: 100000, unit: bit/s}, option: "controller=redundant"}
+framing: {style: none, checksum: none, endian: little}
+timing: {min_gap_ms: 10, reply_delay_ms: 5, timeout_ms: 100, retries: 2, watchdog_command: kick, watchdog_period_s: 60}
+commands:
+  arm: {code: [0x4D], class_op: arm, description: {en: "Arm the release drivers.", fr: "Armer les pilotes de libération."}}
+  disarm: {code: [0x4C], class_op: disarm}
+  deploy:
+    code: [0x41]
+    args: [{name: element, type: u8}, {name: burn_time_s, type: u8, unit: s}]
+    class_op: deploy
+  cancel: {code: [0x49], class_op: cancel}
+  kick: {code: [0x6C], pattern: periodic_kick, class_op: kick_watchdog}
+  reset: {code: [0x6A], class_op: reset}
+telemetry:
+  status:
+    request: [0x63]
+    reply_len: 2
+    period_s: 10
+    fields:
+      - {name: status_word, type: u16, offset: 0, class_field: status_word}
+      - {name: armed, bits: [0, 0], offset: 0, class_field: armed}
+      - {name: element_1_stowed, bits: [8, 8], offset: 0, class_field: "element[0].stowed"}
+      - {name: element_1_burn_active, bits: [9, 9], offset: 0, class_field: "element[0].burn_active"}
+      - {name: element_1_timed_out, bits: [10, 10], offset: 0, class_field: "element[0].timed_out"}
+      - {name: element_2_stowed, bits: [12, 12], offset: 0, class_field: "element[1].stowed"}
+      - {name: element_2_burn_active, bits: [13, 13], offset: 0, class_field: "element[1].burn_active"}
+      - {name: element_2_timed_out, bits: [14, 14], offset: 0, class_field: "element[1].timed_out"}
+  temperature:
+    request: [0x60]
+    reply_len: 2
+    period_s: 60
+    fields:
+      - {name: temperature, type: u16, unit: degC, convert: {kind: linear, coefficients: [-50.0, 0.1]}, class_field: temperature}
+patterns:
+  - {use: arm_then_act, roles: {arm: arm, act: deploy, verify: status, armed_flag: armed, disarm: disarm}}
+  - {use: periodic_kick, roles: {kick: kick}}
+class_interface: {ping: status, get_status: status, get_housekeeping: status}
+status: {status: complete}

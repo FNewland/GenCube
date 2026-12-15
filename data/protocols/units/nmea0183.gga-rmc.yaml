@@ -1,0 +1,70 @@
+# OPEN RECORD. NMEA 0183 sentences GGA and RMC as sent by GNSS receivers (protocol family C, stream).
+# Field order read from the gpsd project's public description of the sentences; no text was copied.
+# The first two letters of a sentence name the talker: GP for GPS alone, GN for several constellations.
+# Change the two request strings when the receiver uses another talker.
+schema: gencube.protocol/1
+id: nmea0183.gga-rmc
+unit_class: gnss
+family: ascii
+summary:
+  en: "NMEA 0183 text sentences GGA (fix data) and RMC (recommended minimum), read from a stream."
+  fr: "Phrases texte NMEA 0183 GGA (données de position) et RMC (minimum recommandé), lues dans un flux."
+provenance:
+  source:
+    title: "gpsd project, NMEA Revealed (www/NMEA.adoc), sections GGA and RMC"
+    url: "https://gitlab.com/gpsd/gpsd/-/blob/master/www/NMEA.adoc"
+    rev: "master, read 2026-12-15"
+    licence: BSD-2-Clause
+    note: "The NMEA 0183 standard itself is sold by its publisher and was not read."
+  confidence: second_hand
+transports:
+  uart: {bus: uart}
+framing: {style: custom, hook: nmea0183, checksum: nmea_xor, params: {reply_separator: ","}}
+timing: {timeout_ms: 2000}
+telemetry:
+  gga:
+    request: "GPGGA"
+    period_s: 1
+    description: {en: "Fix data: time, position, quality, satellites in use, altitude.", fr: "Données de position : heure, position, qualité, satellites utilisés, altitude."}
+    fields:
+      - {name: utc_time, type: text, description: {en: "hhmmss.ss", fr: "hhmmss.ss"}}
+      - {name: latitude_ddmm, type: float, description: {en: "Degrees and minutes, ddmm.mm.", fr: "Degrés et minutes, ddmm.mm."}}
+      - {name: north_south, type: text}
+      - {name: longitude_dddmm, type: float, description: {en: "Degrees and minutes, dddmm.mm.", fr: "Degrés et minutes, dddmm.mm."}}
+      - {name: east_west, type: text}
+      - {name: quality, type: dec, class_field: solution_status, description: {en: "0 no fix, 1 GPS fix, 2 differential fix; higher values in later versions.", fr: "0 pas de solution, 1 solution GPS, 2 solution différentielle ; valeurs supérieures dans les versions ultérieures."}}
+      - {name: satellites, type: dec, class_field: satellites_used}
+      - {name: hdop, type: float}
+      - {name: altitude, type: float, unit: m, class_field: altitude, description: {en: "Antenna altitude above mean sea level.", fr: "Altitude de l'antenne au-dessus du niveau moyen de la mer."}}
+      - {name: altitude_unit, type: text}
+      - {name: geoid_separation, type: float, unit: m}
+      - {name: geoid_separation_unit, type: text}
+      - {name: differential_age, type: text}
+      - {name: differential_station, type: text}
+  rmc:
+    request: "GPRMC"
+    period_s: 1
+    description: {en: "Recommended minimum: time, status, position, speed, course, date.", fr: "Minimum recommandé : heure, état, position, vitesse, route, date."}
+    fields:
+      - {name: utc_time, type: text}
+      - {name: status, type: text, description: {en: "A valid, V warning.", fr: "A valide, V avertissement."}}
+      - {name: latitude_ddmm, type: float}
+      - {name: north_south, type: text}
+      - {name: longitude_dddmm, type: float}
+      - {name: east_west, type: text}
+      - {name: speed_knots, type: float}
+      - {name: course_deg, type: float, unit: deg}
+      - {name: date_ddmmyy, type: text}
+      - {name: magnetic_variation, type: text}
+      - {name: magnetic_variation_east_west, type: text}
+patterns:
+  - {use: stream_parse, roles: {messages: "gga,rmc"}}
+  - {use: custom, hook: nmea_position_time_to_class}
+class_interface: {ping: gga, get_housekeeping: gga}
+status:
+  status: partial
+  needs_upload:
+    - {item: "receiver commands, talker identifier and sentence set of the receiver used", vendor_document: "Receiver protocol specification", how_to_obtain: vendor_download}
+notes:
+  - "Sentences of version 2.3 and later carry more fields after those listed; the parser reads the listed fields and ignores the rest."
+  - "Latitude and longitude in degrees, the time fields and the Earth-fixed position are computed by the hand-written hook nmea_position_time_to_class."

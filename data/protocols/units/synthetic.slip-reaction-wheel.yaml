@@ -1,0 +1,33 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family E (binary framed serial) with the
+# slip_crc16_ccitt framing. Addresses, codes and layouts describe no real product.
+schema: gencube.protocol/1
+id: synthetic.slip-reaction-wheel
+unit_class: reaction_wheel
+family: binary_framed
+summary:
+  en: "Synthetic reaction wheel with addressed SLIP frames and a CRC-16 on UART. Describes no real product."
+  fr: "Roue de réaction synthétique à trames SLIP adressées et CRC-16 sur UART. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: uart, address: 0x33, speed: {value: 57600, unit: bit/s}, settings: "57600 8N1"}
+framing: {style: slip_crc16_ccitt, checksum: crc16_mcrf4xx, endian: little, params: {src: 0x11}}
+timing: {min_gap_ms: 2, reply_delay_ms: 2, timeout_ms: 100, retries: 2}
+commands:
+  ping: {code: [0x00], reply_len: 0, class_op: ping}
+  init: {code: [0x01], reply_len: 0, class_op: reset}
+  set_speed: {code: [0x08, 0x01], args: [{name: speed, type: f32, unit: rad/s}], reply_len: 0, class_op: set_speed}
+  set_torque: {code: [0x08, 0x02], args: [{name: torque, type: f32, unit: "N m"}], reply_len: 0, class_op: set_torque}
+  set_motor_power: {code: [0x08, 0x03], args: [{name: "on", type: u8}], reply_len: 0, class_op: set_motor_power}
+telemetry:
+  wheel_state:
+    request: [0x07, 0x10]
+    reply_len: 17
+    period_s: 1
+    fields:
+      - {name: file, type: u8}
+      - {name: speed, type: f32, unit: rad/s, class_field: speed}
+      - {name: motor_current, type: f32, unit: A, class_field: motor_current}
+      - {name: error_flags, type: u32, class_field: error_flags}
+      - {name: temperature, type: f32, unit: degC, class_field: temperature}
+class_interface: {get_status: wheel_state, get_housekeeping: wheel_state}
+status: {status: complete}

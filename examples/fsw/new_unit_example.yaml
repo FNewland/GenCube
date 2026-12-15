@@ -1,0 +1,48 @@
+# Worked example for docs/fsw: a small made-up I2C temperature and heater board.
+# SYNTHETIC: it describes no real product. Copy it, rename it and fill it from your unit's interface document.
+schema: gencube.protocol/1
+id: example.heater-board
+unit_class: custom                 # one of the unit classes; custom means only the base set applies
+family: command_response           # A register_map, B command_response, C ascii, D csp, E binary_framed, F canopen, G analogue_discrete
+summary:
+  en: "Made-up heater board on I2C, used as a worked example."
+  fr: "Carte de réchauffage fictive sur I2C, servant d'exemple."
+provenance:
+  source: {title: "GenCube worked example (not a real unit)"}
+  confidence: assumed              # confirmed, extracted, second_hand, derived or assumed
+transports:
+  primary: {bus: i2c, address: 0x48, speed: {value: 100000, unit: bit/s}}
+framing: {style: none, checksum: sum8, endian: big}
+timing: {min_gap_ms: 5, reply_delay_ms: 2, timeout_ms: 50, retries: 1, watchdog_command: kick, watchdog_period_s: 120}
+commands:
+  ping: {code: [0x01], reply: [{name: echo, type: u8}], reply_len: 1, class_op: ping}
+  reset: {code: [0x7E], class_op: reset}
+  kick: {code: [0x02], class_op: kick_watchdog}
+  set_heater:
+    code: [0x10]
+    args:
+      - {name: channel, type: u8}
+      - {name: setpoint, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}}
+    description: {en: "Set the set-point of one heater channel.", fr: "Régler la consigne d'une voie de réchauffage."}
+telemetry:
+  status:
+    request: [0x20]
+    reply_len: 2
+    period_s: 10
+    fields:
+      - {name: status_word, type: u16, offset: 0, class_field: status_word}
+      - {name: heater_1_on, bits: [0, 0], offset: 0}
+      - {name: heater_2_on, bits: [1, 1], offset: 0}
+      - {name: sensor_fault, bits: [15, 15], offset: 0}
+  temperatures:
+    request: [0x21]
+    reply_len: 5
+    period_s: 30
+    fields:
+      - {name: board, type: i16, unit: degC, convert: {kind: linear, coefficients: [0.0, 0.1]}, class_field: temperature}
+      - {name: zone, type: "i8[2]", unit: degC}
+      - {name: firmware, type: u8, class_field: firmware_version}
+patterns:
+  - {use: periodic_kick, roles: {kick: kick}}
+class_interface: {get_status: status, get_housekeeping: temperatures, get_identity: temperatures}
+status: {status: complete}

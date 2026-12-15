@@ -1,0 +1,29 @@
+# Bindings for the flight software example. A bindings file gives what the part records do not:
+# which unit record a part uses, its bus instance and address, and units that are not catalogue parts.
+# The command sets of the commercial parts of this mission are private, so SYNTHETIC stand-in records
+# are bound here to show the whole chain. They describe no real product. Remove a stand-in once the
+# real record is in your private store (a record with the same id as the part is picked up by itself).
+schema: gencube.fsw.bindings/1
+mission: example-fsw-3u
+units:
+  eps: {protocol: synthetic.cmd-eps, stand_in: true, bus: {instance: A, address: 0x2A}}
+  radio: {protocol: synthetic.csp-uhf-node, stand_in: true, bus: {instance: A, address: 6}}
+  mtq: {protocol: synthetic.cmd-magnetorquer, stand_in: true, bus: {instance: A, address: 0x1A}}
+extra_units:
+  - designator: ants
+    protocol: synthetic.cmd-antenna-release
+    stand_in: true
+    bus: {instance: A, address: 0x51}
+  - designator: mag
+    protocol: pni.rm3100
+    bus: {instance: A, address: 0x20}
+    note: "Open record. The address is an example value: on the real board two pins set it."
+  - designator: gnss
+    protocol: ublox.ubx-nav-pvt
+    note: "Open record of the message only. Check the export status of the receiver chosen."
+  - designator: css
+    protocol: synthetic.analogue-sun-sensor
+    stand_in: true
+  - designator: cam
+    protocol: synthetic.ascii-camera
+    stand_in: true

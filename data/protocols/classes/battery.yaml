@@ -1,0 +1,66 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: battery
+status: adopted
+unit_classes: [battery]
+name: {en: Battery, fr: Batterie}
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: Two separate battery units and the cell temperatures of one power board.
+  fr: "Deux batteries séparées et les températures de cellules d'une carte d'alimentation."
+operations:
+  set_heater:
+    kind: action
+    required: true
+    args:
+    - name: mode
+      type: u8
+      description:
+        en: "0 off, 1 on, 2 automatic."
+        fr: "0 arrêt, 1 marche, 2 automatique."
+    description:
+      en: Set the battery heater.
+      fr: "Régler le réchauffeur de batterie."
+telemetry:
+  pack_voltage:
+    type: f32
+    unit: V
+    required: true
+    description: {en: Pack voltage., fr: Tension du pack.}
+  pack_current:
+    type: f32
+    unit: A
+    required: true
+    description:
+      en: "Pack current, positive when charging."
+      fr: "Courant du pack, positif en charge."
+  "pack_temperature[]":
+    type: f32
+    unit: degC
+    required: true
+    description:
+      en: Cell or pack temperatures.
+      fr: "Températures des cellules ou du pack."
+  heater_on:
+    type: bool
+    required: true
+    description:
+      en: Heater state.
+      fr: "État du réchauffeur."
+  state_of_charge:
+    type: f32
+    unit: "%"
+    required: false
+    description:
+      en: State of charge.
+      fr: "État de charge."
+  cycle_count:
+    type: u16
+    required: false
+    description:
+      en: Charge cycles counted by the unit.
+      fr: "Cycles de charge comptés par l'équipement."

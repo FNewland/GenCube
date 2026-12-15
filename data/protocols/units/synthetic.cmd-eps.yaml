@@ -1,0 +1,48 @@
+# SYNTHETIC UNIT. Invented for tests and examples of protocol family B (command and response).
+# Addresses, codes and scale factors describe no real product.
+schema: gencube.protocol/1
+id: synthetic.cmd-eps
+unit_class: eps
+family: command_response
+summary:
+  en: "Synthetic power system with I2C commands, a CRC-8 on every transfer and a watchdog. Describes no real product."
+  fr: "Système d'alimentation synthétique à commandes I2C, CRC-8 sur chaque échange et chien de garde. Ne décrit aucun produit réel."
+provenance: {source: {title: "GenCube synthetic unit (describes no real product)"}, confidence: assumed}
+transports:
+  primary: {bus: i2c, address: 0x2A, speed: {value: 100000, unit: bit/s}}
+framing: {style: none, checksum: crc8, endian: big}
+timing: {min_gap_ms: 10, reply_delay_ms: 5, timeout_ms: 100, retries: 2, watchdog_command: kick, watchdog_period_s: 30}
+commands:
+  ping: {code: [0x01], reply: [{name: echo, type: u8}], reply_len: 1, class_op: ping}
+  reset: {code: [0x80], class_op: reset}
+  set_output:
+    code: [0x10]
+    args: [{name: channel, type: u8}, {name: "on", type: u8}]
+    class_op: set_output
+    description: {en: "Switch one output.", fr: "Commuter une sortie."}
+  kick: {code: [0x22], pattern: periodic_kick, class_op: kick_watchdog}
+telemetry:
+  status:
+    request: [0x03]
+    reply_len: 2
+    period_s: 10
+    fields: [{name: status_word, type: u16, class_field: status_word}]
+  hk:
+    request: [0x08]
+    reply_len: 40
+    period_s: 10
+    fields:
+      - {name: battery_voltage, type: u16, unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: battery_voltage}
+      - {name: battery_current, type: i16, unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: battery_current}
+      - {name: solar_voltage, type: "u16[3]", unit: V, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: solar_voltage}
+      - {name: solar_current, type: "u16[3]", unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: solar_current}
+      - {name: output_current, type: "u16[6]", unit: A, convert: {kind: linear, coefficients: [0.0, 0.001]}, class_field: output_current}
+      - {name: output_states, type: u8, class_field: output_states}
+      - {name: reset_cause, type: u8, class_field: reset_cause}
+      - {name: board_temperature, type: "i16[2]", unit: degC, convert: {kind: linear, coefficients: [0.0, 0.01]}, class_field: board_temperature}
+      - {name: boot_count, type: u32, class_field: boot_count}
+      - {name: bus_3v3, type: u16, unit: V, convert: {kind: polynomial, coefficients: [0.0, 0.0008, 0.000000001]}, class_field: rail_voltage_3v3}
+patterns:
+  - {use: periodic_kick, roles: {kick: kick}}
+class_interface: {get_status: status, get_housekeeping: hk}
+status: {status: complete}

@@ -1,0 +1,29 @@
+# Generic interface of one unit class: what every unit of the class offers, as data.
+# required: true marks the common set; items sharing a one_of name are alternatives.
+schema: gencube.fsw.class_interface/1
+id: magnetometer
+status: adopted
+unit_classes: [magnetometer]
+name:
+  en: Magnetometer
+  fr: "Magnétomètre"
+provenance:
+  source:
+    title: "GenCube research note 09, section 7"
+  confidence: derived
+evidence:
+  en: "Three chip families with public datasheets and open drivers, the magnetometer inside one torquer board and the NOS3 generic_magnetometer component."
+  fr: "Trois familles de composants à fiches techniques publiques et pilotes ouverts, le magnétomètre d'une carte de magnétocoupleurs et le composant generic_magnetometer de NOS3."
+operations: {}
+telemetry:
+  "field[]":
+    type: f32
+    unit: T
+    required: true
+    description:
+      en: "Magnetic field on three axes, in the sensor frame."
+      fr: "Champ magnétique sur trois axes, dans le repère du capteur."
+  data_ready:
+    type: bool
+    required: true
+    description: {en: 1 when a new measurement is available., fr: 1 quand une nouvelle mesure est disponible.}

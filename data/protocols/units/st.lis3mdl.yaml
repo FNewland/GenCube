@@ -1,0 +1,62 @@
+# OPEN RECORD. STMicroelectronics LIS3MDL magnetometer, I2C register map (protocol family A).
+# Register addresses are facts read from an open driver; no code was copied. Check them against the
+# manufacturer's datasheet before flight use. The I2C address depends on one pin and is left to the part record.
+schema: gencube.protocol/1
+id: st.lis3mdl
+unit_class: magnetometer
+family: register_map
+summary:
+  en: "STMicroelectronics LIS3MDL three-axis magnetometer, I2C register map."
+  fr: "Magnétomètre trois axes STMicroelectronics LIS3MDL, table de registres I2C."
+provenance:
+  source:
+    title: "Zephyr RTOS driver drivers/sensor/st/lis3mdl (lis3mdl.h, lis3mdl.c)"
+    url: "https://github.com/zephyrproject-rtos/zephyr/tree/main/drivers/sensor/st/lis3mdl"
+    rev: "main, read 2026-12-15"
+    licence: Apache-2.0
+    note: "Register addresses, identification value, sample layout and gain table read from the driver."
+  confidence: second_hand
+transports:
+  i2c: {bus: i2c}
+framing: {style: none, checksum: none, endian: little}
+timing: {timeout_ms: 100, retries: 1}
+commands:
+  set_ctrl1: {code: [0x20], args: [{name: ctrl1, type: u8}], description: {en: "Control register 1: temperature enable, operating mode, output data rate, self-test.", fr: "Registre de contrôle 1 : activation de la température, mode de fonctionnement, cadence de sortie, autotest."}}
+  set_ctrl2: {code: [0x21], args: [{name: ctrl2, type: u8}], description: {en: "Control register 2: full scale, reboot, soft reset.", fr: "Registre de contrôle 2 : pleine échelle, redémarrage, réinitialisation logicielle."}}
+  set_ctrl3: {code: [0x22], args: [{name: ctrl3, type: u8}], description: {en: "Control register 3: low power, serial mode, measurement mode (0 continuous, 1 single, 2 and 3 power down).", fr: "Registre de contrôle 3 : basse consommation, mode série, mode de mesure (0 continu, 1 unique, 2 et 3 arrêt)."}}
+  set_ctrl4: {code: [0x23], args: [{name: ctrl4, type: u8}]}
+  set_ctrl5: {code: [0x24], args: [{name: ctrl5, type: u8}]}
+  soft_reset: {code: [0x21, 0x04], class_op: reset, description: {en: "Write control register 2 with the soft-reset bit (bit 2) set.", fr: "Écrire le registre de contrôle 2 avec le bit de réinitialisation logicielle (bit 2) à 1."}}
+telemetry:
+  identity:
+    request: [0x0F]
+    reply_len: 1
+    period_s: 600
+    fields: [{name: who_am_i, type: u8, description: {en: "Identification register; reads 0x3D.", fr: "Registre d'identification ; vaut 0x3D."}}]
+  sample:
+    request: [0x28]
+    reply_len: 6
+    period_s: 1
+    fields:
+      - name: field_x
+        type: i16
+        unit: T
+        class_field: "field[0]"
+        convert: {kind: linear, coefficients: [0.0, 1.4615609e-08]}
+        note: "6842 counts per gauss at the 4 gauss full scale (first entry of the driver's gain table); 3421, 2281 and 1711 at 8, 12 and 16 gauss."
+      - {name: field_y, type: i16, unit: T, class_field: "field[1]", convert: {kind: linear, coefficients: [0.0, 1.4615609e-08]}}
+      - {name: field_z, type: i16, unit: T, class_field: "field[2]", convert: {kind: linear, coefficients: [0.0, 1.4615609e-08]}}
+  temperature:
+    request: [0x2E]
+    reply_len: 2
+    period_s: 30
+    fields:
+      - {name: temperature, type: i16, unit: degC, class_field: temperature, convert: {kind: linear, coefficients: [25.0, 0.125]}, note: "The driver computes 25 + sample / 8."}
+class_interface: {ping: identity, get_identity: identity, get_housekeeping: sample}
+status:
+  status: partial
+  needs_upload:
+    - {item: "status register and data-ready flag; check of the register table against the datasheet", vendor_document: "LIS3MDL datasheet", how_to_obtain: vendor_download}
+notes:
+  - "The driver reads the temperature in a transfer of its own, after the field sample."
+  - "The status register is not in the driver read, so data_ready and get_status are not mapped."
