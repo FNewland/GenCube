@@ -1,0 +1,25 @@
+# Example build for the synthetic computer on profile GC-A, computer blank.
+# The board has its second I2C bus on H1-5/7 and general-purpose lines on the backbone's I2C-B positions.
+schema: gencube.adapter/1
+id: example.computer.gc-a
+blank: computer
+target_part: example.computer
+profile: GC-A
+provenance: {confidence: assumed, note: "Example; the part is synthetic."}
+mapping:
+  - {function: CAN_A_L, backbone_pin: H1-1, board_pin: H1-1}
+  - {function: CAN_A_H, backbone_pin: H1-3, board_pin: H1-3}
+  - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+  - {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+  - {function: I2C_B_SDA, backbone_pin: H1-23, board_pin: H1-5}
+  - {function: I2C_B_SCL, backbone_pin: H1-21, board_pin: H1-7}
+  - {function: P3V3, backbone_pin: H2-27, board_pin: H2-27}
+  - {function: P3V3, backbone_pin: H2-28, board_pin: H2-28}
+  - {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+  - {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+  - {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+blocked_pins: [H1-21, H1-23, H1-33, H1-35, H1-39, H1-40]
+harness_breakouts:
+  - {port_class: P4, board_pins: [H1-39, H1-40]}
+  - {port_class: P1, connector: J14, board_pins: [H1-33, H1-35], note: "debug lines to the debug connector"}
+verification: {status: not_started}

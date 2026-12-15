@@ -1,0 +1,123 @@
+# Common part of the three GenCube in-stack adapter blanks. Not a board on its own.
+# Status of every design that extends this file: unbuilt, unverified, not for flight.
+# Licence: CERN-OHL-P-2.0.
+schema: gencube.hw.board/1
+abstract: true
+kind: adapter_blank
+status: {state: "unbuilt, unverified, not for flight", built: false, verified: false, flight: false}
+licence: CERN-OHL-P-2.0
+profiles: [GC-A, GC-B]
+provenance:
+  source: {title: "GenCube build brief, owner rulings; GenCube research notes 10 (part B) and 11 (part B)", rev: "2026-12-15"}
+  confidence: derived
+  note: "A paper design. No value in this file has been measured."
+
+# Loads the stack pins are sized for, in amperes. Ground carries the sum.
+design_loads:
+  values: {VBAT: 3.0, P5V: 2.0, P3V3: 2.0}
+  confidence: assumed
+  note: "Working assumption for the first blanks; the profile's 2.0 A per pin gives 4.0 A per rail and 8.0 A of return."
+
+mechanical:
+  outline: profile
+  holes: profile
+  thickness_mm: 1.6
+  copper_layers: 6
+  edge_setback_mm: 1.27
+  hole_keepout_diameter_mm: 6.4
+  construction: smt_both_faces      # alternative: two_board_sandwich; see docs/hardware/electrical/adapter-blanks.md
+  link_area: {x: [4.0, 86.0], y: [10.0, 77.0]}
+  height:                           # mm; null is unknown
+    lower_socket_body: {value: 11.05, confidence: confirmed, note: "elevated socket body of the board below"}
+    header_post: {value: 5.84, confidence: confirmed, note: "surface-mount terminal strip, shortest standard post but one"}
+    header_body: {value: null, estimate: 2.5, confidence: unknown}
+    board: {value: 1.6, confidence: assumed}
+    socket_body: {value: null, estimate: 8.5, confidence: unknown}
+    socket_insertion_min: {value: 4.34, confidence: confirmed}
+    socket_insertion_max: {value: 7.24, confidence: confirmed}
+    upper_tail_below_board: {value: 10.59, confidence: derived, note: "12.19 mm tail through a 1.6 mm board"}
+    lower_insertion_min: {value: 3.68, confidence: confirmed}
+    lower_insertion_max: {value: 6.35, confidence: confirmed}
+
+connectors:
+  J1: {kind: stack, role: lower, face: bottom, part: stack_header_smt, note: "pins down into the backbone socket below"}
+  J2: {kind: stack, role: upper, face: top, part: stack_socket_smt, note: "carries the catalogue board"}
+
+service_lines: [S1, S2, S3, S4, S5, S6, S7, S8]
+nets:
+  S1: {}
+  S2: {}
+  S3: {}
+  S4: {}
+  S5: {}
+  S6: {}
+  S7: {}
+  S8: {}
+
+parts:
+  RT1: {kind: load, part: can_split_terminator, role: can_terminator, bus: CAN_A, value: "2 x 60.4 ohm, 4.7 nF to 0 V", pins: {H: RT1_H, L: RT1_L, C: GND}}
+
+links:
+  TERM.H: {a: RT1_H, b: CAN_A_H, default: open, part: sj_open, rating_a: 0.5, group: can_terminator}
+  TERM.L: {a: RT1_L, b: CAN_A_L, default: open, part: sj_open, rating_a: 0.5, group: can_terminator}
+
+generate:
+  CL:
+    type: core
+    lower: J1
+    upper: J2
+    group: core
+    # Three ground pins are plain copper. Every other core pin reaches the upper connector through links that are
+    # fitted as delivered, so a build file can keep one position of a board off the backbone.
+    # A rail or battery pin has two links in series: one left in place by mistake still leaves the pin open.
+    direct: [H2-29, H2-30, H2-32]
+    cell_mm: [2.4, 4.0]
+    upper_via:
+      default: closed
+      by_kind:
+        power: {part: link_power_closed, rating_a: 2.0, series: 2}
+        signal: {part: sj_closed, rating_a: 0.5}
+  PM:
+    type: matrix
+    group: power_map
+    rows: [P3V3, P5V, VBAT, GND]
+    columns: {connector: J2, pins: all}
+    series: 2                     # two positions in series, private to each rail and pin: one wrong link joins nothing
+    part: sj_open
+    rating_a: 1.0
+    face: top
+    cell_mm: [1.2, 1.5]
+  SM:
+    type: matrix
+    group: service_map
+    rows: [S1, S2, S3, S4, S5, S6, S7, S8]
+    columns: {connector: J2, pins: all}
+    series: 1
+    part: sj_open
+    rating_a: 0.5
+    face: bottom
+    cell_mm: [1.2, 1.5]
+  SS:
+    type: matrix
+    group: service_source
+    rows: [S1, S2, S3, S4, S5, S6, S7, S8]
+    columns: {nets: [CAN_A_L, CAN_A_H, I2C_A_SDA, I2C_A_SCL, I2C_B_SDA, I2C_B_SCL]}
+    series: 1
+    part: sj_open
+    rating_a: 0.5
+    face: bottom
+    cell_mm: [1.2, 1.5]
+
+hazards:
+  battery_class: {by: build_file, refs: [CL.H2-45.a, CL.H2-45.b, CL.H2-46.a, CL.H2-46.b], note: "the two battery pins reach the board through removable links; the build check compares voltage ranges"}
+  rails_on_user_pins: {by: design, refs: [power_map]}
+  logic_levels: {by: not_addressed, note: "the blank is passive; a board with other logic levels needs a translator, which this blank does not carry"}
+  i2c_pullups: {by: build_file, note: "the blank adds no pull-up; the stack check counts the sets"}
+  i2c_multi_master: {by: not_addressed, note: "a protocol matter; no bus buffer on this blank"}
+  can_termination: {by: design, refs: [RT1, can_terminator]}
+  uart_direction: {by: design, refs: [service_map]}
+  inhibits: {by: design, refs: [power_map, service_map], note: "no inhibit net exists on the blank; the build check refuses any link on an inhibit pin"}
+  back_powering: {by: procedure, note: "series resistance or isolation on re-mapped lines is not on this blank; the bring-up procedure checks unpowered-board currents"}
+  ground_pins: {by: design, refs: [CL.H2-31.a, CL.H2-31.b, power_map]}
+  charge_input: {by: design, refs: [service_map]}
+  mounting_hole_ground: {by: procedure, note: "the blank's own holes are isolated pads; class of the mounted board is measured"}

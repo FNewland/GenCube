@@ -1,0 +1,25 @@
+# Example build for the synthetic power system on profile GC-A, power-system blank.
+# The battery pins stay off the two-cell backbone; the two switched outputs go to the harness;
+# the switch terminals on H2-41 and H2-42 are left alone and wired by the power system's own harness.
+schema: gencube.adapter/1
+id: example.eps.gc-a
+blank: power_system
+target_part: example.eps
+profile: GC-A
+provenance: {confidence: assumed, note: "Example; the part is synthetic."}
+mapping:
+  - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+  - {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+  - {function: P5V, backbone_pin: H2-25, board_pin: H2-25}
+  - {function: P5V, backbone_pin: H2-26, board_pin: H2-26}
+  - {function: P3V3, backbone_pin: H2-27, board_pin: H2-27}
+  - {function: P3V3, backbone_pin: H2-28, board_pin: H2-28}
+  - {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+  - {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+  - {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+  - {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+  - {function: P3V3, backbone_pin: H2-27, board_pin: H2-35, link: L1}
+blocked_pins: [H2-45, H2-46, H1-47, H1-49, H2-41, H2-42]
+harness_breakouts:
+  - {port_class: P9, board_pins: [H1-47, H1-49], note: "switched outputs 1 and 2"}
+verification: {status: not_started}

@@ -1,0 +1,303 @@
+# Candidate parts for the GenCube bench motherboard and adapter blanks.
+# status: confirmed means the listed values were read on the maker's page or catalogue sheet named in datasheet.
+# status: to_be_confirmed means the part is a proposal; nobody has checked its values for this use.
+# No part here has been bought, fitted or tested. Outgassing, current and mating-cycle values are given where
+# a source states them; null means not found.
+schema: gencube.hw.parts/1
+provenance:
+  source: {title: "GenCube research note 10 (sections A2, B1) and maker pages read on 15 December 2026"}
+  confidence: extracted
+parts:
+  stack_socket_tht:
+    ref_prefix: J
+    description: {en: "Stack socket, through-hole, 2 x 26, 2.54 mm, short tail (two per slot)", fr: "Embase femelle d'empilement traversante, 2 x 26, 2,54 mm, queue courte (deux par emplacement)"}
+    maker: Samtec
+    mpn: ESQ-126-37-G-D
+    per_connector: 2
+    status: confirmed
+    datasheet: "https://suddendocs.samtec.com/catalog_english/esq_th.pdf"
+    current_a: {value: 5.7, condition: "per pin, two pins powered, with TSW posts; 2.3 A with all pins powered on the sister series (test report tc0838-1975)"}
+    mating_cycles: {value: 100, condition: "10 microinch gold"}
+    temperature_c: [-55, 125]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "glass-filled polyester body; the series is not in the maker's outgassing list"}
+    reason: {en: "The socket the stack boards themselves use; bench only.", fr: "L'embase utilisée par les cartes d'empilement elles-mêmes ; banc seulement."}
+    open_question: {en: "Catalogue insertion depth is 3.68 to 6.35 mm; boards with long tails enter deeper. The slot socket must sit on a spacer or take a taller body style if the tails bottom out. Wave soldering with leaded solder only, according to the catalogue sheet.", fr: "La profondeur d'insertion du catalogue est de 3,68 à 6,35 mm ; les cartes à queues longues entrent plus loin. L'embase doit être surélevée ou d'un type plus haut si les queues touchent le fond. Soudure à la vague au plomb seulement, selon la fiche du catalogue."}
+  stack_socket_smt:
+    ref_prefix: J
+    description: {en: "Stack socket, surface-mount, 2 x 26, 2.54 mm (two per blank, top face)", fr: "Embase femelle d'empilement CMS, 2 x 26, 2,54 mm (deux par carte vierge, face supérieure)"}
+    maker: Samtec
+    mpn: SSM-126-L-DV
+    per_connector: 2
+    status: to_be_confirmed
+    datasheet: "https://suddendocs.samtec.com/catalog_english/ssm_sm.pdf"
+    current_a: {value: 5.6, condition: "per pin, two pins powered, with TSM posts"}
+    mating_cycles: {value: null}
+    temperature_c: [-55, 125]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "liquid crystal polymer body; the maker's outgassing guide lists an LCP grade at 0.05 % TML and 0.01 % CVCM, grade of this series not confirmed"}
+    reason: {en: "Surface-mount, so the socket above and the pins below do not share holes.", fr: "Montage en surface : l'embase du dessus et les broches du dessous ne partagent pas de trous."}
+    open_question: {en: "Pitch: H1 and H2 are two double-row strips on 5.08 mm centres, so the inner solder tails of the two strips face each other 2.54 mm apart. The tail span of the -DV style is not on the catalogue page; if the tails collide the surface-mount construction is not possible and the two-board sandwich applies. Insertion depth is 4.34 to 7.24 mm: a board with 10.59 mm of tail must stand at least 3.35 mm above the socket. Body height is not on the page read. No through-hole anchorage: rods and spacers carry the load.", fr: "Pas : H1 et H2 sont deux barrettes à double rangée à 5,08 mm d'entraxe, de sorte que les pattes intérieures des deux barrettes se font face à 2,54 mm. La largeur des pattes du type -DV ne figure pas sur la page du catalogue ; si elles se touchent, le montage en surface est impossible et le sandwich à deux cartes s'applique. Profondeur d'insertion de 4,34 à 7,24 mm : une carte dont les queues dépassent de 10,59 mm doit rester à au moins 3,35 mm au-dessus de l'embase. La hauteur du corps ne figure pas sur la page lue. Aucun ancrage traversant : les tiges et les entretoises portent la charge."}
+  stack_header_smt:
+    ref_prefix: J
+    description: {en: "Stack terminal strip, surface-mount, 2 x 26, 2.54 mm, 5.84 mm post (two per blank, bottom face)", fr: "Barrette mâle d'empilement CMS, 2 x 26, 2,54 mm, picot de 5,84 mm (deux par carte vierge, face inférieure)"}
+    maker: Samtec
+    mpn: TSM-126-01-L-DV
+    per_connector: 2
+    status: to_be_confirmed
+    datasheet: "https://suddendocs.samtec.com/catalog_english/tsm.pdf"
+    current_a: {value: 5.6, condition: "per pin, with SSM socket"}
+    mating_cycles: {value: null}
+    temperature_c: [-55, 125]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "liquid crystal polymer body; grade not confirmed"}
+    reason: {en: "0.64 mm square post, the size the stack sockets take; the 5.84 mm post lies inside the 3.68 to 6.35 mm insertion range of the socket below.", fr: "Picot carré de 0,64 mm, la taille acceptée par les embases d'empilement ; le picot de 5,84 mm tient dans la plage d'insertion de 3,68 à 6,35 mm de l'embase du dessous."}
+    open_question: {en: "Same pitch question as the socket. Body height not on the page read. The alignment-pin option needs holes that must not fall on a pad of the other face.", fr: "Même question de pas que pour l'embase. Hauteur du corps absente de la page lue. L'option à pions de centrage demande des trous qui ne doivent pas tomber sur une pastille de l'autre face."}
+  patch_header_4x26:
+    ref_prefix: J
+    description: {en: "Patch field of a slot: 4 x 26 pin header, 2.54 mm, one post per slot pin", fr: "Champ de brassage d'un emplacement : barrette 4 x 26, 2,54 mm, un picot par broche"}
+    maker: Samtec
+    mpn: TSW-126-07-L-D
+    per_connector: 2
+    status: to_be_confirmed
+    datasheet: "https://suddendocs.samtec.com/catalog_english/tsw_th.pdf"
+    current_a: {value: null}
+    mating_cycles: {value: null}
+    reason: {en: "Standard jumper leads fit; bench only.", fr: "Compatible avec les cordons de brassage courants ; banc seulement."}
+    open_question: {en: "Any 2.54 mm header serves.", fr: "Toute barrette au pas de 2,54 mm convient."}
+  patch_header:
+    ref_prefix: J
+    description: {en: "Patch posts, 2.54 mm pin header, single row", fr: "Picots de brassage, barrette 2,54 mm, une rangée"}
+    maker: Samtec
+    mpn: TSW-1xx-07-L-S
+    status: to_be_confirmed
+    datasheet: "https://suddendocs.samtec.com/catalog_english/tsw_th.pdf"
+    reason: {en: "Bench only.", fr: "Banc seulement."}
+    open_question: {en: "Position count per connector.", fr: "Nombre de positions par connecteur."}
+  shunt_jumper:
+    ref_prefix: JP
+    description: {en: "Removable link: two posts at 2.54 mm and a shunt", fr: "Liaison amovible : deux picots au pas de 2,54 mm et un cavalier"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    datasheet: null
+    current_a: {value: 2.0, condition: "assumed; equal to the profile's per-pin figure. The shunt chosen must be rated at or above it."}
+    reason: {en: "Removed and fitted by hand without tools; bench only.", fr: "Se retire et se pose à la main sans outil ; banc seulement."}
+    open_question: {en: "Shunt part number with a stated current rating of 2 A or more.", fr: "Référence de cavalier dont le courant nominal indiqué est de 2 A ou plus."}
+  heavy_link:
+    ref_prefix: JP
+    description: {en: "High-current removable link (bolted strap or two-pole terminal with a wire bridge)", fr: "Liaison amovible à fort courant (barrette boulonnée ou bornier à deux pôles ponté)"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 10.0, condition: "target"}
+    reason: {en: "Rail feeds and the ground reference link carry the sum of the slots.", fr: "Les alimentations de rail et la liaison de référence de masse portent la somme des emplacements."}
+    open_question: {en: "Part choice.", fr: "Choix de la pièce."}
+  sj_open:
+    ref_prefix: JP
+    description: {en: "Solder-jumper position, open as delivered (0402-size pad pair; a 0 ohm 0402 part fits the same pads)", fr: "Position de pont de soudure, ouverte à la livraison (paire de pastilles de taille 0402 ; une résistance 0 ohm 0402 s'y monte aussi)"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 0.5, condition: "assumed for signal positions; 1.0 A assumed for the power field with wider tracks. Not measured."}
+    reason: {en: "No part to buy or to come loose; a closed bridge is visible under a microscope.", fr: "Aucune pièce à acheter ni à perdre ; un pont fermé se voit au microscope."}
+    open_question: {en: "Pad geometry and track width for the stated current in vacuum; inspection method for about 1 850 positions.", fr: "Géométrie des pastilles et largeur de piste pour le courant indiqué sous vide ; méthode d'inspection d'environ 1 850 positions."}
+  sj_open_wide:
+    ref_prefix: JP
+    description: {en: "Solder-jumper position for 2 A, open as delivered (0805-size pad pair)", fr: "Position de pont de soudure pour 2 A, ouverte à la livraison (paire de pastilles de taille 0805)"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 2.0, condition: "assumed; not measured"}
+    reason: {en: "Switched supply outputs of a power system pass through the service field of the power blank.", fr: "Les sorties commutées d'un système d'alimentation passent par le champ de service de la carte vierge d'alimentation."}
+    open_question: {en: "Whether about 2 700 positions of this size fit on the two faces.", fr: "Si environ 2 700 positions de cette taille tiennent sur les deux faces."}
+  sj_closed:
+    ref_prefix: JP
+    description: {en: "Solder-jumper position, closed as delivered by a copper neck that can be cut and re-bridged", fr: "Position de pont de soudure, fermée à la livraison par un pont de cuivre que l'on peut couper puis refermer"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 0.5, condition: "assumed"}
+    reason: {en: "Core signal pins pass by default and can be isolated for one board.", fr: "Les broches de signal du noyau passent par défaut et peuvent être isolées pour une carte."}
+    open_question: {en: "Neck geometry.", fr: "Géométrie du pont."}
+  link_power_closed:
+    ref_prefix: R
+    description: {en: "Core power link, fitted as delivered: 0 ohm metal-strip jumper, 1206 or larger", fr: "Liaison de puissance du noyau, montée à la livraison : cavalier 0 ohm à ruban métallique, 1206 ou plus grand"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 2.0, condition: "required minimum; equal to the profile's per-pin figure"}
+    reason: {en: "One link per rail pin, so a battery or rail pin of a board can be kept off the backbone.", fr: "Une liaison par broche de rail, afin de pouvoir tenir une broche de batterie ou de rail d'une carte à l'écart de l'épine dorsale."}
+    open_question: {en: "Part number with a stated rating above 2 A at the hot-case temperature; added resistance in the rail path.", fr: "Référence dont le courant nominal indiqué dépasse 2 A à la température du cas chaud ; résistance ajoutée dans le rail."}
+  can_split_terminator:
+    ref_prefix: RN
+    description: {en: "Split CAN terminator: two 60.4 ohm resistors and 4.7 nF from the centre to 0 V", fr: "Terminaison CAN divisée : deux résistances de 60,4 ohms et 4,7 nF du point milieu au 0 V"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "The split form used by the open backplane surveyed in research note 08.", fr: "La forme divisée employée par le fond de panier ouvert étudié dans la note de recherche 08."}
+    open_question: {en: "Resistor power rating for a bus fault to the battery rail.", fr: "Puissance des résistances en cas de défaut du bus vers le rail batterie."}
+  res_pullup:
+    ref_prefix: R
+    description: {en: "I2C pull-up resistor, 3.3 kilohm, 0603", fr: "Résistance de tirage I2C, 3,3 kilohms, 0603"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "Above the 967 ohm minimum that research note 11 computes for 3.3 V.", fr: "Au-dessus du minimum de 967 ohms calculé dans la note de recherche 11 pour 3,3 V."}
+    open_question: {en: "Value against the bus capacitance of the bench wiring.", fr: "Valeur selon la capacité du câblage du banc."}
+  efuse:
+    ref_prefix: U
+    description: {en: "Supply switch with adjustable current limit, over-voltage lockout and reverse-current blocking", fr: "Commutateur d'alimentation à limite de courant réglable, verrouillage en surtension et blocage du courant inverse"}
+    maker: Texas Instruments
+    mpn: TPS25947
+    status: confirmed
+    datasheet: "https://www.ti.com/product/TPS25947"
+    current_a: {value: 5.5, condition: "maximum continuous; limit adjustable from 0.5 to 6 A"}
+    temperature_c: [-40, 125]
+    reason: {en: "2.7 to 23 V input covers 3.3 V, 5 V and a two-cell or four-cell battery class; it always blocks reverse current, so an unpowered rail is not back-fed.", fr: "L'entrée de 2,7 à 23 V couvre 3,3 V, 5 V et une classe de batterie à deux ou quatre éléments ; il bloque toujours le courant inverse, donc un rail non alimenté n'est pas réalimenté."}
+    open_question: {en: "2 mm x 2 mm leadless package needs machine assembly. Variant letter (latch-off or auto-retry) to choose. Limit-setting and lockout resistors per rail are not yet in the netlist.", fr: "Boîtier sans broches de 2 mm x 2 mm : assemblage en machine. Variante (verrouillage ou relance automatique) à choisir. Les résistances de réglage de limite et de verrouillage par rail ne sont pas encore dans la liste d'interconnexions."}
+  shunt_resistor:
+    ref_prefix: R
+    description: {en: "Current-sense resistor, 10 milliohm, 1 %, 2512", fr: "Résistance de mesure de courant, 10 milliohms, 1 %, 2512"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    current_a: {value: 5.0, condition: "target"}
+    reason: {en: "30 mV at 3 A, inside the monitor's shunt range.", fr: "30 mV à 3 A, dans la plage de mesure du moniteur."}
+    open_question: {en: "Part number.", fr: "Référence."}
+  current_monitor_3ch:
+    ref_prefix: U
+    description: {en: "Three-channel shunt and bus voltage monitor, I2C", fr: "Moniteur de courant et de tension à trois voies, I2C"}
+    maker: Texas Instruments
+    mpn: INA3221
+    status: confirmed
+    datasheet: "https://www.ti.com/product/INA3221"
+    temperature_c: [-40, 125]
+    reason: {en: "One part reads the three rails of a slot; bus range 0 to 26 V.", fr: "Un seul composant lit les trois rails d'un emplacement ; plage de bus de 0 à 26 V."}
+    open_question: {en: "Four addresses only: the six monitors are split over two monitor buses. The description shows one bus pair per slot and leaves the split to schematic capture.", fr: "Quatre adresses seulement : les six moniteurs se répartissent sur deux bus de mesure. La description montre une paire par emplacement et laisse la répartition à la saisie du schéma."}
+  fuse_holder:
+    ref_prefix: F
+    description: {en: "Input fuse and holder, 10 A", fr: "Fusible d'entrée et porte-fusible, 10 A"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "Last line of protection behind the slot switches.", fr: "Dernière protection derrière les commutateurs d'emplacement."}
+    open_question: {en: "Part number and rating against the bench supply.", fr: "Référence et calibre selon l'alimentation du banc."}
+  reverse_block:
+    ref_prefix: Q
+    description: {en: "Reverse-polarity block on a bench supply input (ideal-diode controller with a MOSFET, or a series P-channel MOSFET)", fr: "Protection contre l'inversion de polarité sur une entrée d'alimentation du banc (contrôleur de diode idéale avec MOSFET, ou MOSFET canal P en série)"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "Bench leads get swapped.", fr: "Les cordons de banc s'inversent."}
+    open_question: {en: "Part choice; drop at 3.3 V.", fr: "Choix du composant ; chute à 3,3 V."}
+  tvs_rail:
+    ref_prefix: D
+    description: {en: "Transient clamp on a backbone rail", fr: "Écrêteur de transitoires sur un rail de l'épine dorsale"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "Hot-plugged bench leads ring.", fr: "Les cordons branchés sous tension produisent des oscillations."}
+    open_question: {en: "Stand-off voltage per rail and per battery class.", fr: "Tension de veille par rail et par classe de batterie."}
+  esd_can:
+    ref_prefix: D
+    description: {en: "ESD clamp for a CAN pair", fr: "Écrêteur de décharges électrostatiques pour une paire CAN"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Part choice.", fr: "Choix du composant."}
+  esd_jack:
+    ref_prefix: J
+    description: {en: "Wrist-strap jack with 1 megohm to chassis", fr: "Prise pour bracelet antistatique avec 1 mégohm vers le châssis"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Part choice.", fr: "Choix du composant."}
+  rc_tie:
+    ref_prefix: RC
+    description: {en: "Mounting-hole tie: 1 megohm in parallel with 10 nF", fr: "Liaison de trou de fixation : 1 mégohm en parallèle avec 10 nF"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "The soft tie of the grounding scheme in research note 11, selectable per slot.", fr: "La liaison souple du schéma de mise à la masse de la note de recherche 11, au choix par emplacement."}
+    open_question: {en: "Values to agree with the grounding scheme of the mission.", fr: "Valeurs à accorder avec le schéma de masse de la mission."}
+  toggle_switch:
+    ref_prefix: SW
+    description: {en: "Bench inhibit switch, two-pole toggle, wired to the inhibit connector only", fr: "Interrupteur d'inhibition de banc, bipolaire à levier, câblé au seul connecteur d'inhibition"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Contact rating against the battery current of the power system under test.", fr: "Pouvoir de coupure selon le courant de batterie du système d'alimentation en essai."}
+  bench_terminal_2:
+    ref_prefix: J
+    description: {en: "Bench supply terminal pair (4 mm sockets or a two-pole screw terminal)", fr: "Paire de bornes d'alimentation de banc (douilles de 4 mm ou bornier à vis à deux pôles)"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Part choice.", fr: "Choix de la pièce."}
+  bench_terminal_16:
+    ref_prefix: J
+    description: {en: "Sixteen-way screw terminal for the breakout channels", fr: "Bornier à vis à seize voies pour les voies de dérivation"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Part choice.", fr: "Choix de la pièce."}
+  bond_stud_m4:
+    ref_prefix: J
+    description: {en: "M4 stud for the chassis strap at the ground reference point", fr: "Goujon M4 pour la tresse de châssis au point de référence de masse"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    reason: {en: "One flat strap, length to width under 5 to 1.", fr: "Une tresse plate, rapport longueur sur largeur inférieur à 5."}
+    open_question: {en: "Part choice.", fr: "Choix de la pièce."}
+  standoff_m3:
+    ref_prefix: H
+    per_connector: 4
+    description: {en: "M3 standoff on an isolated pad, four per slot", fr: "Entretoise M3 sur pastille isolée, quatre par emplacement"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Height to suit the slot socket and the tail length of the boards.", fr: "Hauteur selon l'embase de l'emplacement et la longueur des queues des cartes."}
+  test_point:
+    ref_prefix: TP
+    description: {en: "Loop test point", fr: "Point de test à boucle"}
+    maker: null
+    mpn: null
+    status: to_be_confirmed
+    open_question: {en: "Part choice.", fr: "Choix de la pièce."}
+  harness_6:
+    ref_prefix: J
+    description: {en: "Harness connector, 6 way, 1.25 mm latching wire-to-board", fr: "Connecteur de harnais, 6 voies, fil-carte à verrouillage au pas de 1,25 mm"}
+    maker: Harwin
+    mpn: "Gecko G125 series, 6 way (order code to be chosen)"
+    status: to_be_confirmed
+    datasheet: "https://www.harwin.com/product-ranges/gecko"
+    current_a: {value: 2.8, condition: "per individual contact, range page; the same page's headline says 2 A per contact"}
+    mating_cycles: {value: 1000}
+    temperature_c: [-65, 150]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "range page says low outgassing; no figures"}
+    reason: {en: "Latching, 1.25 mm pitch, already used on small-satellite harnesses.", fr: "À verrouillage, pas de 1,25 mm, déjà employé sur des harnais de petits satellites."}
+    open_question: {en: "Exact order code and pin count; the range is double row, so a 6-way part is 2 x 3. Outgassing figures.", fr: "Code de commande exact et nombre de contacts ; la gamme est à double rangée, une pièce à 6 voies est donc en 2 x 3. Valeurs de dégazage."}
+  harness_8:
+    ref_prefix: J
+    description: {en: "Harness connector, 8 way, 1.25 mm latching wire-to-board", fr: "Connecteur de harnais, 8 voies, fil-carte à verrouillage au pas de 1,25 mm"}
+    maker: Harwin
+    mpn: "Gecko G125 series, 8 way (order code to be chosen)"
+    status: to_be_confirmed
+    datasheet: "https://www.harwin.com/product-ranges/gecko"
+    current_a: {value: 2.8, condition: "per individual contact, range page"}
+    mating_cycles: {value: 1000}
+    temperature_c: [-65, 150]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "range page says low outgassing; no figures"}
+    reason: {en: "As the 6-way part.", fr: "Comme la pièce à 6 voies."}
+    open_question: {en: "Exact order code.", fr: "Code de commande exact."}
+  harness_power_4:
+    ref_prefix: J
+    description: {en: "Harness connector for switched supply outputs, 4 way, 2 A per contact or more", fr: "Connecteur de harnais pour sorties d'alimentation commutées, 4 voies, 2 A par contact ou plus"}
+    maker: Harwin
+    mpn: "Gecko G125 series, 4 way (order code to be chosen)"
+    status: to_be_confirmed
+    datasheet: "https://www.harwin.com/product-ranges/gecko"
+    current_a: {value: 2.8, condition: "per individual contact, range page; derating with all contacts loaded not read"}
+    mating_cycles: {value: 1000}
+    temperature_c: [-65, 150]
+    outgassing: {tml_pct: null, cvcm_pct: null, note: "range page says low outgassing; no figures"}
+    reason: {en: "Same family as the signal connectors.", fr: "Même famille que les connecteurs de signal."}
+    open_question: {en: "Whether 2 A per contact holds with all four contacts loaded; a 2 mm family is the fallback.", fr: "Si 2 A par contact tiennent avec les quatre contacts chargés ; une famille au pas de 2 mm est la solution de repli."}

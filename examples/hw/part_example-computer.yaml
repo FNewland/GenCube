@@ -1,0 +1,28 @@
+# Synthetic part for the gencube.hw examples. It describes no real board.
+schema: gencube.part/1
+id: example.computer
+identity: {vendor: Synthetic, model: Example computer}
+category: obc
+provenance: {source: {title: "invented for the gencube.hw examples"}, confidence: assumed}
+stack:
+  type: PC104-H1H2
+  pins:
+    H1-1: {function: CAN_A_L}
+    H1-3: {function: CAN_A_H}
+    H1-41: {function: I2C_A_SDA}
+    H1-43: {function: I2C_A_SCL}
+    H1-5: {function: I2C_B_SDA}
+    H1-7: {function: I2C_B_SCL}
+    H1-21: {function: GPIO}
+    H1-23: {function: GPIO}
+    H1-33: {function: DEBUG}
+    H1-35: {function: DEBUG}
+    H1-39: {function: UART_TX}
+    H1-40: {function: UART_RX}
+    H2-27: {function: P3V3, direction: in, voltage: {min: 3.0, max: 3.6, unit: V}}
+    H2-28: {function: P3V3, direction: in, voltage: {min: 3.0, max: 3.6, unit: V}}
+    H2-29: {function: GND}
+    H2-30: {function: GND}
+    H2-32: {function: GND}
+completeness:
+  pins: {status: complete}

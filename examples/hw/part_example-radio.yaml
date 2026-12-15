@@ -1,0 +1,24 @@
+# Synthetic part for the gencube.hw examples. It describes no real board.
+schema: gencube.part/1
+id: example.radio
+identity: {vendor: Synthetic, model: Example radio}
+category: uhf_radio
+provenance: {source: {title: "invented for the gencube.hw examples"}, confidence: assumed}
+stack:
+  type: PC104-H1H2
+  pins:
+    H1-41: {function: I2C_A_SDA}
+    H1-43: {function: I2C_A_SCL}
+    H1-45: {function: P3V3, direction: in, voltage: {min: 3.0, max: 3.6, unit: V}, current_limit: {value: 0.8, unit: A}}
+    H1-46: {function: P3V3, direction: in, voltage: {min: 3.0, max: 3.6, unit: V}, current_limit: {value: 0.8, unit: A}}
+    H1-17: {function: UART_TX}
+    H1-18: {function: UART_RX}
+    H1-20: {function: RESET}
+    H2-29: {function: GND}
+    H2-30: {function: GND}
+    H2-31: {function: GND}
+    H2-32: {function: GND}
+    H2-45: {function: VBAT, direction: in, voltage: {min: 5.5, max: 12.0, unit: V}}
+    H2-46: {function: VBAT, direction: in, voltage: {min: 5.5, max: 12.0, unit: V}}
+completeness:
+  pins: {status: complete}

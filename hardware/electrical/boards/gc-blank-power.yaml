@@ -1,0 +1,44 @@
+# GenCube in-stack adapter blank for a power system or battery board.
+# Unbuilt, unverified, not for flight. Licence: CERN-OHL-P-2.0.
+# This blank carries no inhibit function. Switch wiring of the power system goes by its own harness.
+schema: gencube.hw.board/1
+extends: _blank-base
+id: gc-blank-power
+blank: power_system
+title: {en: "GenCube adapter blank, power system", fr: "Carte vierge d'adaptation GenCube, système d'alimentation"}
+
+# The eight service lines of this blank may carry switched supply outputs to the harness, so every position of the
+# service field is doubled, as in the power field, and rated for 2 A.
+service_lines_power: true
+
+connectors:
+  J10: {kind: harness, port_class: P9, part: harness_power_4, face: top, at: [12.0, 4.5], pins: {OUT_A: null, OUT_B: null, GND1: GND, GND2: GND}}
+  J11: {kind: harness, port_class: P9, part: harness_power_4, face: top, at: [30.0, 4.5], pins: {OUT_A: null, OUT_B: null, GND1: GND, GND2: GND}}
+  J12: {kind: harness, port_class: P3, part: harness_6, face: top, at: [50.0, 4.5], pins: {P3V3: null, P5V: null, VBAT: null, GND: GND, CAN_L: null, CAN_H: null}}
+  J13: {kind: harness, port_class: P1, part: harness_6, face: top, at: [70.0, 4.5], pins: {P3V3: null, P5V: null, GND: GND, SDA: null, SCL: null, EN: null}}
+
+links:
+  HP.J12_P3V3: {a: J12.P3V3, b: P3V3, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J12_P5V: {a: J12.P5V, b: P5V, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J12_VBAT: {a: J12.VBAT, b: VBAT, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J13_P3V3: {a: J13.P3V3, b: P3V3, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+  HP.J13_P5V: {a: J13.P5V, b: P5V, default: open, part: sj_open, rating_a: 1.0, group: harness_power}
+
+generate:
+  SS:
+    face: top                     # the doubled service field fills the bottom face
+  SM:
+    series: 2
+    part: sj_open_wide
+    rating_a: 2.0
+    cell_mm: [1.6, 1.8]
+  HL:
+    type: matrix
+    group: harness_select
+    rows: [S1, S2, S3, S4, S5, S6, S7, S8]
+    columns: {nodes: [J10.OUT_A, J10.OUT_B, J11.OUT_A, J11.OUT_B, J12.CAN_L, J12.CAN_H, J13.SDA, J13.SCL, J13.EN]}
+    series: 2                     # doubled: one wrong link must not join two output lines at a harness pin
+    part: sj_open_wide
+    rating_a: 2.0
+    face: top
+    cell_mm: [1.6, 1.8]

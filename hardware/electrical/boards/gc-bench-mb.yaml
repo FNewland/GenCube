@@ -1,0 +1,231 @@
+# GenCube test-bench motherboard: six slots, each a full H1/H2 header on its own.
+# Unbuilt, unverified, not for flight. A bench tool; it never goes into a spacecraft.
+# Licence: CERN-OHL-P-2.0.
+# The description is at functional-block level: the support parts of the supply switches and monitors
+# (limit-setting resistors, bypass capacitors, enable switches) are added at schematic capture.
+schema: gencube.hw.board/1
+id: gc-bench-mb
+kind: bench_motherboard
+title: {en: "GenCube test-bench motherboard", fr: "Carte mère de banc d'essai GenCube"}
+status: {state: "unbuilt, unverified, not for flight", built: false, verified: false, flight: false}
+licence: CERN-OHL-P-2.0
+profiles: [GC-A, GC-B]
+provenance:
+  source: {title: "GenCube build brief, owner rulings; GenCube research notes 10 (part B) and 11 (part B)", rev: "2026-12-15"}
+  confidence: derived
+  note: "A paper design. No value in this file has been measured."
+
+design_loads:
+  values: {VBAT: 3.0, P5V: 2.0, P3V3: 2.0}
+  confidence: assumed
+  note: "Per slot. The supply switch of each slot rail is set at or below these values."
+
+mechanical:
+  outline_mm: [395.0, 330.0]
+  thickness_mm: 1.6
+  copper_layers: 4
+  slot_origins: {S1: [15.0, 20.0], S2: [140.0, 20.0], S3: [265.0, 20.0], S4: [15.0, 180.0], S5: [140.0, 180.0], S6: [265.0, 180.0]}
+  slot_cell_mm: [125.0, 160.0]
+  standoff: "M3, isolated pad per hole, four per slot at the profile's hole coordinates"
+
+# Backbone nets that the slot core links reach, by function.
+backbone:
+  nets:
+    VBAT: BB_VBAT
+    P5V: BB_P5V
+    P3V3: BB_P3V3
+    GND: GND
+    CAN_A_L: BB_CAN_A_L
+    CAN_A_H: BB_CAN_A_H
+    I2C_A_SDA: BB_I2C_A_SDA
+    I2C_A_SCL: BB_I2C_A_SCL
+    I2C_B_SDA: BB_I2C_B_SDA
+    I2C_B_SCL: BB_I2C_B_SCL
+
+ground_reference: {ground: GND, chassis: CHASSIS, link: GRP}
+
+states:
+  bussed: {base: default, close_groups: [slot_core]}
+  bussed_sources: {base: default, close_groups: [slot_core, slot_source]}
+
+nets:
+  GND: {function: GND}
+  CHASSIS: {function: CHASSIS}
+  BB_VBAT: {function: VBAT}
+  BB_P5V: {function: P5V}
+  BB_P3V3: {function: P3V3}
+  IN_VBAT: {function: VBAT}
+  IN_P5V: {function: P5V}
+  IN_P3V3: {function: P3V3}
+  BB_CAN_A_L: {function: CAN_A_L}
+  BB_CAN_A_H: {function: CAN_A_H}
+  BB_CAN_B_L: {function: CAN_B_L}
+  BB_CAN_B_H: {function: CAN_B_H}
+  BB_I2C_A_SDA: {function: I2C_A_SDA}
+  BB_I2C_A_SCL: {function: I2C_A_SCL}
+  BB_I2C_B_SDA: {function: I2C_B_SDA}
+  BB_I2C_B_SCL: {function: I2C_B_SCL}
+  BB_SHUTDOWN: {function: SHUTDOWN}
+  INH_RBF_A: {inhibit: true}
+  INH_RBF_B: {inhibit: true}
+  INH_SEP1_A: {inhibit: true}
+  INH_SEP1_B: {inhibit: true}
+  INH_SEP2_A: {inhibit: true}
+  INH_SEP2_B: {inhibit: true}
+
+connectors:
+  # bench supplies, one pair of terminals per rail
+  J_IN_VBAT: {kind: power_in, part: bench_terminal_2, at: [20.0, 6.0], pins: {POS: IN_VBAT_RAW, NEG: GND}}
+  J_IN_P5V: {kind: power_in, part: bench_terminal_2, at: [50.0, 6.0], pins: {POS: IN_P5V_RAW, NEG: GND}}
+  J_IN_P3V3: {kind: power_in, part: bench_terminal_2, at: [80.0, 6.0], pins: {POS: IN_P3V3_RAW, NEG: GND}}
+  # the single ground reference point: stud for the chassis strap
+  J_GRP: {kind: bond, part: bond_stud_m4, at: [120.0, 6.0], pins: {STUD: CHASSIS}}
+  # backbone functions on patch posts. Supply rails are not here: a slot gets its rails from its own limited posts.
+  PBB:
+    kind: patch
+    part: patch_header
+    at: [150.0, 8.0]
+    pins: {CAN_A_L: BB_CAN_A_L, CAN_A_H: BB_CAN_A_H, CAN_B_L: BB_CAN_B_L, CAN_B_H: BB_CAN_B_H, I2C_A_SDA: BB_I2C_A_SDA, I2C_A_SCL: BB_I2C_A_SCL,
+           I2C_B_SDA: BB_I2C_B_SDA, I2C_B_SCL: BB_I2C_B_SCL, SHUTDOWN: BB_SHUTDOWN, GND_1: GND, GND_2: GND}
+  # bus test points
+  TPB:
+    kind: test
+    part: test_point
+    at: [200.0, 8.0]
+    pins: {CAN_A_L: BB_CAN_A_L, CAN_A_H: BB_CAN_A_H, CAN_B_L: BB_CAN_B_L, CAN_B_H: BB_CAN_B_H, I2C_A_SDA: BB_I2C_A_SDA, I2C_A_SCL: BB_I2C_A_SCL,
+           I2C_B_SDA: BB_I2C_B_SDA, I2C_B_SCL: BB_I2C_B_SCL, SHUTDOWN: BB_SHUTDOWN, VBAT: BB_VBAT, P5V: BB_P5V, P3V3: BB_P3V3,
+           GND_1: GND, GND_2: GND, GND_3: GND, CHASSIS: CHASSIS}
+  # sixteen breakout channels: a patch post on one side, a terminal on the other, nothing else
+  PBK: {kind: patch, part: patch_header, at: [250.0, 8.0],
+        pins: {"1": BK1, "2": BK2, "3": BK3, "4": BK4, "5": BK5, "6": BK6, "7": BK7, "8": BK8, "9": BK9, "10": BK10, "11": BK11, "12": BK12, "13": BK13, "14": BK14, "15": BK15, "16": BK16}}
+  JBK: {kind: harness, part: bench_terminal_16, at: [297.0, 6.0],
+        pins: {"1": BK1, "2": BK2, "3": BK3, "4": BK4, "5": BK5, "6": BK6, "7": BK7, "8": BK8, "9": BK9, "10": BK10, "11": BK11, "12": BK12, "13": BK13, "14": BK14, "15": BK15, "16": BK16}}
+  # current monitors, on a bus of their own that the bench host reads; no connection to the spacecraft buses
+  J_MON: {kind: harness, part: harness_6, at: [362.0, 6.0], pins: {V3: MON_3V3, GND: GND, SDA_A: MON_SDA_A, SCL_A: MON_SCL_A, SDA_B: MON_SDA_B, SCL_B: MON_SCL_B}}
+  # bench inhibit switches: the terminals go to this connector and nowhere else. A harness takes them to the power system under test.
+  J_INH:
+    kind: harness
+    inhibit: true
+    part: harness_6
+    at: [362.0, 168.0]
+    pins: {RBF_A: INH_RBF_A, RBF_B: INH_RBF_B, SEP1_A: INH_SEP1_A, SEP1_B: INH_SEP1_B, SEP2_A: INH_SEP2_A, SEP2_B: INH_SEP2_B}
+
+parts:
+  # input protection per bench supply: fuse, then reverse-polarity block, then a clamp to 0 V
+  F_VBAT: {kind: series, part: fuse_holder, role: overcurrent, rating_a: 10.0, pins: {"1": IN_VBAT_RAW, "2": IN_VBAT_F}}
+  Q_VBAT: {kind: series, part: reverse_block, role: reverse_polarity, rating_a: 10.0, pins: {IN: IN_VBAT_F, OUT: IN_VBAT}}
+  D_VBAT: {kind: load, part: tvs_rail, role: clamp, pins: {K: BB_VBAT, A: GND}}
+  F_P5V: {kind: series, part: fuse_holder, role: overcurrent, rating_a: 10.0, pins: {"1": IN_P5V_RAW, "2": IN_P5V_F}}
+  Q_P5V: {kind: series, part: reverse_block, role: reverse_polarity, rating_a: 10.0, pins: {IN: IN_P5V_F, OUT: IN_P5V}}
+  D_P5V: {kind: load, part: tvs_rail, role: clamp, pins: {K: BB_P5V, A: GND}}
+  F_P3V3: {kind: series, part: fuse_holder, role: overcurrent, rating_a: 10.0, pins: {"1": IN_P3V3_RAW, "2": IN_P3V3_F}}
+  Q_P3V3: {kind: series, part: reverse_block, role: reverse_polarity, rating_a: 10.0, pins: {IN: IN_P3V3_F, OUT: IN_P3V3}}
+  D_P3V3: {kind: load, part: tvs_rail, role: clamp, pins: {K: BB_P3V3, A: GND}}
+  # selectable terminators, two per CAN bus
+  RT_A1: {kind: load, part: can_split_terminator, role: can_terminator, bus: CAN_A, pins: {H: RT_A1_H, L: RT_A1_L, C: GND}}
+  RT_A2: {kind: load, part: can_split_terminator, role: can_terminator, bus: CAN_A, pins: {H: RT_A2_H, L: RT_A2_L, C: GND}}
+  RT_B1: {kind: load, part: can_split_terminator, role: can_terminator, bus: CAN_B, pins: {H: RT_B1_H, L: RT_B1_L, C: GND}}
+  RT_B2: {kind: load, part: can_split_terminator, role: can_terminator, bus: CAN_B, pins: {H: RT_B2_H, L: RT_B2_L, C: GND}}
+  # selectable pull-up set per I2C bus, to the 3.3 V backbone rail only
+  RP_A_SDA: {kind: load, part: res_pullup, role: i2c_pullup, bus: I2C_A, pins: {"1": BB_P3V3, "2": PU_A_SDA}}
+  RP_A_SCL: {kind: load, part: res_pullup, role: i2c_pullup, bus: I2C_A, pins: {"1": BB_P3V3, "2": PU_A_SCL}}
+  RP_B_SDA: {kind: load, part: res_pullup, role: i2c_pullup, bus: I2C_B, pins: {"1": BB_P3V3, "2": PU_B_SDA}}
+  RP_B_SCL: {kind: load, part: res_pullup, role: i2c_pullup, bus: I2C_B, pins: {"1": BB_P3V3, "2": PU_B_SCL}}
+  # ESD clamps on the bus lines, to 0 V
+  D_CAN_A: {kind: load, part: esd_can, role: esd, pins: {H: BB_CAN_A_H, L: BB_CAN_A_L, G: GND}}
+  D_CAN_B: {kind: load, part: esd_can, role: esd, pins: {H: BB_CAN_B_H, L: BB_CAN_B_L, G: GND}}
+  # wrist-strap jack through 1 megohm to chassis
+  J_ESD: {kind: load, part: esd_jack, role: esd, pins: {JACK: ESD_JACK, R: CHASSIS}}
+  # bench inhibit switches: poles on the inhibit connector only
+  SW_RBF: {kind: series, inhibit: true, part: toggle_switch, role: inhibit_switch, pins: {A: INH_RBF_A, B: INH_RBF_B}}
+  SW_SEP1: {kind: series, inhibit: true, part: toggle_switch, role: inhibit_switch, pins: {A: INH_SEP1_A, B: INH_SEP1_B}}
+  SW_SEP2: {kind: series, inhibit: true, part: toggle_switch, role: inhibit_switch, pins: {A: INH_SEP2_A, B: INH_SEP2_B}}
+
+links:
+  # bench supply to backbone rail; removed when a power system in a slot feeds the rail
+  FEED.VBAT: {a: IN_VBAT, b: BB_VBAT, default: open, part: heavy_link, rating_a: 10.0, group: bench_feed}
+  FEED.P5V: {a: IN_P5V, b: BB_P5V, default: open, part: heavy_link, rating_a: 10.0, group: bench_feed}
+  FEED.P3V3: {a: IN_P3V3, b: BB_P3V3, default: open, part: heavy_link, rating_a: 10.0, group: bench_feed}
+  # the single ground reference point
+  GRP: {a: GND, b: CHASSIS, default: closed, part: heavy_link, rating_a: 10.0, group: ground_reference}
+  TERM.A1.H: {a: RT_A1_H, b: BB_CAN_A_H, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.A1.L: {a: RT_A1_L, b: BB_CAN_A_L, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.A2.H: {a: RT_A2_H, b: BB_CAN_A_H, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.A2.L: {a: RT_A2_L, b: BB_CAN_A_L, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.B1.H: {a: RT_B1_H, b: BB_CAN_B_H, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.B1.L: {a: RT_B1_L, b: BB_CAN_B_L, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.B2.H: {a: RT_B2_H, b: BB_CAN_B_H, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  TERM.B2.L: {a: RT_B2_L, b: BB_CAN_B_L, default: open, part: shunt_jumper, rating_a: 2.0, group: can_terminator}
+  PU.A.SDA: {a: PU_A_SDA, b: BB_I2C_A_SDA, default: open, part: shunt_jumper, rating_a: 2.0, group: i2c_pullup}
+  PU.A.SCL: {a: PU_A_SCL, b: BB_I2C_A_SCL, default: open, part: shunt_jumper, rating_a: 2.0, group: i2c_pullup}
+  PU.B.SDA: {a: PU_B_SDA, b: BB_I2C_B_SDA, default: open, part: shunt_jumper, rating_a: 2.0, group: i2c_pullup}
+  PU.B.SCL: {a: PU_B_SCL, b: BB_I2C_B_SCL, default: open, part: shunt_jumper, rating_a: 2.0, group: i2c_pullup}
+
+generate:
+  - type: repeat
+    var: n
+    values: [1, 2, 3, 4, 5, 6]
+    slot: "S{n}"
+    body:
+      nets:
+        "S{n}_VBAT": {function: VBAT}
+        "S{n}_P5V": {function: P5V}
+        "S{n}_P3V3": {function: P3V3}
+        "S{n}_MH": {function: CHASSIS}
+      connectors:
+        "JS{n}": {kind: stack, role: slot, part: stack_socket_tht}
+        "PF{n}": {kind: patch, mirrors: "JS{n}", part: patch_header_4x26}
+        # the slot's own rails, behind its supply switches: the only supply posts a patch lead can reach
+        "PR{n}": {kind: patch, part: patch_header, pins: {VBAT: "S{n}_VBAT", P5V: "S{n}_P5V", P3V3: "S{n}_P3V3", GND_1: GND, GND_2: GND}}
+        # the four standoff pads of the slot and their test point
+        "MH{n}": {kind: test, part: standoff_m3, pins: {H1: "S{n}_MH", H2: "S{n}_MH", H3: "S{n}_MH", H4: "S{n}_MH", TP: "S{n}_MH"}}
+      parts:
+        "U{n}_MON":
+          kind: load
+          part: current_monitor_3ch
+          role: current_sense
+          pins: {VS: MON_3V3, GND: GND, SDA: "MON_SDA_{n}", SCL: "MON_SCL_{n}",
+                 IN1P: "S{n}_VBAT_SW", IN1N: "S{n}_VBAT", IN2P: "S{n}_P5V_SW", IN2N: "S{n}_P5V", IN3P: "S{n}_P3V3_SW", IN3N: "S{n}_P3V3"}
+        "RMH{n}": {kind: load, part: rc_tie, role: hole_tie, value: "1 megohm in parallel with 10 nF", pins: {"1": "S{n}_MH_RC", "2": CHASSIS}}
+      links:
+        "MHL{n}": {a: "S{n}_MH", b: CHASSIS, default: open, part: shunt_jumper, rating_a: 2.0, group: hole_tie}
+        "MHR{n}": {a: "S{n}_MH", b: "S{n}_MH_RC", default: open, part: shunt_jumper, rating_a: 2.0, group: hole_tie}
+      generate:
+        - {type: mirror, a: "JS{n}", b: "PF{n}", pins: all, net_prefix: "S{n}_"}
+        - type: slot_core
+          id: "CJ{n}"
+          connector: "JS{n}"
+          group: slot_core
+          default: open
+          part: {power: shunt_jumper, signal: shunt_jumper}
+          rating_a: {power: 2.0, signal: 2.0}
+          to: {VBAT: "S{n}_VBAT", P5V: "S{n}_P5V", P3V3: "S{n}_P3V3", GND: GND, CAN_A_L: BB_CAN_A_L, CAN_A_H: BB_CAN_A_H,
+               I2C_A_SDA: BB_I2C_A_SDA, I2C_A_SCL: BB_I2C_A_SCL, I2C_B_SDA: BB_I2C_B_SDA, I2C_B_SCL: BB_I2C_B_SCL}
+        - type: repeat
+          var: r
+          values: [VBAT, P5V, P3V3]
+          body:
+            parts:
+              # current-limited switch with reverse blocking, then the sense resistor
+              "U{n}_{r}": {kind: series, part: efuse, role: supply_switch, rating_a: 5.5, pins: {IN: "BB_{r}", OUT: "S{n}_{r}_SW"}}
+              "RS{n}_{r}": {kind: series, part: shunt_resistor, role: current_sense, rating_a: 5.0, pins: {"1": "S{n}_{r}_SW", "2": "S{n}_{r}"}}
+            links:
+              # for a slot whose board feeds the rail: bypass of the one-way switch. Open as delivered.
+              "SRC{n}.{r}": {a: "S{n}_{r}", b: "BB_{r}", default: open, part: heavy_link, rating_a: 10.0, group: slot_source}
+
+hazards:
+  battery_class: {by: design, refs: [U1_VBAT, PR1, FEED.VBAT], note: "the battery pins of a slot connect only through its links; the slot switch has an over-voltage lockout set for the profile's class"}
+  rails_on_user_pins: {by: design, refs: [PF1, PR1], note: "every non-core pin is open; a rail reaches such a pin only by a patch lead from the slot's limited posts"}
+  logic_levels: {by: procedure, note: "levels are measured before a line is patched to a bus"}
+  i2c_pullups: {by: design, refs: [i2c_pullup, RP_A_SDA]}
+  i2c_multi_master: {by: not_addressed, note: "a protocol matter"}
+  can_termination: {by: design, refs: [can_terminator, RT_A1]}
+  uart_direction: {by: design, refs: [PF1], note: "serial lines are patched one by one, straight or crossed"}
+  inhibits: {by: design, refs: [J_INH, SW_RBF, SW_SEP1, SW_SEP2]}
+  back_powering: {by: design, refs: [U1_P5V, slot_core], note: "reverse-blocking switch per slot rail; signal links removable per pin"}
+  ground_pins: {by: design, refs: [slot_core, GRP]}
+  charge_input: {by: design, refs: [PF1]}
+  mounting_hole_ground: {by: design, refs: [MH1, hole_tie]}
+  overcurrent: {by: design, refs: [U1_VBAT, RS1_VBAT, U1_MON, F_VBAT]}
+  reverse_polarity: {by: design, refs: [Q_VBAT, Q_P5V, Q_P3V3]}
+  esd_handling: {by: design, refs: [J_ESD, D_CAN_A, D_CAN_B]}

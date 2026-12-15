@@ -1,0 +1,29 @@
+# Synthetic part for the gencube.hw examples. It describes no real board.
+# A power system with a four-cell battery bus, two switched outputs and switch terminals on stack pins.
+schema: gencube.part/1
+id: example.eps
+identity: {vendor: Synthetic, model: Example power system}
+category: eps
+provenance: {source: {title: "invented for the gencube.hw examples"}, confidence: assumed}
+stack:
+  type: PC104-H1H2
+  pins:
+    H1-41: {function: I2C_A_SDA}
+    H1-43: {function: I2C_A_SCL}
+    H1-47: {function: SW_OUT, direction: out, channel: "1", voltage: {min: 4.9, max: 5.1, unit: V}, current_limit: {value: 1.5, unit: A}}
+    H1-49: {function: SW_OUT, direction: out, channel: "2", voltage: {min: 3.2, max: 3.4, unit: V}, current_limit: {value: 1.5, unit: A}}
+    H2-25: {function: P5V, direction: out, voltage: {min: 4.9, max: 5.1, unit: V}}
+    H2-26: {function: P5V, direction: out, voltage: {min: 4.9, max: 5.1, unit: V}}
+    H2-27: {function: P3V3, direction: out, voltage: {min: 3.25, max: 3.35, unit: V}}
+    H2-28: {function: P3V3, direction: out, voltage: {min: 3.25, max: 3.35, unit: V}}
+    H2-29: {function: GND}
+    H2-30: {function: GND}
+    H2-31: {function: GND}
+    H2-32: {function: GND}
+    H2-35: {function: P3V3, direction: out, voltage: {min: 3.25, max: 3.35, unit: V}, current_limit: {value: 0.5, unit: A}}
+    H2-41: {function: INH_SEP, vendor_name: SEP_SW_A}
+    H2-42: {function: INH_RBF, vendor_name: RBF_A}
+    H2-45: {function: VBAT, direction: out, voltage: {min: 12.0, max: 16.8, unit: V}}
+    H2-46: {function: VBAT, direction: out, voltage: {min: 12.0, max: 16.8, unit: V}}
+completeness:
+  pins: {status: complete}

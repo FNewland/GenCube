@@ -1,0 +1,13 @@
+{
+  "board": {
+    "design_settings": {}
+  },
+  "meta": {
+    "filename": "gc-bench-mb.kicad_pro",
+    "version": 1
+  },
+  "text_variables": {
+    "STATUS": "unbuilt, unverified, not for flight",
+    "LICENCE": "CERN-OHL-P-2.0"
+  }
+}

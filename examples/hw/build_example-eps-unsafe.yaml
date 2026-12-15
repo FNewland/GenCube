@@ -1,0 +1,23 @@
+# UNSAFE ON PURPOSE. Example for the checker; do not build.
+# Three faults: the four-cell battery bus passes straight to a two-cell backbone; a separation-switch terminal
+# is brought out through the adapter; backbone 5 V is taken to a pin that the board drives at 3.3 V.
+schema: gencube.adapter/1
+id: example.eps.gc-a.unsafe
+blank: power_system
+target_part: example.eps
+profile: GC-A
+provenance: {confidence: assumed, note: "Unsafe on purpose; the part is synthetic."}
+mapping:
+  - {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+  - {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+  - {function: P5V, backbone_pin: H2-25, board_pin: H2-25}
+  - {function: P5V, backbone_pin: H2-26, board_pin: H2-26}
+  - {function: P3V3, backbone_pin: H2-27, board_pin: H2-27}
+  - {function: P3V3, backbone_pin: H2-28, board_pin: H2-28}
+  - {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+  - {function: VBAT, backbone_pin: H2-46, board_pin: H2-46}
+  - {function: P5V, backbone_pin: H2-25, board_pin: H2-35, link: L1}
+blocked_pins: [H1-47, H1-49]
+harness_breakouts:
+  - {port_class: P9, board_pins: [H2-41], note: "separation switch terminal to the harness: not allowed"}
+verification: {status: not_started}
