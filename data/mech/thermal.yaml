@@ -1,0 +1,20 @@
+# Thermal conductance inputs for the mid-stack tie used as a class T1 bracket. Source: research note 11, sections A1 and A6.
+schema: gencube.mech.thermal/1
+provenance:
+  source: {title: "GenCube research note 11, thermal pathways, sections A1.1 and A6"}
+  confidence: confirmed
+joints:
+  screw_m3_stiff_w_k: {value: 0.26, confidence: assumed, note: "NASA SmallSat State of the Art Table 7-6 value for a 4-40 screw between small stiff surfaces (confirmed); M3 taken as equivalent to 4-40 (assumption A4 of the note)."}
+  screw_m3_thin_w_k: {value: 0.132, confidence: assumed, note: "Same table, large thin surfaces."}
+  spacer_chain_measured_w_k: {value: 0.0125, confidence: second_hand, note: "TU Delft vacuum test of a two-board stack: 0.05 W/K for four spacers plus connector, 0.0125 W/K per spacer. PocketQube-size hardware; torque made no visible difference."}
+  interface_pad_w_cm2k: {value: 0.116, confidence: confirmed, note: "Cho-Therm 1671 as used in research note 11, A6 item 8."}
+limits:
+  allowed_rise_k: {value: 20.0, confidence: assumed, note: "Board mounting point +60 degC less 5 K margin, against a +35 degC hot-case structure (note 11, A6 assumptions A1 and A2)."}
+  t1_capacity_w: {value: 4.0, confidence: derived, note: "Class T1 capacity proposed in research note 11 for one bracket with the stack path in parallel."}
+reference_bracket:
+  description: "Research note 11, A6 items 7 to 9: aluminium bracket 20 x 3 mm section, 30 mm long, a 20 x 20 mm pad at each end."
+  section_mm2: 60.0
+  length_mm: 30.0
+  pad_area_cm2: 4.0
+  conductance_w_k: 0.137
+measurement_to_make: "Stack joint conductance of the chosen spacer, plating and torque, in vacuum. Published values run from 0.05 to 1.04 W/K for a board on four standoffs."

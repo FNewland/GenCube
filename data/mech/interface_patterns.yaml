@@ -1,0 +1,109 @@
+# Interface patterns the mechanical adapters join, and what is known of each vendor's side.
+# No structure or panel vendor publishes its hole pattern as coordinates (research note 10, A4). Each vendor entry therefore
+# lists what must be measured or uploaded; the adapter stays parametric until then.
+# Coordinates are in the board frame: origin at the board corner away from the connector, x along the 90.17 mm edge.
+schema: gencube.mech.interface_patterns/1
+provenance:
+  source: {title: "GenCube research note 10, sections A1, A3 and A4"}
+  confidence: confirmed
+patterns:
+  pc104:
+    description: {en: "PC/104 four-hole board pattern of profile GC-A", fr: "Motif PC/104 à quatre trous du profil GC-A"}
+    holes: [{x: 5.08, y: 5.08, d: 3.2}, {x: 85.09, y: 5.08, d: 3.2}, {x: 8.89, y: 90.805, d: 3.2}, {x: 82.55, y: 90.805, d: 3.2}]
+    confidence: confirmed
+  generic-midside-4xm3:
+    description: {en: "Placeholder structure pattern: four M3 clearance holes at the middle of the sides", fr: "Motif de structure provisoire : quatre trous de passage M3 au milieu des côtés"}
+    holes: [{x: 45.085, y: 2.5, d: 3.4}, {x: 45.085, y: 93.4, d: 3.4}, {x: 0.5, y: 47.945, d: 3.4}, {x: 89.67, y: 47.945, d: 3.4}]
+    confidence: assumed
+    note: "Not a vendor pattern. It exists so the generic end adapter can be drawn and weighed."
+  generic-panel-2xm3:
+    description: {en: "Placeholder panel pattern: two M3 clearance holes 8 mm apart", fr: "Motif de panneau provisoire : deux trous de passage M3 espacés de 8 mm"}
+    holes: [{x: -4.0, y: 8.0, d: 3.2}, {x: 4.0, y: 8.0, d: 3.2}]
+    confidence: assumed
+    note: "Not a vendor pattern."
+common_upload_items:
+  structure:
+    - {key: stack_mount_holes, item: {en: "Coordinates, size and thread of the holes that take the stack rods or standoffs in the end ribs or base plate", fr: "Coordonnées, diamètre et filetage des trous qui reçoivent les tiges ou entretoises de l'empilement dans les nervures d'extrémité ou la plaque de base"}}
+    - {key: internal_envelope, item: {en: "Inside envelope per module and the usable stack length between the end frames", fr: "Enveloppe intérieure par module et longueur d'empilement utilisable entre les cadres d'extrémité"}}
+    - {key: mid_height_features, item: {en: "Holes or ledges on the side frames, ribs or rails at mid height that can take a mid-stack tie, with their heights", fr: "Trous ou appuis sur les cadres latéraux, nervures ou rails à mi-hauteur pouvant recevoir une attache intermédiaire, avec leurs hauteurs"}}
+    - {key: rod_data, item: {en: "Rod thread, length, material and the maker's torque and locking instructions", fr: "Filetage, longueur et matériau des tiges, couple de serrage et consignes de freinage du fabricant"}}
+    - {key: surface_finish, item: {en: "Surface finish of the internal faying surfaces (anodised or conversion coated)", fr: "Traitement de surface des faces de contact internes (anodisées ou à conversion chimique)"}}
+    - {key: keepouts, item: {en: "Keep-outs for deployment switches, separation springs and the tuna-can opening", fr: "Zones interdites pour les interrupteurs de déploiement, les ressorts de séparation et l'ouverture du volume cylindrique"}}
+  panel:
+    - {key: panel_holes, item: {en: "Coordinates, size and thread of the panel fixing holes on each face", fr: "Coordonnées, diamètre et filetage des trous de fixation du panneau sur chaque face"}}
+    - {key: panel_thickness, item: {en: "Panel thickness, stand-off height and fastener length", fr: "Épaisseur du panneau, hauteur des entretoises et longueur des vis"}}
+    - {key: panel_connector, item: {en: "Position of the panel connector and of sensor cut-outs", fr: "Position du connecteur du panneau et des découpes de capteurs"}}
+    - {key: panel_bonding, item: {en: "How the panel substrate is bonded to the structure (direct or through a bleed resistor)", fr: "Mode de liaison électrique du substrat du panneau à la structure (directe ou par résistance de fuite)"}}
+structure_vendors:
+  isispace:
+    name: "ISISPACE 1U to 16U structure"
+    known: {en: "Stack rods between ribs; about 98.4 mm cube inside per 1U module; PC/104 option and a separate symmetrical 94 x 94 mm option; spacer sets of 1 to 13 mm.", fr: "Tiges d'empilement entre nervures ; cube intérieur d'environ 98,4 mm par module 1U ; option PC/104 et option symétrique distincte de 94 x 94 mm ; jeux d'entretoises de 1 à 13 mm."}
+    vendor_document: "ISIS structure interface control document and STEP model"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+    extra_items: [{en: "Which board pattern the structure was ordered with (PC/104 or 94 x 94 mm)", fr: "Motif de cartes commandé avec la structure (PC/104 ou 94 x 94 mm)"}]
+  pumpkin:
+    name: "Pumpkin CubeSat Kit structure, 0.5U to 3U"
+    known: {en: "Boards stand on the motherboard at the base plate; mid-plane standoffs tie the stack to the walls; models can be downloaded for layout, export for manufacture is not allowed.", fr: "Les cartes reposent sur la carte mère au niveau de la plaque de base ; des entretoises médianes relient l'empilement aux parois ; les modèles sont téléchargeables pour l'implantation, l'export pour fabrication est interdit."}
+    vendor_document: "CubeSat Kit structure STEP model and PCB specification"
+    how_to_obtain: vendor_download
+    pattern_status: unknown
+    extra_items: [{en: "Positions of the mid-plane standoff holes in the walls (measured on the downloaded model; check the model licence first)", fr: "Positions des trous d'entretoises médianes dans les parois (mesurées sur le modèle téléchargé ; vérifier d'abord la licence du modèle)"}]
+  gomspace:
+    name: "GomSpace NanoStructure 3U to 16U"
+    known: {en: "Ring pairs carry the stack on four 3.0 mm AISI 304 rods with slotted nuts; rings on multiples of 11.125 mm; M3 torque 1.22 N.m; SurTec 650 on rings and brackets.", fr: "Des paires d'anneaux portent l'empilement sur quatre tiges de 3,0 mm en AISI 304 avec écrous à créneaux ; anneaux au pas de 11,125 mm ; couple M3 de 1,22 N.m ; SurTec 650 sur anneaux et équerres."}
+    vendor_document: "NanoStructure 6U Mk2 datasheet drawings and assembly manual"
+    how_to_obtain: vendor_download
+    pattern_status: unknown
+    extra_items: [{en: "Ring hole coordinates and the hole pattern of each frame face", fr: "Coordonnées des trous des anneaux et motif de trous de chaque face du cadre"}]
+  endurosat:
+    name: "EnduroSat 1U to 16U structure"
+    known: {en: "States full PC/104 compliance; aluminium 6082, hard anodised; user manual comes with purchase.", fr: "Annonce une conformité PC/104 complète ; aluminium 6082 anodisé dur ; le manuel est livré à l'achat."}
+    vendor_document: "EnduroSat structure user manual"
+    how_to_obtain: with_purchase
+    pattern_status: unknown
+  aac-clyde-space:
+    name: "AAC Clyde Space Zaphod 1U to 12U"
+    known: {en: "User-definable locating elements and mounting holes; PC/104 not named.", fr: "Éléments de positionnement et trous de fixation définis par l'utilisateur ; PC/104 non mentionné."}
+    vendor_document: "Zaphod interface control document"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+  nanoavionics:
+    name: "NanoAvionics 1U to 16U structure"
+    known: {en: "Reported to comply with the PC/104 form factor; 7075-T7351.", fr: "Réputée conforme au format PC/104 ; 7075-T7351."}
+    vendor_document: "NanoAvionics structure interface control document"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+  npc-spacemind:
+    name: "NPC Spacemind SM 1U to 16U"
+    known: {en: "PC104 and PC104-Plus compatibility stated; optional intermediate rings; own panel hole pattern.", fr: "Compatibilité PC104 et PC104-Plus annoncée ; anneaux intermédiaires en option ; motif de trous de panneaux propre."}
+    vendor_document: "Spacemind structure interface control document"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+  c3s:
+    name: "C3S 3U to 16U structure"
+    known: {en: "Machined aluminium with hard-anodised rails; internal attachment not public.", fr: "Aluminium usiné à rails anodisés dur ; fixation interne non publiée."}
+    vendor_document: "C3S structure interface control document"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+  spacemanic:
+    name: "Spacemanic 1U structure"
+    known: {en: "Two side frames, four ribs, threaded rods; inside envelope 98.4 mm cube.", fr: "Deux cadres latéraux, quatre nervures, tiges filetées ; enveloppe intérieure cubique de 98,4 mm."}
+    vendor_document: "Spacemanic structure datasheet and drawing"
+    how_to_obtain: vendor_request
+    pattern_status: unknown
+  librecube:
+    name: "LibreCube LC2101 (1U) and LC2103 (3U)"
+    known: {en: "Open design, FreeCAD sources under CERN-OHL-W; rods with spacers; 16 mm board pitch.", fr: "Conception ouverte, sources FreeCAD sous CERN-OHL-W ; tiges avec entretoises ; pas de cartes de 16 mm."}
+    vendor_document: "LC2101 and LC2103 FreeCAD sources"
+    how_to_obtain: open_repository
+    pattern_status: unknown
+    extra_items: [{en: "Read the hole coordinates from the FreeCAD files; the design is share-alike, so record values and copy no file", fr: "Lire les coordonnées des trous dans les fichiers FreeCAD ; la conception est à partage à l'identique : relever les valeurs, ne copier aucun fichier"}]
+panel_vendors:
+  isispace: {name: "ISISPACE solar panels and shear panels", vendor_document: "ISIS solar panel interface control document", how_to_obtain: vendor_request, pattern_status: unknown}
+  gomspace: {name: "GomSpace solar panels", vendor_document: "GomSpace solar panel datasheet drawings and NanoStructure face drawings", how_to_obtain: vendor_request, pattern_status: unknown}
+  endurosat: {name: "EnduroSat solar panels", vendor_document: "EnduroSat solar panel user manual", how_to_obtain: with_purchase, pattern_status: unknown}
+  aac-clyde-space: {name: "AAC Clyde Space solar panels", vendor_document: "AAC Clyde Space solar panel interface control document", how_to_obtain: vendor_request, pattern_status: unknown}
+  npc-spacemind: {name: "NPC Spacemind panels (own standard pattern)", vendor_document: "Spacemind panel interface control document", how_to_obtain: vendor_request, pattern_status: unknown}
+  nanoavionics: {name: "NanoAvionics solar panels", vendor_document: "NanoAvionics panel interface control document", how_to_obtain: vendor_request, pattern_status: unknown}
+  pumpkin: {name: "Pumpkin panels (external payload specification)", vendor_document: "CubeSat Kit external payload specification", how_to_obtain: vendor_download, pattern_status: unknown}

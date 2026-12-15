@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="748" viewBox="0 0 1012 748">
+<style>.part{fill:none;stroke:#111;stroke-width:1.4}.cut{fill:#f1f1f1;stroke:#111;stroke-width:1.2}.ghost{fill:none;stroke:#888;stroke-width:0.8;stroke-dasharray:6 3}.boss{fill:#d9d9d9;stroke:#111;stroke-width:1.2}.thin{stroke:#111;stroke-width:0.6}.centre{stroke:#111;stroke-width:0.5;stroke-dasharray:8 2 2 2}.dim{stroke:#1a4d8f;stroke-width:0.7}.dimtxt{font:11px sans-serif;fill:#1a4d8f}.txt{font:11px sans-serif;fill:#111}.small{font:9.5px sans-serif;fill:#111}.head{font:bold 13px sans-serif;fill:#111}.status{font:bold 12px sans-serif;fill:#a11}.frame{fill:none;stroke:#111;stroke-width:1}</style>
+<title>gencube.mech.unit-tray.gomspace-nanopower-bp4 drawing</title>
+<rect x="0" y="0" width="1012" height="748" fill="#ffffff"/>
+<text class="head" x="90.00" y="24.00" text-anchor="start">Plan view from above (+z) / Vue de dessus (+z)</text>
+<rect class="part" x="90.00" y="70.00" width="391.88" height="383.56" rx="4.80" ry="4.80"/>
+<rect class="ghost" x="105.60" y="70.00" width="360.68" height="383.56" rx="4.80" ry="4.80"/>
+<text class="small" x="285.94" y="449.56" text-anchor="middle">board outline</text>
+<rect class="cut" x="156.00" y="87.16" width="265.20" height="45.20" rx="4.00" ry="4.00"/>
+<text class="small" x="288.60" y="109.76" text-anchor="middle">connector window 66.30 x 11.30 R1</text>
+<text class="small" x="288.60" y="121.76" text-anchor="middle">x 12.60..78.90  y 80.30..91.60</text>
+<rect class="boss" x="90.00" y="349.56" width="14.40" height="48.00" rx="0.00" ry="0.00"/>
+<line class="centre" x1="84.00" y1="373.56" x2="110.40" y2="373.56"/>
+<text class="small" x="82.00" y="346.56" text-anchor="end">B1</text>
+<rect class="boss" x="467.48" y="349.56" width="14.40" height="48.00" rx="0.00" ry="0.00"/>
+<line class="centre" x1="461.48" y1="373.56" x2="487.88" y2="373.56"/>
+<text class="small" x="489.88" y="346.56" text-anchor="start">B3</text>
+<rect class="boss" x="90.00" y="125.56" width="14.40" height="48.00" rx="0.00" ry="0.00"/>
+<line class="centre" x1="84.00" y1="149.56" x2="110.40" y2="149.56"/>
+<text class="small" x="82.00" y="122.56" text-anchor="end">B2</text>
+<rect class="boss" x="467.48" y="125.56" width="14.40" height="48.00" rx="0.00" ry="0.00"/>
+<line class="centre" x1="461.48" y1="149.56" x2="487.88" y2="149.56"/>
+<text class="small" x="489.88" y="122.56" text-anchor="start">B4</text>
+<circle class="part" cx="125.92" cy="433.24" r="6.40"/>
+<line class="centre" x1="114.52" y1="433.24" x2="137.32" y2="433.24"/>
+<line class="centre" x1="125.92" y1="421.84" x2="125.92" y2="444.64"/>
+<text class="small" x="137.32" y="425.84" text-anchor="start">C1</text>
+<circle class="part" cx="445.96" cy="433.24" r="6.40"/>
+<line class="centre" x1="434.56" y1="433.24" x2="457.36" y2="433.24"/>
+<line class="centre" x1="445.96" y1="421.84" x2="445.96" y2="444.64"/>
+<text class="small" x="457.36" y="425.84" text-anchor="start">C2</text>
+<circle class="part" cx="141.16" cy="90.34" r="6.40"/>
+<line class="centre" x1="129.76" y1="90.34" x2="152.56" y2="90.34"/>
+<line class="centre" x1="141.16" y1="78.94" x2="141.16" y2="101.74"/>
+<text class="small" x="152.56" y="82.94" text-anchor="start">C3</text>
+<circle class="part" cx="435.80" cy="90.34" r="6.40"/>
+<line class="centre" x1="424.40" y1="90.34" x2="447.20" y2="90.34"/>
+<line class="centre" x1="435.80" y1="78.94" x2="435.80" y2="101.74"/>
+<text class="small" x="447.20" y="82.94" text-anchor="start">C4</text>
+<line class="dim" x1="95.60" y1="453.56" x2="127.60" y2="453.56"/>
+<line class="dim" x1="105.60" y1="463.56" x2="105.60" y2="431.56"/>
+<text class="dimtxt" x="129.60" y="457.56" text-anchor="start">x</text>
+<text class="dimtxt" x="102.60" y="428.56" text-anchor="start">y</text>
+<text class="dimtxt" x="110.60" y="466.56" text-anchor="start">0,0</text>
+<line class="dim" x1="90.00" y1="52.00" x2="481.88" y2="52.00"/>
+<line class="dim" x1="90.00" y1="47.00" x2="90.00" y2="57.00"/>
+<line class="dim" x1="481.88" y1="47.00" x2="481.88" y2="57.00"/>
+<text class="dimtxt" x="285.94" y="48.00" text-anchor="middle">97.97  (x -3.90 .. 94.07)</text>
+<line class="dim" x1="60.00" y1="70.00" x2="60.00" y2="453.56"/>
+<line class="dim" x1="55.00" y1="70.00" x2="65.00" y2="70.00"/>
+<line class="dim" x1="55.00" y1="453.56" x2="65.00" y2="453.56"/>
+<text class="dimtxt" x="56.00" y="261.78" text-anchor="middle" transform="rotate(-90 56.00 261.78)">95.89  (y 0.00 .. 95.89)</text>
+<text class="small" x="477.88" y="448.56" text-anchor="end">R1.2</text>
+<text class="head" x="90.00" y="511.56" text-anchor="start">Edge view from -y / Vue de chant depuis -y</text>
+<rect class="part" x="90.00" y="547.56" width="391.88" height="10.00" rx="0.00" ry="0.00"/>
+<rect class="boss" x="90.00" y="523.56" width="14.40" height="24.00" rx="0.00" ry="0.00"/>
+<rect class="boss" x="467.48" y="523.56" width="14.40" height="24.00" rx="0.00" ry="0.00"/>
+<rect class="boss" x="90.00" y="523.56" width="14.40" height="24.00" rx="0.00" ry="0.00"/>
+<rect class="boss" x="467.48" y="523.56" width="14.40" height="24.00" rx="0.00" ry="0.00"/>
+<line class="dim" x1="503.88" y1="547.56" x2="503.88" y2="557.56"/>
+<line class="dim" x1="498.88" y1="547.56" x2="508.88" y2="547.56"/>
+<line class="dim" x1="498.88" y1="557.56" x2="508.88" y2="557.56"/>
+<text class="dimtxt" x="499.88" y="552.56" text-anchor="middle" transform="rotate(-90 499.88 552.56)">2.5</text>
+<line class="dim" x1="60.00" y1="523.56" x2="60.00" y2="547.56"/>
+<line class="dim" x1="55.00" y1="523.56" x2="65.00" y2="523.56"/>
+<line class="dim" x1="55.00" y1="547.56" x2="65.00" y2="547.56"/>
+<text class="dimtxt" x="56.00" y="535.56" text-anchor="middle" transform="rotate(-90 56.00 535.56)">6</text>
+<text class="small" x="90.00" y="573.56" text-anchor="start">Block / Bloc 3.60 x 12.00 x 6; M3 thread along x through the block, axis 3 above the plate / filetage M3 selon x, axe à 3 au-dessus de la plaque</text>
+<text class="head" x="531.88" y="62.00" text-anchor="start">Hole table / Tableau des trous</text>
+<text class="small" x="531.88" y="80.00" text-anchor="start">id</text>
+<text class="small" x="579.88" y="80.00" text-anchor="start">x</text>
+<text class="small" x="639.88" y="80.00" text-anchor="start">y</text>
+<text class="small" x="699.88" y="80.00" text-anchor="start">dia.</text>
+<text class="small" x="743.88" y="80.00" text-anchor="start">use / emploi (confidence / confiance)</text>
+<line class="thin" x1="531.88" y1="84.00" x2="991.88" y2="84.00"/>
+<text class="small" x="531.88" y="98.00" text-anchor="start">C1</text>
+<text class="small" x="579.88" y="98.00" text-anchor="start">5.080</text>
+<text class="small" x="639.88" y="98.00" text-anchor="start">5.080</text>
+<text class="small" x="699.88" y="98.00" text-anchor="start">3.2</text>
+<text class="small" x="743.88" y="98.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="531.88" y="113.00" text-anchor="start">C2</text>
+<text class="small" x="579.88" y="113.00" text-anchor="start">85.090</text>
+<text class="small" x="639.88" y="113.00" text-anchor="start">5.080</text>
+<text class="small" x="699.88" y="113.00" text-anchor="start">3.2</text>
+<text class="small" x="743.88" y="113.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="531.88" y="128.00" text-anchor="start">C3</text>
+<text class="small" x="579.88" y="128.00" text-anchor="start">8.890</text>
+<text class="small" x="639.88" y="128.00" text-anchor="start">90.805</text>
+<text class="small" x="699.88" y="128.00" text-anchor="start">3.2</text>
+<text class="small" x="743.88" y="128.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="531.88" y="143.00" text-anchor="start">C4</text>
+<text class="small" x="579.88" y="143.00" text-anchor="start">82.550</text>
+<text class="small" x="639.88" y="143.00" text-anchor="start">90.805</text>
+<text class="small" x="699.88" y="143.00" text-anchor="start">3.2</text>
+<text class="small" x="743.88" y="143.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="531.88" y="158.00" text-anchor="start">B1</text>
+<text class="small" x="579.88" y="158.00" text-anchor="start">-3.90..-0.30</text>
+<text class="small" x="639.88" y="158.00" text-anchor="start">20.00</text>
+<text class="small" x="699.88" y="158.00" text-anchor="start">2.5</text>
+<text class="small" x="743.88" y="158.00" text-anchor="start">block, M3 tapped along x (assumed)</text>
+<text class="small" x="531.88" y="173.00" text-anchor="start">B3</text>
+<text class="small" x="579.88" y="173.00" text-anchor="start">90.47..94.07</text>
+<text class="small" x="639.88" y="173.00" text-anchor="start">20.00</text>
+<text class="small" x="699.88" y="173.00" text-anchor="start">2.5</text>
+<text class="small" x="743.88" y="173.00" text-anchor="start">block, M3 tapped along x (assumed)</text>
+<text class="small" x="531.88" y="188.00" text-anchor="start">B2</text>
+<text class="small" x="579.88" y="188.00" text-anchor="start">-3.90..-0.30</text>
+<text class="small" x="639.88" y="188.00" text-anchor="start">76.00</text>
+<text class="small" x="699.88" y="188.00" text-anchor="start">2.5</text>
+<text class="small" x="743.88" y="188.00" text-anchor="start">block, M3 tapped along x (assumed)</text>
+<text class="small" x="531.88" y="203.00" text-anchor="start">B4</text>
+<text class="small" x="579.88" y="203.00" text-anchor="start">90.47..94.07</text>
+<text class="small" x="639.88" y="203.00" text-anchor="start">76.00</text>
+<text class="small" x="699.88" y="203.00" text-anchor="start">2.5</text>
+<text class="small" x="743.88" y="203.00" text-anchor="start">block, M3 tapped along x (assumed)</text>
+<rect class="frame" x="10.00" y="625.56" width="991.88" height="112.00" rx="0.00" ry="0.00"/>
+<text class="head" x="18.00" y="643.56" text-anchor="start">Unit tray (tied) / Plateau d'équipement (attaché)</text>
+<text class="txt" x="18.00" y="659.56" text-anchor="start">Part / Pièce : gencube.mech.unit-tray.gomspace-nanopower-bp4</text>
+<text class="txt" x="18.00" y="674.56" text-anchor="start">Material / Matière : Aluminium 6061-T6   Mass estimate / Masse estimée : 60.7 g (6061-T6), 63.2 g (7075-T7351)</text>
+<text class="txt" x="18.00" y="689.56" text-anchor="start">Dimensions in mm, board frame; untoleranced design drawing / Cotes en mm, repère carte ; plan de conception non tolérancé.   Scale / Échelle 4 px/mm</text>
+<text class="small" x="18.00" y="703.56" text-anchor="start">unit_pattern=gomspace.nanopower-bp4   unit_family=battery_pack   unit_mass_g=270   unit_mass_confidence=confirmed   </text>
+<text class="small" x="18.00" y="714.56" text-anchor="start">unit_fasteners=PC/104 four-hole pattern on the cage rods   hole_position_confidence=second_hand   thickness_mm=2.5   </text>
+<text class="status" x="18.00" y="730.56" text-anchor="start">UNBUILT, UNVERIFIED, NOT FOR FLIGHT / NON CONSTRUIT, NON VÉRIFIÉ, PAS POUR LE VOL</text>
+<text class="txt" x="993.88" y="643.56" text-anchor="end">CERN-OHL-P-2.0   2026-12-15</text>
+<text class="txt" x="993.88" y="659.56" text-anchor="end">GenCube</text>
+</svg>

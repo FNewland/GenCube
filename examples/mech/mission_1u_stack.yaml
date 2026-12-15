@@ -1,0 +1,38 @@
+# Example 1U mission used by stream E2 (mechanical) to show the stack check.
+# The stack mixes boards whose mass is in the public catalogue with one whose mass is not (bp4), so the
+# check reports the design as incomplete, and it carries a heavy battery module, so the check asks for ties.
+# Example file; not a flight design. Unbuilt, unverified, not for flight.
+schema: gencube.mission/1
+id: example-1u-stack
+identity:
+  name: "Example 1U stack for the mechanical check"
+  short_name: EXM
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 1U stack of five boards used to show where the stack check asks for a mid-stack tie. Example file; not a flight design."
+    fr: "Un empilement 1U de cinq cartes servant à montrer où la vérification d'empilement demande une attache intermédiaire. Fichier d'exemple ; ce n'est pas une conception de vol."
+language: en
+size: "1U"
+profile: GC-A
+orbit:
+  type: sso
+  altitude_km: {value: 550, unit: km, confidence: assumed}
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+parts:
+  - {designator: battery, part: pumpkin.battery-module-1-bm-1-710-01006-rev-a, stack: main, position: 1}
+  - {designator: eps, part: gomspace.nanopower-p31u, stack: main, position: 2}
+  - {designator: obc, part: endurosat.obc-type-ii-2018, stack: main, position: 3}
+  - {designator: radio, part: endurosat.s-band-uhf-transceiver-2016, stack: main, position: 4}
+  - {designator: pack2, part: gomspace.nanopower-bp4, stack: main, position: 5}
+operations:
+  initial_mode: safe
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+regulatory:
+  route: canada_v1
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

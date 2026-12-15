@@ -1,0 +1,30 @@
+# Fastener data and torque values for the stack cage. Status: unbuilt, unverified, not for flight.
+schema: gencube.mech.fasteners/1
+provenance:
+  source: {title: "GenCube research note 10, section A3"}
+  confidence: confirmed
+m3:
+  nominal_diameter_mm: 3.0
+  pitch_mm: 0.5
+  stress_area_mm2: {value: 5.03, confidence: assumed, note: "ISO 898 tensile stress area of M3 x 0.5; general background."}
+  minor_diameter_mm: {value: 2.459, confidence: assumed}
+  nut_height_mm: {value: 2.4, confidence: assumed}
+  nut_across_flats_mm: {value: 5.5, confidence: assumed}
+  rod_mass_g_per_mm: {value: 0.0495, confidence: confirmed, source: {title: "GomSpace NanoStructure 6U datasheet, M3 x 0.5 rod sets", url: "https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanostructure-6u-11.pdf"}}
+torque_values:
+  gomspace_m3_no_helicoil: {nominal_nm: 1.22, min_nm: 0.98, max_nm: 1.47, confidence: confirmed, source: {title: "GomSpace NanoStructure 6U Mk2 manual, section 7.1", url: "https://gomspace.com/wp-content/uploads/2026/01/gs-man-nanostructure-6u-Mk2-EXT.pdf"}}
+  gomspace_m2_5_helicoil: {nominal_nm: 0.97, min_nm: 0.83, max_nm: 1.11, confidence: confirmed}
+  gomspace_m2_helicoil: {nominal_nm: 0.51, min_nm: 0.44, max_nm: 0.57, confidence: confirmed}
+  ecss_m4_a2_70_unlubricated: {nominal_nm: 1.7, preload_n: 2970, confidence: confirmed, note: "ECSS-E-HB-32-23A Table A-1; no M3 row in the extract read. Used only to check the nut factor."}
+preload:
+  nut_factor: {value: 0.2, confidence: assumed, note: "T = K d F. The ECSS M4 row gives K = 1.7 / (0.004 x 2970) = 0.143, so 0.2 gives a lower preload for a given torque. To be measured on first hardware."}
+  nut_factor_range: [0.143, 0.30]
+  scatter_dry: {value: 0.35, confidence: confirmed, source: {title: "NASA-STD-5020B, torque-control preload scatter, dry"}}
+  scatter_lubricated: {value: 0.25, confidence: confirmed, source: {title: "NASA-STD-5020B, torque-control preload scatter, lubricated"}}
+  embedment_um_per_interface: {value: 3.0, confidence: assumed, note: "Settling of each clamped interface. Preload retention is a first-hardware measurement."}
+  utilisation_guidance: {min: 0.5, max: 0.8, confidence: confirmed, note: "ECSS-E-HB-32-23A: preload typically 0.5 to 0.8 of yield."}
+  friction_board_spacer: {value: 0.2, confidence: assumed}
+proposal:
+  rod_nut_torque_nm: {value: 1.0, confidence: assumed, note: "Proposal for the cage rods, inside the GomSpace M3 range (0.98 to 1.47). At 1.22 N.m with dry scatter the largest preload exceeds the yield allowable of an A4-80 rod; see the bolt check."}
+  rod_material: a4-80
+  locking: {en: "One locking feature that does not depend on preload on every rod end (NASA-STD-5020B): prevailing-torque all-metal nut, or plain nut with a validated thread-locking compound verified on witness specimens. GomSpace recommends Loctite 262 on threaded rods.", fr: "Un dispositif de freinage indépendant de la précharge à chaque extrémité de tige (NASA-STD-5020B) : écrou tout métal à couple de freinage, ou écrou ordinaire avec un frein-filet au procédé validé et vérifié sur éprouvettes témoins. GomSpace recommande la Loctite 262 sur les tiges filetées."}

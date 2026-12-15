@@ -1,0 +1,57 @@
+"""Build the stack configuration of a MissionProject from the catalogue and check it against the envelope."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from .data import load, val
+from .envelope import Station, StackCheckResult, check_stack, envelope
+
+BAND_OF_PROFILE = {"GC-A": "gc-a", "GC-B": "gc-b"}
+
+
+def stations_from_mission(mission: Any, catalogue: Any, stack: str | None = None) -> tuple[list[Station], float, dict[str, Any]]:
+    """Stations of one stack of the mission, in position order, with masses from the part records.
+
+    A part without a recorded mass keeps ``mass_g = None``; the check then assumes a mass and marks
+    the result incomplete. Returns the stations, the stack length and details for the report.
+    """
+    band_id = BAND_OF_PROFILE.get(mission.profile, "gc-a")
+    band = envelope()["bands"][band_id]
+    pitch = band["pitch_mm"]
+    cage = load("cage")
+    first, last = val(cage["layout"]["first_gap_mm"]), val(cage["layout"]["last_gap_mm"])
+    stacks = sorted({p.stack for p in mission.parts if p.stack is not None})
+    chosen = stack or (stacks[0] if stacks else None)
+    parts = mission.stack_parts(chosen) if chosen else []
+    stations: list[Station] = []
+    for i, sel in enumerate(parts):
+        mass = None
+        kind = "board"
+        try:
+            rec = catalogue.part(sel.part)
+            if rec.mechanical and rec.mechanical.mass is not None and rec.mechanical.mass.value is not None:
+                mass = float(rec.mechanical.mass.value) * sel.quantity
+            if rec.mechanical and rec.mechanical.adapter_kind is not None and str(rec.mechanical.adapter_kind.value) == "unit_tray":
+                kind = "tray"
+        except Exception:  # an unknown part is reported as a missing mass
+            mass = None
+        stations.append(Station(name=sel.designator, z_mm=first + i * pitch, mass_g=mass, kind=kind))
+    length = first + max(len(parts) - 1, 0) * pitch + cage["board"]["thickness_mm"] + last
+    return stations, length, {"band": band_id, "stack": chosen, "stacks": stacks, "pitch_mm": pitch, "size": str(mission.size.value)}
+
+
+def check_mission(mission_file: str | Path, *, root: str | Path | None = None, use_private: bool = False,
+                  ties_mm: list[float] | None = None, criterion: str | None = None, stack: str | None = None) -> tuple[StackCheckResult, dict[str, Any]]:
+    """Load a mission file with the core catalogue and check its stack."""
+    from gencube.core import Catalogue, MissionProject  # the core stays an optional import for the pure analysis modules
+
+    cat = Catalogue(root=root, use_private=use_private)
+    mission = cat.load_file(mission_file)
+    if not isinstance(mission, MissionProject):
+        raise ValueError(f"{mission_file} is not a gencube.mission file")
+    stations, length, info = stations_from_mission(mission, cat, stack)
+    result = check_stack(stations, length, band_id=info["band"], size=info["size"], ties_mm=ties_mm, criterion=criterion)
+    info["mission"] = mission.id
+    return result, info

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1005" height="730" viewBox="0 0 1005 730">
+<style>.part{fill:none;stroke:#111;stroke-width:1.4}.cut{fill:#f1f1f1;stroke:#111;stroke-width:1.2}.ghost{fill:none;stroke:#888;stroke-width:0.8;stroke-dasharray:6 3}.boss{fill:#d9d9d9;stroke:#111;stroke-width:1.2}.thin{stroke:#111;stroke-width:0.6}.centre{stroke:#111;stroke-width:0.5;stroke-dasharray:8 2 2 2}.dim{stroke:#1a4d8f;stroke-width:0.7}.dimtxt{font:11px sans-serif;fill:#1a4d8f}.txt{font:11px sans-serif;fill:#111}.small{font:9.5px sans-serif;fill:#111}.head{font:bold 13px sans-serif;fill:#111}.status{font:bold 12px sans-serif;fill:#a11}.frame{fill:none;stroke:#111;stroke-width:1}</style>
+<title>gencube.mech.end-adapter.generic-midside-4xm3 drawing</title>
+<rect x="0" y="0" width="1005" height="730" fill="#ffffff"/>
+<text class="head" x="90.00" y="24.00" text-anchor="start">Plan view from above (+z) / Vue de dessus (+z)</text>
+<rect class="part" x="90.00" y="70.00" width="384.68" height="387.56" rx="8.00" ry="8.00"/>
+<rect class="ghost" x="102.00" y="72.00" width="360.68" height="383.56" rx="4.80" ry="4.80"/>
+<text class="small" x="282.34" y="451.56" text-anchor="middle">board outline</text>
+<rect class="cut" x="166.00" y="151.56" width="232.68" height="248.00" rx="16.00" ry="16.00"/>
+<text class="small" x="282.34" y="275.56" text-anchor="middle">window 58.17 x 62.00 R4</text>
+<text class="small" x="282.34" y="287.56" text-anchor="middle">x 16.00..74.17  y 14.00..76.00</text>
+<circle class="part" cx="122.32" cy="435.24" r="6.40"/>
+<line class="centre" x1="110.92" y1="435.24" x2="133.72" y2="435.24"/>
+<line class="centre" x1="122.32" y1="423.84" x2="122.32" y2="446.64"/>
+<text class="small" x="133.72" y="427.84" text-anchor="start">C1</text>
+<circle class="part" cx="442.36" cy="435.24" r="6.40"/>
+<line class="centre" x1="430.96" y1="435.24" x2="453.76" y2="435.24"/>
+<line class="centre" x1="442.36" y1="423.84" x2="442.36" y2="446.64"/>
+<text class="small" x="453.76" y="427.84" text-anchor="start">C2</text>
+<circle class="part" cx="137.56" cy="92.34" r="6.40"/>
+<line class="centre" x1="126.16" y1="92.34" x2="148.96" y2="92.34"/>
+<line class="centre" x1="137.56" y1="80.94" x2="137.56" y2="103.74"/>
+<text class="small" x="148.96" y="84.94" text-anchor="start">C3</text>
+<circle class="part" cx="432.20" cy="92.34" r="6.40"/>
+<line class="centre" x1="420.80" y1="92.34" x2="443.60" y2="92.34"/>
+<line class="centre" x1="432.20" y1="80.94" x2="432.20" y2="103.74"/>
+<text class="small" x="443.60" y="84.94" text-anchor="start">C4</text>
+<circle class="part" cx="282.34" cy="445.56" r="6.80"/>
+<line class="centre" x1="270.54" y1="445.56" x2="294.14" y2="445.56"/>
+<line class="centre" x1="282.34" y1="433.76" x2="282.34" y2="457.36"/>
+<text class="small" x="294.14" y="437.76" text-anchor="start">S1</text>
+<circle class="part" cx="282.34" cy="81.96" r="6.80"/>
+<line class="centre" x1="270.54" y1="81.96" x2="294.14" y2="81.96"/>
+<line class="centre" x1="282.34" y1="70.16" x2="282.34" y2="93.76"/>
+<text class="small" x="294.14" y="74.16" text-anchor="start">S2</text>
+<circle class="part" cx="104.00" cy="263.78" r="6.80"/>
+<line class="centre" x1="92.20" y1="263.78" x2="115.80" y2="263.78"/>
+<line class="centre" x1="104.00" y1="251.98" x2="104.00" y2="275.58"/>
+<text class="small" x="115.80" y="255.98" text-anchor="start">S3</text>
+<circle class="part" cx="460.68" cy="263.78" r="6.80"/>
+<line class="centre" x1="448.88" y1="263.78" x2="472.48" y2="263.78"/>
+<line class="centre" x1="460.68" y1="251.98" x2="460.68" y2="275.58"/>
+<text class="small" x="472.48" y="255.98" text-anchor="start">S4</text>
+<line class="dim" x1="92.00" y1="455.56" x2="124.00" y2="455.56"/>
+<line class="dim" x1="102.00" y1="465.56" x2="102.00" y2="433.56"/>
+<text class="dimtxt" x="126.00" y="459.56" text-anchor="start">x</text>
+<text class="dimtxt" x="99.00" y="430.56" text-anchor="start">y</text>
+<text class="dimtxt" x="107.00" y="468.56" text-anchor="start">0,0</text>
+<line class="dim" x1="90.00" y1="52.00" x2="474.68" y2="52.00"/>
+<line class="dim" x1="90.00" y1="47.00" x2="90.00" y2="57.00"/>
+<line class="dim" x1="474.68" y1="47.00" x2="474.68" y2="57.00"/>
+<text class="dimtxt" x="282.34" y="48.00" text-anchor="middle">96.17  (x -3.00 .. 93.17)</text>
+<line class="dim" x1="60.00" y1="70.00" x2="60.00" y2="457.56"/>
+<line class="dim" x1="55.00" y1="70.00" x2="65.00" y2="70.00"/>
+<line class="dim" x1="55.00" y1="457.56" x2="65.00" y2="457.56"/>
+<text class="dimtxt" x="56.00" y="263.78" text-anchor="middle" transform="rotate(-90 56.00 263.78)">96.89  (y -0.50 .. 96.39)</text>
+<text class="small" x="470.68" y="452.56" text-anchor="end">R2</text>
+<text class="head" x="90.00" y="515.56" text-anchor="start">Edge view from -y / Vue de chant depuis -y</text>
+<rect class="part" x="90.00" y="527.56" width="384.68" height="12.00" rx="0.00" ry="0.00"/>
+<line class="dim" x1="496.68" y1="527.56" x2="496.68" y2="539.56"/>
+<line class="dim" x1="491.68" y1="527.56" x2="501.68" y2="527.56"/>
+<line class="dim" x1="491.68" y1="539.56" x2="501.68" y2="539.56"/>
+<text class="dimtxt" x="492.68" y="533.56" text-anchor="middle" transform="rotate(-90 492.68 533.56)">3</text>
+<text class="head" x="524.68" y="62.00" text-anchor="start">Hole table / Tableau des trous</text>
+<text class="small" x="524.68" y="80.00" text-anchor="start">id</text>
+<text class="small" x="572.68" y="80.00" text-anchor="start">x</text>
+<text class="small" x="632.68" y="80.00" text-anchor="start">y</text>
+<text class="small" x="692.68" y="80.00" text-anchor="start">dia.</text>
+<text class="small" x="736.68" y="80.00" text-anchor="start">use / emploi (confidence / confiance)</text>
+<line class="thin" x1="524.68" y1="84.00" x2="984.68" y2="84.00"/>
+<text class="small" x="524.68" y="98.00" text-anchor="start">C1</text>
+<text class="small" x="572.68" y="98.00" text-anchor="start">5.080</text>
+<text class="small" x="632.68" y="98.00" text-anchor="start">5.080</text>
+<text class="small" x="692.68" y="98.00" text-anchor="start">3.2</text>
+<text class="small" x="736.68" y="98.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="524.68" y="113.00" text-anchor="start">C2</text>
+<text class="small" x="572.68" y="113.00" text-anchor="start">85.090</text>
+<text class="small" x="632.68" y="113.00" text-anchor="start">5.080</text>
+<text class="small" x="692.68" y="113.00" text-anchor="start">3.2</text>
+<text class="small" x="736.68" y="113.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="524.68" y="128.00" text-anchor="start">C3</text>
+<text class="small" x="572.68" y="128.00" text-anchor="start">8.890</text>
+<text class="small" x="632.68" y="128.00" text-anchor="start">90.805</text>
+<text class="small" x="692.68" y="128.00" text-anchor="start">3.2</text>
+<text class="small" x="736.68" y="128.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="524.68" y="143.00" text-anchor="start">C4</text>
+<text class="small" x="572.68" y="143.00" text-anchor="start">82.550</text>
+<text class="small" x="632.68" y="143.00" text-anchor="start">90.805</text>
+<text class="small" x="692.68" y="143.00" text-anchor="start">3.2</text>
+<text class="small" x="736.68" y="143.00" text-anchor="start">cage clearance M3 rod (confirmed)</text>
+<text class="small" x="524.68" y="158.00" text-anchor="start">S1</text>
+<text class="small" x="572.68" y="158.00" text-anchor="start">45.085</text>
+<text class="small" x="632.68" y="158.00" text-anchor="start">2.500</text>
+<text class="small" x="692.68" y="158.00" text-anchor="start">3.4</text>
+<text class="small" x="736.68" y="158.00" text-anchor="start">interface clearance (assumed)</text>
+<text class="small" x="524.68" y="173.00" text-anchor="start">S2</text>
+<text class="small" x="572.68" y="173.00" text-anchor="start">45.085</text>
+<text class="small" x="632.68" y="173.00" text-anchor="start">93.400</text>
+<text class="small" x="692.68" y="173.00" text-anchor="start">3.4</text>
+<text class="small" x="736.68" y="173.00" text-anchor="start">interface clearance (assumed)</text>
+<text class="small" x="524.68" y="188.00" text-anchor="start">S3</text>
+<text class="small" x="572.68" y="188.00" text-anchor="start">0.500</text>
+<text class="small" x="632.68" y="188.00" text-anchor="start">47.945</text>
+<text class="small" x="692.68" y="188.00" text-anchor="start">3.4</text>
+<text class="small" x="736.68" y="188.00" text-anchor="start">interface clearance (assumed)</text>
+<text class="small" x="524.68" y="203.00" text-anchor="start">S4</text>
+<text class="small" x="572.68" y="203.00" text-anchor="start">89.670</text>
+<text class="small" x="632.68" y="203.00" text-anchor="start">47.945</text>
+<text class="small" x="692.68" y="203.00" text-anchor="start">3.4</text>
+<text class="small" x="736.68" y="203.00" text-anchor="start">interface clearance (assumed)</text>
+<rect class="frame" x="10.00" y="607.56" width="984.68" height="112.00" rx="0.00" ry="0.00"/>
+<text class="head" x="18.00" y="625.56" text-anchor="start">End adapter plate / Plaque d'adaptation d'extrémité</text>
+<text class="txt" x="18.00" y="641.56" text-anchor="start">Part / Pièce : gencube.mech.end-adapter.generic-midside-4xm3</text>
+<text class="txt" x="18.00" y="656.56" text-anchor="start">Material / Matière : Aluminium 6061-T6   Mass estimate / Masse estimée : 45.8 g (6061-T6), 47.7 g (7075-T7351)</text>
+<text class="txt" x="18.00" y="671.56" text-anchor="start">Dimensions in mm, board frame; untoleranced design drawing / Cotes en mm, repère carte ; plan de conception non tolérancé.   Scale / Échelle 4 px/mm</text>
+<text class="small" x="18.00" y="685.56" text-anchor="start">interface_pattern=generic-midside-4xm3   interface_pattern_confidence=assumed   thickness_mm=3.0   window=True   cage_holes=clearance 3.2   </text>
+<text class="small" x="18.00" y="696.56" text-anchor="start">PLACEHOLDER INTERFACE PATTERN / MOTIF D'INTERFACE PROVISOIRE   </text>
+<text class="status" x="18.00" y="712.56" text-anchor="start">UNBUILT, UNVERIFIED, NOT FOR FLIGHT / NON CONSTRUIT, NON VÉRIFIÉ, PAS POUR LE VOL</text>
+<text class="txt" x="986.68" y="625.56" text-anchor="end">CERN-OHL-P-2.0   2026-12-15</text>
+<text class="txt" x="986.68" y="641.56" text-anchor="end">GenCube</text>
+</svg>

@@ -1,0 +1,59 @@
+# Material properties used by gencube.mech. Status of everything built on them: unbuilt, unverified, not for flight.
+schema: gencube.mech.materials/1
+provenance:
+  source: {title: "General handbook background, not read in the GenCube research", note: "Replace by the certified values of the purchased stock before any hardware decision."}
+  confidence: assumed
+materials:
+  al6061-t6:
+    name: {en: "Aluminium 6061-T6", fr: "Aluminium 6061-T6"}
+    density_kg_m3: 2700
+    youngs_modulus_gpa: 68.9
+    poisson: 0.33
+    yield_mpa: 240
+    ultimate_mpa: 290
+    shear_ultimate_mpa: 186
+    cte_per_k: 23.6e-6
+    conductivity_w_mk: {value: 167.9, confidence: confirmed, source: {title: "AFRL Small Satellite Thermal Modeling Guide rev 1.0 (2022)", url: "https://apps.dtic.mil/sti/pdfs/AD1170386.pdf", note: "As quoted in research note 11, section A6, assumption A5."}}
+    note: "Yield and ultimate are minimum-type values; typical values are higher."
+  al7075-t7351:
+    name: {en: "Aluminium 7075-T7351", fr: "Aluminium 7075-T7351"}
+    density_kg_m3: 2810
+    youngs_modulus_gpa: 71.7
+    poisson: 0.33
+    yield_mpa: 390
+    ultimate_mpa: 470
+    shear_ultimate_mpa: 280
+    cte_per_k: 23.4e-6
+    conductivity_w_mk: {value: 155, confidence: assumed}
+    note: "Alloy and temper used by GomSpace and NanoAvionics structures (research note 10, A4)."
+  a4-80:
+    name: {en: "Stainless steel A4-80 (ISO 3506, type 316)", fr: "Acier inoxydable A4-80 (ISO 3506, type 316)"}
+    density_kg_m3: 7950
+    youngs_modulus_gpa: 193
+    poisson: 0.29
+    yield_mpa: 600
+    ultimate_mpa: 800
+    shear_ultimate_mpa: 480
+    cte_per_k: 16.0e-6
+    conductivity_w_mk: {value: 16, confidence: assumed, note: "Research note 11 A5 gives about 16 W/m.K for a stainless rod, unsourced."}
+    note: "Proposed rod material. Threaded rod is often sold in class 50 (yield 210 MPa); order class 80 with a certificate."
+  a2-70:
+    name: {en: "Stainless steel A2-70 (ISO 3506, type 304)", fr: "Acier inoxydable A2-70 (ISO 3506, type 304)"}
+    density_kg_m3: 7900
+    youngs_modulus_gpa: 193
+    poisson: 0.29
+    yield_mpa: 450
+    ultimate_mpa: 700
+    shear_ultimate_mpa: 420
+    cte_per_k: 16.5e-6
+    conductivity_w_mk: {value: 16, confidence: assumed}
+    note: "GomSpace stack rods are AISI 304 (research note 10, A3). Cold-worked 304 can become slightly magnetic."
+  fr4:
+    name: {en: "FR-4 laminate, 1.6 mm multilayer board", fr: "Stratifié FR-4, carte multicouche de 1,6 mm"}
+    density_kg_m3: 1850
+    youngs_modulus_gpa: 22.0
+    youngs_modulus_through_gpa: 8.0
+    cte_through_per_k: 60.0e-6
+    poisson: 0.15
+    conductivity_w_mk: {value: 15, confidence: second_hand, note: "Effective in-plane value of a populated board used in the TU Delft model (research note 11, A1.3)."}
+    note: "In-plane modulus of real boards runs from about 17 to 26 GPa with copper content. The board model is run at both ends of that range."

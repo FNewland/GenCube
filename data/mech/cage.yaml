@@ -1,0 +1,43 @@
+# Stack cage definition per band. One cage per band: four M3 rods at the PC/104 hole coordinates, one pitch, one orientation (owner ruling).
+# Status: unbuilt, unverified, not for flight.
+schema: gencube.mech.cage/1
+provenance:
+  source: {title: "GenCube build brief, owner rulings (mechanical); profile GC-A", rev: "2026-12-15"}
+  confidence: confirmed
+board:
+  outline_mm: [90.17, 95.89]
+  thickness_mm: 1.6
+  holes_mm: [[5.08, 5.08], [85.09, 5.08], [8.89, 90.805], [82.55, 90.805]]
+  hole_diameter_mm: 3.2
+  hole_keepout_diameter_mm: {value: 6.4, confidence: confirmed, note: "ISO 17981 FDIS: nothing within a 6.4 mm circle of each hole centre."}
+  connector_zone_mm: {x: [12.6, 78.9], y: [80.3, 91.6], confidence: derived, note: "From the pad-1 column at x = 13.97 mm and the 2x26 footprints at y = 83.185 and 88.265 mm, plus half a pitch and body margin. Check against the connector drawing."}
+  corner_radius_mm: 1.2
+spacer:
+  outer_diameter_mm: 6.0
+  bore_mm: 3.2
+  material: al6061-t6
+  finish: {en: "Chemical conversion coating, MIL-DTL-5541 Class 3 (conductive)", fr: "Conversion chimique, MIL-DTL-5541 classe 3 (conductrice)"}
+  note: "Same geometry as assumption A6 of research note 11, so the thermal and structural models describe one part."
+rod:
+  size: M3
+  material: a4-80
+bands:
+  gc-a:
+    profile: GC-A
+    sizes: ["1U", "2U", "3U"]
+    description: {en: "One stack along Z between two end adapters", fr: "Un empilement selon Z entre deux adaptateurs d'extrémité"}
+    stack_length_max_mm: {"1U": 92.0, "2U": 190.0, "3U": 288.0}
+    stack_length_note: "Length between the inner faces of the two end adapters. 98.4 mm per 1U module (ISISPACE and Spacemanic, confirmed) less two 3 mm end adapters and 0.4 mm of shim; 2U and 3U assume one continuous stack. Assumed until a structure drawing is uploaded."
+    stack_length_confidence: assumed
+  gc-b:
+    profile: GC-B
+    sizes: ["6U", "12U"]
+    description: {en: "Short stacks of at most 2U height in bays, joined by harness or mapping backplane", fr: "Empilements courts d'au plus 2U de hauteur dans des baies, reliés par harnais ou fond de panier de correspondance"}
+    stack_length_max_mm: {"6U": 190.0, "12U": 190.0}
+    stack_length_note: "Structures for 6U and larger are ordered with 2U-high stacks (ISISPACE option sheet). No vendor uses one tall stack at 6U and above (research note 08)."
+    stack_length_confidence: assumed
+    cell_pitch_mm: {value: 113.15, confidence: derived, note: "Half of the 226.3 mm body width. The real bay pitch is vendor data."}
+module_envelope_mm: {value: 98.4, confidence: confirmed, note: "Inside envelope per 1U module for ISISPACE and Spacemanic structures. Unknown for the other vendors."}
+layout:
+  first_gap_mm: {value: 5.0, confidence: assumed, note: "End adapter face to the underside of the first board: 4 mm of parts below the board plus 1 mm."}
+  last_gap_mm: {value: 8.0, confidence: assumed, note: "Top of the last board to the end adapter face: 7 mm of parts above the board plus 1 mm."}

@@ -1,0 +1,35 @@
+# Inputs of the board pitch decision support. Connector values from research note 10, sections A1.3, A2.1, A2.2 and B1.4.
+schema: gencube.mech.pitch/1
+provenance:
+  source: {title: "GenCube research note 10, sections A1.3, A2 and B1.4"}
+  confidence: confirmed
+board_thickness_mm: 1.6
+stack_connector:
+  part: "Samtec ESQ-126-39-G-D"
+  body_height_mm: 11.05
+  tail_length_mm: 12.19
+  insertion_depth_mm: {min: 3.68, max: 6.35, note: "Catalogue line for ESQ and SSQ."}
+adapter_blank:
+  thickness_mm: 1.6
+  lower_header: {part: "Samtec TSM-126 DV", body_height_mm: {value: 2.5, confidence: unknown, note: "Not in the catalogue pages read; estimate of research note 10 B1.4."}, post_lengths_mm: [5.84, 8.13, 10.67]}
+  upper_socket: {part: "Samtec SSM-126 DV", body_height_mm: {value: 8.5, confidence: unknown, note: "Not in the catalogue pages read; estimate of research note 10 B1.4."}, insertion_depth_mm: {min: 4.34, max: 7.24}}
+height_rules:
+  pumpkin: {top_mm: 7.0, bottom_mm: 4.0, pitch_mm: 15.0, confidence: confirmed}
+  librecube: {top_mm: 8.5, bottom_mm: 4.5, pitch_mm: 16.0, confidence: confirmed}
+  iso_17981: {top_mm: 11.0, bottom_mm: null, confidence: confirmed, note: "Top should not exceed 11 mm; tall units go at the top of the stack."}
+conventions:
+  "15.0": {users: "Pumpkin CubeSat Kit; ISISPACE boards listed as 15 mm high", confidence: confirmed}
+  "15.24": {users: "PC/104 (0.600 in); VST104 (second hand)", confidence: confirmed}
+  "16.0": {users: "LibreCube", confidence: confirmed}
+candidates_mm: [15.0, 15.24, 16.0]
+derived_candidate:
+  pitch_mm: 16.84
+  note: "Research note 10 records the PC/104 figure as '0.600 in spacers'. If 15.24 mm is the spacer length, the pitch with a 1.6 mm board is 16.84 mm and the pin engagement is 6.40 mm, at the catalogue maximum. This reading is derived here and must be checked against the PC/104 specification."
+  confidence: derived
+clearance_mm: {value: 0.4, confidence: assumed, note: "Smallest gap kept between the tallest parts of two facing boards."}
+usable_stack_height_1u_mm: {value: 92.0, confidence: assumed, note: "See data/mech/cage.yaml."}
+end_gaps_mm: {below_first_board: 5.0, above_last_board: 8.0, confidence: assumed}
+proposal:
+  pitch_mm: 15.0
+  status: "proposal for the owner; data/profiles/gc-a.yaml still records board_pitch as undecided"
+  confidence: assumed
