@@ -211,6 +211,8 @@ harness:
   platform_port: "Côté plateforme :"
   no_class_heading: "Lignes discrètes sans classe de port"
   no_class_note: "Lignes d'inhibition, d'interrupteur et autres lignes discrètes. Leur câblage est décrit dans la description de la batterie et des inhibitions."
+  coax_heading: "Câbles coaxiaux"
+  coax_note: "Câbles radiofréquence entre une radio et son antenne. Aucune classe de port ne s'applique ; le connecteur et le type de câble découlent des deux équipements."
   unknown_class: "Classe de port {cls} (absente de la table des classes)"
   signals_per_note: "voir remarque"
   end_unknown: "non : une extrémité n'est pas un élément de la conception"

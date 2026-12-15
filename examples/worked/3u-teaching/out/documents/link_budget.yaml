@@ -1,0 +1,104 @@
+schema: gencube.generated/1
+document: link_budget
+title:
+  en: Link budget
+  fr: Bilan de liaison
+mission:
+  id: worked-3u-teaching
+  name: 'GenCube worked example: 3U teaching mission'
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  links:
+  - id: ttc
+    band: UHF
+    direction: downlink
+    station_class: uhf_yagi_x4
+    frequency_mhz: 437.0
+    eirp_dbw: -1.0
+    slant_range_km: 1570.0
+    free_space_loss_db: 149.18
+    path_losses_db: 5.5759
+    g_over_t_db_k: -11.031
+    cn0_dbhz: 61.818
+    data_rate_bps: 9600.0
+    required_ebn0_db: 13.5
+    implementation_loss_db: 2.0
+    margin_db: 6.4949
+    margin_by_elevation_db:
+      '5.0': 4.0649
+      '10.0': 6.4949
+      '15.0': 8.3679
+      '20.0': 9.9489
+      '30.0': 12.459
+      '45.0': 15.046
+      '60.0': 16.653
+      '90.0': 17.824
+    overridden: []
+    status: ok
+  - id: ttc
+    band: UHF
+    direction: uplink
+    station_class: uhf_yagi_x4
+    frequency_mhz: 437.0
+    eirp_dbw: 35.0
+    slant_range_km: 1570.0
+    free_space_loss_db: 149.18
+    path_losses_db: 5.5759
+    g_over_t_db_k: -28.782
+    cn0_dbhz: 80.067
+    data_rate_bps: 9600.0
+    required_ebn0_db: 13.5
+    implementation_loss_db: 2.0
+    margin_db: 24.744
+    margin_by_elevation_db:
+      '5.0': 22.315
+      '10.0': 24.744
+      '15.0': 26.617
+      '20.0': 28.198
+      '30.0': 30.709
+      '45.0': 33.295
+      '60.0': 34.903
+      '90.0': 36.074
+    overridden: []
+    status: ok
+  - id: data-down
+    band: S
+    direction: downlink
+    station_class: s_dish_2m4
+    frequency_mhz: 2245.0
+    eirp_dbw: 8.5
+    slant_range_km: 1570.0
+    free_space_loss_db: 163.39
+    path_losses_db: 2.7518
+    g_over_t_db_k: 10.178
+    cn0_dbhz: 81.136
+    data_rate_bps: 1000000.0
+    required_ebn0_db: 4.5
+    implementation_loss_db: 2.0
+    margin_db: 14.636
+    margin_by_elevation_db:
+      '5.0': 11.635
+      '10.0': 14.636
+      '15.0': 16.699
+      '20.0': 18.373
+      '30.0': 20.976
+      '45.0': 23.622
+      '60.0': 25.255
+      '90.0': 26.441
+    overridden: []
+    status: ok
+  min_elevation_deg: 10.0
+  margin_policy_db: 3.0
+legal_notice:
+  en: 'Notice: the information on rules, licences and export in this document is not guaranteed. Check it with the authority concerned. Filings and safety documents
+    produced from it are drafts for the regulator or the launch provider to assess.'
+  fr: 'Avis : les renseignements de ce document sur les règles, les licences et l''exportation ne sont pas garantis. Ils doivent être vérifiés auprès de l''autorité
+    concernée. Les dépôts et documents de sécurité qui en sont tirés sont des projets soumis à l''appréciation de l''autorité de régulation ou du fournisseur de lancement.'

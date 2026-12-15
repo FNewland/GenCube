@@ -144,7 +144,7 @@ Terminators: 2 needed; fitted on -; not known or selectable on radio; proposed p
 
 | Harness | From | To | Class | Port | Class from | Pin data | Harness key (part, variant, revision, port) |
 |---|---|---|---|---|---|---|---|
-| W-antenna-rf | obc | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
+| W-antenna-rf | radio | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
 | W1 | obc | payload | P1 | Small I2C sensor or actuator port | mission harness list | define or upload | mission/W1 |
 | W-inhibits | switches | eps | - | Remove-before-flight, separation and kill switch lines go by harness to the power system. No adapter carries an inhibit function (owner ruling). | owner ruling | define or upload | gomspace.nanopower-p31u/-/-/inhibits |
 

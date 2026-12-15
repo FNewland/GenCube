@@ -1,0 +1,31 @@
+Montage acubesat.obc-adcs.v2-5.gc-a sur la carte vierge gc-blank-computer (pièce visée acubesat.obc-adcs.v2-5)
+  Non fabriqué, non vérifié, pas pour le vol. Une conception sur papier tant qu'une carte n'a pas été fabriquée et essayée.
+Positions de liaison:
+  straight  H1-1   -> CAN_A_L
+  straight  H1-3   -> CAN_A_H
+  straight  H1-41  -> I2C_A_SDA
+  straight  H1-43  -> I2C_A_SCL
+  straight  H2-29  -> GND
+  straight  H2-30  -> GND
+  straight  H2-31  -> GND
+  straight  H2-32  -> GND
+  map       H1-47  -> P3V3 fit PM.P3V3.H1-47.a, PM.P3V3.H1-47.b (build label L1)
+  map       H1-48  -> P3V3 fit PM.P3V3.H1-48.a, PM.P3V3.H1-48.b (build label L2)
+  map       H1-49  -> P3V3 fit PM.P3V3.H1-49.a, PM.P3V3.H1-49.b (build label L3)
+  map       H1-50  -> P3V3 fit PM.P3V3.H1-50.a, PM.P3V3.H1-50.b (build label L4)
+  breakout  H2-1   -> J13.CAN_L [S1] fit SM.S1.H2-1, HL.S1.J13_CAN_L
+  breakout  H2-3   -> J13.CAN_H [S2] fit SM.S2.H2-3, HL.S2.J13_CAN_H
+Lignes de service utilisées : 2 sur 8
+  S1: H2-1 to J13.CAN_L
+  S2: H2-3 to J13.CAN_H
+Erreurs d'une seule liaison essayées dans l'état monté : 1872
+  [vérification impossible] Broche H1-47 : la fiche de la pièce ne donne pas de tension pour sa connexion à P3V3 ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+  [vérification impossible] Broche H1-48 : la fiche de la pièce ne donne pas de tension pour sa connexion à P3V3 ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+  [vérification impossible] Broche H1-49 : la fiche de la pièce ne donne pas de tension pour sa connexion à P3V3 ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+  [vérification impossible] Broche H1-50 : la fiche de la pièce ne donne pas de tension pour sa connexion à P3V3 ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+  [avertissement] 42 erreurs d'une seule liaison amèneraient une alimentation sur une ligne de signal. L'essai de continuité avant la première mise sous tension les couvre.
+  [remarque] Broche H1-47 : trajet d'alimentation par des liaisons prévues pour 1.0 A (hypothèse, non mesuré).
+  [remarque] Broche H1-48 : trajet d'alimentation par des liaisons prévues pour 1.0 A (hypothèse, non mesuré).
+  [remarque] Broche H1-49 : trajet d'alimentation par des liaisons prévues pour 1.0 A (hypothèse, non mesuré).
+  [remarque] Broche H1-50 : trajet d'alimentation par des liaisons prévues pour 1.0 A (hypothèse, non mesuré).
+Résultat : aucune erreur trouvée, mais la vérification est incomplète (voir ci-dessus). Ne pas souder sur cette base.

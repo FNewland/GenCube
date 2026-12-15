@@ -1,0 +1,90 @@
+Vérification d'enveloppe. Il s'agit d'une analyse : la plateforme n'est qualifiée que lorsqu'une unité de qualification a été construite et essayée.
+
+Géométrie de l'orbite et des éclipses : conforme
+  [conforme] Période orbitale ; 93,59 min
+  [conforme] Éclipse la plus longue ; 35,51 min
+  [conforme] Éclipse la plus courte ; 34,72 min
+  [conforme] Plus petit angle bêta en valeur absolue ; 15,09 deg
+  [conforme] Plus grand angle bêta en valeur absolue ; 25,10 deg
+
+Production d'énergie et batterie : non conforme
+  [non conforme] Production moyenne sur l'orbite le jour le moins favorable, comparée à la charge moyenne sur l'orbite avec provision ; 3,30 W ; limite 3,47 W ; marge -4,99 %
+  [conforme] Énergie tirée pendant la plus longue éclipse, charge avec provision et réchauffeur de batterie ; 4,22 Wh
+      Charge en éclipse de 6.41 W : 1.5 W de charges, 1.8 W avec provision, plus 4.61 W de réchauffeur de batterie.
+  [conforme] Profondeur de décharge pendant la plus longue éclipse ; 14,65 % ; limite 30,00 % ; marge 15,35 %
+  [conforme] Courant du bus batterie dans le mode le plus gourmand, à la tension de bus la plus basse ; 1,15 A ; limite 4,00 A ; marge 247,83 %
+      Deux broches de bus au courant de travail par broche du profil ; la pointe est prise à 6.0 V.
+
+Thermique : températures de puits et classes thermiques : non conforme
+  [conforme] Température du puits chaud avec incertitude ; 24,53 degC
+  [conforme] Température du puits froid avec incertitude ; -41,14 degC
+  [conforme] eps : puissance de réchauffeur pour maintenir la batterie au-dessus de sa limite de charge ; 4,61 W
+      Dimensionné contre le puits froid avec incertitude, à la limite de rapport cyclique du réchauffeur ; 3.11 W contre le puits froid sans incertitude.
+  [conforme] eps (classe T3) : température chaude à la conductance basse ; 28,53 degC ; limite 45,00 degC ; marge 11,47 K
+  [conforme] obc (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe ; 0,80 W ; limite 1,00 W ; marge 0,20 W
+  [conforme] obc (classe T0) : température chaude à la conductance basse ; 35,13 degC ; limite 85,00 degC ; marge 44,87 K
+  [marginal] obc (classe T0) : température froide ; -41,14 degC ; limite -40,00 degC ; marge -6,14 K
+      Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 35.1 degC (conductance basse), 28.1 degC (haute), 25.3 degC (optimiste).
+  [conforme] mtq (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe ; 0,58 W ; limite 1,00 W ; marge 0,42 W
+  [conforme] mtq (classe T0) : température chaude à la conductance basse ; 32,26 degC ; limite 70,00 degC ; marge 32,74 K
+  [marginal] mtq (classe T0) : température froide ; -41,14 degC ; limite -40,00 degC ; marge -6,14 K
+      Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 32.3 degC (conductance basse), 27.1 degC (haute), 25.1 degC (optimiste).
+  [conforme] radio (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe ; 0,77 W ; limite 1,00 W ; marge 0,23 W
+  [conforme] radio (classe T0) : température chaude à la conductance basse ; 34,80 degC ; limite 85,00 degC ; marge 45,20 K
+  [marginal] radio (classe T0) : température froide ; -41,14 degC ; limite -40,00 degC ; marge -6,14 K
+      Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 34.8 degC (conductance basse), 28.0 degC (haute), 25.3 degC (optimiste).
+  [inconnu] sun (classe unknown)
+      Aucune classe thermique n'est consignée pour cet équipement.
+  [conforme] payload (classe T1) : dissipation moyenne sur l'orbite comparée à la capacité de la classe ; 0,25 W ; limite 4,00 W ; marge 3,75 W
+  [conforme] payload (classe T1) : température chaude à la conductance basse ; 25,71 degC ; limite 40,00 degC ; marge 9,29 K
+  [non conforme] payload (classe T1) : température froide ; -41,14 degC ; limite -20,00 degC ; marge -26,14 K
+      Valeur froide prise au puits, sans compter la chaleur propre de l'équipement. Plage chaude : 25.7 degC (conductance basse), 25.2 degC (haute), 24.7 degC (optimiste).
+  [conforme] adapters (classe T0) : dissipation moyenne sur l'orbite comparée à la capacité de la classe ; 0,00 W ; limite 1,00 W ; marge 1,00 W
+  [inconnu] adapters (classe T0) : température chaude à la conductance basse ; 24,53 degC
+      Aucune plage de fonctionnement n'est consignée ; prévision de 24.5 degC à la conductance basse, 24.5 degC à la conductance haute, 24.5 degC dans le cas optimiste.
+  [inconnu] adapters (classe T0) : température froide ; -41,14 degC
+      Aucune plage de fonctionnement n'est consignée ; prévision de 24.5 degC à la conductance basse, 24.5 degC à la conductance haute, 24.5 degC dans le cas optimiste.
+  -> Analyse thermique multi-nœuds pour l'attitude nadir : le puits à un nœud ne donne pas les températures des faces.
+  -> Vérification de l'étalement par plan de cuivre pour obc : un composant de plus de 0,5 W sur une carte de classe T0.
+  -> Analyse thermique pour obc : l'enveloppe à un nœud ne permet pas de valider ses limites de température.
+  -> Vérification de l'étalement par plan de cuivre pour mtq : un composant de plus de 0,5 W sur une carte de classe T0.
+  -> Analyse thermique pour mtq : l'enveloppe à un nœud ne permet pas de valider ses limites de température.
+  -> Vérification de l'étalement par plan de cuivre pour radio : un composant de plus de 0,5 W sur une carte de classe T0.
+  -> Analyse thermique pour radio : l'enveloppe à un nœud ne permet pas de valider ses limites de température.
+  -> Attribuer une classe thermique à sun.
+  -> Analyse thermique pour payload : l'enveloppe à un nœud ne permet pas de valider ses limites de température.
+
+Liaisons radio : conforme
+  [conforme] Liaison ttc, downlink, UHF : marge à l'élévation minimale ; 6,50 dB ; limite 3,00 dB ; marge 3,50 dB
+  [conforme] Liaison ttc, uplink, UHF : marge à l'élévation minimale ; 24,74 dB ; limite 3,00 dB ; marge 21,74 dB
+  [conforme] Liaison data-down, downlink, S : marge à l'élévation minimale ; 14,64 dB ; limite 3,00 dB ; marge 11,64 dB
+
+Durée de vie orbitale et retrait de service : marginal
+  [conforme] Altitude comparée à la limite au-dessus de laquelle une propulsion active est exigée (D15) ; 450,00 km ; limite 600,00 km ; marge 150,00 km
+      Règle telle que consignée dans la note de recherche 02 ; vérifier le texte de la décision.
+  [conforme] Plus petite dimension du corps (D9) ; 10,00 cm ; limite 10,00 cm ; marge 0,00 cm
+      Règle telle que consignée dans la note de recherche 02 ; vérifier le texte de la décision.
+  [conforme] Temps de décroissance dans le cas d'activité faible, comparé à la limite de retrait de service (D10) ; 3,99 a ; limite 5,00 a ; marge 1,01 a
+      Temps de décroissance : 4.0 a (activité faible), 1.0 a (moyenne), 0.5 a (forte), pour un coefficient balistique de 40.9 kg/m2.
+  [conforme] Probabilité de réussite du retrait de service exigée (D11) ; 90,00 %
+      La décroissance naturelle ne dépend pas du fonctionnement du satellite. Le dépôt doit tout de même justifier la valeur ; cette vérification indique seulement si le temps de décroissance respecte la limite.
+  [marginal] Temps de décroissance dans le cas d'activité forte, comparé à la durée de mission prévue ; 0,45 a ; limite 0,50 a ; marge -0,05 a
+      Un satellite qui retombe tôt n'achève pas sa mission. Temps de décroissance dans le cas d'activité moyenne : 1.0 a.
+  -> Vérifier les règles de retrait de service dans le texte de la décision SMSE-009-26.
+
+Estimation de la dose de rayonnement : conforme
+  [conforme] Estimation de la dose annuelle ; 1,40 krad/a
+      Estimation d'ingénierie, incertaine d'un facteur trois environ dans un sens ou dans l'autre.
+  [conforme] Dose de mission avec marge de conception, comparée à la tolérance de tri ; 1,40 krad ; limite 5,00 krad ; marge 257,14 %
+      Estimation d'ingénierie, incertaine d'un facteur trois environ dans un sens ou dans l'autre.
+
+Structure de l'empilement : analyse requise
+  [conforme] Empilement main : marge de sécurité d'une tige en flexion, tiges seules ; 1,77 ; limite 0,00 ; marge 1,77
+  [conforme] Empilement main : marge de sécurité d'une tige en traction ; 48,26 ; limite 0,00 ; marge 48,26
+  [marginal] Empilement main : premier mode latéral avec entretoises ; 374,50 Hz ; limite 150,00 Hz ; marge 224,50 Hz
+  [conforme] Empilement main : premier mode de la carte la plus lourde ; 98,68 Hz
+      Borne inférieure tirée d'une plaque sur quatre appuis d'angle ; les essais de cartes réelles ont donné de 270 à 500 Hz.
+  [analyse requise] Empilement main : marge de flèche de la carte à l'enveloppe de qualification ; -0,88 ; limite 0,00 ; marge -0,88
+  -> Empilement main : premier mode latéral à 150 Hz pour les tiges seules (374 Hz avec entretoises serrées), pour une cible de 150 Hz. Ajouter une attache intermédiaire, ou montrer par un essai modal que les entretoises travaillent avec les tiges.
+  -> Empilement main : la flèche de la carte dépasse l'admissible de Steinberg à l'enveloppe de qualification. Ajouter un appui central ou un raidisseur, éloigner les gros composants du centre de la carte, ou confirmer par essai.
+

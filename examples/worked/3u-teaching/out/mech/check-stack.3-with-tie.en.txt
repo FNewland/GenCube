@@ -1,0 +1,6 @@
+Status of this output: open-hardware design and analysis, unbuilt, unverified, not for flight.
+Stack check, band gc-a, criterion: no gapping (joints stay closed). Stack length 86.8 mm, station mass 554 g.
+  span 0.0 to 41.1 mm [eps, obc]: 264 g, equivalent mid-span mass 86 g (table limit 148 g), first mode at least 1491 Hz, design 165 g, joint margin 0.99, frequency margin 8.94: pass
+  span 41.1 to 86.8 mm [mtq, radio]: 290 g, equivalent mid-span mass 122 g (table limit 114 g), first mode at least 1021 Hz, design 167 g, joint margin 0.27, frequency margin 5.81: pass
+Station masses given on the command line, not read from a part record: eps 184 g, obc 80 g, mtq 200 g, radio 90 g. The result holds for these masses only.
+The stack is inside the pre-analysed envelope as configured.

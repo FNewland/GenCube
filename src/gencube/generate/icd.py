@@ -83,13 +83,13 @@ def harness_list(design: ResolvedDesign, cat: Catalogue | None = None) -> Doc:
     doc.p("harness.intro")
     by_class: dict[str, list[dict]] = {}
     for h in design.harness:
-        by_class.setdefault(h.get("port_class") or "none", []).append(h)
+        by_class.setdefault(h.get("port_class") or ("coax" if h.get("basis") == "coax" else "none"), []).append(h)
     doc.data["harness"] = []
     known = {p.designator for p in design.parts}
     for port_class in sorted(by_class, key=lambda c: (c == "none", len(c), c)):
         entries = by_class[port_class]
-        definition = classes.get(port_class) if port_class != "none" else None
-        if definition is None:
+        definition = classes.get(port_class) if port_class not in ("none", "coax") else None
+        if definition is None and port_class != "coax":
             definition = next((v for k, v in classes.items() if str(k) == port_class), None)
         if definition is not None:
             doc.blocks.append(("h", 2, Join([port_class, Loc(definition.name)], sep=": ")))
@@ -100,15 +100,20 @@ def harness_list(design: ResolvedDesign, cat: Catalogue | None = None) -> Doc:
             doc.h("harness.no_class_heading")
             doc.p("harness.no_class_note")
             signals = []
+        elif port_class == "coax":
+            doc.h("harness.coax_heading")
+            doc.p("harness.coax_note")
+            signals = []
         else:
             doc.blocks.append(("h", 2, T("harness.unknown_class", cls=port_class)))
             signals = []
         rows = []
         for h in entries:
             ends_known = all(end.split(".")[0] in known for end in (h["from"], h["to"]))
-            rows.append([h["id"], h["from"], h["to"], ", ".join(signals) or T("harness.signals_per_note"), h.get("note") or "",
+            note = h.get("note")
+            rows.append([h["id"], h["from"], h["to"], ", ".join(signals) or T("harness.signals_per_note"), Loc(note) if isinstance(note, dict) else (note or ""),
                          T("common.is_yes") if ends_known else T("harness.end_unknown")])
-            doc.data["harness"].append({"id": h["id"], "from": h["from"], "to": h["to"], "port_class": None if port_class == "none" else port_class,
+            doc.data["harness"].append({"id": h["id"], "from": h["from"], "to": h["to"], "port_class": None if port_class in ("none", "coax") else port_class,
                                         "signals": signals, "note": h.get("note"), "ends_resolved": ends_known})
         doc.table(["col.harness_id", "col.from", "col.to", "col.signals", "col.note", "col.ends_known"], rows)
     if not design.harness:

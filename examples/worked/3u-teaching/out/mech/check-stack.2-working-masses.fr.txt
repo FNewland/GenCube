@@ -1,0 +1,6 @@
+Statut de cette sortie : conception et analyse de matériel ouvert, non construit, non vérifié, pas pour le vol.
+Vérification d'empilement, bande gc-a, critère : sans décollement (les joints restent fermés). Longueur d'empilement 86.8 mm, masse des stations 554 g.
+  portée 0.0 à 86.8 mm [eps, obc, mtq, radio] : 554 g, masse équivalente à mi-portée 293 g (limite de la table 87 g), premier mode d'au moins 233 Hz, calcul à 112 g, marge du joint -0.58, marge en fréquence 0.55 : NON CONFORME
+Masses des stations données sur la ligne de commande, et non lues dans une fiche de pièce : eps 184 g, obc 80 g, mtq 200 g, radio 90 g. Le résultat ne vaut que pour ces masses.
+  -> ajouter une attache intermédiaire à 41.1 mm au-dessus de l'adaptateur d'extrémité inférieur, dans l'intervalle entre obc et mtq
+Avec les 1 attache(s) et 0 plateau(x) attaché(s) proposés ci-dessus, chaque portée est dans l'enveloppe (plus petite marge de joint 0.27).

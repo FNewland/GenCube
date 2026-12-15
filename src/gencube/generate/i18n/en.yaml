@@ -211,6 +211,8 @@ harness:
   platform_port: "Platform side:"
   no_class_heading: "Discrete lines without a port class"
   no_class_note: "Inhibit, switch and other discrete lines. Their wiring is described in the battery and inhibit description."
+  coax_heading: "Coaxial cables"
+  coax_note: "Radio-frequency cables between a radio and its antenna. No port class applies; connector and cable type follow from the two units."
   unknown_class: "Port class {cls} (not in the class table)"
   signals_per_note: "see note"
   end_unknown: "no: an end is not an item of the design"

@@ -98,7 +98,7 @@ python -m gencube.spectrum allocations [--band UHF] [--route amateur]
 python -m gencube.spectrum emission GMSK 9600
 python -m gencube.spectrum import satnogs|ised|itu|iaru FILE
 python -m gencube.spectrum sources
-python -m gencube.spectrum search MISSION [--inputs FILE] [--route standard] [--variant res32_sdm]
+python -m gencube.spectrum search MISSION [--inputs FILE] [--route standard] [--variant res32_sdm] [--use SOURCE=FILE] [--today YYYY-MM-DD]
 python -m gencube.spectrum fields
 ```
 
@@ -111,7 +111,7 @@ The tools use no network. You download the files and import them:
 | ITU | a Space Explorer export, or BR IFIC tables exported to CSV | not redistributed; kept in the private store |
 | IARU | a status page saved from the browser, or a CSV you type | no terms stated; no export exists |
 
-Imported records go to `<private>/spectrum/`. Files under `data/spectrum/samples` are synthetic and serve the tests only.
+Imported records go to `<private>/spectrum/`. Files under `data/spectrum/samples` are synthetic and serve the tests and the worked example only. `--use SOURCE=FILE` reads a file directly, without the store; `--today YYYY-MM-DD` sets the date shown for such a file, so that an output can be reproduced on another day.
 
 `search` lists, for each link of the radio plan, the allocations that fit the route, the service and the direction; checks the necessary bandwidth against the band; counts the imported records in each band and shows the nearest; names the mission paths to write a choice to and the filing fields that choice fills; and ends with what it cannot see. It makes no interference analysis.
 

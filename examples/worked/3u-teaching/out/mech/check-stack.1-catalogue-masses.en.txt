@@ -1,0 +1,10 @@
+Status of this output: open-hardware design and analysis, unbuilt, unverified, not for flight.
+Stack check, band gc-a, criterion: no gapping (joints stay closed). Stack length 86.8 mm, station mass 600 g.
+  span 0.0 to 86.8 mm [eps, obc, mtq, radio]: 600 g, equivalent mid-span mass 311 g (table limit 87 g), first mode at least 225 Hz, design 111 g, joint margin -0.59, frequency margin 0.50: FAIL
+  -> eps: no mass in the part record; 150 g assumed for this run
+  -> obc: no mass in the part record; 150 g assumed for this run
+  -> mtq: no mass in the part record; 150 g assumed for this run
+  -> radio: no mass in the part record; 150 g assumed for this run
+  -> add a mid-stack tie at 41.1 mm above the lower end adapter, in the gap between obc and mtq
+With the 1 tie(s) and 0 tied tray(s) proposed above, every span is inside the envelope (smallest joint margin 0.26).
+Incomplete: at least one station has no recorded mass. Upload the mass and run the check again.

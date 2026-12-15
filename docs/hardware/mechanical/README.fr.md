@@ -32,4 +32,4 @@ python -m gencube.mech --lang fr build                # plans, fiches, liste de 
 
 Code dans `src/gencube/mech/`, tables dans `data/mech/` (chacune avec une clé `schema:`, une source et un niveau de confiance), tests dans `tests/mech/`, fichiers de conception dans `hardware/mechanical/`.
 
-La vérification d'empilement lit les pièces d'empilement d'un fichier de mission dans l'ordre des positions et prend chaque masse dans la fiche de pièce. Une pièce sans masse enregistrée reçoit 150 g pour le calcul et le résultat est marqué incomplet.
+La vérification d'empilement lit les pièces d'empilement d'un fichier de mission dans l'ordre des positions et prend chaque masse dans la fiche de pièce. Une pièce sans masse enregistrée reçoit 150 g pour le calcul et le résultat est marqué incomplet. `--masses`, donné avec un fichier de mission, fournit des masses de travail pour un empilement, dans l'ordre des positions (`?` garde la valeur de la fiche) ; la sortie les nomme et précise que le résultat ne vaut que pour ces masses. La vérification prend les attaches existantes dans `--tie` ; elle ne lit pas une attache inscrite comme pièce dans le fichier de mission.

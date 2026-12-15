@@ -31,6 +31,26 @@ def test_check_stack_from_mission(capsys):
     assert code == 1 and "pack2: no mass in the part record" in out and "add a mid-stack tie" in out
 
 
+def test_check_stack_from_mission_with_working_masses(capsys):
+    """--masses beside a mission file is applied to the stations in position order and named in the output, never dropped."""
+    mission = str(REPO / "examples" / "configurator" / "ref-3u-gc-a.yaml")
+    assert main(["check-stack", mission, "--root", str(REPO)]) == 1
+    plain = capsys.readouterr().out
+    assert "station mass 600 g" in plain and "no mass in the part record" in plain and "Incomplete" in plain
+    assert main(["check-stack", mission, "--root", str(REPO), "--masses", "184,80,200,90"]) == 1
+    out = capsys.readouterr().out
+    assert "station mass 554 g" in out and "eps 184 g, obc 80 g, mtq 200 g, radio 90 g" in out and "these masses only" in out
+    assert "no mass in the part record" not in out and "Incomplete" not in out and "Stack length 86.8 mm" in out
+    # ? keeps the part record, which holds no mass here: the run stays incomplete
+    assert main(["check-stack", mission, "--root", str(REPO), "--masses", "184,?,200,90"]) == 1
+    out = capsys.readouterr().out
+    assert "obc: no mass in the part record" in out and "Incomplete" in out
+    assert main(["--lang", "fr", "check-stack", mission, "--root", str(REPO), "--masses", "184,80"]) == 2
+    assert "une valeur par station" in capsys.readouterr().err
+    assert main(["check-stack", str(REPO / "examples" / "configurator" / "ref-6u-gc-b.yaml"), "--root", str(REPO), "--masses", "100,100"]) == 2
+    assert "--stack" in capsys.readouterr().err
+
+
 def test_missing_file_is_reported(capsys):
     assert main(["check-stack", "no-such-file.yaml", "--root", str(REPO)]) == 2
 

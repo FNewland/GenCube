@@ -1,0 +1,9 @@
+Emission designator: 15K4F1D
+Necessary bandwidth: 15360 Hz
+Formula: Bn = 2M + 2DK, M = B/2, with D = B/4
+Terms: B = 9600, M = 4800, D = 2400, K = 1.2
+Source: Recommendation ITU-R SM.1138-3, Determination of necessary bandwidths including examples for their calculation, 10/2019 (https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1138-3-201910-I!!PDF-E.pdf)
+Confidence of the formula record: derived
+The FSK entry with the deviation of minimum-shift keying (modulation index 0.5, so D = B/4), which gives Bn = 1.6 B. SM.1138-3 as read has no MSK or GMSK entry, so this is a GenCube derivation. Supply the measured occupied bandwidth of the radio when the vendor gives one.
+The bandwidth is rounded up to three significant figures. A vendor's measured occupied bandwidth, when one exists, is the better figure for a filing.
+Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.

@@ -1,0 +1,31 @@
+Build acubesat.obc-adcs.v2-5.gc-a on blank gc-blank-computer (target part acubesat.obc-adcs.v2-5)
+  Unbuilt, unverified, not for flight. A design on paper until a board has been built and tested.
+Link positions:
+  straight  H1-1   -> CAN_A_L
+  straight  H1-3   -> CAN_A_H
+  straight  H1-41  -> I2C_A_SDA
+  straight  H1-43  -> I2C_A_SCL
+  straight  H2-29  -> GND
+  straight  H2-30  -> GND
+  straight  H2-31  -> GND
+  straight  H2-32  -> GND
+  map       H1-47  -> P3V3 fit PM.P3V3.H1-47.a, PM.P3V3.H1-47.b (build label L1)
+  map       H1-48  -> P3V3 fit PM.P3V3.H1-48.a, PM.P3V3.H1-48.b (build label L2)
+  map       H1-49  -> P3V3 fit PM.P3V3.H1-49.a, PM.P3V3.H1-49.b (build label L3)
+  map       H1-50  -> P3V3 fit PM.P3V3.H1-50.a, PM.P3V3.H1-50.b (build label L4)
+  breakout  H2-1   -> J13.CAN_L [S1] fit SM.S1.H2-1, HL.S1.J13_CAN_L
+  breakout  H2-3   -> J13.CAN_H [S2] fit SM.S2.H2-3, HL.S2.J13_CAN_H
+Service lines used: 2 of 8
+  S1: H2-1 to J13.CAN_L
+  S2: H2-3 to J13.CAN_H
+Single-link errors tried in the built state: 1872
+  [cannot be checked] Pin H1-47: the part record gives no voltage for its connection to P3V3; the connection is not checked. Define or upload the voltage range.
+  [cannot be checked] Pin H1-48: the part record gives no voltage for its connection to P3V3; the connection is not checked. Define or upload the voltage range.
+  [cannot be checked] Pin H1-49: the part record gives no voltage for its connection to P3V3; the connection is not checked. Define or upload the voltage range.
+  [cannot be checked] Pin H1-50: the part record gives no voltage for its connection to P3V3; the connection is not checked. Define or upload the voltage range.
+  [warning] 42 single-link errors would put a supply on a signal line. The continuity test before first power-on covers them.
+  [note] Pin H1-47: supply path through links rated 1.0 A (assumed, not measured).
+  [note] Pin H1-48: supply path through links rated 1.0 A (assumed, not measured).
+  [note] Pin H1-49: supply path through links rated 1.0 A (assumed, not measured).
+  [note] Pin H1-50: supply path through links rated 1.0 A (assumed, not measured).
+Result: no error found, but the check is incomplete (see above). Do not solder on this basis.

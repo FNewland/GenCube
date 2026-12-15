@@ -32,4 +32,4 @@ Add `--lang fr` before the command for French output. `check-stack` returns 0 wh
 
 Code in `src/gencube/mech/`, tables in `data/mech/` (each with a `schema:` key, source and confidence), tests in `tests/mech/`, design files in `hardware/mechanical/`.
 
-The stack check reads the stack parts of a mission file in position order and takes each mass from the part record. A part with no recorded mass is given 150 g for the run and the result is marked incomplete.
+The stack check reads the stack parts of a mission file in position order and takes each mass from the part record. A part with no recorded mass is given 150 g for the run and the result is marked incomplete. `--masses` beside a mission file gives working masses for one stack, in position order (`?` keeps the record value); the output names them and says that the result holds for those masses only. The check takes existing ties from `--tie`; it does not read a tie part listed in the mission file.

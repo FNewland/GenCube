@@ -1,0 +1,62 @@
+schema: gencube.generated/1
+document: hazard_summary
+title:
+  en: Hazard summary (skeleton)
+  fr: Synthèse des dangers (trame)
+mission:
+  id: worked-3u-teaching
+  name: 'GenCube worked example: 3U teaching mission'
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  hazards:
+  - id: battery
+    applies: true
+    verification_tests:
+    - fu_battery_acceptance
+    - fu_inhibits
+    status: open
+  - id: rf
+    applies: true
+    verification_tests:
+    - fu_inhibits
+    - fu_functional_final
+    status: open
+  - id: deployables
+    applies: true
+    verification_tests:
+    - qual_deployables
+    - fu_inhibits
+    status: open
+  - id: structure
+    applies: true
+    verification_tests:
+    - qual_random
+    - qual_quasi_static
+    - fu_random
+    status: open
+  - id: materials
+    applies: true
+    verification_tests:
+    - fu_bakeout
+    status: open
+  - id: pressure
+    applies: false
+  - id: magnetic
+    applies: true
+    verification_tests: []
+    status: open
+  stored_energy_wh: 28.8
+  has_propulsion: false
+legal_notice:
+  en: 'Notice: the information on rules, licences and export in this document is not guaranteed. Check it with the authority concerned. Filings and safety documents
+    produced from it are drafts for the regulator or the launch provider to assess.'
+  fr: 'Avis : les renseignements de ce document sur les règles, les licences et l''exportation ne sont pas garantis. Ils doivent être vérifiés auprès de l''autorité
+    concernée. Les dépôts et documents de sécurité qui en sont tirés sont des projets soumis à l''appréciation de l''autorité de régulation ou du fournisseur de lancement.'

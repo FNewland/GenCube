@@ -1,0 +1,9 @@
+Désignation d'émission : 15K4F1D
+Largeur de bande nécessaire : 15360 Hz
+Formule : Bn = 2M + 2DK, M = B/2, with D = B/4
+Termes : B = 9600, M = 4800, D = 2400, K = 1.2
+Source : Recommendation ITU-R SM.1138-3, Determination of necessary bandwidths including examples for their calculation, 10/2019 (https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1138-3-201910-I!!PDF-E.pdf)
+Confiance de la fiche de formule : dérivé
+Entrée FSK avec l'excursion de la modulation à déplacement minimal (indice de modulation 0,5, donc D = B/4), ce qui donne Bn = 1,6 B. La SM.1138-3 telle que lue n'a aucune entrée MSK ou GMSK ; il s'agit donc d'une dérivation de GenCube. Fournir la largeur de bande occupée mesurée de la radio lorsque le fabricant la donne.
+La largeur de bande est arrondie par excès à trois chiffres significatifs. La largeur de bande occupée mesurée par le fabricant, lorsqu'elle existe, convient mieux à un dépôt.
+Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.

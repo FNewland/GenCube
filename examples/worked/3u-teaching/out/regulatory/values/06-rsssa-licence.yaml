@@ -1,0 +1,618 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: rsssa-licence
+title: {en: 'Remote sensing space system operating licence application (RSSSA, Global Affairs Canada)', fr: 'Demande de licence
+    d''exploitation de système de télédétection spatiale (LSTS, Affaires mondiales Canada)'}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: 'yes'
+variant: standard
+summary: {filled: 10, missing: 45, to_write: 7, not_applicable: 0}
+fields:
+  applicant.item_1_name:
+    label: {en: 'Item 1: applicant name', fr: 'Point 1 : nom du demandeur'}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.legal_name
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 1', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.legal_name]
+  applicant.item_1_contact:
+    label: {en: 'Item 1: applicant contact information', fr: 'Point 1 : coordonnées du demandeur'}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.address
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 1', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.address]
+  applicant.item_2_contact_person:
+    label: {en: 'Item 2: proposed contact person', fr: 'Point 2 : personne-ressource proposée'}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.contacts.rsssa.name
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 2', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.contacts.rsssa.name]
+  applicant.item_3_security_forms:
+    label: {en: 'Item 3: security forms for the contact person (TBS/SCT 330-23, 330-47, 330-60 and RCMP form C216-C)', fr: 'Point
+        3 : formulaires de sécurité de la personne-ressource (TBS/SCT 330-23, 330-47, 330-60 et formulaire C216-C de la GRC)'}
+    status: to_write
+    type: attachment
+    scope: organisation
+    from: null
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 3', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+  applicant.item_4_incorporation:
+    label: {en: 'Item 4: incorporation or registration documents (non-government applicants)', fr: 'Point 4 : documents de
+        constitution ou d''enregistrement (demandeurs non gouvernementaux)'}
+    status: missing
+    type: attachment
+    scope: organisation
+    from: organisation.incorporation.number
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 4', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.incorporation.number]
+  applicant.item_4_ceo:
+    label: {en: 'Item 4: chief executive officer and directors', fr: 'Point 4 : chef de la direction et administrateurs'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.ownership.directors
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 4', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.directors]
+  applicant.item_4_officers:
+    label: {en: 'Item 4: officers responsible for operations', fr: 'Point 4 : dirigeants responsables de l''exploitation'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.ownership.operations_officers
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 4', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.operations_officers]
+  applicant.item_4_owners:
+    label: {en: 'Item 4: owners of 10% or more, and controlling persons', fr: 'Point 4 : propriétaires de 10 % ou plus et
+        personnes exerçant le contrôle'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.ownership.owners_10_percent
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 4', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.owners_10_percent]
+  applicant.item_5_secured_creditors:
+    label: {en: 'Item 5: secured creditors', fr: 'Point 5 : créanciers garantis'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.ownership.secured_creditors
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 5', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.secured_creditors]
+  applicant.item_6_creditors:
+    label: {en: 'Item 6: creditors owed more than 5% of total debt', fr: 'Point 6 : créanciers détenant plus de 5 % de la
+        dette totale'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.ownership.creditors_over_5_percent
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 6', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.creditors_over_5_percent]
+  applicant.item_8_records:
+    label: {en: 'Item 8: address where records are kept', fr: 'Point 8 : adresse où les registres sont conservés'}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.records_address
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 8', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.records_address]
+  data_policy.item_7_data_plan:
+    label: {en: 'Item 7: plans for communicating raw data and products, including access for sensed states and any preferred
+        or exclusive access', fr: 'Point 7 : plans de communication des données brutes et des produits, y compris l''accès
+        des États observés et tout accès préférentiel ou exclusif'}
+    status: missing
+    type: long_text
+    scope: mission
+    from: inputs.data_policy.communication_plan
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 7', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.data_policy.communication_plan]
+  system.item_9_system_name:
+    label: {en: 'Item 9: system name', fr: 'Point 9 : nom du système'}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.name
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 9', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 'GenCube worked example: 3U teaching mission'
+  system.item_9_description:
+    label: {en: 'Item 9: system description', fr: 'Point 9 : description du système'}
+    status: filled
+    type: long_text
+    scope: mission
+    from: mission.identity.description
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 9', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: A 3U teaching spacecraft with a team-built camera on a tray. A worked example of the product line; not a flight
+      design.
+  system.item_9_satellites:
+    label: {en: 'Item 9: number of satellites', fr: 'Point 9 : nombre de satellites'}
+    status: filled
+    type: number
+    scope: mission
+    from: inputs.satellites.count
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 9', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 1
+  system.item_9_dates:
+    label: {en: 'Item 9: operational dates', fr: 'Point 9 : dates d''exploitation'}
+    status: missing
+    type: date
+    scope: mission
+    from: inputs.schedule.entry_into_service
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 9', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.schedule.entry_into_service]
+  system.item_9_life:
+    label: {en: 'Item 9: mission life (years)', fr: 'Point 9 : durée de la mission (années)'}
+    status: filled
+    type: number
+    scope: mission
+    from: mission.orbit.lifetime_years
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 9', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 0.5
+  system.item_10_launch_date:
+    label: {en: 'Item 10: launch date', fr: 'Point 10 : date du lancement'}
+    status: filled
+    type: date
+    scope: mission
+    from: mission.launch.date
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 10', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: '2029-06-15'
+  system.item_10_vehicle:
+    label: {en: 'Item 10: launch vehicle', fr: 'Point 10 : lanceur'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.vehicle
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 10', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.launch.vehicle]
+  system.item_10_site:
+    label: {en: 'Item 10: launch site', fr: 'Point 10 : site de lancement'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.site
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 10', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.launch.site]
+  system.item_11_elements:
+    label: {en: 'Item 11: nominal orbit, apogee and perigee altitudes (km)', fr: 'Point 11 : orbite nominale, altitudes de
+        l''apogée et du périgée (km)'}
+    status: filled
+    type: text
+    scope: mission
+    from: computed.orbit.apogee_perigee
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 450 x 450 km
+    origin: computed
+  system.item_11_inclination:
+    label: {en: 'Item 11: inclination (degrees)', fr: 'Point 11 : inclinaison (degrés)'}
+    status: missing
+    type: number
+    scope: mission
+    from: computed.orbit.inclination_deg
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [mission.orbit.inclination_deg]
+    origin: computed
+  system.item_11_tolerances:
+    label: {en: 'Item 11: orbit tolerances', fr: 'Point 11 : tolérances de l''orbite'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.orbit.tolerances
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.orbit.tolerances]
+  system.item_11_period:
+    label: {en: 'Item 11: orbital period (minutes)', fr: 'Point 11 : période orbitale (minutes)'}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.period_min
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 93.59
+    origin: computed
+  system.item_11_repeat:
+    label: {en: 'Item 11: repeat cycle', fr: 'Point 11 : cycle de répétition'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.orbit.repeat_cycle
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.orbit.repeat_cycle]
+  system.item_11_crossing:
+    label: {en: 'Item 11: equator crossing time (sun-synchronous orbit)', fr: 'Point 11 : heure de passage à l''équateur (orbite
+        héliosynchrone)'}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.orbit.ltan
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 11', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: '10:30'
+  disposal.item_12_strategy:
+    label: {en: 'Item 12: debris hazard and mitigation strategy', fr: 'Point 12 : risque lié aux débris et stratégie de réduction'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.debris.mitigation_strategy
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.mitigation_strategy]
+  disposal.item_12_method:
+    label: {en: 'Item 12: disposal method', fr: 'Point 12 : méthode d''élimination'}
+    status: filled
+    type: long_text
+    scope: generic
+    from: inputs.debris.disposal_method
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: Natural decay from 450 km; no propulsion and no disposal device.
+  disposal.item_12_reliability:
+    label: {en: 'Item 12: reliability of the disposal method', fr: 'Point 12 : fiabilité de la méthode d''élimination'}
+    status: missing
+    type: number
+    scope: generic
+    from: inputs.debris.disposal_reliability
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.disposal_reliability]
+  disposal.item_12_duration:
+    label: {en: 'Item 12: duration of disposal (years)', fr: 'Point 12 : durée de l''élimination (années)'}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.debris.post_mission_lifetime_years
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: 3.49
+    origin: computed
+  disposal.item_12_casualty:
+    label: {en: 'Item 12: probability of loss of life', fr: 'Point 12 : probabilité de perte de vie'}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.debris.casualty_probability
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.casualty_probability]
+  disposal.item_12_surviving:
+    label: {en: 'Item 12: debris expected to reach the Earth, and impact area', fr: 'Point 12 : débris susceptibles d''atteindre
+        la Terre et zone d''impact'}
+    status: missing
+    type: long_text
+    scope: mission
+    from: inputs.debris.surviving_debris
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.surviving_debris]
+  disposal.item_12_hazardous:
+    label: {en: 'Item 12: hazardous materials', fr: 'Point 12 : matières dangereuses'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.hazardous_materials
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.platform.hazardous_materials]
+  disposal.item_12_disposal_orbits:
+    label: {en: 'Item 12: disposal orbits', fr: 'Point 12 : orbites d''élimination'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.debris.disposal_orbit
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.disposal_orbit]
+  disposal.item_12_operational_debris:
+    label: {en: 'Item 12: debris from normal operations, break-ups and collisions', fr: 'Point 12 : débris issus de l''exploitation
+        normale, des fragmentations et des collisions'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.debris.operational_debris
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 12', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.debris.operational_debris]
+  technical.item_13_drawing:
+    label: {en: 'Item 13: satellite drawing', fr: 'Point 13 : dessin du satellite'}
+    status: missing
+    type: attachment
+    scope: generic
+    from: inputs.platform.drawing_reference
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.platform.drawing_reference]
+  technical.item_13_data_handling:
+    label: {en: 'Item 13: data handling', fr: 'Point 13 : traitement des données'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.data_handling
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.platform.data_handling]
+  technical.item_13_attitude:
+    label: {en: 'Item 13: navigation and attitude control', fr: 'Point 13 : navigation et commande d''attitude'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.attitude_control
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.platform.attitude_control]
+  technical.item_13_propulsion:
+    label: {en: 'Item 13: propulsion, including disposal propellant', fr: 'Point 13 : propulsion, y compris l''ergol réservé
+        à l''élimination'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.propulsion_description
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.platform.propulsion_description]
+  technical.item_13_sensor_modes:
+    label: {en: 'Item 13: sensor modes', fr: 'Point 13 : modes du capteur'}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.payload_sensor.modes
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.payload_sensor.modes]
+  technical.item_13_resolution:
+    label: {en: 'Item 13: sensor resolution at the mission altitude (m)', fr: 'Point 13 : résolution du capteur à l''altitude
+        de la mission (m)'}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.payload_sensor.resolution_m
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.payload_sensor.resolution_m]
+  technical.item_13_bands:
+    label: {en: 'Item 13: spectral bands and polarisation', fr: 'Point 13 : bandes spectrales et polarisation'}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.payload_sensor.spectral_bands
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.payload_sensor.spectral_bands]
+  technical.item_13_fov:
+    label: {en: 'Item 13: field of view (degrees)', fr: 'Point 13 : champ de vision (degrés)'}
+    status: missing
+    type: number
+    scope: generic
+    from: inputs.payload_sensor.field_of_view_deg
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.payload_sensor.field_of_view_deg]
+  technical.item_13_geolocation:
+    label: {en: 'Item 13: geolocation accuracy and calibration', fr: 'Point 13 : précision de géolocalisation et étalonnage'}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.payload_sensor.geolocation_accuracy
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.payload_sensor.geolocation_accuracy]
+  technical.item_13_delivery_time:
+    label: {en: 'Item 13: minimum time from acquisition to delivery', fr: 'Point 13 : délai minimal entre l''acquisition et
+        la livraison'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.data_policy.minimum_delivery_time
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 13', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.data_policy.minimum_delivery_time]
+  command_protection.items_14_21_plan:
+    label: {en: 'Items 14 to 21: command protection plan (strategy; facilities and locations; block diagrams with station
+        coordinates and masks; uplink architecture, protocols, encryption and key management; command formats and prioritisation;
+        step-by-step flow; personnel, physical and information security; priority-access and interruption measures)', fr: 'Points
+        14 à 21 : plan de protection des commandes (stratégie ; installations et emplacements ; schémas fonctionnels avec
+        coordonnées et masques des stations ; architecture de la liaison montante, protocoles, chiffrement et gestion des
+        clés ; formats et priorités des commandes ; déroulement pas à pas ; sécurité du personnel, des lieux et de l''information
+        ; mesures d''accès prioritaire et d''interruption)'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: organisation.security.command_protection_plan_reference
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, items 14 to 21', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.security.command_protection_plan_reference]
+  command_protection.item_15_facilities:
+    label: {en: 'Item 15: command facilities and their locations', fr: 'Point 15 : installations de commande et leurs emplacements'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.earth_stations[].name
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 15', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.earth_stations.name]
+  command_protection.item_16_ttc_coordinates:
+    label: {en: 'Item 16: telemetry, tracking and command station latitudes', fr: 'Point 16 : latitudes des stations de télémesure,
+        de poursuite et de télécommande'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.earth_stations[].latitude_deg
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 16', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.earth_stations.latitude_deg]
+  command_protection.item_17_uplink:
+    label: {en: 'Item 17: uplink frequencies (MHz)', fr: 'Point 17 : fréquences de liaison montante (MHz)'}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.uplinks[].frequency_mhz
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 17', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: {ttc: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  data_protection.items_22_29_plan:
+    label: {en: 'Items 22 to 29: data protection plan (strategy; facilities; block diagrams with ground station coordinates
+        and masks; downlink architecture, encryption and key management; raw data and product formats and processing that
+        alters image quality; flow diagram; protective measures; measures to honour licence restrictions)', fr: 'Points 22
+        à 29 : plan de protection des données (stratégie ; installations ; schémas fonctionnels avec coordonnées et masques
+        des stations au sol ; architecture de la liaison descendante, chiffrement et gestion des clés ; formats des données
+        brutes et des produits et traitements modifiant la qualité de l''image ; diagramme de flux ; mesures de protection
+        ; mesures de respect des restrictions de la licence)'}
+    status: missing
+    type: long_text
+    scope: generic
+    from: organisation.security.data_protection_plan_reference
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, items 22 to 29', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.security.data_protection_plan_reference]
+  data_protection.item_25_downlink:
+    label: {en: 'Item 25: downlink frequencies (MHz)', fr: 'Point 25 : fréquences de liaison descendante (MHz)'}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.downlinks[].frequency_mhz
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 25', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  data_protection.item_30_combined:
+    label: {en: 'Item 30: one combined command and data protection plan (option)', fr: 'Point 30 : plan unique de protection
+        des commandes et des données (option)'}
+    status: missing
+    type: boolean
+    scope: organisation
+    from: organisation.security.combined_plan
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 30', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.security.combined_plan]
+    optional: true
+  participants.item_31_affiliates:
+    label: {en: 'Item 31: affiliated entities and their roles', fr: 'Point 31 : entités affiliées et leurs rôles'}
+    status: missing
+    type: list
+    scope: mission
+    from: organisation.ownership.affiliated_entities
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 31', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [organisation.ownership.affiliated_entities]
+  participants.item_32_participants:
+    label: {en: 'Item 32: system participants (for example a third-party ground station operator), with facilities and a copy
+        of each agreement', fr: 'Point 32 : participants au système (par exemple un exploitant tiers de station au sol), avec
+        leurs installations et une copie de chaque entente'}
+    status: missing
+    type: list
+    scope: mission
+    from: inputs.data_policy.system_participants
+    source: {document: 'Remote Sensing Space Systems Regulations, SOR/2007-66, Schedule 1, Not amended since 2007', clause: 'Schedule
+        1, item 32', url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-66/FullText.html', confidence: confirmed}
+    complete_at: [inputs.data_policy.system_participants]
+  supporting.disposal_plan:
+    label: {en: 'System disposal plan with guarantee arrangements (Act, section 9)', fr: 'Plan d''élimination du système avec
+        les arrangements de garantie (Loi, article 9)'}
+    status: to_write
+    type: attachment
+    scope: mission
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+  supporting.ised_licence:
+    label: {en: ISED radiocommunication licence (reference), fr: Licence de radiocommunication d'ISDE (référence)}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.ised_space_station.reference
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.filings.ised_space_station.reference]
+  supporting.itu_registration:
+    label: {en: ITU registration (reference), fr: Enregistrement UIT (référence)}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.itu_api.reference
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.filings.itu_api.reference]
+  supporting.encryption_methodology:
+    label: {en: Encryption methodology, fr: Méthode de chiffrement}
+    status: to_write
+    type: attachment
+    scope: generic
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+  supporting.network_plan:
+    label: {en: Network plan and equipment list, fr: Plan du réseau et liste des équipements}
+    status: to_write
+    type: attachment
+    scope: generic
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+  supporting.station_drawings:
+    label: {en: 'Ground station drawings, municipal permits, environmental approval', fr: 'Dessins des stations au sol, permis
+        municipaux, approbation environnementale'}
+    status: to_write
+    type: attachment
+    scope: generic
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+  supporting.eula:
+    label: {en: End-user licence agreement, fr: Contrat de licence d'utilisateur final}
+    status: to_write
+    type: attachment
+    scope: mission
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}
+  supporting.data_disposal_plan:
+    label: {en: Data disposal plan, fr: Plan de disposition des données}
+    status: to_write
+    type: attachment
+    scope: generic
+    from: null
+    source: {document: 'RSSSA operating licence application guide, Version 2.1, 16 October 2023', clause: 'Guide, Annex A',
+      url: 'https://www.international.gc.ca/world-monde/assets/pdfs/issues_development-enjeux_developpement/rsssa-guide-eng.pdf',
+      confidence: confirmed}

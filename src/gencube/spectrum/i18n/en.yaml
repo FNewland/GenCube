@@ -164,6 +164,7 @@ cli:
     route: "route to search; otherwise the route recommended for the mission"
     variant: "res32_sdm adds the short-duration mission rows"
     use: "read a file directly instead of the store: source=path (repeatable)"
+    today: "date shown for files read with --use, YYYY-MM-DD (default: today)"
     format: "output format"
     output: "output file"
     fields: "list the filing fields a frequency choice fills"

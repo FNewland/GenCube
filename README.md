@@ -22,7 +22,7 @@ This repository holds the shared core and the packages built on it. Every result
 | `schemas/` | JSON Schemas of every file type |
 | `data/` | Backbone profiles GC-A and GC-B, port classes, payload contracts, envelope tables, provider levels, regulatory and mechanical data |
 | `catalogue/` | Public part records: open-hardware designs with pin tables, GenCube mechanical parts, and headline records of commercial parts |
-| `examples/` | Mission files, the three reference configurations with their reports, and examples per package |
+| `examples/` | Mission files, the three reference configurations with their reports, and examples per package. `examples/worked/3u-teaching/` takes one mission through the whole chain, with the commands (`RUN.md`) and what the results show (`FINDINGS.md`) |
 | `tools/` | Seed and documentation tools |
 | `docs/` | `CORE_SCHEMA.md`, `DATA_TIERS.md`, `CONTRIBUTING.md`, `BUILD_BRIEF.md`, and one folder per package |
 

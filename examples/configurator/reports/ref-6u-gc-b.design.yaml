@@ -734,8 +734,8 @@ harness:
   port_class_name: null
   signals: []
   unit_connector: null
-  platform_end: obc
-  platform_end_basis: proposed
+  platform_end: null
+  platform_end_basis: to_assign
   slot: +Z end
   quantity: 1
   pin_data: define_or_upload

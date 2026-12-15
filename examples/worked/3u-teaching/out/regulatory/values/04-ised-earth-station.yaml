@@ -1,0 +1,516 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: ised-earth-station
+title: {en: 'Earth station spectrum licence and site approval (ISED, CPC-2-6-01)', fr: 'Licence de spectre de station terrienne
+    et approbation de site (ISDE, CPC-2-6-01)'}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: undecided
+variant: standard
+summary: {filled: 7, missing: 39, to_write: 2, not_applicable: 0}
+fields:
+  licence.applicant_name:
+    label: {en: Applicant (legal name), fr: Demandeur (dénomination sociale)}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.legal_name
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.legal_name]
+  licence.contact_name:
+    label: {en: Contact person, fr: Personne-ressource}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.contacts.regulatory.name
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.contacts.regulatory.name]
+  licence.contact_email:
+    label: {en: Contact email, fr: Courriel de la personne-ressource}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.contacts.regulatory.email
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.contacts.regulatory.email]
+  licence.incorporation_certificate:
+    label: {en: Certificate of incorporation, fr: Certificat de constitution}
+    status: missing
+    type: attachment
+    scope: organisation
+    from: organisation.incorporation.number
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.incorporation.number]
+  licence.operator_agreement:
+    label: {en: Confirmation from the satellite operator of an agreement to communicate, fr: 'Confirmation, par l''exploitant
+        du satellite, d''une entente de communication'}
+    status: to_write
+    type: attachment
+    scope: mission
+    from: null
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+  licence.developmental:
+    label: {en: Developmental licence or not, fr: Licence de développement ou non}
+    status: filled
+    type: boolean
+    scope: mission
+    from: computed.route.developmental
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: true
+    origin: computed
+  licence.start_date:
+    label: {en: Start date, fr: Date de début}
+    status: missing
+    type: date
+    scope: mission
+    from: inputs.schedule.earth_station_start
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [inputs.schedule.earth_station_start]
+  licence.term:
+    label: {en: Term requested, fr: Durée demandée}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.schedule.earth_station_term
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [inputs.schedule.earth_station_term]
+  licence.satellite_name:
+    label: {en: Satellite or constellation name, fr: Nom du satellite ou de la constellation}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.name
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: 'GenCube worked example: 3U teaching mission'
+  licence.frequency_lower:
+    label: {en: Lower frequency limit of each link (MHz), fr: Limite inférieure de fréquence de chaque liaison (MHz)}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.links[].frequency_low_mhz
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  licence.frequency_upper:
+    label: {en: Upper frequency limit of each link (MHz), fr: Limite supérieure de fréquence de chaque liaison (MHz)}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.links[].frequency_high_mhz
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Licence', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  site.station_name:
+    label: {en: Station name, fr: Nom de la station}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].name
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.name]
+  site.municipality:
+    label: {en: Municipality, fr: Municipalité}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].municipality
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.municipality]
+  site.address:
+    label: {en: Address or site name, fr: Adresse ou nom du site}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].address
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.address]
+  site.itu_class:
+    label: {en: ITU class of station, fr: Classe de station UIT}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].itu_class_of_station
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.itu_class_of_station]
+  site.latitude:
+    label: {en: 'Latitude, WGS84, to 0.1 second', fr: 'Latitude, WGS84, à 0,1 seconde près'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].latitude_deg
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.latitude_deg]
+  site.longitude:
+    label: {en: 'Longitude, WGS84, to 0.1 second', fr: 'Longitude, WGS84, à 0,1 seconde près'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].longitude_deg
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.longitude_deg]
+  site.ground_elevation:
+    label: {en: Ground elevation (m), fr: Altitude du sol (m)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].ground_elevation_m
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.ground_elevation_m]
+  site.operating_radius:
+    label: {en: 'Operating radius, for a transportable station (km)', fr: 'Rayon d''exploitation, pour une station transportable
+        (km)'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].operating_radius_km
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.operating_radius_km]
+    applicability: undecided
+  site.associated_space_station:
+    label: {en: Associated space station, fr: Station spatiale associée}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.name
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Site', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: 'GenCube worked example: 3U teaching mission'
+  antenna.centre_height:
+    label: {en: Antenna centre height (m), fr: Hauteur du centre de l'antenne (m)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.centre_height_m
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.centre_height_m]
+  antenna.azimuth_range:
+    label: {en: Azimuth range (degrees), fr: Plage d'azimut (degrés)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.azimuth_range_deg
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.azimuth_range_deg]
+  antenna.elevation_range:
+    label: {en: Elevation range (degrees); upper limits for a non-geostationary system, fr: Plage d'élévation (degrés) ; limites
+        supérieures pour un système non géostationnaire}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.elevation_range_deg
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.elevation_range_deg]
+  antenna.diameter:
+    label: {en: Antenna diameter (m), fr: Diamètre de l'antenne (m)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.diameter_m
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.diameter_m]
+  antenna.tx_gain:
+    label: {en: Transmit gain (dBi), fr: Gain d'émission (dBi)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.tx_gain_dbi
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.tx_gain_dbi]
+  antenna.rx_gain:
+    label: {en: Receive gain (dBi), fr: Gain de réception (dBi)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.rx_gain_dbi
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.rx_gain_dbi]
+  antenna.beamwidth:
+    label: {en: Half-power beamwidth (degrees), fr: Ouverture du faisceau à mi-puissance (degrés)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.beamwidth_deg
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.beamwidth_deg]
+  antenna.pattern:
+    label: {en: ITU reference pattern or measured diagram, fr: Diagramme de référence UIT ou diagramme mesuré}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.pattern
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Antenna', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.pattern]
+  radio.carrier_frequency:
+    label: {en: Carrier frequency of each link (MHz), fr: Fréquence porteuse de chaque liaison (MHz)}
+    status: missing
+    type: list
+    scope: mission
+    from: mission.radio_plan[].frequency_mhz
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    spectrum: frequency
+  radio.polarisation:
+    label: {en: Polarisation of each link, fr: Polarisation de chaque liaison}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].polarisation
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.polarisation, inputs.links.data-down.polarisation]
+  radio.occupied_bandwidth:
+    label: {en: Occupied bandwidth of each link (kHz), fr: Largeur de bande occupée de chaque liaison (kHz)}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.links[].bandwidth_khz
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: 15.36, data-down: 2000.0}
+    origin: computed
+    spectrum: bandwidth
+  radio.emission_designator:
+    label: {en: Emission designator of each link, fr: Désignation d'émission de chaque liaison}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.links[].emission_designator
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: 15K4F1D, data-down: 2M00G1D}
+    origin: computed
+    spectrum: emission
+  radio.modulation:
+    label: {en: Modulation of each link, fr: Modulation de chaque liaison}
+    status: filled
+    type: list
+    scope: generic
+    from: inputs.links[].modulation
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: GMSK, data-down: QPSK}
+  radio.bit_rate:
+    label: {en: Bit rate of each link (bit/s), fr: Débit binaire de chaque liaison (bit/s)}
+    status: filled
+    type: list
+    scope: generic
+    from: inputs.links[].data_rate_bps
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    value: {ttc: 9600.0, data-down: 1000000.0}
+  radio.station_tx_power:
+    label: {en: Station transmitter power (W), fr: Puissance de l'émetteur de la station (W)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].radio.tx_power_w
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.radio.tx_power_w]
+  radio.station_power_density:
+    label: {en: Station power density limit, fr: Limite de densité de puissance de la station}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].radio.power_density_dbw_hz
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.radio.power_density_dbw_hz]
+  radio.noise_temperature:
+    label: {en: Receiver system noise temperature (K), fr: Température de bruit du système de réception (K)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].radio.noise_temperature_k
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.radio.noise_temperature_k]
+  radio.c_n:
+    label: {en: Carrier-to-noise ratio (dB), fr: Rapport porteuse sur bruit (dB)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].radio.c_n_db
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Transmitter/receiver', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.radio.c_n_db]
+  coordination.nature_of_service:
+    label: {en: Nature of service, fr: Nature du service}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].nature_of_service
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Coordination', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.nature_of_service]
+  coordination.coordination_area:
+    label: {en: 'Coordination area diagrams, if available', fr: 'Diagrammes de la zone de coordination, s''ils existent'}
+    status: to_write
+    type: attachment
+    scope: generic
+    from: null
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Coordination', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+  attestations.srsp_101:
+    label: {en: 'Attestation: SRSP-101', fr: 'Attestation : PNRH-101'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.srsp_101
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.srsp_101]
+  attestations.srsp_102:
+    label: {en: 'Attestation: SRSP-102', fr: 'Attestation : PNRH-102'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.srsp_102
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.srsp_102]
+  attestations.safety_code_6:
+    label: {en: 'Attestation: Safety Code 6 (radio-frequency exposure)', fr: 'Attestation : Code de sécurité 6 (exposition
+        aux radiofréquences)'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.safety_code_6
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.safety_code_6]
+  attestations.land_use:
+    label: {en: 'Attestation: CPC-2-0-03 land-use consultation, with land-use approval before site approval', fr: 'Attestation
+        : consultation sur l''utilisation du sol selon la CPC-2-0-03, avec l''approbation d''utilisation du sol avant l''approbation
+        du site'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.cpc_2_0_03_land_use
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.cpc_2_0_03_land_use]
+  attestations.engineer_certification:
+    label: {en: Technical data certified by a provincially licensed engineer, fr: Données techniques certifiées par un ingénieur
+        titulaire d'un permis provincial}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.engineer_certification
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.engineer_certification]
+  attestations.emc_study:
+    label: {en: Electromagnetic compatibility study, fr: Étude de compatibilité électromagnétique}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.emc_study
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.emc_study]
+  attestations.impact_assessment:
+    label: {en: 'Attestation: Impact Assessment Act', fr: 'Attestation : Loi sur l''évaluation d''impact'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.impact_assessment
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.impact_assessment]
+  attestations.aeronautical:
+    label: {en: 'Attestation: Transport Canada and NAV CANADA', fr: 'Attestation : Transports Canada et NAV CANADA'}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].attestations.transport_canada_nav_canada
+    source: {document: 'CPC-2-6-01, Spectrum licences and site approvals for earth stations requiring site approval, Issue
+        6, September 2023', clause: 'Annex A, Attestations', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/289',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.attestations.transport_canada_nav_canada]

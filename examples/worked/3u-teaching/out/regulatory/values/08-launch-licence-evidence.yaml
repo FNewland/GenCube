@@ -1,0 +1,166 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: launch-licence-evidence
+title: {en: Licence-evidence letter for the launch provider, fr: Lettre d'attestation des licences pour le fournisseur de
+    lancement}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: 'yes'
+variant: standard
+summary: {filled: 2, missing: 13, to_write: 1, not_applicable: 0}
+fields:
+  parties.operator:
+    label: {en: Satellite operator, fr: Exploitant du satellite}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.legal_name
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: 'Research note 03, deliverables', confidence: second_hand}
+    complete_at: [organisation.legal_name]
+  parties.signing_officer:
+    label: {en: Signing officer, fr: Signataire}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.contacts.signing_officer.name
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: 'Research note 03, deliverables', confidence: second_hand}
+    complete_at: [organisation.contacts.signing_officer.name]
+  parties.satellite_name:
+    label: {en: Satellite name, fr: Nom du satellite}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.name
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: 'Research note 03, deliverables', confidence: second_hand}
+    value: 'GenCube worked example: 3U teaching mission'
+  parties.launch_provider:
+    label: {en: Launch provider or aggregator, fr: Fournisseur de lancement ou regroupeur}
+    status: missing
+    type: text
+    scope: mission
+    from: mission.launch.provider
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: 'Research note 03, deliverables', confidence: second_hand}
+    complete_at: [mission.launch.provider]
+  parties.launch_date:
+    label: {en: Planned launch date, fr: Date de lancement prévue}
+    status: filled
+    type: date
+    scope: mission
+    from: mission.launch.date
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: 'Research note 03, deliverables', confidence: second_hand}
+    value: '2029-06-15'
+  evidence.ised_space_licence:
+    label: {en: 'National radio licence for the satellite (ISED): reference and date', fr: 'Licence radio nationale du satellite
+        (ISDE) : référence et date'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.ised_space_station.reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.ised_space_station.reference]
+  evidence.ised_space_status:
+    label: {en: Status of the ISED licence, fr: État de la licence d'ISDE}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.ised_space_station.status
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.ised_space_station.status]
+  evidence.itu_filing:
+    label: {en: 'ITU filing: reference and status', fr: 'Dépôt UIT : référence et état'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.itu_api.reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.itu_api.reference]
+  evidence.iaru_letter:
+    label: {en: 'IARU coordination letter: reference and date', fr: 'Lettre de coordination de l''IARU : référence et date'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.iaru_coordination.reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.iaru_coordination.reference]
+    applicability: undecided
+  evidence.rsssa_licence:
+    label: {en: 'Remote sensing licence: reference and date', fr: 'Licence de télédétection : référence et date'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.rsssa_licence.reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.rsssa_licence.reference]
+  evidence.earth_station_licence:
+    label: {en: 'Earth station licence: reference', fr: 'Licence de station terrienne : référence'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.ised_earth_station.reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.filings.ised_earth_station.reference]
+    applicability: undecided
+  evidence.frequencies:
+    label: {en: 'Transmit frequencies (MHz), per link', fr: 'Fréquences d''émission (MHz), par liaison'}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.downlinks[].frequency_mhz
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  evidence.transmitter_survey:
+    label: {en: 'Transmitter survey: power (W), per link', fr: 'Relevé des émetteurs : puissance (W), par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].tx_power_w
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.tx_power_w, inputs.links.data-down.tx_power_w]
+  evidence.ssa_registration:
+    label: {en: Space situational awareness registration, fr: Inscription à un service de connaissance de la situation spatiale}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.ssa.registration_reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [organisation.ssa.registration_reference]
+  evidence.debris_assessment:
+    label: {en: Debris assessment reference, fr: Référence de l'évaluation des débris}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.debris.report_reference
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: CDS 2.4.1; SpaceX Appendix F; research note 03, confidence: second_hand}
+    complete_at: [inputs.debris.report_reference]
+  signature.signature:
+    label: {en: 'Signature and date, per launch', fr: 'Signature et date, pour chaque lancement'}
+    status: to_write
+    type: signature
+    scope: mission
+    from: null
+    source: {document: 'SpaceX Rideshare Payload User''s Guide, Appendix F (payload licensing certification letter) and Appendix
+        G, Table G-3; CubeSat Design Specification 2.4.1', clause: SpaceX Appendix F, confidence: second_hand}

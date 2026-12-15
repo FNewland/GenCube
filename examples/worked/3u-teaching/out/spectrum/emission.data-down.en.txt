@@ -1,0 +1,9 @@
+Emission designator: 2M00G1D
+Necessary bandwidth: 2e+06 Hz
+Formula: Bn = 2RK / log2(S)
+Terms: R = 2e+06, S = 4, K = 1
+Source: Recommendation ITU-R SM.1138-3, Determination of necessary bandwidths including examples for their calculation, 10/2019 (https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1138-3-201910-I!!PDF-E.pdf)
+Confidence of the formula record: assumed
+Recorded from general knowledge of the digital entries of SM.1138; the part of the Recommendation that holds it was not retrieved at build time. Check before use, or enter the bandwidth directly.
+The bandwidth is rounded up to three significant figures. A vendor's measured occupied bandwidth, when one exists, is the better figure for a filing.
+Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.

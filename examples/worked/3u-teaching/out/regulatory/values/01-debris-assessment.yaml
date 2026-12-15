@@ -1,0 +1,187 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: debris-assessment
+title: {en: Debris mitigation assessment against Decision SMSE-009-26 (input to the ISED application), fr: Évaluation de la
+    réduction des débris au regard de la décision SMSE-009-26 (intrant de la demande à ISDE)}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: 'yes'
+variant: standard
+summary: {filled: 7, missing: 11, to_write: 0, not_applicable: 0}
+fields:
+  inputs.smallest_dimension:
+    label: {en: 'Smallest dimension, deployables excluded (cm)', fr: 'Plus petite dimension, éléments déployables exclus (cm)'}
+    status: filled
+    type: number
+    scope: generic
+    from: computed.platform.smallest_dimension_cm
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D9,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: 10.0
+    origin: computed
+  inputs.apogee:
+    label: {en: Apogee altitude (km), fr: Altitude de l'apogée (km)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.apogee_km
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D15,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: 450.0
+    origin: computed
+  inputs.mass:
+    label: {en: Mass (kg), fr: Masse (kg)}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.platform.mass_kg
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D3,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.platform.mass_kg]
+  inputs.area_to_mass:
+    label: {en: Area-to-mass ratio (m2/kg), fr: Rapport surface sur masse (m2/kg)}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.platform.area_to_mass_m2_per_kg
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D3,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.platform.area_to_mass_m2_per_kg]
+  inputs.propulsion:
+    label: {en: Active propulsion fitted, fr: Propulsion active installée}
+    status: filled
+    type: boolean
+    scope: generic
+    from: inputs.platform.propulsion
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D15,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: false
+  inputs.orbital_lifetime:
+    label: {en: Orbital lifetime from deployment (years), fr: Durée de vie orbitale depuis le déploiement (années)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.debris.orbital_lifetime_years
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D10,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: 3.99
+    origin: computed
+  inputs.post_mission_lifetime:
+    label: {en: Time in orbit after end of operational life (years), fr: Durée en orbite après la fin de la vie opérationnelle
+        (années)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.debris.post_mission_lifetime_years
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D10,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: 3.49
+    origin: computed
+  inputs.lifetime_basis:
+    label: {en: 'Basis of the lifetime figures (computed by the analysis, or declared)', fr: 'Origine des durées de vie (calculées
+        par l''analyse, ou déclarées)'}
+    status: filled
+    type: long_text
+    scope: mission
+    from: computed.debris.basis_text
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D10,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: 'Computed: orbital lifetime 3.99 years from gencube.analysis (solar activity case low, the longest), less an operational
+      life of 0.5 years.'
+    origin: computed
+  inputs.disposal_method:
+    label: {en: Disposal method, fr: Méthode d'élimination}
+    status: filled
+    type: long_text
+    scope: generic
+    from: inputs.debris.disposal_method
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D10,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    value: Natural decay from 450 km; no propulsion and no disposal device.
+  inputs.disposal_reliability:
+    label: {en: Probability of successful disposal, fr: Probabilité de réussite de l'élimination}
+    status: missing
+    type: number
+    scope: generic
+    from: inputs.debris.disposal_reliability
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D11,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.disposal_reliability]
+  inputs.collision_probability_large:
+    label: {en: 'Collision probability, objects larger than 10 cm', fr: 'Probabilité de collision, objets de plus de 10 cm'}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.debris.collision_probability_large
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D6,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.collision_probability_large]
+  inputs.collision_probability_small:
+    label: {en: 'Collision probability, smaller debris', fr: 'Probabilité de collision, débris plus petits'}
+    status: missing
+    type: number
+    scope: mission
+    from: inputs.debris.collision_probability_small
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D7,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.collision_probability_small]
+  inputs.objects_within_30km:
+    label: {en: Planned and operating satellites within 30 km of the orbit, fr: Satellites prévus et en service à moins de
+        30 km de l'orbite}
+    status: missing
+    type: long_text
+    scope: mission
+    from: inputs.debris.objects_within_30km
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D1,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.objects_within_30km]
+  inputs.tool:
+    label: {en: Tool and version used, fr: Outil et version utilisés}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.debris.tool
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: 'D1,
+        D7', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.tool]
+  inputs.conjunction_procedures:
+    label: {en: Conjunction procedures and thresholds, fr: Procédures de conjonction et seuils}
+    status: missing
+    type: long_text
+    scope: organisation
+    from: organisation.conjunction_procedures
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D8,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [organisation.conjunction_procedures]
+  inputs.alternative_measures:
+    label: {en: Alternative measures without propulsion, fr: Mesures de rechange sans propulsion}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.debris.alternative_measures
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: D8,
+      url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [inputs.debris.alternative_measures]
+  inputs.ssa_provider:
+    label: {en: Space situational awareness service, fr: Service de connaissance de la situation spatiale}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.ssa.provider
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: 'D4,
+        D5', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [organisation.ssa.provider]
+  inputs.contact_24_7:
+    label: {en: 24/7 contact, fr: Personne joignable en tout temps}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.contacts.operations_24_7.name
+    source: {document: 'Decision on debris mitigation licensing requirements and conditions, SMSE-009-26, April 2026', clause: 'D4,
+        D5', url: 'https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486', confidence: confirmed}
+    complete_at: [organisation.contacts.operations_24_7.name]

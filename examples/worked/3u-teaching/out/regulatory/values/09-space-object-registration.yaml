@@ -1,0 +1,151 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: space-object-registration
+title: {en: 'Space object registration (Canadian Space Agency, for the United Nations Register)', fr: 'Immatriculation de
+    l''objet spatial (Agence spatiale canadienne, pour le registre des Nations Unies)'}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: 'yes'
+variant: standard
+summary: {filled: 6, missing: 6, to_write: 1, not_applicable: 0}
+fields:
+  convention.launching_state:
+    label: {en: Launching State or States, fr: État ou États de lancement}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.launching_states
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [inputs.launch.launching_states]
+  convention.designator:
+    label: {en: Designator or registration number, fr: Indicatif ou numéro d'immatriculation}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.international_designator
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [inputs.launch.international_designator]
+  convention.name:
+    label: {en: Name of the space object, fr: Nom de l'objet spatial}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.name
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: 'GenCube worked example: 3U teaching mission'
+  convention.launch_date:
+    label: {en: Date of launch, fr: Date du lancement}
+    status: filled
+    type: date
+    scope: mission
+    from: mission.launch.date
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: '2029-06-15'
+  convention.launch_territory:
+    label: {en: Territory or location of launch, fr: Territoire ou lieu du lancement}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.site
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [inputs.launch.site]
+  convention.nodal_period:
+    label: {en: Nodal period (minutes), fr: Période nodale (minutes)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.period_min
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: 93.59
+    origin: computed
+  convention.inclination:
+    label: {en: Inclination (degrees), fr: Inclinaison (degrés)}
+    status: missing
+    type: number
+    scope: mission
+    from: computed.orbit.inclination_deg
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [mission.orbit.inclination_deg]
+    origin: computed
+  convention.apogee:
+    label: {en: Apogee (km), fr: Apogée (km)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.apogee_km
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: 450.0
+    origin: computed
+  convention.perigee:
+    label: {en: Perigee (km), fr: Périgée (km)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.perigee_km
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: 450.0
+    origin: computed
+  convention.general_function:
+    label: {en: General function of the space object, fr: Fonction générale de l'objet spatial}
+    status: filled
+    type: long_text
+    scope: mission
+    from: mission.identity.description
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: 'Registration Convention, Article IV', url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    value: A 3U teaching spacecraft with a team-built camera on a tray. A worked example of the product line; not a flight
+      design.
+  additional.operator:
+    label: {en: Owner or operator, fr: Propriétaire ou exploitant}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.legal_name
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: UN General Assembly resolution 62/101, url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [organisation.legal_name]
+  additional.launch_vehicle:
+    label: {en: Launch vehicle, fr: Lanceur}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.launch.vehicle
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: UN General Assembly resolution 62/101, url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    complete_at: [inputs.launch.vehicle]
+  additional.change_of_status:
+    label: {en: 'Change of status (end of operations, decay)', fr: 'Changement de statut (fin d''exploitation, rentrée)'}
+    status: to_write
+    type: text
+    scope: mission
+    from: null
+    source: {document: 'Convention on Registration of Objects Launched into Outer Space, Article IV; UN General Assembly resolution
+        62/101; model form UNOOSA/REG/FRM/1', clause: UN General Assembly resolution 62/101, url: 'https://www.unoosa.org/oosa/en/spaceobjectregister/resources/index.html',
+      confidence: second_hand}
+    optional: true

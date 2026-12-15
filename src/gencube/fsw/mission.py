@@ -263,14 +263,17 @@ def generate_mission(mission_path: str | Path, out_dir: str | Path, cat: Catalog
     missing = [{"designator": u.designator, "part": u.part, "status": u.status, "needs": u.needs} for u in units if u.model is None]
     summary = {"schema": "gencube.fsw.report/1", "mission": mission.id, "language": lang, "private_records_used": private,
                "units_generated": len(ready), "units_without_record": missing, "stand_ins": [u.designator for u in ready if u.stand_in],
-               "incomplete": bool(missing) or any(u.needs for u in ready), "needs": {u.designator: u.needs for u in ready if u.needs},
+               # a stand-in record describes no real unit, so a configuration that uses one is incomplete
+               "incomplete": bool(missing) or any(u.needs for u in ready) or any(u.stand_in for u in ready), "needs": {u.designator: u.needs for u in ready if u.needs},
                "validation": reports, "hand_written_hooks": len(hooks), "fpp_check": fpp_result,
                "compiled": False, "note": "Generated FPP is checked with fpp-check only when --fprime-root is given. Generated C++ is not compiled by the generator."}
     write_yaml(out / "report.yaml", summary, head)
     readme = [f"# {t('fsw.readme.title', lang, mission=mission.identity.name)}", "", t("fsw.readme.intro", lang, generator=GENERATOR, mission=Path(mission_path).name), ""]
     for name in ("units.yaml", "mode_table.yaml", "fdir_limits.yaml", "housekeeping.yaml", "dictionary.yaml", "pus_mapping.yaml", "xtce", "fprime", "simulators", "HOOKS.md", "report.yaml"):
         readme.append(f"- `{name}`: {t('fsw.readme.file.' + name.split('.')[0].lower(), lang)}")
-    readme += ["", t("fsw.readme.incomplete", lang, count=len(missing)) if missing else t("fsw.readme.complete", lang)]
+    stand_ins = [u.designator for u in ready if u.stand_in]
+    readme += ["", t("fsw.readme.incomplete", lang, count=len(missing)) if missing
+               else t("fsw.readme.stand_in_incomplete", lang, count=len(stand_ins)) if stand_ins else t("fsw.readme.complete", lang)]
     readme += [f"- {m['designator']} ({m['part']}): {'; '.join(m['needs']) or m['status']}" for m in missing]
     if any(u.stand_in for u in ready):
         readme += ["", t("fsw.readme.stand_in", lang, units=", ".join(u.designator for u in ready if u.stand_in))]

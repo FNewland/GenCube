@@ -1,0 +1,40 @@
+# Adapter build proposed by gencube.configurator. A draft: not verified.
+schema: gencube.adapter/1
+id: libre-space.satnogs-comms.v0-3.gc-a
+blank: load_board
+target_part: libre-space.satnogs-comms.v0-3
+profile: GC-A
+provenance: {confidence: derived, note: Draft written by the stack check; not verified.}
+mapping:
+- {function: CAN_A_L, backbone_pin: H1-1, board_pin: H1-1}
+- {function: CAN_A_H, backbone_pin: H1-3, board_pin: H1-3}
+- {function: I2C_B_SCL, backbone_pin: H1-21, board_pin: H1-21}
+- {function: I2C_B_SDA, backbone_pin: H1-23, board_pin: H1-23}
+- {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+- {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+- {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+- {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+- {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+- {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+- {function: VBAT, backbone_pin: H2-45, board_pin: H2-45}
+- {function: VBAT, backbone_pin: H2-46, board_pin: H2-46}
+blocked_pins: [H1-2, H1-4, H1-5, H1-6, H1-7, H1-8, H1-9, H1-10, H1-11, H1-12, H1-13, H1-15, H1-22, H1-24, H1-33, H1-34, H2-11,
+  H2-12]
+checks_required:
+- {en: Check the board's pin table against the vendor document before the adapter is built., fr: Vérifier le brochage de la
+    carte par rapport au document du fabricant avant de fabriquer l'adaptateur.}
+- {en: 'Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.', fr: 'Essai de
+    continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.'}
+- {en: 'Before the catalogue board is fitted: power the stack with the adapter alone and measure 5 V, 3.3 V and the battery
+    bus at the adapter''s board-side pins. Every pin that is not mapped must read open.', fr: 'Avant de monter la carte du
+    catalogue : alimenter l''empilement avec l''adaptateur seul et mesurer le 5 V, le 3,3 V et le bus batterie sur les broches
+    de l''adaptateur côté carte. Toute broche non reliée doit être ouverte.'}
+- {en: 'With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one pull-up
+    set.', fr: 'Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l''empilement assemblé
+    ; elle doit correspondre à un seul jeu de résistances de tirage.'}
+- {en: 'With power off, measure about 60 ohm between CAN high and CAN low on the assembled stack (two 120 ohm terminators).',
+  fr: 'Hors tension, mesurer environ 60 ohms entre CAN haut et CAN bas sur l''empilement assemblé (deux terminaisons de 120
+    ohms).'}
+- {en: Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers., fr: Mesurer
+    la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des entretoises
+    conductrices.}

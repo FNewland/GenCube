@@ -521,7 +521,7 @@ harness:
   port_class_name: null
   signals: []
   unit_connector: null
-  platform_end: obc
+  platform_end: radio
   platform_end_basis: proposed
   slot: +Z end
   quantity: 1

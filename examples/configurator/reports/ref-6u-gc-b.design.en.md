@@ -215,7 +215,7 @@ Terminators: 2 needed; fitted on -; not known or selectable on adcs, radio; prop
 |---|---|---|---|---|---|---|---|
 | W-wheels-port1 | obc | wheels | P3 | CAN node port | default of the category | define or upload | cubespace.cubewheel-gen-2-cw0017/-/-/port1 |
 | W-sun-port1 | obc | sun | P5 | Analogue sensor port | default of the category | define or upload | solarmems.nanossoc-d60/-/-/port1 |
-| W-antenna-rf | obc | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
+| W-antenna-rf | to assign | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
 | W1 | obc | payload | P3 | CAN node port | mission harness list | define or upload | mission/W1 |
 | W2 | xtx | payload | P8 | High-speed payload data link | mission harness list | define or upload | mission/W2 |
 | W-inhibits | switches | eps | - | Remove-before-flight, separation and kill switch lines go by harness to the power system. No adapter carries an inhibit function (owner ruling). | owner ruling | define or upload | gomspace.nanopower-p60-dock/-/-/inhibits |

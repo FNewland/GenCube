@@ -1,0 +1,193 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.regulatory_report/1
+report: timeline
+en:
+  launch_date: '2029-06-15'
+  launch_date_as_written: '2029-06-15'
+  today: '2026-12-15'
+  can_be_met: true
+  late_steps: []
+  steps:
+  - id: launch-evidence
+    what: Licence-evidence letter and licence copies to the launch provider
+    state: ok
+    start_by: '2029-04-15'
+    needed_by: '2029-04-15'
+    duration_days: 0
+    basis: Launch provider due date, 2 months before launch (research note 03).
+    filing: launch-licence-evidence
+    depends_on: &id001 [ised-space-station, itu-api, rsssa]
+  - {id: provider-l-6, what: Launch provider's six-month deliverables (range safety), state: info, start_by: null, needed_by: '2028-12-15',
+    duration_days: null, basis: SpaceX rideshare deliverables six months before launch; none of them is a licence.}
+  - id: rsssa
+    what: 'Remote sensing licence: complete application'
+    state: ok
+    start_by: '2028-10-17'
+    needed_by: '2029-04-15'
+    duration_days: 180
+    basis: 180 days from a complete application (SOR/2007-66). The licence is wanted before shipment.
+    filing: rsssa-licence
+    depends_on: &id002 [ised-space-station, itu-api]
+  - {id: rsssa-launch-report, what: Report the launch to Global Affairs Canada, state: info, start_by: null, needed_by: '2029-05-01',
+    duration_days: null, basis: At least 45 days before launch (SOR/2007-66)., filing: rsssa-licence}
+  - id: ised-space-station
+    what: ISED space station licence application
+    state: ok
+    start_by: '2028-06-13'
+    needed_by: '2028-10-17'
+    duration_days: 126
+    basis: 126 calendar days service standard (CPC-2-6-02 issue 7).
+    filing: ised-space-station
+    depends_on: &id003 [debris, itu-api]
+  - {id: debris, what: Debris mitigation assessment ready, state: ok, start_by: '2028-06-13', needed_by: '2028-06-13', duration_days: 0,
+    basis: The assessment is part of the ISED application., filing: debris-assessment}
+  - {id: ised-modification, what: Last day for an ISED licence modification request, state: info, start_by: null, needed_by: '2029-04-16',
+    duration_days: null, basis: At least 60 days before launch (CPC-2-6-02)., filing: ised-space-station}
+  - {id: itu-api, what: ITU advance publication information sent to ISED, state: ok, start_by: '2028-06-13', needed_by: '2028-06-13',
+    duration_days: 0, basis: 'No later than the ISED application and no earlier than 2027-12-13: the two must lie within 6
+      months of each other (CPC-2-6-02 s.5.2).', filing: itu-filing}
+  - {id: itu-api-advisory, what: 'ITU advice: API sent by this date', state: info, start_by: null, needed_by: '2027-06-15',
+    duration_days: null, basis: 'API preferably not later than two years before bringing into use (Radio Regulations No. 9.1,
+      as cited by the IARU).', filing: itu-filing}
+  - id: itu-api-publication
+    what: API published by the ITU (typical)
+    state: info
+    start_by: null
+    needed_by: '2028-09-11'
+    duration_days: 90
+    basis: Typically two to three months after the filing; the later figure is used.
+    filing: itu-filing
+    depends_on: &id004 [itu-api]
+  - id: itu-api-comments
+    what: End of the comment period on the API
+    state: info
+    start_by: null
+    needed_by: '2029-01-11'
+    duration_days: 122
+    basis: Four months for comments (Radio Regulations No. 9.3).
+    filing: itu-filing
+    depends_on: &id005 [itu-api-publication]
+  - id: iaru
+    what: IARU coordination request
+    state: unknown
+    start_by: null
+    needed_by: '2029-04-15'
+    duration_days: null
+    basis: After the API is sent (2028-06-13). The IARU states no total time, so send the request as early as the design allows.
+    filing: iaru-coordination
+    depends_on: &id006 [itu-api]
+  - {id: ised-earth-station, what: ISED earth station licence and site approval application, state: ok, start_by: '2029-03-30',
+    needed_by: '2029-06-15', duration_days: 77, basis: 77 days service standard for the licence and 49 days for site approval;
+      needed before the station operates. File no earlier than 2027-06-15., filing: ised-earth-station}
+  - {id: export-permit, what: Export permit application, state: ok, start_by: '2029-03-04', needed_by: '2029-04-15', duration_days: 42,
+    basis: Allow six weeks from a complete application; needed before shipment., filing: export-permit}
+  - {id: registration, what: Space object registration with the Canadian Space Agency, state: info, start_by: null, needed_by: null,
+    duration_days: null, basis: After launch; no timeline is stated., filing: space-object-registration}
+  - {id: launch, what: Launch, state: info, start_by: null, needed_by: '2029-06-15', duration_days: null, basis: Launch date
+      of the mission file.}
+  assumptions: ['A service standard runs from a complete application and is a target. The authority may take longer, and a
+      question from the authority can restart the clock.', 'Licence evidence is due two months before launch, the SpaceX rideshare
+      date. Another provider may ask earlier.', 'The remote sensing application lists the ISED licence and the ITU registration
+      as supporting documents, so the ISED licence is placed before it. Global Affairs Canada may accept the application while
+      the ISED review runs; the pre-application consultation settles that.', The IARU publishes no total time to a coordination
+      letter; the step has no computed start., Whether the 77-day and 49-day standards run together or one after the other
+      is not recorded; the timeline uses 77 days., 'No destination is given, so the timeline keeps room for an export permit.']
+  notice: Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.
+fr:
+  launch_date: '2029-06-15'
+  launch_date_as_written: '2029-06-15'
+  today: '2026-12-15'
+  can_be_met: true
+  late_steps: []
+  steps:
+  - id: launch-evidence
+    what: Lettre d'attestation des licences et copies des licences au fournisseur de lancement
+    state: ok
+    start_by: '2029-04-15'
+    needed_by: '2029-04-15'
+    duration_days: 0
+    basis: Échéance du fournisseur de lancement, 2 mois avant le lancement (note de recherche 03).
+    filing: launch-licence-evidence
+    depends_on: *id001
+  - {id: provider-l-6, what: Livrables du fournisseur de lancement à six mois (sécurité du champ de tir), state: info, start_by: null,
+    needed_by: '2028-12-15', duration_days: null, basis: Livrables du lancement partagé SpaceX six mois avant le lancement
+      ; aucun n'est une licence.}
+  - id: rsssa
+    what: 'Licence de télédétection : demande complète'
+    state: ok
+    start_by: '2028-10-17'
+    needed_by: '2029-04-15'
+    duration_days: 180
+    basis: 180 jours à compter d'une demande complète (DORS/2007-66). La licence est attendue avant l'expédition.
+    filing: rsssa-licence
+    depends_on: *id002
+  - {id: rsssa-launch-report, what: Signaler le lancement à Affaires mondiales Canada, state: info, start_by: null, needed_by: '2029-05-01',
+    duration_days: null, basis: Au moins 45 jours avant le lancement (DORS/2007-66)., filing: rsssa-licence}
+  - id: ised-space-station
+    what: Demande de licence de station spatiale à ISDE
+    state: ok
+    start_by: '2028-06-13'
+    needed_by: '2028-10-17'
+    duration_days: 126
+    basis: Norme de service de 126 jours civils (CPC-2-6-02, 7e édition).
+    filing: ised-space-station
+    depends_on: *id003
+  - {id: debris, what: Évaluation de la réduction des débris prête, state: ok, start_by: '2028-06-13', needed_by: '2028-06-13',
+    duration_days: 0, basis: L'évaluation fait partie de la demande à ISDE., filing: debris-assessment}
+  - {id: ised-modification, what: Dernier jour pour une demande de modification de licence à ISDE, state: info, start_by: null,
+    needed_by: '2029-04-16', duration_days: null, basis: Au moins 60 jours avant le lancement (CPC-2-6-02)., filing: ised-space-station}
+  - {id: itu-api, what: Publication anticipée (API) de l'UIT envoyée à ISDE, state: ok, start_by: '2028-06-13', needed_by: '2028-06-13',
+    duration_days: 0, basis: 'Au plus tard à la date de la demande à ISDE et au plus tôt le 2027-12-13 : les deux doivent
+      être séparées de 6 mois au plus (CPC-2-6-02, art. 5.2).', filing: itu-filing}
+  - {id: itu-api-advisory, what: 'Conseil de l''UIT : API envoyée à cette date', state: info, start_by: null, needed_by: '2027-06-15',
+    duration_days: null, basis: 'API de préférence au plus tard deux ans avant la mise en service (Règlement des radiocommunications,
+      numéro 9.1, cité par l''IARU).', filing: itu-filing}
+  - id: itu-api-publication
+    what: API publiée par l'UIT (délai habituel)
+    state: info
+    start_by: null
+    needed_by: '2028-09-11'
+    duration_days: 90
+    basis: En général deux à trois mois après le dépôt ; la valeur la plus longue est retenue.
+    filing: itu-filing
+    depends_on: *id004
+  - id: itu-api-comments
+    what: Fin de la période d'observations sur l'API
+    state: info
+    start_by: null
+    needed_by: '2029-01-11'
+    duration_days: 122
+    basis: Quatre mois pour les observations (Règlement des radiocommunications, numéro 9.3).
+    filing: itu-filing
+    depends_on: *id005
+  - id: iaru
+    what: Demande de coordination à l'IARU
+    state: unknown
+    start_by: null
+    needed_by: '2029-04-15'
+    duration_days: null
+    basis: Après l'envoi de l'API (2028-06-13). L'IARU n'indique aucun délai total ; envoyer la demande dès que la conception
+      le permet.
+    filing: iaru-coordination
+    depends_on: *id006
+  - {id: ised-earth-station, what: Demande de licence de station terrienne et d'approbation de site à ISDE, state: ok, start_by: '2029-03-30',
+    needed_by: '2029-06-15', duration_days: 77, basis: Norme de service de 77 jours pour la licence et de 49 jours pour l'approbation
+      de site ; requise avant l'exploitation de la station. Déposer au plus tôt le 2027-06-15., filing: ised-earth-station}
+  - {id: export-permit, what: Demande de licence d'exportation, state: ok, start_by: '2029-03-04', needed_by: '2029-04-15',
+    duration_days: 42, basis: Prévoir six semaines à compter d'une demande complète ; requise avant l'expédition., filing: export-permit}
+  - {id: registration, what: Immatriculation de l'objet spatial auprès de l'Agence spatiale canadienne, state: info, start_by: null,
+    needed_by: null, duration_days: null, basis: Après le lancement ; aucun délai n'est indiqué., filing: space-object-registration}
+  - {id: launch, what: Lancement, state: info, start_by: null, needed_by: '2029-06-15', duration_days: null, basis: Date de
+      lancement du fichier de mission.}
+  assumptions: ['Une norme de service court à compter d''une demande complète et constitue une cible. L''autorité peut prendre
+      plus de temps, et une question de sa part peut faire repartir le délai.', 'Les preuves de licence sont dues deux mois
+      avant le lancement, date du lancement partagé SpaceX. Un autre fournisseur peut les demander plus tôt.', La demande
+      de télédétection mentionne la licence d'ISDE et l'enregistrement UIT parmi les documents à l'appui ; la licence d'ISDE
+      est donc placée avant elle. Affaires mondiales Canada peut accepter la demande pendant l'examen d'ISDE ; la consultation
+      préalable tranche ce point., L'IARU ne publie aucun délai total jusqu'à la lettre de coordination ; l'étape n'a pas
+      de début calculé., On ignore si les normes de 77 et de 49 jours courent ensemble ou l'une après l'autre ; le calendrier
+      retient 77 jours., Aucune destination n'est indiquée ; le calendrier réserve donc du temps pour une licence d'exportation.]
+  notice: Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être
+    vérifiés auprès de cette autorité et ne constituent pas un avis juridique.

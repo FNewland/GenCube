@@ -80,7 +80,7 @@ A record taken from a vendor document, or from code under vendor copyright, belo
 | `HOOKS.md` | Every place where code must be written by hand |
 | `report.yaml`, `README.md` | Validation results, units without a record and what to upload, what was checked |
 
-A bindings file (`examples/fsw/bindings_demo_3u.yaml`) gives what the part records do not: the unit record of a part, its bus instance and address, and units that are not catalogue parts (a sensor chip on a custom board). A part without a unit record is listed in the report with the vendor document to upload, and the design is marked incomplete. Nothing is invented for it.
+A bindings file (`examples/fsw/bindings_demo_3u.yaml`) gives what the part records do not: the unit record of a part, its bus instance and address, and units that are not catalogue parts (a sensor chip on a custom board). A part without a unit record is listed in the report with the vendor document to upload, and the design is marked incomplete. Nothing is invented for it. A unit bound to a synthetic stand-in record (`stand_in: true`) is generated, listed under `stand_ins` in `report.yaml`, and also leaves the configuration marked incomplete: a stand-in describes no real unit.
 
 ### PUS-C mapping rule
 

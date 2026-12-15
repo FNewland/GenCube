@@ -1,0 +1,20 @@
+Build libre-space.satnogs-comms.v0-3.gc-a on blank gc-blank-load (target part libre-space.satnogs-comms.v0-3)
+  Unbuilt, unverified, not for flight. A design on paper until a board has been built and tested.
+Link positions:
+  straight  H1-1   -> CAN_A_L
+  straight  H1-3   -> CAN_A_H
+  straight  H1-21  -> I2C_B_SCL
+  straight  H1-23  -> I2C_B_SDA
+  straight  H1-41  -> I2C_A_SDA
+  straight  H1-43  -> I2C_A_SCL
+  straight  H2-29  -> GND
+  straight  H2-30  -> GND
+  straight  H2-31  -> GND
+  straight  H2-32  -> GND
+  straight  H2-45  -> VBAT
+  straight  H2-46  -> VBAT
+Service lines used: 0 of 8
+Single-link errors tried in the built state: 1835
+  [cannot be checked] Pin H2-45: the part record gives no voltage for its connection to VBAT; the connection is not checked. Define or upload the voltage range.
+  [cannot be checked] Pin H2-46: the part record gives no voltage for its connection to VBAT; the connection is not checked. Define or upload the voltage range.
+Result: no error found, but the check is incomplete (see above). Do not solder on this basis.

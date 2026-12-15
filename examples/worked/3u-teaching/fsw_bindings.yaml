@@ -1,0 +1,21 @@
+# Flight software bindings of the worked example (worked-3u-teaching).
+# Rattachements du logiciel de vol de l'exemple détaillé.
+#
+# The command sets of the commercial parts are private, and the open boards publish none in the repository, so every
+# unit is bound to a SYNTHETIC stand-in record (stand_in: true). A stand-in describes no real product. It shows the
+# chain from a unit record to the tables, the ground database and the simulators, and it must be replaced by the
+# record of the real unit. The I2C addresses are example values of the stand-in records, not addresses of the real
+# boards. The CAN node id of the radio is the one the configurator proposes in the design report.
+schema: gencube.fsw.bindings/1
+mission: worked-3u-teaching
+units:
+  eps: {protocol: synthetic.cmd-eps, stand_in: true, bus: {instance: A, address: 0x2A}}
+  mtq: {protocol: synthetic.cmd-magnetorquer, stand_in: true, bus: {instance: A, address: 0x1A}}
+  radio: {protocol: synthetic.csp-uhf-node, stand_in: true, bus: {instance: A, address: 2}}
+  sun: {protocol: synthetic.analogue-sun-sensor, stand_in: true}
+  antenna: {protocol: synthetic.cmd-antenna-release, stand_in: true, bus: {instance: A, address: 0x51}}
+extra_units:
+  - designator: payload
+    protocol: synthetic.ascii-camera
+    stand_in: true
+    note: "The team-built camera. Its protocol is not defined yet; the synthetic camera record stands in for it."

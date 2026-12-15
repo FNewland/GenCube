@@ -43,6 +43,9 @@ check:
   ok: "The stack is inside the pre-analysed envelope as configured."
   after: "With the {n} tie(s) and {trays} tied tray(s) proposed above, every span is inside the envelope (smallest joint margin {worst})."
   incomplete: "Incomplete: at least one station has no recorded mass. Upload the mass and run the check again."
+  masses_given: "Station masses given on the command line, not read from a part record: {masses}. The result holds for these masses only."
+  masses_count: "--masses gives {given} value(s) and stack {stack} has {stations} station(s); give one value per station, in position order."
+  masses_one_stack: "--masses describes one stack; this mission has several, so name one with --stack."
 action:
   add_tie: "  -> add a mid-stack tie at {z} mm above the lower end adapter, in the gap between {above} and {below}"
   use_tied_tray_station_limit: "  -> put {station} ({mass} g, at {z} mm) on a tied unit tray: it exceeds the station limit of {limit} g"
@@ -126,7 +129,7 @@ cli:
     check: "Check a configured stack against the envelope and say where a tie or a tray must go."
     mission: "MissionProject file; its stack parts and their masses come from the catalogue."
     stack: "Check only this stack of the mission. Without it, every stack is checked."
-    masses: "Station masses in grams from the lower end, separated by commas; ? for an unknown mass."
+    masses: "Station masses in grams from the lower end, separated by commas; ? for an unknown mass. With a mission file they replace the part-record masses of one stack, in position order (? keeps the record value)."
     tie: "Height of an existing tie above the lower end adapter in millimetres; may be repeated."
     size: "Spacecraft size (1U, 2U, 3U, 6U, 12U)."
     criterion: "Joint criterion; the default is the criterion of record."

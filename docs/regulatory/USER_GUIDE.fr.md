@@ -98,7 +98,7 @@ python -m gencube.spectrum allocations [--band UHF] [--route amateur]
 python -m gencube.spectrum emission GMSK 9600
 python -m gencube.spectrum import satnogs|ised|itu|iaru FICHIER
 python -m gencube.spectrum sources
-python -m gencube.spectrum search MISSION [--inputs FICHIER] [--route standard] [--variant res32_sdm]
+python -m gencube.spectrum search MISSION [--inputs FICHIER] [--route standard] [--variant res32_sdm] [--use SOURCE=FICHIER] [--today AAAA-MM-JJ]
 python -m gencube.spectrum fields
 ```
 
@@ -111,7 +111,7 @@ Les outils n'utilisent pas le réseau. L'utilisateur télécharge les fichiers e
 | UIT | un export de Space Explorer, ou des tables de la BR IFIC exportées en CSV | non redistribuées ; conservées dans le magasin privé |
 | IARU | une page d'état enregistrée depuis le navigateur, ou un CSV saisi à la main | aucune condition indiquée ; aucun export n'existe |
 
-Les enregistrements importés vont dans `<privé>/spectrum/`. Les fichiers de `data/spectrum/samples` sont synthétiques et ne servent qu'aux essais.
+Les enregistrements importés vont dans `<privé>/spectrum/`. Les fichiers de `data/spectrum/samples` sont synthétiques et ne servent qu'aux essais et à l'exemple détaillé. `--use SOURCE=FICHIER` lit un fichier directement, sans passer par le magasin ; `--today AAAA-MM-JJ` fixe la date indiquée pour un tel fichier, afin qu'une sortie puisse être reproduite un autre jour.
 
 `search` énumère, pour chaque liaison du plan radio, les attributions qui conviennent à la filière, au service et au sens ; compare la largeur de bande nécessaire à la bande ; compte les enregistrements importés dans chaque bande et montre les plus proches ; nomme les chemins de mission où inscrire un choix et les champs de dépôt que ce choix remplit ; et se termine par ce qu'elle ne voit pas. Elle ne fait aucune analyse de brouillage.
 

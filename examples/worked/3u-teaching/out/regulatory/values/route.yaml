@@ -1,0 +1,121 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.regulatory_report/1
+report: route
+en:
+  recommended: developmental
+  ised_licence_category: developmental
+  routes:
+    amateur:
+      title: Amateur-satellite service with IARU coordination
+      possible: false
+      reasons:
+      - {weight: unknown, text: 'the frequencies of the radio plan are placeholders, so the bands cannot be read.'}
+      - {weight: against, text: the purpose names no amateur component.}
+      - {weight: unknown, text: whether a licensed radio amateur is responsible is not stated (inputs.purpose.amateur_licensee_responsible).}
+      - {weight: for, text: the mission has no financial interest.}
+      - {weight: unknown, text: whether signals are unencrypted is not stated (inputs.purpose.signals_unencrypted).}
+      - {weight: unknown, text: no address is given for the published telemetry formats (inputs.purpose.formats_published_url).}
+      - {weight: against, text: 'a research or technology demonstration mission without an amateur component is directed by
+          the IARU to space operation, space research or Earth exploration-satellite bands.'}
+      - {weight: against, text: 'the payload images are a research or commercial product, which points away from the amateur
+          route.'}
+      note: A space station spectrum licence is still needed (flat amateur fee line), the earth station is licensed even in
+        amateur bands, and an API is still filed. Telemetry, tracking and command frequencies for amateur satellites get standard
+        licences, normally at the minimum fee.
+      source: &id001 {title: IARU information paper; SMSE-008-22 D17, url: 'https://www.iaru.org/wp-content/uploads/2019/12/short_info_paper.pdf'}
+    developmental:
+      title: Developmental licence
+      possible: true
+      reasons:
+      - {weight: for, text: 'the purpose is time-limited research, experimentation or technology demonstration (research).'}
+      - {weight: for, text: the mission earns no revenue.}
+      - {weight: for, text: the mission is time-limited.}
+      - {weight: unknown, text: 'the 2022 decision says developmental licences are not available for telemetry, tracking and
+          command spectrum (SMSE-008-22, D17). How ISED applies this to a CubeSat whose links are all of that kind is not
+          known.'}
+      - {weight: for, text: 'a developmental licence is on a no-interference, no-protection basis, which a short experiment
+          can usually accept.'}
+      note: For time-limited research and development, experimentation or technology demonstration; no revenue; no-interference,
+        no-protection basis. The 2022 decision says developmental licences are not available for telemetry, tracking and command
+        spectrum.
+      source: &id002 {title: 'CPC-2-6-02 issue 7, s.7.4'}
+    standard:
+      title: Standard space station spectrum licence
+      possible: true
+      reasons:
+      - {weight: for, text: the general procedure is open to every applicant.}
+      - {weight: for, text: 'ISED has no small-satellite procedure in force, so a CubeSat uses the general procedure.'}
+      note: Per frequency band; term set case by case for non-commercial systems; milestones set per project for non-commercial
+        satellites.
+      source: &id003 {title: 'CPC-2-6-02 issue 7, s.7.1.2'}
+  open_point: ISED's treatment of a university CubeSat is not settled. The published procedure has no small-satellite track,
+    and how ISED applies the rule that developmental licences are not available for telemetry, tracking and command spectrum
+    to a CubeSat whose only links are of that kind is unknown. One public example (VIOLET, University of New Brunswick) lists
+    a licence described as developmental/amateur radio while stating that the satellite is not an amateur radio satellite.
+    Ask ISED before committing to a route.
+  open_point_source: &id004 {title: 'Decision SMSE-008-22, D17, paras 172-173; UNB VIOLET radio page', url: 'https://www.unb.ca/initiatives/cubesat/radio.html'}
+  filings: &id005 [debris-assessment, itu-filing, ised-space-station, ised-earth-station, rsssa-licence, export-permit, launch-licence-evidence,
+    space-object-registration]
+  notice: Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.
+fr:
+  recommended: developmental
+  ised_licence_category: developmental
+  routes:
+    amateur:
+      title: Service d'amateur par satellite avec coordination IARU
+      possible: false
+      reasons:
+      - {weight: unknown, text: les fréquences du plan radio sont provisoires ; les bandes ne peuvent donc pas être lues.}
+      - {weight: against, text: l'objet de la mission ne mentionne aucun volet amateur.}
+      - {weight: unknown, text: la responsabilité d'un radioamateur certifié n'est pas indiquée (inputs.purpose.amateur_licensee_responsible).}
+      - {weight: for, text: la mission ne présente aucun intérêt pécuniaire.}
+      - {weight: unknown, text: le chiffrement des signaux n'est pas indiqué (inputs.purpose.signals_unencrypted).}
+      - {weight: unknown, text: aucune adresse n'est donnée pour les formats de télémesure publiés (inputs.purpose.formats_published_url).}
+      - {weight: against, text: 'l''IARU oriente une mission de recherche ou de démonstration technologique sans volet amateur
+          vers les bandes d''exploitation spatiale, de recherche spatiale ou d''exploration de la Terre par satellite.'}
+      - {weight: against, text: 'les images de la charge utile sont un produit de recherche ou commercial, ce qui éloigne
+          de la filière amateur.'}
+      note: Une licence de spectre de station spatiale reste nécessaire (ligne de droit forfaitaire pour le service d'amateur),
+        la station terrienne est autorisée même dans les bandes d'amateur, et une API est tout de même déposée. Les fréquences
+        de télémesure, de poursuite et de télécommande des satellites d'amateur reçoivent des licences standard, normalement
+        au droit minimal.
+      source: *id001
+    developmental:
+      title: Licence de développement
+      possible: true
+      reasons:
+      - {weight: for, text: 'l''objet est une recherche, une expérimentation ou une démonstration technologique de durée limitée
+          (research).'}
+      - {weight: for, text: la mission ne produit aucun revenu.}
+      - {weight: for, text: la mission est de durée limitée.}
+      - {weight: unknown, text: 'la décision de 2022 indique que les licences de développement ne sont pas offertes pour le
+          spectre de télémesure, de poursuite et de télécommande (SMSE-008-22, D17). On ignore comment ISDE applique cette
+          règle à un CubeSat dont toutes les liaisons sont de ce type.'}
+      - {weight: for, text: 'une licence de développement est accordée sans brouillage et sans protection, ce qu''une courte
+          expérience peut en général accepter.'}
+      note: Pour la recherche-développement, l'expérimentation ou la démonstration technologique de durée limitée ; sans revenu
+        ; sans brouillage et sans protection. La décision de 2022 indique que les licences de développement ne sont pas offertes
+        pour le spectre de télémesure, de poursuite et de télécommande.
+      source: *id002
+    standard:
+      title: Licence de spectre de station spatiale standard
+      possible: true
+      reasons:
+      - {weight: for, text: la procédure générale est ouverte à tout demandeur.}
+      - {weight: for, text: ISDE n'a aucune procédure en vigueur pour les petits satellites ; un CubeSat suit donc la procédure
+          générale.}
+      note: Par bande de fréquences ; durée fixée au cas par cas pour les systèmes non commerciaux ; jalons fixés par projet
+        pour les satellites non commerciaux.
+      source: *id003
+  open_point: Le traitement par ISDE d'un CubeSat universitaire n'est pas établi. La procédure publiée ne prévoit aucune voie
+    pour les petits satellites, et l'on ignore comment ISDE applique à un CubeSat dont toutes les liaisons sont de télémesure,
+    de poursuite et de télécommande la règle selon laquelle les licences de développement ne sont pas offertes pour ce spectre.
+    Un exemple public (VIOLET, Université du Nouveau-Brunswick) mentionne une licence décrite comme de développement/radioamateur
+    tout en précisant que le satellite n'est pas un satellite de radioamateur. Consulter ISDE avant de s'engager dans une
+    filière.
+  open_point_source: *id004
+  filings: *id005
+  notice: Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être
+    vérifiés auprès de cette autorité et ne constituent pas un avis juridique.

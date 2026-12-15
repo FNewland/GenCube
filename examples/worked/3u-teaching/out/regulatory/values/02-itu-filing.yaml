@@ -1,0 +1,520 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: itu-filing
+title: {en: 'ITU filing inputs: advance publication and notification (sent by ISED)', fr: 'Données du dépôt UIT : publication
+    anticipée et notification (transmises par ISDE)'}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: 'yes'
+variant: standard
+summary: {filled: 13, missing: 24, to_write: 0, not_applicable: 10}
+fields:
+  notice.network_name:
+    label: {en: Satellite network name (ITU-registered name), fr: Nom du réseau à satellite (nom enregistré à l'UIT)}
+    status: filled
+    type: text
+    scope: mission
+    from: computed.itu.network_name
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: TEACH3U
+    origin: computed
+  notice.notifying_administration:
+    label: {en: Notifying administration, fr: Administration notificatrice}
+    status: filled
+    type: text
+    scope: generic
+    from: computed.itu.notifying_administration
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: CAN
+    origin: computed
+  notice.operating_agency:
+    label: {en: Operating agency code, fr: Code de l'organisme d'exploitation}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.licensee.itu_operating_agency
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.licensee.itu_operating_agency]
+  notice.esubmission_id:
+    label: {en: ITU e-Submission user ID (obtained through ISED), fr: Identifiant e-Submission de l'UIT (obtenu par l'intermédiaire
+        d'ISDE)}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.licensee.itu_esubmission_id
+    source: {document: CPC-2-6-02 issue 7, clause: s.5.2, url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.licensee.itu_esubmission_id]
+  notice.sdm_flag:
+    label: {en: Short-duration mission flag, fr: Indicateur de mission de courte durée}
+    status: filled
+    type: boolean
+    scope: mission
+    from: computed.itu.sdm
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.1.g', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: false
+    origin: computed
+  notice.constellation_flag:
+    label: {en: Constellation flag, fr: Indicateur de constellation}
+    status: filled
+    type: boolean
+    scope: mission
+    from: computed.itu.constellation
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: false
+    origin: computed
+  notice.date_bringing_into_use:
+    label: {en: Date of bringing into use (notification), fr: Date de mise en service (notification)}
+    status: missing
+    type: date
+    scope: mission
+    from: inputs.schedule.entry_into_service
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.schedule.entry_into_service]
+  notice.period_of_validity:
+    label: {en: 'Period of validity (notification), years', fr: 'Période de validité (notification), années'}
+    status: filled
+    type: number
+    scope: mission
+    from: mission.orbit.lifetime_years
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, notice-level items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: 0.5
+  orbit.reference_body:
+    label: {en: Reference body, fr: Corps de référence}
+    status: filled
+    type: text
+    scope: generic
+    from: computed.itu.reference_body
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: Earth
+    origin: computed
+  orbit.number_of_planes:
+    label: {en: Number of orbital planes, fr: Nombre de plans orbitaux}
+    status: filled
+    type: number
+    scope: mission
+    from: inputs.orbit.planes
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: 1
+  orbit.inclination:
+    label: {en: Inclination (degrees), fr: Inclinaison (degrés)}
+    status: missing
+    type: number
+    scope: mission
+    from: computed.orbit.inclination_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [mission.orbit.inclination_deg]
+    origin: computed
+  orbit.apogee:
+    label: {en: Apogee altitude (km), fr: Altitude de l'apogée (km)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.apogee_km
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: 450.0
+    origin: computed
+  orbit.perigee:
+    label: {en: Perigee altitude (km), fr: Altitude du périgée (km)}
+    status: filled
+    type: number
+    scope: mission
+    from: computed.orbit.perigee_km
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: 450.0
+    origin: computed
+  orbit.satellites_per_plane:
+    label: {en: Satellites per plane, fr: Satellites par plan}
+    status: filled
+    type: number
+    scope: mission
+    from: inputs.orbit.satellites_per_plane
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: 1
+  orbit.sun_synchronous:
+    label: {en: Sun-synchronous flag, fr: Indicateur d'héliosynchronisme}
+    status: filled
+    type: boolean
+    scope: mission
+    from: computed.orbit.sun_synchronous
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: true
+    origin: computed
+  orbit.initial_phase:
+    label: {en: Initial phase angle (constellations), fr: Angle de phase initial (constellations)}
+    status: not_applicable
+    type: number
+    scope: mission
+    from: inputs.orbit.initial_phase_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  orbit.argument_of_perigee:
+    label: {en: Argument of perigee (when apogee differs from perigee), fr: Argument du périgée (lorsque l'apogée diffère
+        du périgée)}
+    status: not_applicable
+    type: number
+    scope: mission
+    from: inputs.orbit.argument_of_perigee_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  orbit.ascending_node:
+    label: {en: Longitude of the ascending node (constellations), fr: Longitude du nœud ascendant (constellations)}
+    status: not_applicable
+    type: number
+    scope: mission
+    from: inputs.orbit.raan_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, A.4.b', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  beams.beam_designation:
+    label: {en: 'Transmit or receive beam designation, per link', fr: 'Désignation du faisceau d''émission ou de réception,
+        par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].beam
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, beam items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.beam, inputs.links.data-down.beam]
+  beams.antenna_gain:
+    label: {en: 'Satellite antenna gain, per link (dBi)', fr: 'Gain de l''antenne du satellite, par liaison (dBi)'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].antenna_gain_dbi
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, beam items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.antenna_gain_dbi, inputs.links.data-down.antenna_gain_dbi]
+  beams.radiation_pattern:
+    label: {en: 'Co-polar radiation pattern: Antenna Pattern Library ID, or a GIMS diagram with gain from 0 to 180 degrees
+        off axis', fr: 'Diagramme de rayonnement copolaire : identifiant de la bibliothèque de diagrammes d''antenne, ou diagramme
+        GIMS avec le gain de 0 à 180 degrés hors axe'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].antenna_pattern
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, beam items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.antenna_pattern, inputs.links.data-down.antenna_pattern]
+  frequency_groups.frequency_range_low:
+    label: {en: 'Frequency range, lower limit (MHz), per link (API)', fr: 'Gamme de fréquences, limite inférieure (MHz), par
+        liaison (API)'}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.links[].range_low_mhz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.api_range_mhz, inputs.links.data-down.api_range_mhz]
+    origin: computed
+    spectrum: frequency
+  frequency_groups.frequency_range_high:
+    label: {en: 'Frequency range, upper limit (MHz), per link (API)', fr: 'Gamme de fréquences, limite supérieure (MHz), par
+        liaison (API)'}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.links[].range_high_mhz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.api_range_mhz, inputs.links.data-down.api_range_mhz]
+    origin: computed
+    spectrum: frequency
+  frequency_groups.assigned_frequency:
+    label: {en: 'Assigned frequency (MHz), per link (notification)', fr: 'Fréquence assignée (MHz), par liaison (notification)'}
+    status: missing
+    type: list
+    scope: mission
+    from: mission.radio_plan[].frequency_mhz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    spectrum: frequency
+  frequency_groups.assigned_bandwidth:
+    label: {en: 'Assigned bandwidth (kHz), per link (notification)', fr: 'Largeur de bande assignée (kHz), par liaison (notification)'}
+    status: filled
+    type: list
+    scope: mission
+    from: computed.links[].bandwidth_khz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: 15.36, data-down: 2000.0}
+    origin: computed
+    spectrum: bandwidth
+  frequency_groups.class_of_station:
+    label: {en: 'Class of station, per link', fr: 'Classe de station, par liaison'}
+    status: missing
+    type: list
+    scope: mission
+    from: inputs.links[].class_of_station
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.class_of_station, inputs.links.data-down.class_of_station]
+    spectrum: service
+  frequency_groups.nature_of_service:
+    label: {en: 'Nature of service, per link', fr: 'Nature du service, par liaison'}
+    status: missing
+    type: list
+    scope: mission
+    from: inputs.links[].nature_of_service
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.nature_of_service, inputs.links.data-down.nature_of_service]
+    spectrum: service
+  frequency_groups.polarisation:
+    label: {en: 'Polarisation, per link', fr: 'Polarisation, par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].polarisation
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, group items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.polarisation, inputs.links.data-down.polarisation]
+  emissions.emission_designator:
+    label: {en: 'Emission designator, per link', fr: 'Désignation d''émission, par liaison'}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.links[].emission_designator
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, emission items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: 15K4F1D, data-down: 2M00G1D}
+    origin: computed
+    spectrum: emission
+  emissions.carrier_frequency:
+    label: {en: 'Carrier frequency (MHz), per link', fr: 'Fréquence porteuse (MHz), par liaison'}
+    status: missing
+    type: list
+    scope: mission
+    from: mission.radio_plan[].frequency_mhz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, emission items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    spectrum: frequency
+  emissions.peak_power:
+    label: {en: 'Maximum total peak power (W), per link', fr: 'Puissance de crête totale maximale (W), par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].tx_power_w
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, emission items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.tx_power_w, inputs.links.data-down.tx_power_w]
+  emissions.power_density:
+    label: {en: 'Maximum power density (dBW/Hz), per link', fr: 'Densité de puissance maximale (dBW/Hz), par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].power_density_dbw_hz
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, emission items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.power_density_dbw_hz, inputs.links.data-down.power_density_dbw_hz]
+  service_area.service_area:
+    label: {en: Service area (captured as a GIMS diagram and linked by number), fr: Zone de service (saisie comme diagramme
+        GIMS et liée par numéro)}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.platform.service_area
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, service area', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.platform.service_area]
+  earth_stations.es_name:
+    label: {en: Earth station name, fr: Nom de la station terrienne}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].name
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.name]
+  earth_stations.es_country:
+    label: {en: Country, fr: Pays}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].country
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.country]
+  earth_stations.es_latitude:
+    label: {en: Latitude (must lie in the stated country), fr: Latitude (doit se trouver dans le pays indiqué)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].latitude_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.latitude_deg]
+  earth_stations.es_longitude:
+    label: {en: Longitude, fr: Longitude}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].longitude_deg
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.longitude_deg]
+  earth_stations.es_antenna_gain:
+    label: {en: Antenna gain (dBi), fr: Gain d'antenne (dBi)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.tx_gain_dbi
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.tx_gain_dbi]
+  earth_stations.es_pattern:
+    label: {en: Antenna pattern, fr: Diagramme d'antenne}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].antenna.pattern
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.antenna.pattern]
+  earth_stations.es_noise_temperature:
+    label: {en: Receiving system noise temperature (K), fr: Température de bruit du système de réception (K)}
+    status: missing
+    type: list
+    scope: generic
+    from: organisation.earth_stations[].radio.noise_temperature_k
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated earth station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.radio.noise_temperature_k]
+  space_stations.intersatellite_network:
+    label: {en: ITU network name of the other end of an inter-satellite link, fr: Nom de réseau UIT de l'autre extrémité d'une
+        liaison inter-satellites}
+    status: not_applicable
+    type: text
+    scope: mission
+    from: inputs.itu.intersatellite_network
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, associated space station items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sensors.active_sensor:
+    label: {en: 'Active sensor: transmit power, pulse length, pulse repetition frequency, receiver noise bandwidth, noise
+        temperature', fr: 'Capteur actif : puissance d''émission, durée d''impulsion, fréquence de répétition, largeur de
+        bande de bruit du récepteur, température de bruit'}
+    status: not_applicable
+    type: long_text
+    scope: generic
+    from: inputs.payload_sensor.active_characteristics
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, sensor items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sensors.passive_sensor:
+    label: {en: 'Passive sensor: observed bandwidth and sensitivity', fr: 'Capteur passif : largeur de bande observée et sensibilité'}
+    status: not_applicable
+    type: long_text
+    scope: generic
+    from: inputs.payload_sensor.passive_characteristics
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Appendix 4, sensor items', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sdm.sdm_commitment:
+    label: {en: Commitment under item A.24.a (notification), fr: Engagement au titre du point A.24.a (notification)}
+    status: not_applicable
+    type: signature
+    scope: mission
+    from: null
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Resolution 32 (WRC-19); Appendix 4, A.24.a', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sdm.sdm_satellite_count:
+    label: {en: Number of satellites (at most 10), fr: Nombre de satellites (10 au plus)}
+    status: not_applicable
+    type: number
+    scope: mission
+    from: inputs.satellites.count
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Resolution 32 (WRC-19); Appendix 4, A.24.a', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sdm.sdm_validity:
+    label: {en: Period of validity (at most three years from launch), fr: Période de validité (trois ans au plus à compter
+        du lancement)}
+    status: not_applicable
+    type: number
+    scope: mission
+    from: mission.orbit.lifetime_years
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Resolution 32 (WRC-19); Appendix 4, A.24.a', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}
+  sdm.sdm_cease_emissions:
+    label: {en: Means of ceasing emissions at once, fr: Moyen de cesser immédiatement les émissions}
+    status: not_applicable
+    type: long_text
+    scope: generic
+    from: inputs.platform.transmitter_shutoff
+    source: {document: 'ITU BR presentation, WRS-22: Submission of API and notification, networks not subject to coordination;
+        Radio Regulations Appendix 4, 2022', clause: 'Resolution 32 (WRC-19); Appendix 4, A.24.a', url: 'https://www.itu.int/en/ITU-R/space/WRS22space/WRS-22_Submissiton%20of%20API%20and%20Notification%20not%20subj%20to%20coord%20_Ellie%202022%201025.pdf',
+      confidence: confirmed}

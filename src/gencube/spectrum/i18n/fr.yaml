@@ -164,6 +164,7 @@ cli:
     route: "filière à rechercher ; sinon la filière recommandée pour la mission"
     variant: "res32_sdm ajoute les lignes des missions de courte durée"
     use: "lire un fichier directement plutôt que le magasin : source=chemin (répétable)"
+    today: "date indiquée pour les fichiers lus avec --use, AAAA-MM-JJ (par défaut : aujourd'hui)"
     format: "format de sortie"
     output: "fichier de sortie"
     fields: "énumérer les champs de dépôt remplis par un choix de fréquence"

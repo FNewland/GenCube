@@ -213,3 +213,28 @@ def test_command_line(tmp_path, capsys):
     assert main(["--public-only", "unit", "synthetic.cmd-eps", "-o", str(tmp_path / "unit")]) == 0
     assert "not compiled" in capsys.readouterr().out
     assert main(["--public-only", "mission", str(MISSION), "--bindings", str(BINDINGS), "-o", str(tmp_path / "m")]) == 0
+
+
+def test_stand_in_records_leave_the_configuration_incomplete(tree):
+    """A stand-in describes no real unit: the report lists it and never calls the configuration complete."""
+    out, summary = tree
+    assert summary["stand_ins"] and summary["incomplete"] is True and not summary["units_without_record"]
+    report = yaml.safe_load((out / "report.yaml").read_text(encoding="utf-8"))
+    assert report["incomplete"] is True and report["stand_ins"] == summary["stand_ins"]
+    readme = (out / "README.md").read_text(encoding="utf-8")
+    assert "incomplète" in readme and "Chaque équipement qui demande du logiciel" not in readme
+
+
+def test_cli_language_comes_from_the_arguments_of_the_call(tmp_path, capsys):
+    """--lang passed to main() sets the language of the tree; without it the mission's language (French here) is used."""
+    from gencube.fsw.cli import main
+
+    base = ["--root", str(REPO), "--public-only"]
+    tail = ["mission", str(MISSION), "--bindings", str(BINDINGS)]
+    assert main([*base, "--lang", "en", *tail, "-o", str(tmp_path / "en")]) == 0
+    text = capsys.readouterr().out
+    assert "stand-in" in text and "incomplete" in text
+    assert yaml.safe_load((tmp_path / "en/report.yaml").read_text(encoding="utf-8"))["language"] == "en"
+    assert "Synthetic stand-in records" in (tmp_path / "en/README.md").read_text(encoding="utf-8")
+    assert main([*base, *tail, "-o", str(tmp_path / "fr")]) == 0
+    assert yaml.safe_load((tmp_path / "fr/report.yaml").read_text(encoding="utf-8"))["language"] == "fr"

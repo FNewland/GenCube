@@ -65,6 +65,7 @@ def _build(parser: argparse.ArgumentParser, lang: str) -> None:
     p.add_argument("--route", choices=("amateur", "developmental", "standard"), help=_h("route", lang))
     p.add_argument("--variant", choices=("standard", "res32_sdm"), help=_h("variant", lang))
     p.add_argument("--use", action="append", default=[], help=_h("use", lang))
+    p.add_argument("--today", help=_h("today", lang))
     p.add_argument("--satellites", help=_h("satellites", lang))
     p.add_argument("--format", choices=("md", "yaml"), default="md", help=_h("format", lang))
     p.add_argument("-o", "--output", help=_h("output", lang))
@@ -136,13 +137,15 @@ def run(args, lang: str | None = None) -> int:
             print(t("sources.none", lang, source=name) if info is None else t("sources.some", lang, source=name, count=info["records"], file=info["file"], date=info["imported"]))
         return 0
     if cmd == "search":
-        ctx = load_all(args.mission, args.org, args.inputs, private=args.private, variant=args.variant, root=args.root)
+        # --today fixes the date shown for files read with --use, so that an output can be reproduced on another day
+        today = date.fromisoformat(args.today) if args.today else date.today()
+        ctx = load_all(args.mission, args.org, args.inputs, private=args.private, variant=args.variant, today=today, root=args.root)
         if args.use:
             occupancy, info = [], {s: None for s in SOURCES}
             for source, path in _columns(args.use).items():
                 records = _read(source, path, args)
                 occupancy += records
-                info[source] = {"imported": date.today().isoformat(), "file": Path(path).name, "records": len(records)}
+                info[source] = {"imported": today.isoformat(), "file": Path(path).name, "records": len(records)}
         else:
             store = OccupancyStore(args.private, args.root)
             occupancy, info = store.load(), store.info()

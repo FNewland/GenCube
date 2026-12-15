@@ -1,0 +1,20 @@
+Montage libre-space.satnogs-comms.v0-3.gc-a sur la carte vierge gc-blank-load (pièce visée libre-space.satnogs-comms.v0-3)
+  Non fabriqué, non vérifié, pas pour le vol. Une conception sur papier tant qu'une carte n'a pas été fabriquée et essayée.
+Positions de liaison:
+  straight  H1-1   -> CAN_A_L
+  straight  H1-3   -> CAN_A_H
+  straight  H1-21  -> I2C_B_SCL
+  straight  H1-23  -> I2C_B_SDA
+  straight  H1-41  -> I2C_A_SDA
+  straight  H1-43  -> I2C_A_SCL
+  straight  H2-29  -> GND
+  straight  H2-30  -> GND
+  straight  H2-31  -> GND
+  straight  H2-32  -> GND
+  straight  H2-45  -> VBAT
+  straight  H2-46  -> VBAT
+Lignes de service utilisées : 0 sur 8
+Erreurs d'une seule liaison essayées dans l'état monté : 1835
+  [vérification impossible] Broche H2-45 : la fiche de la pièce ne donne pas de tension pour sa connexion à VBAT ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+  [vérification impossible] Broche H2-46 : la fiche de la pièce ne donne pas de tension pour sa connexion à VBAT ; la connexion n'est pas vérifiée. Définissez ou téléversez la plage de tension.
+Résultat : aucune erreur trouvée, mais la vérification est incomplète (voir ci-dessus). Ne pas souder sur cette base.

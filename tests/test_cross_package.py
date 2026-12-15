@@ -277,3 +277,27 @@ def test_lifetime_with_a_mass_missing_is_unknown_not_met():
     design.part("obc").mass.value = None
     partial = next(c for c in envelope.check(design, REPO)["lifetime"].checks if c.key == "check.lifetime.disposal")
     assert partial.status in ("unknown", "fail") and partial.note_key == "note.lifetime.disposal_partial" and "obc" in partial.params["items"]
+
+
+def test_harness_plan_of_the_design_report_reaches_the_documents(tmp_path):
+    """The configurator and the generators state one harness list for one mission: planned harnesses are not dropped."""
+    name = "ref-3u-gc-a"
+    assert _run(["--public-only", "configurator", "design", str(EX / f"{name}.yaml"), "-o", str(tmp_path)])[0] == 0
+    report = tmp_path / f"{name}.design.yaml"
+    planned = {h["id"] for h in yaml.safe_load(report.read_text(encoding="utf-8"))["harness"]}
+    assert {"W1", "W2", "W-sun-port1", "W-antenna-rf", "W-inhibits"} <= planned
+    docs = tmp_path / "documents"
+    assert _run(["generate", str(report), "-e", str(EX / "engineering" / f"{name}.engineering.yaml"), "-o", str(docs)])[0] == 0
+    listed = {h["id"]: h for h in yaml.safe_load((docs / "harness_list.yaml").read_text(encoding="utf-8"))["data"]["harness"]}
+    assert set(listed) == planned
+    assert listed["W-antenna-rf"]["from"] == "radio" and listed["W-antenna-rf"]["port_class"] is None
+    assert listed["W-sun-port1"]["port_class"] == "P5" and listed["W1"]["note"] == "CAN and power to the camera"   # the mission's own entry is kept as written
+    en, fr = (docs / "harness_list.en.md").read_text(encoding="utf-8"), (docs / "harness_list.fr.md").read_text(encoding="utf-8")
+    assert "## Coaxial cables" in en and "## Câbles coaxiaux" in fr and "{'en'" not in en + fr
+    # the inhibit harness the configurator plans is the one the battery and inhibit description shows; the coaxial cable is not an inhibit line
+    battery = (docs / "battery_inhibit_description.en.md").read_text(encoding="utf-8")
+    assert "| W-inhibits | switches | eps |" in battery and "W-antenna-rf" not in battery and "lists no harness for the switch" not in battery
+    # without a design report nothing is added to what the mission file lists
+    from gencube.analysis import resolve
+
+    assert [h["id"] for h in resolve(EX / f"{name}.yaml", None).harness] == ["W1", "W2"]

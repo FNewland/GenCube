@@ -215,7 +215,7 @@ Terminaisons : 2 nécessaires ; montées sur - ; état inconnu ou au choix sur a
 |---|---|---|---|---|---|---|---|
 | W-wheels-port1 | obc | wheels | P3 | Port de nœud CAN | valeur par défaut de la catégorie | à définir ou à téléverser | cubespace.cubewheel-gen-2-cw0017/-/-/port1 |
 | W-sun-port1 | obc | sun | P5 | Port de capteur analogique | valeur par défaut de la catégorie | à définir ou à téléverser | solarmems.nanossoc-d60/-/-/port1 |
-| W-antenna-rf | obc | antenna | - | câble coaxial | câble coaxial | à définir ou à téléverser | isispace.ants-deployable-antenna-system/-/-/rf |
+| W-antenna-rf | à attribuer | antenna | - | câble coaxial | câble coaxial | à définir ou à téléverser | isispace.ants-deployable-antenna-system/-/-/rf |
 | W1 | obc | payload | P3 | Port de nœud CAN | liste de harnais de la mission | à définir ou à téléverser | mission/W1 |
 | W2 | xtx | payload | P8 | Liaison de données de charge utile à haut débit | liste de harnais de la mission | à définir ou à téléverser | mission/W2 |
 | W-inhibits | switches | eps | - | Les lignes des interrupteurs à retirer avant le vol, de séparation et de coupure passent par le harnais vers le système d'alimentation. Aucun adaptateur ne porte de fonction d'inhibition (décision du responsable). | décision du responsable | à définir ou à téléverser | gomspace.nanopower-p60-dock/-/-/inhibits |

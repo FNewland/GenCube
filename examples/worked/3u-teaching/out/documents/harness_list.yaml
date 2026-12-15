@@ -1,0 +1,72 @@
+schema: gencube.generated/1
+document: harness_list
+title:
+  en: Harness list by port class
+  fr: Liste des harnais par classe de port
+mission:
+  id: worked-3u-teaching
+  name: 'GenCube worked example: 3U teaching mission'
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  harness:
+  - id: W1
+    from: obc
+    to: payload
+    port_class: P3
+    signals:
+    - P3V3
+    - P5V
+    - VBAT
+    - GND
+    - CAN_A_L
+    - CAN_A_H
+    note: CAN and power to the camera
+    ends_resolved: true
+  - id: W-sun-port1
+    from: obc
+    to: sun
+    port_class: P5
+    signals:
+    - ANALOG
+    - P3V3
+    - GND
+    note:
+      en: Planned by the configurator; port class taken from the category of the unit, to be confirmed.
+      fr: Prévu par le configurateur ; classe de port tirée de la catégorie de l'équipement, à confirmer.
+    ends_resolved: true
+  - id: W2
+    from: obc
+    to: payload
+    port_class: P8
+    signals:
+    - HS_DATA
+    note: image data
+    ends_resolved: true
+  - id: W-antenna-rf
+    from: radio
+    to: antenna
+    port_class: null
+    signals: []
+    note:
+      en: Coaxial cable, planned by the configurator.
+      fr: Câble coaxial, prévu par le configurateur.
+    ends_resolved: true
+  - id: W-inhibits
+    from: switches
+    to: eps
+    port_class: null
+    signals: []
+    note:
+      en: Remove-before-flight, separation and kill switch lines go by harness to the power system. No adapter carries an inhibit function (owner ruling).
+      fr: Les lignes des interrupteurs à retirer avant le vol, de séparation et de coupure passent par le harnais vers le système d'alimentation. Aucun adaptateur
+        ne porte de fonction d'inhibition (décision du responsable).
+    ends_resolved: false
+  payload_ports_without_harness: []

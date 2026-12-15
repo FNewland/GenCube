@@ -203,4 +203,11 @@ def test_cli(tmp_path, capsys):
     assert "SYNTHETIC-NET-1" in text and "No ISED extract is imported" in text
     assert main(["search", *base, "--use", f"ised={S / 'ised_tafl_satellite_SYNTHETIC.csv'}", "--format", "yaml"]) == 0
     assert "SYNTHETIC-SAT-X" in capsys.readouterr().out
+    # --today fixes the date shown for a file read with --use, so the output does not change from one day to the next
+    use = ["--use", f"satnogs={S / 'satnogs_transmitters_SYNTHETIC.json'}"]
+    assert main(["search", *base, *use, "--today", "2026-01-02"]) == 0
+    first = capsys.readouterr().out
+    assert "imported on 2026-01-02" in first
+    assert main(["search", *base, *use, "--today", "2026-01-02"]) == 0
+    assert capsys.readouterr().out == first
     assert main(["fields", "--root", str(REPO)]) == 0

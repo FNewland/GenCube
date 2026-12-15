@@ -1,0 +1,16 @@
+# Decay time against altitude, lookup in data/envelope/lifetime.yaml (analysis only)
+# Temps de décroissance selon l'altitude, lu dans data/envelope/lifetime.yaml (analyse seulement)
+# mass with contingency / masse avec provision : 3.513 kg
+# ballistic coefficient / coefficient balistique : 40.9 kg/m2
+# disposal limit / limite de retrait : 5.0 a; planned mission life / durée de mission prévue : 0.5 a
+# columns / colonnes : altitude km; grid point / point de grille; decay time in years at low, mean, high solar activity /
+#   temps de décroissance en années à activité solaire faible, moyenne, forte; low <= limit; high >= planned life
+   400  grid      1.26   0.38   0.20  yes/oui  no/non
+   425  interp    2.24   0.62   0.30  yes/oui  no/non
+*  450  grid      3.99   1.00   0.45  yes/oui  no/non
+   460  interp    4.95   1.19   0.53  yes/oui  yes/oui
+   475  interp    6.85   1.56   0.67  no/non   yes/oui
+   500  grid     11.77   2.44   0.98  no/non   yes/oui
+   525  interp   19.44   3.72   1.41  no/non   yes/oui
+   550  grid     32.12   5.67   2.04  no/non   yes/oui
+# * altitude of the mission file / altitude du fichier de mission

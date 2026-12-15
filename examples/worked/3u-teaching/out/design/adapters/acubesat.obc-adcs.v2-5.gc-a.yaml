@@ -1,0 +1,49 @@
+# Adapter build proposed by gencube.configurator. A draft: not verified.
+schema: gencube.adapter/1
+id: acubesat.obc-adcs.v2-5.gc-a
+blank: computer
+target_part: acubesat.obc-adcs.v2-5
+profile: GC-A
+provenance: {confidence: derived, note: Draft written by the stack check; not verified.}
+mapping:
+- {function: CAN_A_L, backbone_pin: H1-1, board_pin: H1-1}
+- {function: CAN_A_H, backbone_pin: H1-3, board_pin: H1-3}
+- {function: I2C_A_SDA, backbone_pin: H1-41, board_pin: H1-41}
+- {function: I2C_A_SCL, backbone_pin: H1-43, board_pin: H1-43}
+- {function: GND, backbone_pin: H2-29, board_pin: H2-29}
+- {function: GND, backbone_pin: H2-30, board_pin: H2-30}
+- {function: GND, backbone_pin: H2-31, board_pin: H2-31}
+- {function: GND, backbone_pin: H2-32, board_pin: H2-32}
+- {function: P3V3, backbone_pin: H2-27, board_pin: H1-47, link: L1}
+- {function: P3V3, backbone_pin: H2-28, board_pin: H1-48, link: L2}
+- {function: P3V3, backbone_pin: H2-27, board_pin: H1-49, link: L3}
+- {function: P3V3, backbone_pin: H2-28, board_pin: H1-50, link: L4}
+blocked_pins: [H1-45, H1-46, H1-47, H1-48, H1-49, H1-50, H1-52, H2-1, H2-3, H2-17, H2-18, H2-19, H2-20, H2-47, H2-48, H2-49,
+  H2-51]
+harness_breakouts:
+- port_class: P3
+  board_pins: [H2-1, H2-3]
+  note: Proposed from the mission harness list.
+checks_required:
+- {en: Check the board's pin table against the vendor document before the adapter is built., fr: Vérifier le brochage de la
+    carte par rapport au document du fabricant avant de fabriquer l'adaptateur.}
+- {en: 'Continuity test: every blocked pin open, every mapped pin connected, no short between neighbours.', fr: 'Essai de
+    continuité : chaque broche bloquée ouverte, chaque broche reliée connectée, aucun court-circuit entre voisines.'}
+- {en: 'Before the catalogue board is fitted: power the stack with the adapter alone and measure 5 V, 3.3 V and the battery
+    bus at the adapter''s board-side pins. Every pin that is not mapped must read open.', fr: 'Avant de monter la carte du
+    catalogue : alimenter l''empilement avec l''adaptateur seul et mesurer le 5 V, le 3,3 V et le bus batterie sur les broches
+    de l''adaptateur côté carte. Toute broche non reliée doit être ouverte.'}
+- {en: 'Check each link for continuity and the unlinked side for isolation: H1-47->H2-27, H1-48->H2-28, H1-49->H2-27, H1-50->H2-28.',
+  fr: 'Vérifier la continuité de chaque liaison et l''isolement du côté non relié : H1-47->H2-27, H1-48->H2-28, H1-49->H2-27,
+    H1-50->H2-28.'}
+- {en: 'With power off, measure the resistance from SDA and from SCL to 3.3 V on the assembled stack; it must match one pull-up
+    set.', fr: 'Hors tension, mesurer la résistance entre SDA et le 3,3 V, puis entre SCL et le 3,3 V, sur l''empilement assemblé
+    ; elle doit correspondre à un seul jeu de résistances de tirage.'}
+- {en: 'With power off, measure about 60 ohm between CAN high and CAN low on the assembled stack (two 120 ohm terminators).',
+  fr: 'Hors tension, mesurer environ 60 ohms entre CAN haut et CAN bas sur l''empilement assemblé (deux terminaisons de 120
+    ohms).'}
+- {en: Measure resistance and capacitance from the board's mounting holes to 0 V before it goes on conductive spacers., fr: Mesurer
+    la résistance et la capacité entre les trous de fixation de la carte et le 0 V avant de la monter sur des entretoises
+    conductrices.}
+- {en: Check each harness breakout pin against the port class definition before a unit is plugged in., fr: Vérifier chaque
+    broche de sortie vers le harnais par rapport à la définition de la classe de port avant de brancher un équipement.}

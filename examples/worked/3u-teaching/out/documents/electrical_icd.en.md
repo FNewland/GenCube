@@ -1,0 +1,98 @@
+# Electrical interface control document
+
+Mission: GenCube worked example: 3U teaching mission (worked-3u-teaching), baseline version 0.1, 3U, profile GC-A.
+
+> This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built and tested.
+
+Electrical interfaces of the design on backbone profile GC-A: the backbone pins, the rails, and the ports of each unit.
+
+## Backbone
+
+| Pin | Function | Note |
+|---|---|---|
+| H1-1 | CAN_A_L |  |
+| H1-3 | CAN_A_H |  |
+| H1-21 | I2C_B_SCL | redundant I2C bus |
+| H1-23 | I2C_B_SDA | redundant I2C bus |
+| H1-41 | I2C_A_SDA |  |
+| H1-43 | I2C_A_SCL |  |
+| H2-25 | P5V |  |
+| H2-26 | P5V |  |
+| H2-27 | P3V3 |  |
+| H2-28 | P3V3 |  |
+| H2-29 | GND |  |
+| H2-30 | GND |  |
+| H2-31 | GND |  |
+| H2-32 | GND |  |
+| H2-45 | VBAT |  |
+| H2-46 | VBAT |  |
+
+Every pin not listed is open by default and never passes between boards.
+
+| Rail | Minimum (V) | Maximum (V) | Confidence | Note |
+|---|---|---|---|---|
+| VBAT | 6.000 | 8.400 | confirmed | two cells in series (owner ruling) |
+| P5V | 4.750 | 5.250 | assumed | 5 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included |
+| P3V3 | 3.135 | 3.465 | assumed | 3.3 V nominal, assumed tolerance of 5 % either way at the stack pins, load regulation and connector drop included |
+
+Working pin current: 2.0 A per pin (assumed).
+
+## Units and their ports
+
+| Designator | Item | Location | Port classes | Interface data |
+|---|---|---|---|---|
+| eps | ISISPACE ICEPS2 / iEPS (compact EPS) | stack main, position 1 | P7 | incomplete: 7 item(s) to upload |
+| obc | AcubeSAT (SpaceDot) OBC/ADCS board | stack main, position 2 | P7 | incomplete: 6 item(s) to upload |
+| mtq | ISISPACE iMTQ v2 | stack main, position 3 | P7 | incomplete: 7 item(s) to upload |
+| radio | Libre Space Foundation SatNOGS COMMS | stack main, position 4 | P7 | incomplete: 6 item(s) to upload |
+| sun | SolarMEMS nanoSSOC-D60 | side panels | unknown | incomplete: 7 item(s) to upload |
+| antenna | ISISPACE AntS deployable antenna system | +Z end | unknown | incomplete: 7 item(s) to upload |
+| tray | GenCube Unit tray | payload bay | unknown | incomplete: 2 item(s) to upload |
+| end-adapter | GenCube End adapter plate | stack end, nut side | unknown | incomplete: 4 item(s) to upload |
+| end-adapter-fixed | GenCube End adapter plate | stack end, fixed side | unknown | incomplete: 4 item(s) to upload |
+| mid-tie | GenCube Mid-stack tie frame | mid stack | unknown | incomplete: 4 item(s) to upload |
+| payload | Camera | payload | P3, P8 | custom item: defined by the mission |
+
+## Vendor data to upload
+
+The design rests on data the public catalogue does not hold. Until these items are in the private store the interface description is incomplete.
+
+- eps: stack connector pin table (pins)
+- eps: voltage ranges and current limits (electrical_limits)
+- eps: grounding scheme and mounting-hole tie (grounding)
+- eps: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- obc: voltage ranges and current limits (electrical_limits)
+- obc: grounding scheme and mounting-hole tie (grounding)
+- obc: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- mtq: stack connector pin table (pins)
+- mtq: voltage ranges and current limits (electrical_limits)
+- mtq: grounding scheme and mounting-hole tie (grounding)
+- mtq: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- radio: voltage ranges and current limits (electrical_limits)
+- radio: grounding scheme and mounting-hole tie (grounding)
+- radio: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- sun: pin tables of the other connectors (pins)
+- sun: voltage ranges and current limits (electrical_limits)
+- sun: grounding scheme and mounting-hole tie (grounding)
+- sun: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- antenna: pin tables of the other connectors (pins)
+- antenna: voltage ranges and current limits (electrical_limits)
+- antenna: grounding scheme and mounting-hole tie (grounding)
+- antenna: wiring of the kill, remove-before-flight and separation switches (inhibits)
+- tray: grounding scheme and mounting-hole tie (grounding)
+- end-adapter: bonding_resistance (grounding)
+- end-adapter-fixed: bonding_resistance (grounding)
+- mid-tie: bonding_resistance (grounding)
+
+## Rules of the platform
+
+- Inhibit lines go by harness only. An adapter board carries no inhibit function.
+- Each catalogue board joins the backbone through its own adapter build.
+- A pin outside the backbone core is connected only where an adapter build says so.
+- Each CAN bus has two terminators and each I2C bus one set of pull-ups.
+
+---
+
+The envelope tables behind this document are analysis. They do not replace the qualification unit, its tests, or the launch provider's own review.
+
+Generated by GenCube (gencube.generate) from the mission file, the engineering file and the catalogue.

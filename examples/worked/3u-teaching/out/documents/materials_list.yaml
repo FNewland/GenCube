@@ -1,0 +1,126 @@
+schema: gencube.generated/1
+document: materials_list
+title:
+  en: Materials list (skeleton)
+  fr: Liste des matériaux (trame)
+mission:
+  id: worked-3u-teaching
+  name: 'GenCube worked example: 3U teaching mission'
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  limits:
+    tml_max_percent: 1.0
+    cvcm_max_percent: 0.1
+    prohibited:
+    - cadmium
+    - zinc plating
+    - mercury
+    - pure tin
+    confidence: extracted
+  items:
+  - designator: eps
+    item: ISISPACE ICEPS2 / iEPS (compact EPS)
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: obc
+    item: AcubeSAT (SpaceDot) OBC/ADCS board
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: mtq
+    item: ISISPACE iMTQ v2
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: radio
+    item: Libre Space Foundation SatNOGS COMMS
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: sun
+    item: SolarMEMS nanoSSOC-D60
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: antenna
+    item: ISISPACE AntS deployable antenna system
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: tray
+    item: GenCube Unit tray
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: end-adapter
+    item: GenCube End adapter plate
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: end-adapter-fixed
+    item: GenCube End adapter plate
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: mid-tie
+    item: GenCube Mid-stack tie frame
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: payload
+    item: Camera
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: payload_annex
+  - designator: structure
+    item:
+      en: 3U structure with rods and spacers
+      fr: Structure 3U avec tiges et entretoises
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: panels
+    item:
+      en: Body solar panels
+      fr: Panneaux solaires de corps
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: harness
+    item:
+      en: Harness and fasteners
+      fr: Harnais et visserie
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform
+  - designator: adapters
+    item:
+      en: In-stack adapters
+      fr: Adaptateurs dans l'empilement
+    materials: null
+    tml_percent: null
+    cvcm_percent: null
+    scope: platform

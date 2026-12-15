@@ -1,0 +1,115 @@
+# Worked example: a 3U teaching mission built from the GenCube product line, on profile GC-A.
+# Exemple détaillé : une mission 3U d'enseignement construite avec la gamme GenCube, sur le profil GC-A.
+#
+# It starts from the 3U reference configuration (examples/configurator/ref-3u-gc-a.yaml): open-hardware computer and
+# radio, and a commercial power system, magnetorquer board, sun sensors and antenna as public headline records.
+# No propulsion, no GNSS receiver and no star tracker: nothing here needs an export permit.
+# Every value with "confidence: assumed" carries a note with the reason. A setting that cannot carry a note
+# (a plain text or number field) has its reason in a comment that starts with "assumed:".
+# Analysis only. Nothing described here was built, powered, measured or flown. See RUN.md and FINDINGS.md.
+schema: gencube.mission/1
+id: worked-3u-teaching
+identity:
+  name: "GenCube worked example: 3U teaching mission"
+  short_name: TEACH3U
+  version: "0.1"
+  date: "2026-12-15"
+  description:
+    en: "A 3U teaching spacecraft with a team-built camera on a tray. A worked example of the product line; not a flight design."
+    fr: "Un satellite 3U d'enseignement avec une caméra réalisée par l'équipe, montée sur un plateau. Exemple détaillé de la gamme ; ce n'est pas une conception de vol."
+language: en
+size: "3U"
+profile: GC-A
+orbit:
+  # assumed: sun-synchronous at a 10:30 node, the orbit most rideshare flights offer; the launch decides the real one.
+  type: sso
+  altitude_km: {value: 450, unit: km, confidence: assumed, note: "Chosen from the lifetime table of gencube.analysis: the highest altitude of the grid at which the decay time in the low solar activity case stays within the five-year disposal limit for the analysed mass. FINDINGS.md gives the trade."}
+  ltan: "10:30"
+  lifetime_years: {value: 0.5, unit: a, confidence: assumed, note: "Six months of operations: one teaching term with commissioning before it. At 450 km the decay time bounds the mission life, so a longer life is not planned."}
+launch:
+  baseline: rideshare_free_flyer
+  qualification_route: fleet
+  # assumed: no launch is booked. The date is a planning figure, late enough for the filing timeline to start on time.
+  date: "2029-06-15"
+payload:
+  name: "Camera"
+  contract: 3u-gc-a
+  description: {en: "A team-built camera unit on a tray, on CAN with a fast data link.", fr: "Une caméra réalisée par l'équipe, montée sur un plateau, reliée en CAN avec une liaison de données rapide."}
+  mass: {value: 900, unit: g, confidence: assumed, note: "Allocation given to the payload team, under the contract limit of 1500 g. The camera is not designed yet."}
+  volume_mm: {value: [90, 96, 120], unit: mm, confidence: assumed, note: "Allocation given to the payload team, inside the contract envelope. The camera is not designed yet."}
+  power: {P5V: {value: 2.5, unit: W, confidence: assumed, note: "Allocation given to the payload team, under the contract limit of 3 W on the 5 V rail."}}
+  data_interfaces: [P3, P8]
+  # assumed: class T1 (bracket to the structure), the class the payload contract offers.
+  thermal_class: T1
+parts:
+  - {designator: eps, part: isispace.iceps2-ieps-compact-eps, stack: main, position: 1}
+  - {designator: obc, part: acubesat.obc-adcs.v2-5, stack: main, position: 2}
+  - {designator: mtq, part: isispace.imtq-v2, stack: main, position: 3}
+  - {designator: radio, part: libre-space.satnogs-comms.v0-3, stack: main, position: 4}
+  - {designator: sun, part: solarmems.nanossoc-d60, slot: "side panels", quantity: 2}
+  - {designator: antenna, part: isispace.ants-deployable-antenna-system, slot: "+Z end"}
+  - {designator: tray, part: gencube.mech.unit-tray, slot: "payload bay"}
+  - {designator: end-adapter, part: gencube.mech.end-adapter.generic-midside-4xm3, slot: "stack end, nut side", note: "generic interface pattern until the structure vendor's pattern is uploaded"}
+  - {designator: end-adapter-fixed, part: gencube.mech.end-adapter.generic-midside-4xm3.tapped, slot: "stack end, fixed side"}
+  - {designator: mid-tie, part: gencube.mech.mid-stack-tie.gc-a, slot: "mid stack"}
+harness:
+  - {id: W1, from: obc, to: payload, port_class: P3, note: "CAN and power to the camera"}
+  - {id: W2, from: obc, to: payload, port_class: P8, note: "image data"}
+operations:
+  initial_mode: safe
+  # The mode powers and duties are the placeholder figures of the 3U reference configuration. None is measured and
+  # none comes from a datasheet. A figure written once (with &name) is used again in the other modes (with *name).
+  modes:
+    safe:
+      name: {en: "Safe", fr: "Survie"}
+      duty: {value: 0.05, confidence: assumed, note: "Reference placeholder: about 4.5 minutes per orbit in safe mode on average."}
+      power_w:
+        eps: &eps_on {value: 0.3, unit: W, confidence: assumed, note: "Reference placeholder for the power board's own consumption; the public record gives no figure."}
+        obc: {value: 0.5, unit: W, confidence: assumed, note: "Reference placeholder: computer with the attitude loop off."}
+        mtq: {value: 0.2, unit: W, confidence: assumed, note: "Reference placeholder: magnetometer on, rods off most of the time."}
+        radio: &radio_rx {value: 0.3, unit: W, confidence: assumed, note: "Reference placeholder: receiver on, transmitter off except for a beacon."}
+        sun: &sun_on {value: 0.1, unit: W, confidence: assumed, note: "Reference placeholder, for each of the two sensors."}
+        antenna: &antenna_off {value: 0.0, unit: W, confidence: assumed, note: "The release mechanism draws power once, at deployment; it is not in the orbit average."}
+        payload: &payload_off {value: 0.0, unit: W, confidence: assumed, note: "The camera is switched off outside imaging."}
+    nominal:
+      name: {en: "Nominal", fr: "Nominal"}
+      duty: {value: 0.75, confidence: assumed, note: "Reference placeholder: what is left of the orbit after the other three modes."}
+      power_w:
+        eps: *eps_on
+        obc: &obc_on {value: 0.8, unit: W, confidence: assumed, note: "Reference placeholder: computer with the attitude loop running."}
+        mtq: &mtq_on {value: 0.6, unit: W, confidence: assumed, note: "Reference placeholder: rods driven for nadir pointing."}
+        radio: *radio_rx
+        sun: *sun_on
+        antenna: *antenna_off
+        payload: *payload_off
+    imaging:
+      name: {en: "Imaging", fr: "Prise de vue"}
+      duty: {value: 0.1, confidence: assumed, note: "Reference placeholder: about 9 minutes of imaging per orbit on average."}
+      power_w:
+        eps: *eps_on
+        obc: {value: 0.9, unit: W, confidence: assumed, note: "Reference placeholder: computer storing image data."}
+        mtq: *mtq_on
+        radio: *radio_rx
+        sun: *sun_on
+        antenna: *antenna_off
+        payload: {value: 2.5, unit: W, confidence: assumed, note: "The payload power allocation on the 5 V rail."}
+    downlink:
+      name: {en: "Downlink", fr: "Vidage"}
+      duty: {value: 0.1, confidence: assumed, note: "Reference placeholder: about 9 minutes of transmission per orbit, 144 minutes a day. The data budget computes the contact time one station gives, which is much shorter; the duty is kept as the reference has it and FINDINGS.md records the mismatch."}
+      power_w:
+        eps: *eps_on
+        obc: *obc_on
+        mtq: *mtq_on
+        radio: {value: 5.0, unit: W, confidence: assumed, note: "Reference placeholder: transmitter on. The link budget uses the reference radio of the envelope, not this figure."}
+        sun: *sun_on
+        antenna: *antenna_off
+        payload: *payload_off
+radio_plan:
+  # No frequency is requested yet: both links are placeholders, and the filings show the frequency fields as blanks.
+  - {id: ttc, radio: radio, direction: both, band: UHF, status: placeholder}
+  - {id: data-down, radio: radio, direction: downlink, band: S, status: placeholder}
+regulatory:
+  route: canada_v1
+  remote_sensing: true
+  notes:
+    - "Filings generated from this file are drafts for the regulator to assess."

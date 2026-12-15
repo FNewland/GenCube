@@ -1,0 +1,76 @@
+# Engineering file of the worked example (worked-3u-teaching): the values the mission file and the public catalogue do
+# not hold. Fichier d'ingénierie de l'exemple détaillé : les valeurs que ni le fichier de mission ni le catalogue public
+# ne contiennent.
+#
+# Every value with "confidence: assumed" carries a note with the reason. A setting that cannot carry a note has its
+# reason in a comment that starts with "assumed:". Values marked "extracted" are headline figures read in a vendor
+# document by text extraction and not yet checked against it.
+# The thermal class of the sun sensors and of the antenna is left out on purpose: nobody has defined their thermal
+# interface, so the outputs show it as unknown.
+schema: gencube.engineering/1
+mission: worked-3u-teaching
+provenance:
+  source: {title: "GenCube worked example, working assumptions", rev: "2026-12-15"}
+  confidence: assumed
+# assumed: body-mounted panels on the four long faces. The only deployable is the antenna, which keeps the build simple.
+panel_layout: body
+# assumed: nadir pointing with the magnetorquers, which the camera needs.
+attitude: nadir
+# assumed: the eclipse is sized on the safe mode, the mode the spacecraft falls back to when energy is short.
+eclipse_mode: safe
+battery:
+  capacity_wh: {value: 28.8, confidence: extracted, source: {title: "ISISPACE ICEPS2 datasheet, Type A: 2S1P, 7.2 V, 28.8 Wh (research note 01)"}}
+parts:
+  eps:
+    mass: {value: 184, confidence: extracted, source: {title: "ISISPACE ICEPS2 datasheet, Type A (research note 01)"}}
+    # assumed: class T3, because the board carries the battery pack. The operating range is a typical industrial range.
+    thermal_class: T3
+    operating_c: [-40, 85]
+  obc:
+    mass: {value: 80, confidence: assumed, note: "The open repository gives no mass; 80 g is a typical populated PC/104 board. Weigh the board."}
+    # assumed: class T0 (heat leaves through the stack) and an industrial component range, until the design repository is read.
+    thermal_class: T0
+    operating_c: [-40, 85]
+  radio:
+    mass: {value: 90, confidence: assumed, note: "The open repository gives no mass; 90 g is a typical radio board with its shield. Weigh the board."}
+    # assumed: class T0 and an industrial component range, until the design repository is read.
+    thermal_class: T0
+    operating_c: [-40, 85]
+  mtq:
+    mass: {value: 200, confidence: assumed, note: "The public record gives no mass; 200 g is a working figure for a board with two rods and an air coil. Upload the vendor figure."}
+    # assumed: class T0 and a range of -40 to 70 degC, until the vendor data is uploaded.
+    thermal_class: T0
+    operating_c: [-40, 70]
+  tray:
+    mass: {value: 120, confidence: assumed, note: "The unit tray is not designed yet; 120 g is an allocation."}
+  payload:
+    # assumed: -20 to 40 degC, a working range for a camera sensor and its optics; the payload team sets the real one.
+    operating_c: [-20, 40]
+extras:
+  - designator: structure
+    name: {en: "3U structure with rods and spacers", fr: "Structure 3U avec tiges et entretoises"}
+    category: structure
+    mass: {value: 420, confidence: assumed, note: "No structure vendor is chosen; 420 g is a working figure for a 3U frame with its rods and spacers."}
+  - designator: panels
+    name: {en: "Body solar panels", fr: "Panneaux solaires de corps"}
+    category: solar_panel
+    quantity: 4
+    mass: {value: 150, confidence: extracted, source: {title: "ISISPACE solar panels page: 3U panel 150 g (research note 01)"}}
+  - designator: harness
+    name: {en: "Harness and fasteners", fr: "Harnais et visserie"}
+    category: harness_adapter
+    mass: {value: 150, confidence: assumed, note: "About 5 % of the listed mass, the allowance the configurator also uses."}
+data:
+  # assumed: 500 Mbit of images per day and 300 bit/s of housekeeping, the figures of the 3U engineering example.
+  payload_mbit_per_day: 500.0
+  housekeeping_bps: 300
+  downlink: data-down
+ground:
+  # assumed: one station at 45 degrees north (southern Canada) with the envelope's station classes: four crossed Yagis
+  # for UHF and a 2.4 m dish for S band. No station is built or licensed; minimum elevation 10 degrees.
+  station_class: {uhf: uhf_yagi_x4, s: s_dish_2m4}
+  latitude_deg: 45.0
+  min_elevation_deg: 10
+shielding_mm_al: {value: 2.0, confidence: assumed, note: "Equivalent aluminium of the panels, the structure and a board; not computed from a layout."}
+notes:
+  - "A worked example of the product line. Not a flight design."

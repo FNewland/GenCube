@@ -28,7 +28,7 @@ The generators work from a *resolved design* (`gencube.analysis.design.ResolvedD
 | `radios`, `ground`, `data` | Radio figures that differ from the reference radio; station class, latitude and minimum elevation; data volumes |
 | `shielding_mm_al`, `drag.cd`, `stack.load_g`, `launch` | Shielding, drag coefficient, quasi-static load, provider and date when the mission leaves them empty |
 
-A value nobody has supplied stays unknown. An unknown mass leaves the mass budget incomplete; it is never replaced by a guess. A resolved design can be saved and reloaded (`to_dict`, `from_dict`, schema `gencube.resolved_design/1`). The configurator's design report (`gencube.design/1`) is accepted as input: it supplies the stack order, the adapters and their mass, and any mass, mode power or thermal class that the mission, the catalogue and the engineering file leave unknown. It never replaces a known value, and a value it holds as unknown stays unknown.
+A value nobody has supplied stays unknown. An unknown mass leaves the mass budget incomplete; it is never replaced by a guess. A resolved design can be saved and reloaded (`to_dict`, `from_dict`, schema `gencube.resolved_design/1`). The configurator's design report (`gencube.design/1`) is accepted as input: it supplies the stack order, the adapters and their mass, and any mass, mode power or thermal class that the mission, the catalogue and the engineering file leave unknown. It never replaces a known value, and a value it holds as unknown stays unknown. It also supplies the harnesses the configurator planned and the mission file does not list (units outside the stack, the coaxial cable of an antenna, the inhibit lines), so that the harness list and the design report name the same harnesses.
 
 ## Confidence
 

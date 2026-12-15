@@ -285,8 +285,19 @@ def file_schema(path: str | Path) -> str | None:
     return doc.get("schema") if isinstance(doc, dict) else None
 
 
+#: End of a planned harness that the configurator left for the team to assign.
+_TO_ASSIGN = "to assign"
+#: Note shown for a harness taken from the configurator's plan, by the basis of its port class.
+_REPORT_HARNESS_NOTE = {
+    "planned": {"en": "Planned by the configurator; the platform end is a proposal.", "fr": "Prévu par le configurateur ; l'extrémité côté plateforme est une proposition."},
+    "coax": {"en": "Coaxial cable, planned by the configurator.", "fr": "Câble coaxial, prévu par le configurateur."},
+    "category_default": {"en": "Planned by the configurator; port class taken from the category of the unit, to be confirmed.",
+                         "fr": "Prévu par le configurateur ; classe de port tirée de la catégorie de l'équipement, à confirmer."},
+}
+
+
 def _apply_design_report(design: "ResolvedDesign", report: dict) -> None:
-    """Take from the configurator's report what it settled: masses, mode powers, thermal classes, stack order, adapters.
+    """Take from the configurator's report what it settled: masses, mode powers, thermal classes, stack order, adapters, harness plan.
 
     Called after the catalogue and the engineering file: it fills values that are still unknown and never replaces
     a known one. A value the report holds as unknown stays unknown here.
@@ -319,6 +330,15 @@ def _apply_design_report(design: "ResolvedDesign", report: dict) -> None:
             part = design.part(slot.get("designator"))
             if part is not None:
                 part.stack, part.position = name, int(slot["position"])
+    # harnesses the configurator planned and the mission file does not list: units outside the stack, coaxial cables, inhibit lines
+    listed = {h["id"] for h in design.harness}
+    for row in report.get("harness") or []:
+        if row.get("id") in listed or not row.get("unit"):
+            continue
+        basis = row.get("port_class_basis")
+        note = row.get("text") or row.get("note") or dict(_REPORT_HARNESS_NOTE.get(basis, _REPORT_HARNESS_NOTE["planned"]))
+        design.harness.append({"id": row["id"], "from": row.get("platform_end") or row.get("from") or _TO_ASSIGN, "to": row["unit"],
+                               "port_class": row.get("port_class"), "note": note, "basis": basis, "source": REPORT_SOURCE})
     adapters = mass.get("adapters") or {}
     if adapters.get("count") and design.part("adapters") is None:
         design.parts.append(ResolvedPart(

@@ -120,10 +120,12 @@ def run(args, lang: str = "en", out=None) -> int:
         say(t("fsw.cli.not_compiled", lang))
         return 0
     if cmd == "mission":
-        summary = generate_mission(args.mission, args.output, cat, store, args.bindings, lang if "--lang" in sys.argv else None, args.fprime_root)
+        summary = generate_mission(args.mission, args.output, cat, store, args.bindings, lang if getattr(args, "lang_given", "--lang" in sys.argv) else None, args.fprime_root)
         say(t("fsw.cli.mission_written", lang, out=summary["out"], units=summary["units_generated"], missing=len(summary["units_without_record"]), hooks=summary["hand_written_hooks"]))
         for m in summary["units_without_record"]:
             say("  - " + t("fsw.cli.unit_missing", lang, designator=m["designator"], part=m["part"], needs="; ".join(m["needs"]) or m["status"]))
+        if summary["stand_ins"]:
+            say(t("fsw.cli.stand_ins", lang, count=len(summary["stand_ins"]), units=", ".join(summary["stand_ins"])))
         if summary["fpp_check"] is not None:
             say(t("fsw.cli.fpp_ok" if summary["fpp_check"]["exit_code"] == 0 else "fsw.cli.fpp_bad", lang, detail=summary["fpp_check"]["output"]))
         else:
@@ -160,6 +162,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--public-only", action="store_true")
     register(parser.add_subparsers(dest="fsw_command", required=True), lang)
     args = parser.parse_args(argv)
+    # an explicit --lang sets the language of the generated tree; without it the mission's own language is used.
+    # Read from the arguments of this call, so that main(argv) behaves the same from a program as from the shell.
+    args.lang_given = any(a == "--lang" or a.startswith("--lang=") for a in argv)
     try:
         return run(args, lang)
     except GencubeError as exc:

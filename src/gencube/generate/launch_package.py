@@ -240,10 +240,11 @@ def battery_inhibit_description(design: ResolvedDesign, root=None) -> Doc:
     doc.p("battery.cds_source", source=f"{std['cds']['source']['title']} {std['cds']['source']['rev']}")
     doc.h("battery.platform_heading")
     doc.items([T("icd.rule_inhibit"), T("battery.rule_switches"), T("battery.rule_timers")])
-    lines = [h for h in design.harness if not h.get("port_class")]
+    lines = [h for h in design.harness if not h.get("port_class") and h.get("basis") != "coax"]   # a coaxial cable is not an inhibit line
     if lines:
         doc.p("battery.harness_lines")
-        doc.table(["col.harness_id", "col.from", "col.to", "col.note"], [[h["id"], h["from"], h["to"], h.get("note") or ""] for h in lines])
+        doc.table(["col.harness_id", "col.from", "col.to", "col.note"],
+                  [[h["id"], h["from"], h["to"], Loc(h["note"]) if isinstance(h.get("note"), dict) else (h.get("note") or "")] for h in lines])
     else:
         doc.p("battery.no_harness_lines")
     if missing:

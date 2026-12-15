@@ -84,3 +84,12 @@ def test_reference_configuration_with_the_private_store(name):
         assert not design.errors, [n.text() for n in design.errors]
     assert design.report["data_tiers"]["private_data_used"] and design.report["status"] == "incomplete"
     assert all(a["status"] != "no_pin_table" for a in design.report["adapters"] if a["designator"] in ("eps", "obc", "radio"))
+
+
+def test_antenna_coax_ends_at_the_radio_not_the_computer(public):
+    """The coaxial cable of an antenna is planned to the mission's radio; with several radios the end is left to assign."""
+    one = {h["id"]: h for h in configure(public, EXAMPLES / "ref-3u-gc-a.yaml").report["harness"]}
+    assert one["W-antenna-rf"]["platform_end"] == "radio" and one["W-antenna-rf"]["platform_end_basis"] == "proposed"
+    assert one["W-sun-port1"]["platform_end"] == "obc"                    # a sensor port still goes to the computer
+    several = {h["id"]: h for h in configure(public, EXAMPLES / "ref-6u-gc-b.yaml").report["harness"]}
+    assert several["W-antenna-rf"]["platform_end"] is None and several["W-antenna-rf"]["platform_end_basis"] == "to_assign"

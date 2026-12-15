@@ -22,7 +22,7 @@ Ce dépôt contient le noyau commun et les paquets qui s'appuient dessus. Chaque
 | `schemas/` | Schémas JSON de tous les types de fichiers |
 | `data/` | Profils d'épine dorsale GC-A et GC-B, classes de port, contrats de charge utile, tables d'enveloppe, niveaux des fournisseurs, données réglementaires et mécaniques |
 | `catalogue/` | Fiches publiques de pièces : conceptions de matériel ouvert avec brochage, pièces mécaniques GenCube, et fiches de base de pièces commerciales |
-| `examples/` | Fichiers de mission, les trois configurations de référence avec leurs rapports, et des exemples par paquet |
+| `examples/` | Fichiers de mission, les trois configurations de référence avec leurs rapports, et des exemples par paquet. `examples/worked/3u-teaching/` mène une mission à travers toute la chaîne, avec les commandes (`RUN.fr.md`) et ce que montrent les résultats (`FINDINGS.fr.md`) |
 | `tools/` | Outils d'alimentation des données et de documentation |
 | `docs/` | `CORE_SCHEMA.fr.md`, `DATA_TIERS.fr.md`, `CONTRIBUTING.md`, `BUILD_BRIEF.md`, et un dossier par paquet |
 

@@ -43,6 +43,9 @@ check:
   ok: "L'empilement est dans l'enveloppe pré-analysée tel que configuré."
   after: "Avec les {n} attache(s) et {trays} plateau(x) attaché(s) proposés ci-dessus, chaque portée est dans l'enveloppe (plus petite marge de joint {worst})."
   incomplete: "Incomplet : au moins une station n'a pas de masse enregistrée. Téléverser la masse puis relancer la vérification."
+  masses_given: "Masses des stations données sur la ligne de commande, et non lues dans une fiche de pièce : {masses}. Le résultat ne vaut que pour ces masses."
+  masses_count: "--masses donne {given} valeur(s) et l'empilement {stack} compte {stations} station(s) ; donner une valeur par station, dans l'ordre des positions."
+  masses_one_stack: "--masses décrit un seul empilement ; cette mission en compte plusieurs, en nommer un avec --stack."
 action:
   add_tie: "  -> ajouter une attache intermédiaire à {z} mm au-dessus de l'adaptateur d'extrémité inférieur, dans l'intervalle entre {above} et {below}"
   use_tied_tray_station_limit: "  -> placer {station} ({mass} g, à {z} mm) sur un plateau d'équipement attaché : la station dépasse la limite de {limit} g"
@@ -126,7 +129,7 @@ cli:
     check: "Vérifier un empilement configuré par rapport à l'enveloppe et dire où placer une attache ou un plateau."
     mission: "Fichier MissionProject ; les pièces d'empilement et leurs masses viennent du catalogue."
     stack: "Ne vérifier que cet empilement de la mission. Sans cette option, tous les empilements sont vérifiés."
-    masses: "Masses des stations en grammes depuis l'extrémité inférieure, séparées par des virgules ; ? pour une masse inconnue."
+    masses: "Masses des stations en grammes depuis l'extrémité inférieure, séparées par des virgules ; ? pour une masse inconnue. Avec un fichier de mission, elles remplacent les masses des fiches de pièce d'un empilement, dans l'ordre des positions (? garde la valeur de la fiche)."
     tie: "Hauteur d'une attache existante au-dessus de l'adaptateur d'extrémité inférieur en millimètres ; peut être répété."
     size: "Taille du satellite (1U, 2U, 3U, 6U, 12U)."
     criterion: "Critère de joint ; par défaut le critère de référence."

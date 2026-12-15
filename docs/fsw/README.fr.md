@@ -80,7 +80,7 @@ Une fiche tirée d'un document de fabricant, ou d'un code dont le fabricant dét
 | `HOOKS.md` | Chaque endroit où du code doit être écrit à la main |
 | `report.yaml`, `README.md` | Résultats de validation, équipements sans fiche et documents à téléverser, vérifications faites |
 
-Un fichier de rattachement (`examples/fsw/bindings_demo_3u.yaml`) apporte ce que les fiches d'élément ne donnent pas : la fiche d'équipement d'un élément, son instance de bus et son adresse, et les équipements qui ne sont pas des éléments du catalogue (un capteur sur une carte sur mesure). Un élément sans fiche d'équipement figure dans le rapport avec le document du fabricant à téléverser, et la conception est marquée incomplète. Rien n'est inventé à sa place.
+Un fichier de rattachement (`examples/fsw/bindings_demo_3u.yaml`) apporte ce que les fiches d'élément ne donnent pas : la fiche d'équipement d'un élément, son instance de bus et son adresse, et les équipements qui ne sont pas des éléments du catalogue (un capteur sur une carte sur mesure). Un élément sans fiche d'équipement figure dans le rapport avec le document du fabricant à téléverser, et la conception est marquée incomplète. Rien n'est inventé à sa place. Un équipement rattaché à une fiche synthétique de remplacement (`stand_in: true`) est généré, figure sous `stand_ins` dans `report.yaml`, et laisse lui aussi la configuration marquée incomplète : une fiche de remplacement ne décrit aucun équipement réel.
 
 ### Règle de correspondance PUS-C
 

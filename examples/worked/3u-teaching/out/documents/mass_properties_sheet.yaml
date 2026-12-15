@@ -1,0 +1,42 @@
+schema: gencube.generated/1
+document: mass_properties_sheet
+title:
+  en: Mass properties sheet
+  fr: Fiche de propriétés de masse
+mission:
+  id: worked-3u-teaching
+  name: 'GenCube worked example: 3U teaching mission'
+  version: '0.1'
+  size: 3U
+  profile: GC-A
+status: analysis
+status_note:
+  en: This document rests on analysis and on values whose confidence is shown beside them. The platform is qualified only when a qualification unit has been built
+    and tested.
+  fr: Ce document repose sur des analyses et sur des valeurs dont le niveau de confiance est indiqué. La plateforme n'est qualifiée que lorsqu'une unité de qualification
+    a été construite et essayée.
+data:
+  size: 3U
+  box_mm:
+  - 100.0
+  - 100.0
+  - 340.5
+  basic_mass_kg: 3.0111
+  predicted_mass_kg: 3.5132
+  unknown_masses: []
+  tolerance_initial: 0.15
+  tolerance_final: 0.05
+  mass_limit_kg: 6.0
+  mass_limit_source: CubeSat Design Specification Rev 14.1, February 2022
+  cog_limit_cm:
+  - 2.0
+  - 2.0
+  - 7.0
+  cog_predicted_cm: null
+  moments_of_inertia: null
+  measured:
+    serial: null
+    mass_kg: null
+    cog_cm: null
+    rail_length_mm: null
+    rail_cross_section_mm: null

@@ -1,0 +1,444 @@
+# Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority, and is not legal advice.
+# Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.
+schema: gencube.filing_values/1
+filing: iaru-coordination
+title: {en: IARU amateur satellite frequency coordination request, fr: Demande de coordination de fréquences de satellite
+    d'amateur auprès de l'IARU}
+mission: worked-3u-teaching
+organisation: null
+generated: '2026-12-15'
+notice: {en: 'Draft for the authority concerned to assess. The information is not guaranteed, must be checked with that authority,
+    and is not legal advice.', fr: 'Ébauche destinée à l''évaluation par l''autorité compétente. Les renseignements ne sont
+    pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.'}
+applies: undecided
+variant: standard
+summary: {filled: 11, missing: 26, to_write: 3, not_applicable: 0}
+fields:
+  document_control.date:
+    label: {en: Date of the request, fr: Date de la demande}
+    status: filled
+    type: date
+    scope: mission
+    from: computed.today
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 0, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: '2026-12-15'
+    origin: computed
+  document_control.version:
+    label: {en: Version of this request, fr: Version de cette demande}
+    status: filled
+    type: text
+    scope: mission
+    from: mission.identity.version
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 0, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: '0.1'
+  spacecraft.name:
+    label: {en: 'Spacecraft name, as in the API', fr: 'Nom de l''engin spatial, tel qu''il figure dans l''API'}
+    status: filled
+    type: text
+    scope: mission
+    from: computed.itu.network_name
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 1, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: TEACH3U
+    origin: computed
+  spacecraft.administration:
+    label: {en: Notifying administration, fr: Administration notificatrice}
+    status: filled
+    type: text
+    scope: generic
+    from: computed.itu.notifying_administration
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 1, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: CAN
+    origin: computed
+  spacecraft.api_reference:
+    label: {en: 'API/A number, or the date the API was sent to the administration', fr: 'Numéro API/A, ou date d''envoi de
+        l''API à l''administration'}
+    status: missing
+    type: text
+    scope: mission
+    from: inputs.filings.itu_api.reference
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 1, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.filings.itu_api.reference]
+  licensee.licensee_name:
+    label: {en: Prospective space station licensee (a licensed radio amateur responsible for the transmitter), fr: Futur titulaire
+        de la station spatiale (radioamateur certifié responsable de l'émetteur)}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.amateur.licensee_name
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 2, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.amateur.licensee_name]
+  licensee.licensee_call_sign:
+    label: {en: Call sign of the licensee, fr: Indicatif d'appel du titulaire}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.amateur.call_sign
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 2, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.amateur.call_sign]
+  licensee.licensee_email:
+    label: {en: Licensee email, fr: Courriel du titulaire}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.amateur.email
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 2, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.amateur.email]
+  organisations.organisation_name:
+    label: {en: 'Organisation (club, university, school)', fr: 'Organisation (club, université, école)'}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.legal_name
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 3, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.legal_name]
+  organisations.national_society:
+    label: {en: National amateur radio society consulted, fr: Association nationale de radioamateurs consultée}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.amateur.national_society
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 3, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.amateur.national_society]
+  organisations.amsat_organisation:
+    label: {en: AMSAT organisation consulted, fr: Organisation AMSAT consultée}
+    status: missing
+    type: text
+    scope: organisation
+    from: organisation.amateur.amsat_organisation
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 3, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.amateur.amsat_organisation]
+  mission_spectrum.mission_type:
+    label: {en: 'Mission type (amateur, educational or both)', fr: 'Type de mission (amateur, éducative ou les deux)'}
+    status: filled
+    type: text
+    scope: mission
+    from: inputs.purpose.categories
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: [educational, research, earth_observation]
+  mission_spectrum.amateur_component:
+    label: {en: Description of the amateur component, fr: Description du volet amateur}
+    status: missing
+    type: long_text
+    scope: mission
+    from: inputs.purpose.amateur_component
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.purpose.amateur_component]
+  mission_spectrum.bands:
+    label: {en: 'Bands, per link', fr: 'Bandes, par liaison'}
+    status: filled
+    type: list
+    scope: mission
+    from: mission.radio_plan[].band
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: UHF, data-down: S}
+    spectrum: band
+  mission_spectrum.frequencies:
+    label: {en: 'Proposed transmit frequencies (MHz), per link', fr: 'Fréquences d''émission proposées (MHz), par liaison'}
+    status: missing
+    type: list
+    scope: mission
+    from: mission.radio_plan[].frequency_mhz
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    spectrum: frequency
+  mission_spectrum.tuning_range:
+    label: {en: 'Tuning range and step, per link', fr: 'Plage et pas d''accord, par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].tuning_range
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.tuning_range, inputs.links.data-down.tuning_range]
+  mission_spectrum.eirp:
+    label: {en: 'EIRP (W), per link', fr: 'PIRE (W), par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: computed.links[].eirp_w
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.eirp_dbw, inputs.links.data-down.eirp_dbw]
+    origin: computed
+  mission_spectrum.emission_designator:
+    label: {en: 'Emission designator, per link', fr: 'Désignation d''émission, par liaison'}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.links[].emission_designator
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: 15K4F1D, data-down: 2M00G1D}
+    origin: computed
+    spectrum: emission
+  mission_spectrum.emission_description:
+    label: {en: 'Plain description of the emission, per link', fr: 'Description en clair de l''émission, par liaison'}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.links[].emission_description
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: 'Gaussian minimum-shift keying, data', data-down: 'quadrature phase-shift keying, data'}
+    origin: computed
+  mission_spectrum.service_area:
+    label: {en: Service area, fr: Zone de service}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.platform.service_area
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.platform.service_area]
+  mission_spectrum.noise_temperature:
+    label: {en: Satellite receiver system noise temperature (K), fr: Température de bruit du système de réception du satellite
+        (K)}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].noise_temperature_k
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.noise_temperature_k, inputs.links.data-down.noise_temperature_k]
+  mission_spectrum.antenna_gain:
+    label: {en: 'Satellite antenna gain (dBi), per link', fr: 'Gain de l''antenne du satellite (dBi), par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].antenna_gain_dbi
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.antenna_gain_dbi, inputs.links.data-down.antenna_gain_dbi]
+  mission_spectrum.antenna_pattern:
+    label: {en: 'Satellite antenna pattern, per link', fr: 'Diagramme de l''antenne du satellite, par liaison'}
+    status: missing
+    type: list
+    scope: generic
+    from: inputs.links[].antenna_pattern
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: [inputs.links.ttc.antenna_pattern, inputs.links.data-down.antenna_pattern]
+  mission_spectrum.physical_structure:
+    label: {en: Physical structure, fr: Structure physique}
+    status: filled
+    type: long_text
+    scope: generic
+    from: computed.platform.structure_description
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: 3U CubeSat, GenCube backbone profile GC-A
+    origin: computed
+  mission_spectrum.functional_description:
+    label: {en: Functional description, fr: Description fonctionnelle}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.description
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.platform.description]
+  mission_spectrum.power_budget:
+    label: {en: Power budget, fr: Bilan de puissance}
+    status: missing
+    type: attachment
+    scope: generic
+    from: inputs.analysis.power_budget_reference
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 4, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.analysis.power_budget_reference]
+  telecommand.tc_frequencies:
+    label: {en: Telecommand frequencies (MHz), fr: Fréquences de télécommande (MHz)}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.uplinks[].frequency_mhz
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  telecommand.tc_emission:
+    label: {en: Telecommand emission designator, fr: Désignation d'émission de la télécommande}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.uplinks[].emission_designator
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: 15K4F1D}
+    origin: computed
+    spectrum: emission
+  telecommand.tc_cipher:
+    label: {en: Description of the telecommand cipher, fr: Description du chiffrement de la télécommande}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.command_cipher
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.platform.command_cipher]
+  telecommand.tc_link_budget:
+    label: {en: Telecommand link budget, fr: Bilan de liaison de la télécommande}
+    status: missing
+    type: attachment
+    scope: mission
+    from: inputs.analysis.link_budget_reference
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.analysis.link_budget_reference]
+  telecommand.transmitter_shutoff:
+    label: {en: Positive transmitter shut-off, fr: Arrêt positif de l'émetteur}
+    status: missing
+    type: long_text
+    scope: generic
+    from: inputs.platform.transmitter_shutoff
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.platform.transmitter_shutoff]
+  telecommand.tc_stations:
+    label: {en: 'Telecommand stations, with call sign and location', fr: 'Stations de télécommande, avec indicatif d''appel
+        et emplacement'}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.earth_stations[].name
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.name]
+  telecommand.tc_station_call_signs:
+    label: {en: Call sign of each telecommand station, fr: Indicatif d'appel de chaque station de télécommande}
+    status: missing
+    type: list
+    scope: organisation
+    from: organisation.earth_stations[].call_sign
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [organisation.earth_stations.call_sign]
+  telecommand.turn_off_procedure:
+    label: {en: Turn-off procedure (optional), fr: Procédure d'arrêt (facultative)}
+    status: to_write
+    type: long_text
+    scope: generic
+    from: null
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 5, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    optional: true
+  telemetry.tm_frequencies:
+    label: {en: Telemetry frequencies (MHz), fr: Fréquences de télémesure (MHz)}
+    status: missing
+    type: list
+    scope: mission
+    from: computed.downlinks[].frequency_mhz
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 6, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: null, data-down: null}
+    complete_at: ['mission.radio_plan[ttc].frequency_mhz', 'mission.radio_plan[data-down].frequency_mhz']
+    origin: computed
+    spectrum: frequency
+  telemetry.tm_emission:
+    label: {en: Telemetry emission designator, fr: Désignation d'émission de la télémesure}
+    status: filled
+    type: list
+    scope: generic
+    from: computed.downlinks[].emission_designator
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 6, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    value: {ttc: 15K4F1D, data-down: 2M00G1D}
+    origin: computed
+    spectrum: emission
+  telemetry.tm_link_budget:
+    label: {en: Telemetry link budget, fr: Bilan de liaison de la télémesure}
+    status: missing
+    type: attachment
+    scope: mission
+    from: inputs.analysis.link_budget_reference
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 6, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.analysis.link_budget_reference]
+  telemetry.tm_format_url:
+    label: {en: URL of the published telemetry formats and equations, fr: URL des formats et des équations de télémesure publiés}
+    status: missing
+    type: text
+    scope: generic
+    from: inputs.purpose.formats_published_url
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        section 6, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+    complete_at: [inputs.purpose.formats_published_url]
+  declaration.rr_declaration:
+    label: {en: Declaration of consistency with the Radio Regulations, fr: Déclaration de conformité au Règlement des radiocommunications}
+    status: to_write
+    type: signature
+    scope: mission
+    from: null
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        sections 11 and 12, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}
+  declaration.licensee_signature:
+    label: {en: Licensee signature and date, fr: Signature du titulaire et date}
+    status: to_write
+    type: signature
+    scope: mission
+    from: null
+    source: {document: 'IARU Amateur Satellite Coordination Request, instructions, Form version 40, 15 May 2020', clause: Form
+        sections 11 and 12, url: 'https://www.iaru.org/wp-content/uploads/2019/12/instructions_iaru_amateur_satellite_coordination_request.pdf',
+      confidence: confirmed}

@@ -1,0 +1,30 @@
+# Regulatory inputs of the worked example (worked-3u-teaching). Only what the example knows is filled in.
+# Données réglementaires de l'exemple détaillé. Seul ce que l'exemple connaît est rempli.
+#
+# No organisation profile goes with this example: a profile holds names and addresses and stays outside the
+# repository. Every field that comes from it is therefore left blank in the filings, as are the debris figures
+# that GenCube does not compute (disposal reliability, collision probabilities, objects near the orbit).
+# Nothing here has been sent to an authority. The filings are drafts for the regulator to assess.
+schema: gencube.regulatory_inputs/1
+mission: worked-3u-teaching
+purpose:
+  # assumed: a university teaching and research mission with a camera, no revenue, limited in time.
+  categories: [educational, research, earth_observation]
+  pecuniary_interest: false
+  revenue: false
+  time_limited: true
+  payload_data_use: research
+satellites: {count: 1}
+orbit: {planes: 1, satellites_per_plane: 1}
+platform:
+  propulsion: false
+links:
+  # assumed: the modulation and data rate of the reference radios of the link envelope (data/envelope/inputs/link.yaml),
+  # so that the emission designators and the link budget describe the same links.
+  ttc: {modulation: GMSK, data_rate_bps: 9600}
+  data-down: {modulation: QPSK, data_rate_bps: 1000000, coding_rate: 0.5, information: data}
+debris:
+  disposal_method: {en: "Natural decay from 450 km; no propulsion and no disposal device.", fr: "Rentrée naturelle depuis 450 km ; ni propulsion ni dispositif d'élimination."}
+  # assumed: 450 km is above the altitudes at which crewed stations fly. Check at filing time.
+  above_crewed_altitudes: true
+payload_sensor: {type: optical_passive}

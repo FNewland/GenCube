@@ -39,6 +39,8 @@ ORDER_RANK = [
     Category.magnetometer, Category.gnss, Category.carrier_board, Category.payload_processor, Category.camera, Category.custom,
     Category.uhf_radio, Category.sband_tx, Category.xband_tx,
 ]
+#: Radios: the units an antenna's coaxial cable can end at.
+RADIO_CATEGORIES = (Category.uhf_radio, Category.sband_tx, Category.xband_tx)
 #: Categories the export ruling of the build brief names.
 EXPORT_WATCH = {Category.propulsion: "propulsion", Category.gnss: "gnss", Category.star_tracker: "star_tracker"}
 #: Port class taken for a unit outside the stack when its record names no port: by bus type first, then by category.
@@ -697,6 +699,7 @@ class _Run:
     def plan_harness(self) -> None:
         classes = self.cat.port_classes().classes
         computer, power = self.first(Category.obc), self.first(Category.eps, Category.battery)
+        radios = [u for u in self.units if u.part is not None and u.part.category in RADIO_CATEGORIES]
         entries = []
         for unit in self.units:
             part = unit.part
@@ -723,7 +726,11 @@ class _Run:
                 has_pins = bool(connector and connector in part.connectors and part.connectors[connector].pins) or (connector is None and any(c.pins for c in part.connectors.values()))
                 if not has_pins and basis not in ("coax",):
                     self.need(unit, "connector_pin_tables")
-                source = (power if cls in POWER_SIDE_CLASSES or basis == "solar_input" else computer)
+                if basis == "coax":
+                    # the coaxial cable of an antenna ends at a radio, not at the computer; with several radios the team assigns it
+                    source = radios[0] if len(radios) == 1 else None
+                else:
+                    source = (power if cls in POWER_SIDE_CLASSES or basis == "solar_input" else computer)
                 key = "|".join([unit.part_id, part.identity.variant or "-", part.identity.revision or "-", port_name])
                 entries.append({
                     "id": f"W-{unit.designator}-{port_name}", "harness_key": key, "unit": unit.designator, "part": unit.part_id,

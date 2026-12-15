@@ -1,0 +1,9 @@
+Désignation d'émission : 2M00G1D
+Largeur de bande nécessaire : 2e+06 Hz
+Formule : Bn = 2RK / log2(S)
+Termes : R = 2e+06, S = 4, K = 1
+Source : Recommendation ITU-R SM.1138-3, Determination of necessary bandwidths including examples for their calculation, 10/2019 (https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.1138-3-201910-I!!PDF-E.pdf)
+Confiance de la fiche de formule : supposé
+Consigné d'après la connaissance générale des entrées numériques de la SM.1138 ; la partie de la Recommandation qui la contient n'a pas été consultée lors de la construction. Vérifier avant usage, ou saisir directement la largeur de bande.
+La largeur de bande est arrondie par excès à trois chiffres significatifs. La largeur de bande occupée mesurée par le fabricant, lorsqu'elle existe, convient mieux à un dépôt.
+Ébauche destinée à l'évaluation par l'autorité compétente. Les renseignements ne sont pas garantis, doivent être vérifiés auprès de cette autorité et ne constituent pas un avis juridique.

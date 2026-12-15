@@ -146,7 +146,7 @@ Terminators: 2 needed; fitted on -; not known or selectable on obc, radio; propo
 | Harness | From | To | Class | Port | Class from | Pin data | Harness key (part, variant, revision, port) |
 |---|---|---|---|---|---|---|---|
 | W-sun-port1 | obc | sun | P5 | Analogue sensor port | default of the category | define or upload | solarmems.nanossoc-d60/-/-/port1 |
-| W-antenna-rf | obc | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
+| W-antenna-rf | radio | antenna | - | coaxial cable | coaxial cable | define or upload | isispace.ants-deployable-antenna-system/-/-/rf |
 | W1 | obc | payload | P3 | CAN node port | mission harness list | define or upload | mission/W1 |
 | W2 | obc | payload | P8 | High-speed payload data link | mission harness list | define or upload | mission/W2 |
 | W-inhibits | switches | eps | - | Remove-before-flight, separation and kill switch lines go by harness to the power system. No adapter carries an inhibit function (owner ruling). | owner ruling | define or upload | isispace.iceps2-ieps-compact-eps/-/-/inhibits |
