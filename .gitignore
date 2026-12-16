@@ -22,3 +22,6 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Full-page captures written by tools/capture_gui.py; the front page uses the crops in docs/img/
+docs/gui/screenshots/
