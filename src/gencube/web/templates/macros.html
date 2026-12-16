@@ -1,0 +1,20 @@
+{% macro rows_table(rows, with_stage=False) -%}
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">{{ tr('findings.col.check') }}</th><th scope="col">{{ tr('findings.col.result') }}</th><th scope="col">{{ tr('findings.col.number') }}</th><th scope="col">{{ tr('findings.col.next') }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.label[lang] }}</td><td class="nowrap">{{ badge(r.status) }}</td><td>{{ r.number[lang] if r.number else '' }}</td><td>{{ r.next[lang] if r.next else '' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{%- endmacro %}
+
+{% macro hardware_note() -%}
+<p class="hw-note"><span class="ic" aria-hidden="true">ⓘ</span> {{ tr('base.not_tested') }}</p>
+{%- endmacro %}
+
+{% macro legend() -%}
+<ul class="legend" aria-label="{{ tr('base.legend') }}">
+  {% for s in S.ORDER %}<li>{{ badge(s) }} <span class="muted">{{ tr('status_help.' + s) }}</span></li>{% endfor %}
+</ul>
+{%- endmacro %}

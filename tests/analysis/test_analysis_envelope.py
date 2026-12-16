@@ -139,3 +139,30 @@ def test_catalogue_parity_and_keys_used_exist():
         if not key.endswith("."):
             assert key in en, key
     assert number(1234.5, 1, "fr") == "1 234,5" and number(1234.5, 1, "en") == "1 234.5"
+
+
+def test_decay_curve_reads_the_lifetime_table():
+    """decay_curve gives the same decay times as the lifetime lookup, at every altitude of the grid."""
+    from pathlib import Path
+
+    from gencube.analysis import envelope, lifetime, resolve
+    from gencube.analysis.common import Envelope
+
+    ex = Path(__file__).resolve().parents[2] / "examples" / "worked" / "3u-teaching"
+    design = resolve(ex / "out" / "design" / "worked-3u-teaching.design.yaml", ex / "engineering.yaml")
+    mass, unknown = envelope.predicted_mass_kg(design)
+    assert not unknown
+    curve = lifetime.decay_curve(design, None, mass)
+    looked_up = lifetime.lookup(design, None, mass_kg=mass).values["lifetime_years"]
+    at_design = next(p for p in curve["points"] if p["altitude_km"] == curve["altitude_km"])
+    assert {k: at_design[k] for k in ("low", "mean", "high")} == looked_up
+    assert curve["limit_years"] == 5 and curve["planned_years"] == 0.5
+    assert [p["altitude_km"] for p in curve["points"]] == [float(v) for v in Envelope.load("lifetime").axes["altitude_km"].values]
+    assert all(p["grid"] for p in curve["points"])
+    # an altitude between two grid points is interpolated and marked; one outside the grid is left out
+    extra = lifetime.decay_curve(design, None, mass, altitudes_km=[460, 99999])
+    assert [(p["altitude_km"], p["grid"]) for p in extra["points"]] == [(460.0, False)]
+    # no mass, no curve: an unknown is never drawn
+    for part in design.parts:
+        part.mass.value = None
+    assert lifetime.decay_curve(design, None, None) is None

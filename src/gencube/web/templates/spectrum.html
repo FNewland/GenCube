@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav.spectrum') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('spectrum.title') }} {{ badge(stage.status) }}</h1>
+<p class="panel panel-note"><strong>{{ tr('reg.draft') }}</strong> {{ notice }}</p>
+{% if run.source == 'sample' %}
+<p class="panel synthetic" role="note"><strong>{{ tr('spectrum.synthetic_title') }}</strong> {{ tr('spectrum.synthetic_text', count=run.records) }}</p>
+{% elif run.source == 'none' %}
+<p class="panel panel-note">{{ badge(S.UNKNOWN) }} {{ tr('spectrum.no_data') }}</p>
+{% else %}
+<p class="panel panel-note"><span class="chip chip-private">{{ tr('tier.private') }}</span> {{ tr('spectrum.store_data', count=run.records) }}</p>
+{% endif %}
+<p class="sources">{{ tr('spectrum.source') }}
+  {% for s in ('store', 'sample', 'none') %}
+    {% if s == 'store' and not sources.store_has_data %}<span class="muted">{{ tr('spectrum.src.store') }} ({{ tr('spectrum.src.store_empty' if private_on else 'spectrum.src.store_off') }})</span>
+    {% elif s == run.source %}<strong aria-current="true">{{ tr('spectrum.src.' + s) }}</strong>
+    {% else %}<a href="{{ url('/m/' + entry.key + '/spectrum', source=s) }}">{{ tr('spectrum.src.' + s) }}</a>{% endif %}{{ ' · ' if not loop.last }}
+  {% endfor %}</p>
+
+<section aria-labelledby="lk-h">
+  <h2 id="lk-h">{{ tr('spectrum.links') }}</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('spectrum.col.link') }}</th><th scope="col">{{ tr('spectrum.col.direction') }}</th><th scope="col">{{ tr('spectrum.col.services') }}</th><th scope="col" class="num">{{ tr('spectrum.col.frequency') }}</th><th scope="col" class="num">{{ tr('spectrum.col.bandwidth') }}</th><th scope="col">{{ tr('spectrum.col.emission') }}</th><th scope="col" class="num">{{ tr('spectrum.col.candidates') }}</th><th scope="col">{{ tr('findings.col.result') }}</th></tr></thead>
+    <tbody>{% for l in links %}
+      <tr><th scope="row"><code>{{ l.link }}</code></th><td>{{ l.direction }}</td><td>{{ l.services }}</td>
+        <td class="num nowrap">{% if l.frequency is not none %}{{ n(l.frequency, 3) }} MHz{% else %}–{% endif %}</td>
+        <td class="num nowrap">{% if l.bandwidth is not none %}{{ n(l.bandwidth, 2) }} kHz{% else %}–{% endif %}</td><td><code>{{ l.emission or '–' }}</code></td><td class="num">{{ l.candidates }}</td>
+        <td class="nowrap">{{ badge(l.status, tr('spectrum.no_frequency_short') if l.status == S.UNKNOWN else tr('spectrum.requested_short')) }}</td></tr>
+    {% else %}<tr><td colspan="8">{{ badge(S.UNKNOWN) }} {{ tr('spectrum.no_links') }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="sr-h" class="{{ 'synthetic-frame' if run.source == 'sample' else '' }}">
+  <h2 id="sr-h">{{ tr('spectrum.search') }}{% if run.source == 'sample' %} <span class="chip chip-synthetic">{{ tr('spectrum.synthetic_short') }}</span>{% endif %}</h2>
+  <article class="document">{{ body }}</article>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.adapters') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('hwpage.title') }} {{ badge(stage.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ tr('hwpage.lead') }}</p>
+{% for b in builds %}
+<section class="panel st-edge-{{ b.status }}" id="b-{{ b.designator }}" aria-labelledby="bh-{{ loop.index }}">
+  <h2 id="bh-{{ loop.index }}"><code>{{ b.designator }}</code> <a href="/catalogue/{{ b.part }}">{{ b.part }}</a> {{ badge(b.status) }}</h2>
+  {% if b.result %}
+  <p><strong>{{ b.verdict[lang] }}</strong></p>
+  <dl class="facts">
+    <div><dt>{{ tr('hwpage.blank') }}</dt><dd>{{ tr('blank.' + b.blank) }} (<code>{{ b.board }}</code>)</dd></div>
+    <div><dt>{{ tr('hwpage.build') }}</dt><dd><code>{{ b.build.id }}</code></dd></div>
+    <div><dt>{{ tr('hwpage.cases') }}</dt><dd>{{ b.result.single_link_tried }}</dd></div>
+    <div><dt>{{ tr('hwpage.errors') }}</dt><dd>{{ b.result.errors|length }}</dd></div>
+    <div><dt>{{ tr('hwpage.fit') }}</dt><dd>{{ b.result.fit|length }}</dd></div>
+    <div><dt>{{ tr('hwpage.remove') }}</dt><dd>{{ b.result.remove|length }}</dd></div>
+  </dl>
+  <h3>{{ tr('hwpage.findings') }}</h3>
+  <ul class="plain findings">
+    {% for f in b.findings %}<li>{{ badge(f.status) }} {{ f.text[lang] }}</li>{% else %}<li class="muted">{{ tr('hwpage.no_findings') }}</li>{% endfor %}
+  </ul>
+  <details><summary>{{ tr('hwpage.plan', count=b.plan|length) }}</summary>
+    <pre class="report">{% for line in b.plan %}{{ line }}
+{% endfor %}</pre>
+    {% if b.result.service_lines %}<p>{{ tr('hwpage.service_lines') }}</p><ul>{% for line, what in b.result.service_lines.items() %}<li><code>{{ line }}</code>: {{ what }}</li>{% endfor %}</ul>{% endif %}
+  </details>
+  <h3>{{ tr('hwpage.files') }}</h3>
+  <ul class="filelist">
+    <li><a href="/m/{{ entry.key }}/adapters/{{ b.designator }}.yaml">{{ tr('hwpage.file.build') }}</a></li>
+    {% for kind in hw_files %}<li><a href="/hw/{{ b.board }}/{{ kind }}">{{ tr('hwpage.file.' + kind|replace('.', '_')) }}</a></li>{% endfor %}
+  </ul>
+  <p class="muted">{{ tr('hwpage.files_note') }}</p>
+  {% elif b.state == 'no_pin_table' %}
+  <p>{{ tr('hwpage.no_pin_table') }}</p>
+  <p><a href="/catalogue/{{ b.part }}#def-h">{{ tr('backbone.define_link') }}</a></p>
+  {% else %}
+  <p>{{ tr('hwpage.none_needed') }}</p>
+  {% endif %}
+</section>
+{% else %}
+<p>{{ badge(S.NA) }} {{ tr('hwpage.no_board') }}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note, rows_table, legend with context %}
+{% block title %}{{ tr('nav.findings') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('findings.title') }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ tr('findings.lead') }}</p>
+<ul class="tiles" aria-label="{{ tr('findings.counts') }}">
+  {% for s in S.ORDER %}<li class="tile st-edge-{{ s }}"><span class="tile-n">{{ counts[s] }}</span>{{ badge(s) }}</li>{% endfor %}
+</ul>
+<p>{{ tr('findings.total', open=open_total, total=total) }} <a href="/m/{{ entry.key }}/findings.md">{{ tr('findings.download') }}</a></p>
+<details class="legend-box"><summary>{{ tr('base.legend') }}</summary>{{ legend() }}</details>
+{% for g in groups %}
+<section aria-labelledby="fh-{{ g.stage }}">
+  <h2 id="fh-{{ g.stage }}"><a href="{{ g.href }}">{{ tr('stage.' + g.stage) }}</a> {{ badge(g.status) }}</h2>
+  {% if g.rows %}{{ rows_table(g.rows) }}{% else %}<p class="muted">{{ tr('findings.none_open') }}</p>{% endif %}
+  <p class="muted">{{ tr('findings.closed', closed=g.closed, other=g.other) }}</p>
+</section>
+{% endfor %}
+{% endblock %}

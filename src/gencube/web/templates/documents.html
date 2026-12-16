@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.documents') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('docs.title') }} {{ badge(stage.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ tr('docs.lead') }}</p>
+{% if stage.error %}<section class="panel panel-problem"><h2>{{ badge(S.UNCHECKABLE) }} {{ tr('error.stage_title') }}</h2><pre class="report">{{ stage.error }}</pre></section>{% endif %}
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">{{ tr('docs.col.document') }}</th><th scope="col">{{ tr('docs.col.view') }}</th><th scope="col">{{ tr('docs.col.download') }}</th></tr></thead>
+  <tbody>
+  {% if has_design %}
+  <tr><th scope="row">{{ tr('docs.design_report') }}<br><span class="muted">{{ tr('docs.design_report_by') }}</span></th>
+    <td>{% for l in doc_langs %}<a href="{{ url('/m/' + entry.key + '/documents/design_report/view', doc_lang=l) }}">{{ l|upper }}</a>{{ ' · ' if not loop.last }}{% endfor %}</td>
+    <td>{% for l in doc_langs %}<a href="/m/{{ entry.key }}/documents/design_report/file.{{ l }}.md">Markdown {{ l|upper }}</a> · {% endfor %}<a href="/m/{{ entry.key }}/documents/design_report/file.yaml">YAML</a></td></tr>
+  {% endif %}
+  {% for doc in docs %}
+  <tr><th scope="row">{{ doc.title }}{% if doc.legal %}<br><span class="muted">{{ tr('docs.legal') }}</span>{% endif %}</th>
+    <td>{% for l in doc_langs %}<a href="{{ url('/m/' + entry.key + '/documents/' + doc.id + '/view', doc_lang=l) }}" aria-label="{{ doc.title }} {{ l|upper }}">{{ l|upper }}</a>{{ ' · ' if not loop.last }}{% endfor %}</td>
+    <td>{% for l in doc_langs %}<a href="/m/{{ entry.key }}/documents/{{ doc.id }}/file.{{ l }}.md">Markdown {{ l|upper }}</a> · {% endfor %}<a href="/m/{{ entry.key }}/documents/{{ doc.id }}/file.yaml">YAML</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

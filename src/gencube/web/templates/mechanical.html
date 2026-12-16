@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.mechanical') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('mech.title') }} {{ badge(stage.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ tr('mech.lead') }}</p>
+<p class="muted">{{ tr('mech.stage_basis') }}</p>
+{% if problem %}<p class="flash flash-err" role="alert">{{ problem }}</p>{% endif %}
+{% for v in views %}
+<section class="panel st-edge-{{ v.status }}" aria-labelledby="mh-{{ loop.index }}">
+  <h2 id="mh-{{ loop.index }}">{{ tr('mech.row', stack=v.name or '-') }} {{ badge(v.status) }}</h2>
+  <p>{{ v.row.number[lang] }}{% if v.custom %} <span class="chip chip-on">{{ tr('mech.custom_run') }}</span>{% endif %}</p>
+  {% if v.row.next %}<p><strong>{{ tr('findings.col.next') }}:</strong> {{ v.row.next[lang] }}</p>{% endif %}
+  <dl class="facts">
+    <div><dt>{{ tr('mech.band') }}</dt><dd>{{ v.result.band }}</dd></div>
+    <div><dt>{{ tr('mech.length') }}</dt><dd>{{ n(v.result.stack_length_mm, 1) }} mm</dd></div>
+    <div><dt>{{ tr('mech.pitch') }}</dt><dd>{{ n(v.run.info.pitch_mm, 2) }} mm</dd></div>
+    <div><dt>{{ tr('mech.mass') }}</dt><dd>{{ n(v.result.total_mass_g, 0) }} g</dd></div>
+    <div><dt>{{ tr('mech.ties') }}</dt><dd>{% if v.result.ties_mm %}{% for z in v.result.ties_mm %}{{ n(z, 1) }} mm{{ ', ' if not loop.last }}{% endfor %}{% else %}{{ tr('mech.none') }}{% endif %}</dd></div>
+    <div><dt>{{ tr('mech.proposed_ties') }}</dt><dd>{% if v.result.proposed_ties_mm %}{% for z in v.result.proposed_ties_mm %}{{ n(z, 1) }} mm{{ ', ' if not loop.last }}{% endfor %}{% else %}{{ tr('mech.none') }}{% endif %}</dd></div>
+  </dl>
+  <h3>{{ tr('mech.stations') }}</h3>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('mech.col.station') }}</th><th scope="col" class="num">{{ tr('mech.col.height') }}</th><th scope="col" class="num">{{ tr('mech.col.mass') }}</th><th scope="col">{{ tr('mech.col.mass_source') }}</th></tr></thead>
+    <tbody>{% for s in v.stations %}
+      <tr><td><code>{{ s.name }}</code></td><td class="num">{{ n(s.z_mm, 1) }} mm</td>
+        <td class="num">{% if s.mass_g is not none %}{{ n(s.mass_g, 0) }} g{% else %}–{% endif %}</td>
+        <td>{% if s.mass_g is none or s.mass_assumed %}{{ badge(S.UNKNOWN) }} {{ tr('mech.mass_assumed') }}{% elif s.name in v.run.info.masses_given|map(attribute=0) %}{{ tr('mech.mass_given') }}{% else %}{{ tr('mech.mass_record') }}{% endif %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <h3>{{ tr('mech.spans') }}</h3>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('mech.col.span') }}</th><th scope="col">{{ tr('mech.col.stations') }}</th><th scope="col" class="num">{{ tr('mech.col.mass') }}</th><th scope="col" class="num">{{ tr('mech.col.eq_mass') }}</th>
+      <th scope="col" class="num">{{ tr('mech.col.table_limit') }}</th><th scope="col" class="num">{{ tr('mech.col.mode') }}</th><th scope="col" class="num">{{ tr('mech.col.accel') }}</th>
+      <th scope="col" class="num">{{ tr('mech.col.mos_joint') }}</th><th scope="col" class="num">{{ tr('mech.col.mos_freq') }}</th><th scope="col">{{ tr('findings.col.result') }}</th></tr></thead>
+    <tbody>{% for item in v.spans %}{% set sp = item.sp %}
+      <tr><td class="nowrap">{{ n(sp.lower_mm, 1) }} – {{ n(sp.upper_mm, 1) }} mm</td><td>{{ sp.stations|join(', ') or '–' }}</td><td class="num">{{ n(sp.mass_g, 0) }} g</td><td class="num">{{ n(sp.equivalent_midspan_mass_g, 0) }} g</td>
+        <td class="num">{% if sp.table_limit_midspan_g is not none %}{{ n(sp.table_limit_midspan_g, 0) }} g{% else %}–{% endif %}</td><td class="num">≥ {{ n(sp.first_mode_lower_bound_hz, 0) }} Hz</td>
+        <td class="num">{{ n(sp.design_acceleration_g, 0) }} g</td><td class="num">{{ n(sp.mos_joint, 2) }}</td><td class="num">{{ n(sp.mos_frequency, 2) }}</td><td class="nowrap">{{ badge(item.status) }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p class="muted">{{ tr('mech.spans_note') }}</p>
+  <details><summary>{{ tr('mech.report') }}</summary><pre class="report">{% for line in v.lines %}{{ line }}
+{% endfor %}</pre></details>
+
+  <form method="get" action="/m/{{ entry.key }}/mechanical" class="inline-form">
+    <h3>{{ tr('mech.rerun') }}</h3>
+    <p class="muted">{{ tr('mech.rerun_help') }}</p>
+    <input type="hidden" name="stack" value="{{ v.name }}">
+    <div class="fields">
+      <div><label for="masses-{{ loop.index }}">{{ tr('mech.masses_label', count=v.stations|length) }}</label><input id="masses-{{ loop.index }}" name="masses" value="{{ v.masses_text }}" placeholder="{{ v.working or '150 150 150' }}"></div>
+      <div><label for="tie-{{ loop.index }}">{{ tr('mech.tie_label') }}</label><input id="tie-{{ loop.index }}" name="tie" value="{{ v.tie_text }}" placeholder="{{ v.proposed or '' }}"></div>
+      <div class="actions"><button type="submit">{{ tr('mech.run_button') }}</button></div>
+    </div>
+    <p>
+      {% if v.working %}<a href="{{ url('/m/' + entry.key + '/mechanical', stack=v.name, masses=v.working) }}">{{ tr('mech.use_working', masses=v.working) }}</a>{% endif %}
+      {% if v.proposed %} · <a href="{{ url('/m/' + entry.key + '/mechanical', stack=v.name, masses=v.masses_text or v.working, tie=v.proposed) }}">{{ tr('mech.use_tie', tie=v.proposed) }}</a>{% endif %}
+      {% if v.custom %} · <a href="/m/{{ entry.key }}/mechanical">{{ tr('mech.back_default') }}</a>{% endif %}
+    </p>
+  </form>
+</section>
+{% else %}
+<p>{{ badge(S.NA) }} {{ tr('mech.no_stack') }}</p>
+{% endfor %}
+{% endblock %}

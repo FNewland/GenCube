@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.backbone') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('backbone.title') }} {{ badge(conf.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ loc(report.completeness.text) }}</p>
+
+<section aria-labelledby="map-h">
+  <h2 id="map-h">{{ tr('backbone.profile', profile=profile.id) }}</h2>
+  <p>{{ loc(profile.name) }}. {{ tr('backbone.map_help') }}</p>
+  <div class="figure scroll-x">{{ profile_map }}</div>
+  <div class="grid2">
+    <div>
+      <h3>{{ tr('backbone.core') }}</h3>
+      <div class="tablewrap"><table class="dense"><thead><tr><th scope="col">{{ tr('part.col.pin') }}</th><th scope="col">{{ tr('part.col.function') }}</th></tr></thead>
+      <tbody>{% for pin, fn in core.items() %}<tr><td><code>{{ pin }}</code></td><td>{{ fn }}</td></tr>{% endfor %}</tbody></table></div>
+    </div>
+    <div>
+      <h3>{{ tr('backbone.rails') }}</h3>
+      <div class="tablewrap"><table class="dense"><thead><tr><th scope="col">{{ tr('backbone.rail') }}</th><th scope="col" class="num">{{ tr('backbone.vmin') }}</th><th scope="col" class="num">{{ tr('backbone.vmax') }}</th><th scope="col">{{ tr('part.col.confidence') }}</th></tr></thead>
+      <tbody>{% for r in rails %}<tr><td>{{ r.function }}</td><td class="num">{{ n(r.min, 3) }} V</td><td class="num">{{ n(r.max, 3) }} V</td><td>{{ r.confidence or tr('backbone.ruling') }}</td></tr>{% endfor %}</tbody></table></div>
+      <p class="muted">{{ tr('backbone.pin_current', current=n(profile.electrical.pin_current_max.value, 1), confidence=profile.electrical.pin_current_max.confidence) }}</p>
+      <p class="muted">{{ tr('backbone.pitch', pitch=n(report.parameters.board_pitch_mm.value, 2), adapter=n(report.parameters.adapter_height_mm.value, 1), allowance=n(report.parameters.end_allowance_mm.value, 1)) }}</p>
+    </div>
+  </div>
+</section>
+
+{% for st in stacks %}
+<section aria-labelledby="stk-{{ loop.index }}">
+  <h2 id="stk-{{ loop.index }}">{{ tr('backbone.stack', name=st.name) }}</h2>
+  <p>{{ tr('backbone.order', order=st.plan.order|join(', ')) }}
+     {% if st.pin_states %}{{ tr('backbone.pin_states', agree=st.pin_states.get('agree', 0), single=st.pin_states.get('single', 0), unused=st.pin_states.get('unused', 0), conflict=st.pin_states.get('conflict', 0) + st.pin_states.get('core_violation', 0)) }}{% endif %}</p>
+  <ul class="legend legend-inline" aria-label="{{ tr('backbone.pin_key') }}">
+    {% for c in pin_classes %}<li><span class="pinkey" style="background:{{ pin_style[c][1] }};border-color:{{ pin_style[c][2] }};color:{{ pin_style[c][3] }}" aria-hidden="true">{{ pin_style[c][0] }}</span> {{ tr('pin.' + c) }}</li>{% endfor %}
+  </ul>
+  <div class="cards cards-2">
+  {% for b in st.boards %}
+    <article class="card">
+      <h3><code>{{ b.designator }}</code> <a href="/catalogue/{{ b.part }}">{{ b.part }}</a></h3>
+      {% if b.map %}
+      <div class="figure scroll-x">{{ b.map }}</div>
+      <p>{{ tr('backbone.counts', match=b.counts.match, linked=b.counts.linked, open=b.counts.open, hazard=b.counts.hazard) }}</p>
+      {% if b.blank and b.blank != 'none' %}
+      <p><span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('backbone.proposed') }}</span> {{ tr('backbone.adapter', blank=tr('blank.' + b.blank), build=b.build_id) }} <a href="/m/{{ entry.key }}/adapters#b-{{ b.designator }}">{{ tr('backbone.see_build') }}</a></p>
+      {% if b.links %}
+      <details><summary>{{ tr('backbone.links', count=b.links|length) }}</summary>
+        <table class="dense"><thead><tr><th scope="col">{{ tr('backbone.link') }}</th><th scope="col">{{ tr('part.col.function') }}</th><th scope="col">{{ tr('backbone.board_pin') }}</th><th scope="col">{{ tr('backbone.backbone_pin') }}</th></tr></thead>
+        <tbody>{% for l in b.links %}<tr><td>{{ l.link }}</td><td>{{ l.function }}</td><td><code>{{ l.board_pin }}</code></td><td><code>{{ l.backbone_pin }}</code></td></tr>{% endfor %}</tbody></table>
+      </details>
+      {% endif %}
+      {% else %}
+      <p><span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('backbone.no_adapter') }}</span></p>
+      {% endif %}
+      {% else %}
+      <p>{{ badge(S.UNCHECKABLE) }} {{ tr('backbone.no_pin_table') }}</p>
+      <p><a href="/catalogue/{{ b.part }}#def-h">{{ tr('backbone.define_link') }}</a></p>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  <h3>{{ tr('backbone.findings') }}</h3>
+  <ul class="plain findings">{% for f in st.findings %}<li>{{ badge(f.status) }} {{ f.text }}</li>{% else %}<li class="muted">{{ tr('backbone.no_findings') }}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+
+<section aria-labelledby="side-h">
+  <h2 id="side-h">{{ tr('backbone.side_view') }}</h2>
+  {% if stack_svg %}
+  <p class="muted">{{ tr('backbone.side_help') }}</p>
+  <div class="figure scroll-x">{{ stack_svg }}</div>
+  <ul class="legend legend-inline">
+    <li><span class="swatch sw-board" aria-hidden="true"></span> {{ tr('stack.key.board') }}</li>
+    <li><span class="swatch sw-adapter" aria-hidden="true"></span> {{ tr('stack.key.adapter') }}</li>
+    <li><span class="swatch sw-payload" aria-hidden="true"></span> {{ tr('stack.key.payload') }}</li>
+    <li><span class="swatch sw-spare" aria-hidden="true"></span> {{ tr('stack.key.spare') }}</li>
+    <li><span class="swatch sw-tie" aria-hidden="true"></span> {{ tr('stack.key.tie') }}</li>
+  </ul>
+  {% endif %}
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('backbone.col.column') }}</th><th scope="col" class="num">{{ tr('backbone.col.stacks') }}</th><th scope="col" class="num">{{ tr('backbone.col.payload') }}</th><th scope="col" class="num">{{ tr('backbone.col.usable') }}</th><th scope="col" class="num">{{ tr('backbone.col.spare') }}</th><th scope="col">{{ tr('findings.col.result') }}</th></tr></thead>
+    <tbody>{% for c in budget.columns %}
+      <tr><td>{{ c.column }}</td><td class="num">{{ n(c.stacks_mm, 1) }} mm</td><td class="num">{{ n(c.payload_mm, 1) }} mm</td><td class="num">{{ n(budget.internal_length_mm, 1) }} mm</td><td class="num">{{ n(c.margin_mm, 1) }} mm</td>
+        <td>{{ badge(S.MEETS if c.fits else (S.FAILS if c.fits == false else S.UNKNOWN)) }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p class="muted">{{ tr('backbone.height_note', rail=n(budget.rail_length_mm, 1), allowance=n(report.parameters.end_allowance_mm.value, 1)) }}</p>
+</section>
+
+<section aria-labelledby="bus-h">
+  <h2 id="bus-h">{{ tr('backbone.buses') }}</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('backbone.col.bus') }}</th><th scope="col">{{ tr('backbone.col.members') }}</th><th scope="col">{{ tr('backbone.col.needed') }}</th><th scope="col">{{ tr('backbone.col.known') }}</th><th scope="col">{{ tr('findings.col.result') }}</th></tr></thead>
+    <tbody>
+    {% for kind in ('i2c', 'can') %}{% for inst, bus in (report.buses.get(kind) or {}).items() %}
+      {% set rule = bus.pullups if kind == 'i2c' else bus.terminators %}
+      <tr><th scope="row">{{ kind|upper }}-{{ inst }}</th>
+        <td>{% for m in bus.members %}<code>{{ m.designator }}</code> {% if m.shown %}{{ m.shown }}{% else %}<span class="muted">({{ tr('backbone.address_unknown') }})</span>{% endif %}{{ ', ' if not loop.last else '' }}{% endfor %}</td>
+        <td>{{ tr('backbone.pullups_needed' if kind == 'i2c' else 'backbone.terminators_needed', count=rule.needed) }}</td>
+        <td>{{ rule.fitted|length }}{% if rule.not_known_or_selectable %} <span class="muted">({{ tr('backbone.not_known_on', boards=rule.not_known_or_selectable|join(', ')) }})</span>{% endif %}</td>
+        <td>{{ badge(S.UNKNOWN) if rule.not_known_or_selectable else badge(S.INFO, tr('backbone.see_findings')) }}</td></tr>
+    {% endfor %}{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

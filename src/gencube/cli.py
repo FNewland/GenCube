@@ -27,7 +27,7 @@ from .core.i18n import LANGS
 
 # Sub-packages with a command line of their own. `gencube <name> ...` hands the remaining arguments to that package,
 # which is imported only then, so the core commands run without numpy, scipy or the CAD libraries installed.
-PACKAGES = ("configurator", "analysis", "generate", "regulatory", "spectrum", "fsw", "hw", "mech")
+PACKAGES = ("configurator", "analysis", "generate", "regulatory", "spectrum", "fsw", "hw", "mech", "web")
 _GLOBAL_WITH_VALUE = ("--lang", "--root", "--private")
 
 

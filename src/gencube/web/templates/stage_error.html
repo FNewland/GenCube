@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav.' + page) }}{% endblock %}
+{% block main %}
+<h1>{{ tr('nav.' + page) }}</h1>
+<section class="panel panel-problem">
+  <h2>{{ badge(S.UNCHECKABLE) }} {{ tr('error.stage_title') }}</h2>
+  <p>{{ tr('error.stage_text') }}</p>
+  <pre class="report">{{ stage.error }}</pre>
+</section>
+{% endblock %}

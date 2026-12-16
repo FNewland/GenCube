@@ -177,3 +177,29 @@ def lookup(design, root=None, mass_kg: float | None = None, mass_unknown: list[s
     if status != "ok":
         res.need("need.lifetime_disposal")
     return res
+
+
+def decay_curve(design, root=None, mass_kg: float | None = None, altitudes_km=None) -> dict | None:
+    """Decay time against altitude for one design, read from the lifetime table (no new computation).
+
+    Returns the ballistic coefficient, the disposal limit, the planned life, the altitude of the design and one point
+    per altitude with the decay time in years in each activity case. ``altitudes_km`` defaults to the altitudes of the grid.
+    An altitude outside the grid is left out. Returns None when the ballistic coefficient is unknown (no mass) or outside the grid.
+    """
+    env = Envelope.load(ID, root)
+    bc, _ = ballistic_coefficient(design, root, mass_kg)
+    if bc is None:
+        return None
+    grid = [float(v) for v in env.axes["altitude_km"].values]
+    points = []
+    for h in (altitudes_km if altitudes_km is not None else grid):
+        try:
+            life = {act: env.lookup("lifetime_years", altitude_km=h, ballistic_kg_m2=bc, activity=act) for act in env.axes["activity"].values}
+        except OutsideGrid as exc:
+            if exc.axis != "altitude_km":
+                return None
+            continue
+        points.append({"altitude_km": float(h), "grid": float(h) in grid, **life})
+    rules = inputs("lifetime", root)["rules"]
+    return {"ballistic_kg_m2": bc, "limit_years": rules["D10_deorbit_years_after_end_of_life"], "planned_years": design.orbit.get("lifetime_years"),
+            "altitude_km": design.orbit.get("altitude_km"), "points": points}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "macros.html" import legend with context %}
+{% block title %}{{ tr('nav.missions') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('start.title') }}</h1>
+<p class="lead">{{ tr('start.lead') }}</p>
+
+{% if current %}
+<section class="panel" aria-labelledby="cur">
+  <h2 id="cur">{{ tr('start.current') }} <a href="/m/{{ current.entry.key }}">{{ current.entry.name }}</a></h2>
+  <p class="muted">{{ rel(current.entry.path) }} · {{ current.entry.size }} · {{ current.entry.profile }}</p>
+  {% include "strip.html" %}
+  <details class="legend-box"><summary>{{ tr('base.legend') }}</summary>{{ legend() }}</details>
+</section>
+{% endif %}
+
+<section aria-labelledby="open">
+  <h2 id="open">{{ tr('start.open_title') }}</h2>
+  {% for group, entries in groups.items() %}
+  {% if entries %}
+  <h3>{{ tr('start.group.' + group) }}</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('start.col.name') }}</th><th scope="col">{{ tr('start.col.id') }}</th><th scope="col">{{ tr('start.col.size') }}</th><th scope="col">{{ tr('start.col.profile') }}</th><th scope="col">{{ tr('start.col.file') }}</th><th scope="col">{{ tr('start.col.companions') }}</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+      <tr>
+        <td><a href="/m/{{ e.key }}">{{ e.name }}</a></td><td><code>{{ e.key }}</code></td><td>{{ e.size }}</td><td>{{ e.profile }}</td><td class="path">{{ rel(e.path) }}</td>
+        <td class="nowrap">
+          {% for kind in ('engineering', 'regulatory_inputs', 'bindings') %}
+          <span class="chip {{ 'chip-on' if e[kind] else 'chip-off' }}"><span aria-hidden="true">{{ '✓' if e[kind] else '–' }}</span> {{ tr('start.companion.' + kind) }}<span class="sr">: {{ tr('base.present') if e[kind] else tr('base.absent') }}</span></span>
+          {% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% endif %}
+  {% endfor %}
+</section>
+
+<section class="grid3" aria-label="{{ tr('start.own_title') }}">
+  <form class="panel" method="post" action="/missions/open">
+    <h3>{{ tr('start.path_title') }}</h3>
+    <p class="muted">{{ tr('start.path_help') }}</p>
+    <input type="hidden" name="token" value="{{ token }}">
+    <label for="path">{{ tr('start.path_label') }}</label>
+    <input id="path" name="path" type="text" required placeholder="/home/…/mission.yaml">
+    <button type="submit">{{ tr('start.path_button') }}</button>
+  </form>
+  <form class="panel" method="post" action="/missions/upload" enctype="multipart/form-data">
+    <h3>{{ tr('start.upload_title') }}</h3>
+    <p class="muted">{{ tr('start.upload_help') }}</p>
+    <input type="hidden" name="token" value="{{ token }}">
+    <label for="file">{{ tr('start.upload_label') }}</label>
+    <input id="file" name="file" type="file" accept=".yaml,.yml" required>
+    <button type="submit">{{ tr('start.upload_button') }}</button>
+  </form>
+  <div class="panel">
+    <h3>{{ tr('start.new_title') }}</h3>
+    <p class="muted">{{ tr('start.new_help') }}</p>
+    <p><a class="button" href="/missions/new">{{ tr('start.new_button') }}</a></p>
+  </div>
+</section>
+{% endblock %}

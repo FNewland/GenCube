@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav.catalogue') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('cat.title') }}</h1>
+<p class="lead">{{ tr('cat.lead') }}</p>
+<form method="get" action="/catalogue" class="filters" role="search" aria-label="{{ tr('cat.filters') }}">
+  <div><label for="f-text">{{ tr('cat.f.text') }}</label><input id="f-text" name="text" value="{{ flt.text }}"></div>
+  <div><label for="f-cat">{{ tr('cat.f.category') }}</label><select id="f-cat" name="category"><option value="">{{ tr('cat.any') }}</option>{% for c in categories %}<option value="{{ c }}" {% if flt.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div><label for="f-ven">{{ tr('cat.f.vendor') }}</label><select id="f-ven" name="vendor"><option value="">{{ tr('cat.any') }}</option>{% for v in vendors %}<option value="{{ v }}" {% if flt.vendor == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label for="f-data">{{ tr('cat.f.data') }}</label><select id="f-data" name="data"><option value="">{{ tr('cat.any') }}</option>{% for d in ('complete', 'incomplete', 'pins') %}<option value="{{ d }}" {% if flt.data == d %}selected{% endif %}>{{ tr('cat.data.' + d) }}</option>{% endfor %}</select></div>
+  <div><label for="f-exp">{{ tr('cat.f.export') }}</label><select id="f-exp" name="export"><option value="">{{ tr('cat.any') }}</option>{% for e in exports %}<option value="{{ e }}" {% if flt.export == e %}selected{% endif %}>{{ tr('export.' + e) }}</option>{% endfor %}</select></div>
+  <div class="actions"><button type="submit">{{ tr('cat.apply') }}</button> <a href="/catalogue">{{ tr('cat.reset') }}</a></div>
+</form>
+<p role="status">{{ tr('cat.count', shown=rows|length, total=total) }}</p>
+<ul class="legend legend-inline" aria-label="{{ tr('cat.key') }}">
+  <li><span class="dg dg-complete" aria-hidden="true">✓</span> {{ tr('state.complete') }}</li>
+  <li><span class="dg dg-partial" aria-hidden="true">◐</span> {{ tr('state.partial') }}</li>
+  <li><span class="dg dg-missing" aria-hidden="true">?</span> {{ tr('state.missing') }}</li>
+  <li><span class="dg dg-not_applicable" aria-hidden="true">–</span> {{ tr('state.not_applicable') }}</li>
+  <li><span class="dg dg-complete dg-private" aria-hidden="true">✓</span> {{ tr('cat.key_private') }}</li>
+</ul>
+<div class="tablewrap"><table class="dense">
+  <thead><tr><th scope="col">{{ tr('cat.col.part') }}</th><th scope="col">{{ tr('cat.col.vendor') }}</th><th scope="col">{{ tr('cat.col.category') }}</th>
+    {% for g in group_names %}<th scope="col" class="gcol"><span>{{ tr('group_short.' + g) }}</span></th>{% endfor %}
+    <th scope="col">{{ tr('cat.col.data') }}</th><th scope="col">{{ tr('cat.col.export') }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="/catalogue/{{ r.id }}">{{ r.model or r.id }}</a><br><code class="muted">{{ r.id }}</code>{% if r.error %} {{ badge(S.UNCHECKABLE) }} {{ r.error }}{% endif %}</td>
+      <td>{{ r.vendor }}{% if r.open_hardware %} <span class="chip chip-on">{{ tr('cat.open_hardware') }}</span>{% endif %}{% if r.private_only %} <span class="chip chip-private">{{ tr('cat.private_only') }}</span>{% endif %}</td>
+      <td>{{ r.category }}</td>
+      {% for g in r.groups %}<td class="gcell"><span class="dg dg-{{ g.state }}{{ ' dg-private' if g.held_in == 'private' else '' }}" title="{{ tr('group.' + g.group) }}: {{ tr('state.' + g.state) }}{% if g.held_in != 'none' %} ({{ tr('tier.' + g.held_in) }}){% endif %}"><span aria-hidden="true">{{ {'complete': '✓', 'partial': '◐', 'missing': '?', 'not_applicable': '–'}[g.state] }}</span><span class="sr">{{ tr('state.' + g.state) }}{% if g.held_in == 'private' %}, {{ tr('tier.private') }}{% endif %}</span></span></td>{% endfor %}
+      <td class="nowrap">{% if r.complete %}<span class="st st-info"><span class="ic" aria-hidden="true">✓</span>{{ tr('cat.data.complete') }}</span>{% else %}{{ badge(S.UNKNOWN, tr('cat.data.incomplete')) }}{% endif %}</td>
+      <td class="nowrap">{% if r.export in ('permit_required', 'controlled') %}<span class="st st-fails"><span class="ic" aria-hidden="true">⚑</span>{{ tr('export.' + r.export) }}</span>{% elif r.export == 'unknown' %}{{ badge(S.UNKNOWN, tr('export.unknown')) }}{% else %}<span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('export.' + r.export) }}</span>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="{{ 5 + group_names|length }}">{{ tr('cat.none') }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="muted">{{ tr('cat.export_note') }}</p>
+{% endblock %}

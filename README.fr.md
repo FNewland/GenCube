@@ -18,6 +18,7 @@ Ce dépôt contient le noyau commun et les paquets qui s'appuient dessus. Chaque
 | `src/gencube/fsw/` | Fiches de protocole d'équipement et générateurs de gestionnaires F Prime, de tables XTCE et PUS-C, de simulateurs |
 | `src/gencube/hw/`, `hardware/electrical/` | Carte mère de banc et trois cartes vierges d'adaptation sous forme de descriptions, vérifications de liste d'interconnexions et de fichiers de montage, fichiers générés |
 | `src/gencube/mech/`, `hardware/mechanical/` | Cage d'empilement, adaptateur d'extrémité, attache intermédiaire et plateau d'équipement sous forme de pièces paramétriques, avec le modèle structural de l'empilement |
+| `src/gencube/web/` | Interface web locale pour tous les paquets (`gencube web`), en anglais et en français ; guide dans `docs/gui/README.fr.md` |
 | `src/gencube/cli.py` | La commande `gencube` ; chaque paquet est une sous-commande |
 | `schemas/` | Schémas JSON de tous les types de fichiers |
 | `data/` | Profils d'épine dorsale GC-A et GC-B, classes de port, contrats de charge utile, tables d'enveloppe, niveaux des fournisseurs, données réglementaires et mécaniques |
@@ -66,6 +67,7 @@ gencube --lang fr fsw mission MISSION --bindings RATTACHEMENTS -o SORTIE  # tabl
 gencube --lang fr hw check                                              # vérifications des descriptions de cartes
 gencube --lang fr hw build MONTAGE.yaml                                 # vérifier un fichier de montage d'adaptateur
 gencube --lang fr mech check-stack MISSION                              # contrôle structural de l'empilement
+gencube web                                                             # la même chaîne dans un navigateur, sur cet ordinateur seulement (pip install -e ".[web]")
 ```
 
 Chaque paquet a son guide dans `docs/`. `--public-only` fait ignorer le magasin privé. Les identifiants, les clés et les options de la ligne de commande restent en anglais.

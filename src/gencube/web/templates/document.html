@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="{{ back }}">{{ tr('nav.' + page) }}</a> ›</p>
+<div class="docbar">
+  <span>{{ tr('docs.shown_in') }} <strong>{{ doc_lang|upper }}</strong></span>
+  {% for l in doc_langs %}{% if l != doc_lang %}<a href="{{ url(base + '/view', doc_lang=l) }}">{{ tr('docs.show_in', language=l|upper) }}</a>{% endif %}{% endfor %}
+  {% if has_yaml %}<a href="{{ base }}/file.{{ doc_lang }}.md">{{ tr('docs.download_md') }}</a><a href="{{ base }}/file.yaml">{{ tr('docs.download_yaml') }}</a>
+  {% else %}<a href="{{ url(base + '/file.md', doc_lang=doc_lang) }}">{{ tr('docs.download_md') }}</a>{% endif %}
+</div>
+<article class="document" lang="{{ doc_lang }}">
+{{ body }}
+</article>
+{% endblock %}

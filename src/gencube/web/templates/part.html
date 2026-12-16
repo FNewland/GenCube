@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ part.identity.vendor }} {{ part.identity.model }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/catalogue">{{ tr('nav.catalogue') }}</a> ›</p>
+<h1>{{ part.identity.vendor }} {{ part.identity.model }}</h1>
+<p class="lead">{{ loc(part.summary) }}</p>
+<dl class="facts">
+  <div><dt>{{ tr('part.id') }}</dt><dd><code>{{ part.id }}</code></dd></div>
+  <div><dt>{{ tr('cat.col.category') }}</dt><dd>{{ part.category }}</dd></div>
+  <div><dt>{{ tr('part.revision') }}</dt><dd>{{ part.identity.revision or part.identity.variant or '–' }}</dd></div>
+  <div><dt>{{ tr('part.mass') }}</dt><dd>{% if mass and mass.value is not none %}{{ n(mass.value, 1) }} g <span class="muted">({{ mass.confidence or part.provenance.confidence or '' }})</span>{% else %}{{ badge(S.UNKNOWN) }}{% endif %}</dd></div>
+  <div><dt>{{ tr('part.size') }}</dt><dd>{% if size and size.value is not none %}{{ size.value|join(' × ') }} mm{% else %}{{ badge(S.UNKNOWN) }}{% endif %}</dd></div>
+  <div><dt>{{ tr('part.record') }}</dt><dd>{% if loaded.has_public %}<span class="chip chip-off">{{ tr('tier.public') }}</span>{% endif %}{% if loaded.has_private %} <span class="chip chip-private">{{ tr('tier.private') }}</span>{% endif %}{% if part.open_hardware %} <span class="chip chip-on">{{ tr('cat.open_hardware') }}{% if part.licence %}, {{ part.licence }}{% endif %}</span>{% endif %}</dd></div>
+  {% if part.identity.url %}<div><dt>{{ tr('part.source') }}</dt><dd><a href="{{ part.identity.url }}" rel="noreferrer">{{ part.identity.url }}</a></dd></div>{% endif %}
+</dl>
+
+<section aria-labelledby="exp-h">
+  <h2 id="exp-h">{{ tr('part.export_title') }}</h2>
+  <p>{% set e = part.export_control.status|string %}
+    {% if e in ('permit_required', 'controlled') %}<span class="st st-fails"><span class="ic" aria-hidden="true">⚑</span>{{ tr('export.' + e) }}</span>
+    {% elif e == 'unknown' %}{{ badge(S.UNKNOWN, tr('export.unknown')) }}{% else %}<span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('export.' + e) }}</span>{% endif %}
+    {% if part.export_control.basis %} {{ tr('part.export_basis') }} {{ part.export_control.basis }}{% endif %}</p>
+  <p class="muted">{{ tr('cat.export_note') }}</p>
+</section>
+
+<section aria-labelledby="grp-h">
+  <h2 id="grp-h">{{ tr('part.groups_title') }} {% if complete %}<span class="st st-info"><span class="ic" aria-hidden="true">✓</span>{{ tr('cat.data.complete') }}</span>{% else %}{{ badge(S.UNKNOWN, tr('cat.data.incomplete')) }}{% endif %}</h2>
+  <p class="muted">{{ tr('part.groups_help') }}</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('part.col.group') }}</th><th scope="col">{{ tr('part.col.state') }}</th><th scope="col">{{ tr('part.col.tier') }}</th><th scope="col">{{ tr('part.col.needs') }}</th></tr></thead>
+    <tbody>
+    {% for g in groups %}
+      <tr>
+        <th scope="row">{{ tr('group.' + g.group) }}</th>
+        <td class="nowrap"><span class="dg dg-{{ g.state }}" aria-hidden="true">{{ {'complete': '✓', 'partial': '◐', 'missing': '?', 'not_applicable': '–'}[g.state] }}</span> {{ tr('state.' + g.state) }}</td>
+        <td>{% if g.held_in == 'private' %}<span class="chip chip-private">{{ tr('tier.private') }}</span>{% elif g.held_in == 'public' %}<span class="chip chip-off">{{ tr('tier.public') }}</span>{% else %}<span class="muted">{{ tr('tier.none') }}</span>{% endif %}</td>
+        <td>{% if g.needs %}<ul class="plain">{% for item in g.needs %}<li>{{ item }}</li>{% endfor %}</ul>{% elif g.state in ('missing', 'partial') %}{{ tr('part.needs_unlisted') }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="def-h">
+  <h2 id="def-h">{{ tr('part.define_title') }}</h2>
+  {% if private_on %}
+  <p>{{ tr('part.define_help') }}</p>
+  <div class="grid2">
+  <form method="post" action="/catalogue/{{ part.id }}/define" enctype="multipart/form-data" class="panel">
+    <h3>{{ tr('part.define_values') }}</h3>
+    <input type="hidden" name="token" value="{{ token }}">
+    <p><a href="/catalogue/{{ part.id }}/template.yaml">{{ tr('part.template_link') }}</a></p>
+    <label for="yaml">{{ tr('part.yaml_label') }}</label>
+    <textarea id="yaml" name="yaml" rows="14" spellcheck="false">{{ fill_in }}</textarea>
+    <label for="deffile">{{ tr('part.file_label') }}</label>
+    <input id="deffile" name="file" type="file" accept=".yaml,.yml">
+    <div class="fields">
+      <div><label for="source_title">{{ tr('part.source_title') }}</label><input id="source_title" name="source_title"></div>
+      <div><label for="source_rev">{{ tr('part.source_rev') }}</label><input id="source_rev" name="source_rev"></div>
+      <div><label for="source_url">{{ tr('part.source_url') }}</label><input id="source_url" name="source_url"></div>
+    </div>
+    <p class="muted">{{ tr('part.source_help') }}</p>
+    <button type="submit">{{ tr('part.define_button') }}</button>
+  </form>
+  <form method="post" action="/catalogue/{{ part.id }}/attach" enctype="multipart/form-data" class="panel">
+    <h3>{{ tr('part.attach_title') }}</h3>
+    <input type="hidden" name="token" value="{{ token }}">
+    <p class="muted">{{ tr('part.attach_help') }}</p>
+    <label for="doc">{{ tr('part.attach_label') }}</label>
+    <input id="doc" name="file" type="file" required>
+    <label for="doctitle">{{ tr('part.attach_doc_title') }}</label>
+    <input id="doctitle" name="title">
+    <button type="submit">{{ tr('part.attach_button') }}</button>
+    {% if documents %}
+    <h4>{{ tr('part.documents') }}</h4>
+    <ul class="plain">{% for d in documents %}<li>{{ d.title or d.file }} <code class="muted">{{ d.file }}</code></li>{% endfor %}</ul>
+    {% endif %}
+  </form>
+  </div>
+  {% else %}
+  <p class="panel panel-note">{{ tr('part.private_off') }}</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="pins-h">
+  <h2 id="pins-h">{{ tr('part.pins_title') }}</h2>
+  {% if pins %}
+  <p class="muted">{{ tr('part.pins_help', count=pins|length) }}</p>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('part.col.pin') }}</th><th scope="col">{{ tr('part.col.function') }}</th><th scope="col">{{ tr('part.col.vendor_name') }}</th><th scope="col">{{ tr('part.col.voltage') }}</th><th scope="col">{{ tr('part.col.tier') }}</th><th scope="col">{{ tr('part.col.confidence') }}</th></tr></thead>
+    <tbody>
+    {% for p in pins %}
+      <tr><td><code>{{ p.pin }}</code></td><td>{{ p.function }}</td><td>{{ p.vendor_name or '' }}</td>
+        <td>{% if p.voltage %}{{ n(p.voltage[0], 2) }} – {{ n(p.voltage[1], 2) }} V{% else %}<span class="muted">{{ tr('status.unknown') }}</span>{% endif %}</td>
+        <td><span class="chip {{ 'chip-private' if p.tier == 'private' else 'chip-off' }}">{{ tr('tier.' + p.tier) }}</span></td><td>{{ p.confidence }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p>{{ badge(S.UNKNOWN) }} {{ tr('part.no_pins') }}</p>
+  {% endif %}
+</section>
+{% endblock %}

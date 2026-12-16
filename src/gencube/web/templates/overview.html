@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "macros.html" import legend, rows_table with context %}
+{% block title %}{{ entry.name }}{% endblock %}
+{% block main %}
+<h1>{{ entry.name }}</h1>
+{% if report %}
+<dl class="facts">
+  <div><dt>{{ tr('overview.size') }}</dt><dd>{{ report.mission.size }}{% if report.mission.custom_size %} ({{ tr('new.custom_size') }}){% endif %}</dd></div>
+  <div><dt>{{ tr('overview.profile') }}</dt><dd>{{ report.mission.profile }}</dd></div>
+  <div><dt>{{ tr('overview.orbit') }}</dt><dd>{{ report.mission_input.orbit.type }}{% if report.mission_input.orbit.altitude_km %}, {{ n(report.mission_input.orbit.altitude_km.value, 0) }} km{% endif %}{% if report.mission_input.orbit.ltan %}, {{ tr('overview.ltan') }} {{ report.mission_input.orbit.ltan }}{% endif %}</dd></div>
+  <div><dt>{{ tr('overview.life') }}</dt><dd>{% if report.mission_input.orbit.lifetime_years %}{{ n(report.mission_input.orbit.lifetime_years.value, 1) }} a{% else %}{{ badge(S.UNKNOWN) }}{% endif %}</dd></div>
+  <div><dt>{{ tr('overview.version') }}</dt><dd>{{ report.mission.version }}{% if report.mission.date %}, {{ report.mission.date }}{% endif %}</dd></div>
+  <div><dt>{{ tr('overview.data') }}</dt><dd>{{ loc(report.data_tiers.text) }}</dd></div>
+</dl>
+{% endif %}
+
+<section aria-labelledby="chain-h">
+  <h2 id="chain-h">{{ tr('overview.chain') }}</h2>
+  {% set strip = stages %}
+  {% include "strip.html" %}
+  <details class="legend-box"><summary>{{ tr('base.legend') }}</summary>{{ legend() }}</details>
+</section>
+
+<section aria-labelledby="open-h">
+  <h2 id="open-h">{{ tr('overview.first_open') }}</h2>
+  <p class="muted">{{ tr('overview.first_open_help') }} <a href="/m/{{ entry.key }}/findings">{{ tr('nav.findings') }}</a>.</p>
+  <div class="cards">
+  {% for s in stages %}
+    <article class="card st-edge-{{ s.status }}">
+      <h3><a href="{{ s.href }}">{{ tr('stage.' + s.name) }}</a> {{ badge(s.status) }}</h3>
+      {% if s.error %}<p>{{ tr('error.stage_text') }}</p><pre class="report">{{ s.error }}</pre>
+      {% elif s.rows %}
+      <ul class="plain">
+        {% for r in s.rows %}<li>{{ badge(r.status) }} <strong>{{ r.label[lang] }}</strong>{% if r.number %}: {{ r.number[lang] }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% if s.open > s.rows|length %}<p class="muted">{{ tr('overview.more', count=s.open - s.rows|length) }}</p>{% endif %}
+      {% else %}<p class="muted">{{ tr('overview.nothing_open') }}</p>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="files-h">
+  <h2 id="files-h">{{ tr('overview.files') }}</h2>
+  <p class="muted">{{ tr('overview.files_help') }}</p>
+  <form method="post" action="/m/{{ entry.key }}/files" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <div class="filerow"><span class="label">{{ tr('overview.file.mission') }}</span><code class="path">{{ rel(entry.path) }}</code></div>
+    {% for kind in side %}
+    <div class="filerow"><label for="f-{{ kind }}">{{ tr('overview.file.' + kind) }}</label>
+      <input id="f-{{ kind }}" name="{{ kind }}" type="text" value="{{ rel(entry[kind]) }}" placeholder="{{ tr('overview.file_none') }}">
+      <span class="muted">{{ tr('overview.without.' + kind) if not entry[kind] else '' }}</span></div>
+    {% endfor %}
+    <p><button type="submit">{{ tr('overview.files_button') }}</button></p>
+  </form>
+</section>
+
+{% if report %}
+<section aria-labelledby="parts-h">
+  <h2 id="parts-h">{{ tr('overview.parts') }}</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('overview.col.designator') }}</th><th scope="col">{{ tr('overview.col.part') }}</th><th scope="col">{{ tr('overview.col.category') }}</th><th scope="col">{{ tr('overview.col.place') }}</th><th scope="col" class="num">{{ tr('overview.col.quantity') }}</th><th scope="col">{{ tr('overview.col.tier') }}</th></tr></thead>
+    <tbody>
+    {% for p in report.parts %}
+      <tr><td><code>{{ p.designator }}</code></td><td><a href="/catalogue/{{ p.part }}">{{ p.vendor }} {{ p.model }}</a><br><code class="muted">{{ p.part }}</code></td><td>{{ p.category }}</td>
+        <td>{% if p.placement.stack %}{{ tr('overview.in_stack', stack=p.placement.stack, position=p.placement.position) }}{% else %}{{ p.placement.slot or '' }}{% endif %}</td>
+        <td class="num">{{ p.quantity }}</td>
+        <td>{% if p.tiers %}<span class="chip {{ 'chip-private' if p.tiers.private_data else 'chip-off' }}">{{ tr('tier.private') if p.tiers.private_data else tr('tier.public') }}</span>{% if p.open_hardware %} <span class="chip chip-on">{{ tr('cat.open_hardware') }}</span>{% endif %}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}

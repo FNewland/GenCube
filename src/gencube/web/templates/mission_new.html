@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('new.title') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('new.title') }}</h1>
+<p class="lead">{{ tr('new.lead') }}</p>
+<form method="post" action="/missions/create" class="panel form-wide">
+  <input type="hidden" name="token" value="{{ token }}">
+  <fieldset><legend>{{ tr('new.identity') }}</legend>
+    <div class="fields">
+      <div><label for="id">{{ tr('new.id') }}</label><input id="id" name="id" required pattern="[a-z0-9][a-z0-9._-]*" placeholder="my-3u"><small>{{ tr('new.id_help') }}</small></div>
+      <div><label for="name">{{ tr('new.name') }}</label><input id="name" name="name" required></div>
+      <div><label for="size">{{ tr('new.size') }}</label><select id="size" name="size">{% for s in sizes %}<option value="{{ s }}" {% if s == '3U' %}selected{% endif %}>{{ s }}{% if s == '4U' %} ({{ tr('new.custom_size') }}){% endif %}</option>{% endfor %}</select></div>
+      <div><label for="profile">{{ tr('new.profile') }}</label><select id="profile" name="profile">{% for p in profiles %}<option value="{{ p }}">{{ p }}</option>{% endfor %}</select><small>{{ tr('new.profile_help') }}</small></div>
+      <div><label for="language">{{ tr('new.language') }}</label><select id="language" name="language"><option value="en">English</option><option value="fr" {% if lang == 'fr' %}selected{% endif %}>Français</option></select></div>
+    </div>
+  </fieldset>
+  <fieldset><legend>{{ tr('new.orbit') }}</legend>
+    <div class="fields">
+      <div><label for="orbit_type">{{ tr('new.orbit_type') }}</label><select id="orbit_type" name="orbit_type">{% for o in ('sso', 'leo_inclined', 'iss', 'other', 'undecided') %}<option value="{{ o }}">{{ tr('new.orbit_types.' + o) }}</option>{% endfor %}</select></div>
+      <div><label for="altitude_km">{{ tr('new.altitude') }}</label><input id="altitude_km" name="altitude_km" inputmode="decimal" placeholder="500"></div>
+      <div><label for="inclination_deg">{{ tr('new.inclination') }}</label><input id="inclination_deg" name="inclination_deg" inputmode="decimal"></div>
+      <div><label for="ltan">{{ tr('new.ltan') }}</label><input id="ltan" name="ltan" placeholder="10:30"></div>
+      <div><label for="lifetime_years">{{ tr('new.lifetime') }}</label><input id="lifetime_years" name="lifetime_years" inputmode="decimal" placeholder="1"></div>
+    </div>
+    <p class="muted">{{ tr('new.assumed_note') }}</p>
+  </fieldset>
+  <fieldset><legend>{{ tr('new.parts') }}</legend>
+    <p class="muted">{{ tr('new.parts_help') }}</p>
+    <datalist id="partlist">{% for p in parts %}<option value="{{ p.id }}">{{ p.vendor }} {{ p.model }} ({{ p.category }})</option>{% endfor %}</datalist>
+    <div class="tablewrap"><table class="formtable">
+      <thead><tr><th scope="col">#</th><th scope="col">{{ tr('new.col.designator') }}</th><th scope="col">{{ tr('new.col.part') }}</th><th scope="col">{{ tr('new.col.stack') }}</th></tr></thead>
+      <tbody>
+      {% for i in rows %}
+        <tr><td>{{ i + 1 }}</td>
+          <td><input name="designator_{{ i }}" aria-label="{{ tr('new.col.designator') }} {{ i + 1 }}" pattern="[a-z0-9][a-z0-9._-]*" placeholder="{{ ['eps', 'obc', 'radio', 'adcs', '', '', '', '', '', ''][i] }}"></td>
+          <td><input name="part_{{ i }}" aria-label="{{ tr('new.col.part') }} {{ i + 1 }}" list="partlist" class="wide"></td>
+          <td><input name="stack_{{ i }}" aria-label="{{ tr('new.col.stack') }} {{ i + 1 }}" placeholder="main"></td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </fieldset>
+  <p><button type="submit">{{ tr('new.button') }}</button> <a href="/">{{ tr('base.cancel') }}</a></p>
+  <p class="muted">{{ tr('new.stored_where') }}</p>
+</form>
+{% endblock %}

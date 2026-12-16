@@ -91,36 +91,45 @@ def cmd_envelope(args, lang: str) -> int:
     return 0
 
 
-def print_stack_result(result, info: dict, lang: str) -> None:
-    print(t("status.notice", lang))
-    print(t("check.header", lang, band=result.band, criterion=t("criterion." + result.criterion, lang), length=_fmt(result.stack_length_mm), mass=_fmt(result.total_mass_g, 0)))
+def stack_result_lines(result, info: dict, lang: str) -> list[str]:
+    """The text report of one stack check, line by line: the same lines ``check-stack`` prints."""
+    lines: list[str] = []
+    add = lines.append
+    add(t("status.notice", lang))
+    add(t("check.header", lang, band=result.band, criterion=t("criterion." + result.criterion, lang), length=_fmt(result.stack_length_mm), mass=_fmt(result.total_mass_g, 0)))
     for sp in result.spans:
-        print(t("check.span", lang, lo=_fmt(sp.lower_mm), hi=_fmt(sp.upper_mm), stations=", ".join(sp.stations) or "-", mass=_fmt(sp.mass_g, 0),
+        add(t("check.span", lang, lo=_fmt(sp.lower_mm), hi=_fmt(sp.upper_mm), stations=", ".join(sp.stations) or "-", mass=_fmt(sp.mass_g, 0),
                 eq=_fmt(sp.equivalent_midspan_mass_g, 0), limit="-" if sp.table_limit_midspan_g is None else _fmt(sp.table_limit_midspan_g, 0),
                 f=_fmt(sp.first_mode_lower_bound_hz, 0), acc=_fmt(sp.design_acceleration_g, 0), mos=_fmt(sp.mos_joint, 2), mosf=_fmt(sp.mos_frequency, 2),
                 verdict=t("word.pass" if sp.ok else "word.fail", lang)))
     if info.get("masses_given"):
-        print(t("check.masses_given", lang, masses=", ".join(f"{name} {_fmt(mass, 0)} g" for name, mass in info["masses_given"])))
+        add(t("check.masses_given", lang, masses=", ".join(f"{name} {_fmt(mass, 0)} g" for name, mass in info["masses_given"])))
     if result.ok:
-        print(t("check.ok", lang))
+        add(t("check.ok", lang))
     for a in result.actions:
         params = dict(a.params)
         if a.kind == "use_tied_tray":
             key = "action.use_tied_tray_" + params.pop("reason")
-            print(t(key, lang, station=a.station, z=_fmt(a.z_mm), mass=_fmt(params["mass_g"], 0), limit="-" if params["limit_g"] is None else _fmt(params["limit_g"], 0)))
+            add(t(key, lang, station=a.station, z=_fmt(a.z_mm), mass=_fmt(params["mass_g"], 0), limit="-" if params["limit_g"] is None else _fmt(params["limit_g"], 0)))
         elif a.kind == "add_tie":
-            print(t("action.add_tie", lang, z=_fmt(a.z_mm), below=params["below"], above=params["above"]))
+            add(t("action.add_tie", lang, z=_fmt(a.z_mm), below=params["below"], above=params["above"]))
         elif a.kind == "upload_mass":
-            print(t("action.upload_mass", lang, station=a.station, assumed=_fmt(params["assumed_g"], 0)))
+            add(t("action.upload_mass", lang, station=a.station, assumed=_fmt(params["assumed_g"], 0)))
         elif a.kind == "shorten_stack":
-            print(t("action.shorten_stack", lang, length=_fmt(params["length_mm"]), limit=_fmt(params["limit_mm"])))
+            add(t("action.shorten_stack", lang, length=_fmt(params["length_mm"]), limit=_fmt(params["limit_mm"])))
         elif a.kind == "reduce_mass":
-            print(t("action.reduce_mass", lang, mass=_fmt(params["mass_g"], 0), limit=_fmt(params["limit_g"], 0)))
+            add(t("action.reduce_mass", lang, mass=_fmt(params["mass_g"], 0), limit=_fmt(params["limit_g"], 0)))
     if result.proposed_ties_mm or result.proposed_tied_trays:
-        print(t("check.after", lang, n=len(result.proposed_ties_mm), trays=len(result.proposed_tied_trays),
+        add(t("check.after", lang, n=len(result.proposed_ties_mm), trays=len(result.proposed_tied_trays),
                 worst=_fmt(min(sp.mos_joint for sp in result.spans_after), 2)))
     if not result.complete:
-        print(t("check.incomplete", lang))
+        add(t("check.incomplete", lang))
+    return lines
+
+
+def print_stack_result(result, info: dict, lang: str) -> None:
+    for line in stack_result_lines(result, info, lang):
+        print(line)
 
 
 def _masses(text: str) -> list[float | None]:

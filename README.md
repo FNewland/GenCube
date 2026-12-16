@@ -18,6 +18,7 @@ This repository holds the shared core and the packages built on it. Every result
 | `src/gencube/fsw/` | Unit protocol records and generators for F Prime device managers, XTCE and PUS-C tables, simulator stubs |
 | `src/gencube/hw/`, `hardware/electrical/` | Bench motherboard and three adapter blanks as board descriptions, netlist checks, build-file checks, generated netlists and placement files |
 | `src/gencube/mech/`, `hardware/mechanical/` | Stack cage, end adapter, mid-stack tie and unit tray as parametric parts, with the stack structural model |
+| `src/gencube/web/` | Local web interface over every package (`gencube web`), in English and French; guide in `docs/gui/README.md` |
 | `src/gencube/cli.py` | The `gencube` command; each package is a sub-command |
 | `schemas/` | JSON Schemas of every file type |
 | `data/` | Backbone profiles GC-A and GC-B, port classes, payload contracts, envelope tables, provider levels, regulatory and mechanical data |
@@ -66,6 +67,7 @@ gencube fsw mission MISSION --bindings BINDINGS -o OUT   # flight software table
 gencube hw check                                   # netlist checks of the board descriptions
 gencube hw build BUILD.yaml                        # check an adapter build file against its blank
 gencube mech check-stack MISSION                   # stack structural check
+gencube web                                        # the same chain in a browser, on this computer only (pip install -e ".[web]")
 ```
 
 Add `--lang fr` for French messages and `--public-only` to ignore the private store. Each package has its own guide under `docs/`.

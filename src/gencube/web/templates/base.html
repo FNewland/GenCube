@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ tr('base.product') }}{% endblock %} · GenCube</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ tr('base.skip') }}</a>
+<header class="top">
+  <a class="brand" href="/">GenCube</a>
+  <nav aria-label="{{ tr('base.nav_main') }}">
+    <a href="/" {% if page == 'start' %}aria-current="page"{% endif %}>{{ tr('nav.missions') }}</a>
+    <a href="/catalogue" {% if page == 'catalogue' %}aria-current="page"{% endif %}>{{ tr('nav.catalogue') }}</a>
+  </nav>
+  <span class="tier {{ 'tier-private' if private_on else 'tier-public' }}">{{ tr('base.tier_private') if private_on else tr('base.tier_public') }}</span>
+  <a class="langswitch" href="{{ switch(other_lang) }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ tr('base.switch_to') }}</a>
+</header>
+<p class="notice"><strong>{{ tr('base.analysis_only_short') }}</strong> {{ tr('base.analysis_only') }}</p>
+{% if chain %}
+<nav class="mission" aria-label="{{ tr('base.nav_mission') }}">
+  <div class="mission-name"><span class="muted">{{ tr('base.mission') }}</span> <strong>{{ entry.name }}</strong> <code>{{ entry.key }}</code> <span class="muted">{{ entry.size }} · {{ entry.profile }}</span></div>
+  <ul>
+  {% for item in nav %}
+    <li><a href="{{ item.href }}" {% if item.page == page %}aria-current="page"{% endif %}>
+      {% if item.status %}<span class="st st-{{ item.status }} st-mini" title="{{ tr('status.' + item.status) }}"><span class="ic" aria-hidden="true">{{ icon[item.status] }}</span><span class="sr">{{ tr('status.' + item.status) }}: </span></span>{% endif %}{{ item.label }}</a></li>
+  {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+<main id="main">
+{% if message %}<p class="flash flash-ok" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="flash flash-err" role="alert"><strong>{{ tr('base.error') }}</strong> {{ error }}</p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+<footer>
+  <p>{{ tr('base.footer') }}</p>
+</footer>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

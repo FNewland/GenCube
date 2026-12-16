@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav.regulatory') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('reg.title') }} {{ badge(stage.status) }}</h1>
+<p class="panel panel-note"><strong>{{ tr('reg.draft') }}</strong> {{ notice }}</p>
+{% if not stage.data.has_inputs %}<p class="panel panel-note">{{ badge(S.UNKNOWN) }} {{ tr('reg.no_inputs') }}</p>{% endif %}
+{% if not stage.data.organisation %}<p class="muted">{{ tr('reg.no_organisation') }}</p>{% endif %}
+<p><a href="/m/{{ entry.key }}/regulatory/index/view">{{ tr('reg.index') }}</a></p>
+
+<section id="route" aria-labelledby="route-h">
+  <h2 id="route-h">{{ reg('route.title') }}</h2>
+  <p>{% if route.recommended %}<span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('reg.recommendation') }}</span> <strong>{{ route.routes[route.recommended].title }}</strong>{% else %}{{ badge(S.UNKNOWN) }} {{ reg('route.no_recommendation') }}{% endif %}</p>
+  <p><strong>{{ reg('route.open_point') }}</strong> {{ route.open_point }}</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('reg.col.route') }}</th><th scope="col">{{ tr('reg.col.state') }}</th><th scope="col">{{ tr('reg.col.reasons') }}</th></tr></thead>
+    <tbody>{% for rid, r in route.routes.items() %}
+      <tr><th scope="row">{{ r.title }}</th>
+        <td class="nowrap">{% if r.possible == true %}<span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ reg('route.state.possible') }}</span>{% elif r.possible == false %}<span class="st st-na"><span class="ic" aria-hidden="true">–</span>{{ reg('route.state.excluded') }}</span>{% else %}{{ badge(S.UNKNOWN, reg('route.state.undecided')) }}{% endif %}</td>
+        <td><ul class="plain">{% for x in r.reasons %}<li><span class="weight weight-{{ x.weight }}">{{ {'for': '+', 'against': '−', 'unknown': '?'}[x.weight] }} {{ reg('route.weight.' + x.weight) }}</span> {{ x.text }}</li>{% endfor %}</ul></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p><a href="/m/{{ entry.key }}/regulatory/route/view">{{ tr('reg.full_text') }}</a></p>
+</section>
+
+<section id="timeline" aria-labelledby="tl-h">
+  <h2 id="tl-h">{{ reg('timeline.title') }}</h2>
+  {% if timeline %}
+  <p>{{ badge(S.MEETS if timeline.can_be_met else S.FAILS) }} {{ reg('timeline.ok' if timeline.can_be_met else 'timeline.cannot') }}
+     {{ tr('reg.timeline_dates', launch=timeline.launch_date, today=timeline.today) }}</p>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('reg.col.step') }}</th><th scope="col">{{ tr('reg.col.state') }}</th><th scope="col">{{ tr('reg.col.start_by') }}</th><th scope="col">{{ tr('reg.col.needed_by') }}</th><th scope="col" class="num">{{ tr('reg.col.duration') }}</th><th scope="col">{{ tr('reg.col.basis') }}</th></tr></thead>
+    <tbody>{% for s in timeline.steps %}
+      <tr><td>{{ s.what }}</td><td class="nowrap">{{ badge(S.TIMELINE.get(s.state, S.UNKNOWN), reg('timeline.state.' + s.state)) }}</td><td class="nowrap">{{ s.start_by or '–' }}</td><td class="nowrap">{{ s.needed_by or '–' }}</td>
+        <td class="num nowrap">{% if s.duration_days is not none %}{{ s.duration_days }} {{ tr('reg.days') }}{% else %}–{% endif %}</td><td>{{ s.basis }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p><a href="/m/{{ entry.key }}/regulatory/timeline/view">{{ tr('reg.full_text') }}</a></p>
+  {% else %}
+  <p>{{ badge(S.UNKNOWN) }} {{ reg('timeline.no_date') }}</p>
+  {% endif %}
+</section>
+
+<section id="debris" aria-labelledby="deb-h">
+  <h2 id="deb-h">{{ reg('debris.title') }} {{ badge(S.DEBRIS[debris_state], reg('debris.state.' + debris_state)) }}</h2>
+  <p class="muted">{{ debris.decision.title }}, {{ debris.decision.rev }}. {{ debris.decision.note }}</p>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('reg.col.rule') }}</th><th scope="col">{{ tr('reg.col.requirement') }}</th><th scope="col">{{ tr('reg.col.state') }}</th><th scope="col" class="num">{{ tr('analysis.col.value') }}</th><th scope="col" class="num">{{ tr('analysis.col.limit') }}</th><th scope="col">{{ tr('reg.col.detail') }}</th></tr></thead>
+    <tbody>{% for r in debris.rules %}
+      <tr><th scope="row">{{ r.rule }}</th><td>{{ r.requirement }}</td><td class="nowrap">{{ badge(S.DEBRIS[r.state], reg('debris.state.' + r.state)) }}</td>
+        <td class="num nowrap">{% if r.value is defined and r.value is not none %}{{ n(r.value, 2) if r.value is number else r.value }} {{ r.unit or '' }}{% else %}–{% endif %}</td>
+        <td class="num nowrap">{% if r.limit is defined and r.limit is not none %}{{ n(r.limit, 2) if r.limit is number else r.limit }} {{ r.unit or '' }}{% else %}–{% endif %}</td>
+        <td>{{ r.detail or '' }}{% if r.complete_at %} {{ tr('reg.complete_at') }} {% for p in r.complete_at %}<code>{{ p }}</code>{{ ', ' if not loop.last }}{% endfor %}{% endif %}{% if r.note %} <span class="muted">{{ r.note }}</span>{% endif %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <p><a href="/m/{{ entry.key }}/regulatory/debris-check/view">{{ tr('reg.full_text') }}</a></p>
+</section>
+
+<section id="filings" aria-labelledby="fil-h">
+  <h2 id="fil-h">{{ tr('reg.filings') }}</h2>
+  <p>{{ tr('reg.filings_total', filled=totals.filled, missing=totals.missing, to_write=totals.to_write, na=totals.not_applicable) }}</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">#</th><th scope="col">{{ tr('reg.col.filing') }}</th><th scope="col">{{ tr('reg.col.applies') }}</th><th scope="col" class="num">{{ reg('pack.status.filled') }}</th><th scope="col" class="num">{{ reg('pack.status.missing') }}</th><th scope="col" class="num">{{ reg('pack.status.to_write') }}</th><th scope="col" class="num">{{ reg('pack.status.not_applicable') }}</th><th scope="col">{{ tr('findings.col.result') }}</th><th scope="col">{{ tr('reg.col.draft') }}</th></tr></thead>
+    <tbody>{% for f in filings %}
+      <tr id="filing-{{ f.n }}"><td>{{ f.n }}</td><th scope="row">{{ f.title }}</th><td>{{ f.applies_word }}</td><td class="num">{{ f.counts.filled }}</td><td class="num">{{ f.counts.missing }}</td><td class="num">{{ f.counts.to_write }}</td><td class="num">{{ f.counts.not_applicable }}</td>
+        <td class="nowrap">{{ badge(f.status, tr('reg.blank_fields') if f.status == S.UNKNOWN else (tr('reg.draft_complete') if f.status == S.INFO else None)) }}</td>
+        <td class="nowrap"><a href="/m/{{ entry.key }}/regulatory/{{ f.id }}/view" aria-label="{{ tr('reg.view') }}: {{ f.title }}">{{ tr('reg.view') }}</a> · <a href="/m/{{ entry.key }}/regulatory/{{ f.id }}/file.md" aria-label="{{ tr('reg.download') }}: {{ f.title }}">{{ tr('reg.download') }}</a></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <h3>{{ tr('reg.blank_title') }}</h3>
+  <p class="muted">{{ tr('reg.blank_help') }}</p>
+  {% for f in filings %}{% if f.blanks %}
+  <details><summary>{{ f.title }}: {{ tr('reg.blank_count', count=f.blanks|length) }}</summary>
+    <table class="dense"><thead><tr><th scope="col">{{ tr('reg.col.group') }}</th><th scope="col">{{ tr('reg.col.field') }}</th><th scope="col">{{ tr('reg.col.state') }}</th><th scope="col">{{ tr('reg.col.where') }}</th></tr></thead>
+    <tbody>{% for b in f.blanks %}<tr><td>{{ b.group }}</td><td>{{ b.label }}</td><td class="nowrap">{{ badge(S.UNKNOWN, b.word) }}</td><td>{% for p in b.where %}<code>{{ p }}</code>{{ ', ' if not loop.last }}{% else %}{{ tr('reg.team_writes') }}{% endfor %}</td></tr>{% endfor %}</tbody></table>
+  </details>
+  {% endif %}{% endfor %}
+</section>
+{% endblock %}

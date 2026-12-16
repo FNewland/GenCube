@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.fsw') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('fsw.title') }} {{ badge(stage.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ tr('fsw.lead') }}</p>
+{% if not run.has_bindings %}<p class="panel panel-note">{{ badge(S.UNKNOWN) }} {{ tr('fsw.no_bindings') }}</p>{% endif %}
+{% if summary.stand_ins %}<p class="panel synthetic" role="note"><strong>{{ tr('fsw.stand_in_title') }}</strong> {{ tr('fsw.stand_in_text', count=summary.stand_ins|length, total=summary.units_generated, units=summary.stand_ins|join(', ')) }}</p>{% endif %}
+<dl class="facts">
+  <div><dt>{{ tr('fsw.units_generated') }}</dt><dd>{{ summary.units_generated }}</dd></div>
+  <div><dt>{{ tr('fsw.units_missing') }}</dt><dd>{{ summary.units_without_record|length }}</dd></div>
+  <div><dt>{{ tr('fsw.commands') }}</dt><dd>{{ counts.commands }}</dd></div>
+  <div><dt>{{ tr('fsw.telemetry') }}</dt><dd>{{ counts.telemetry }}</dd></div>
+  <div><dt>{{ tr('fsw.limits') }}</dt><dd>{{ tr('fsw.limits_value', empty=limits_empty, total=limits) }}</dd></div>
+  <div><dt>{{ tr('fsw.hooks') }}</dt><dd>{{ summary.hand_written_hooks }}</dd></div>
+  <div><dt>{{ tr('fsw.compiled') }}</dt><dd>{{ badge(S.UNCHECKABLE, tr('fsw.not_compiled')) }}</dd></div>
+</dl>
+
+<section aria-labelledby="dl-h">
+  <h2 id="dl-h">{{ tr('fsw.downloads') }}</h2>
+  <ul class="filelist">
+    <li><a href="/m/{{ entry.key }}/fsw/file/xtce">{{ tr('fsw.xtce') }} (<code>{{ xtce }}</code>)</a></li>
+    {% for f in files %}<li><a href="/m/{{ entry.key }}/fsw/file/{{ f }}"><code>{{ f }}</code></a></li>{% endfor %}
+  </ul>
+  <p class="muted">{{ tr('fsw.downloads_note') }}</p>
+</section>
+
+<section aria-labelledby="un-h">
+  <h2 id="un-h">{{ tr('fsw.units') }}</h2>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">#</th><th scope="col">{{ tr('fsw.col.unit') }}</th><th scope="col">{{ tr('fsw.col.part') }}</th><th scope="col">{{ tr('fsw.col.record') }}</th><th scope="col">{{ tr('part.col.tier') }}</th><th scope="col">{{ tr('fsw.col.bus') }}</th><th scope="col">{{ tr('fsw.col.address') }}</th><th scope="col">{{ tr('fsw.col.address_source') }}</th><th scope="col">{{ tr('findings.col.result') }}</th></tr></thead>
+    <tbody>{% for u in units %}
+      <tr><td>{{ u.number }}</td><th scope="row"><code>{{ u.designator }}</code></th><td>{% if u.part %}<a href="/catalogue/{{ u.part }}">{{ u.part }}</a>{% else %}–{% endif %}</td>
+        <td>{% if u.protocol %}<code>{{ u.protocol }}</code>{% else %}–{% endif %}{% if u.stand_in %} <span class="chip chip-synthetic">{{ tr('fsw.stand_in') }}</span>{% endif %}</td>
+        <td>{% if u.tier %}<span class="chip {{ 'chip-private' if u.tier == 'private' else 'chip-off' }}">{{ tr('tier.' + u.tier) }}</span>{% endif %}</td>
+        <td>{% if u.bus %}{{ u.bus|upper }}{% if u.bus_instance %}-{{ u.bus_instance }}{% endif %}{% else %}–{% endif %}</td>
+        <td><code>{{ u.address_hex or '–' }}</code></td><td>{{ u.address_source or '' }}</td>
+        <td>{% if u.status != 'ok' %}{{ badge(S.UNKNOWN, tr('fsw.status.' + u.status)) }}{% elif u.stand_in %}{{ badge(S.UNKNOWN, tr('fsw.stand_in')) }}{% elif u.needs %}{{ badge(S.UNKNOWN) }}{% else %}<span class="st st-info"><span class="ic" aria-hidden="true">·</span>{{ tr('fsw.generated') }}</span>{% endif %}
+          {% if u.needs %}<br><span class="muted">{{ u.needs|join('; ') }}</span>{% endif %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="md-h">
+  <h2 id="md-h">{{ tr('fsw.modes') }}</h2>
+  <p class="muted">{{ tr('fsw.modes_help', initial=modes.initial_mode or '?') }}</p>
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('fsw.col.mode') }}</th>{% for u in units if u.component %}<th scope="col"><code>{{ u.designator }}</code></th>{% endfor %}</tr></thead>
+    <tbody>{% for mid, m in modes.modes.items() %}
+      <tr><th scope="row">{{ loc(m.name) or mid }} <code class="muted">{{ mid }}</code></th>
+        {% for u in units if u.component %}{% set v = m.units.get(u.designator) %}<td class="nowrap">{% if v == 'on' %}<span class="onoff on"><span aria-hidden="true">●</span> {{ tr('fsw.state_on') }}</span>{% elif v == 'off' %}<span class="onoff off"><span aria-hidden="true">○</span> {{ tr('fsw.state_off') }}</span>{% else %}{{ badge(S.UNKNOWN, tr('fsw.undecided')) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="dc-h">
+  <h2 id="dc-h">{{ tr('fsw.dictionary') }}</h2>
+  <p class="muted">{{ tr('fsw.dictionary_help') }}</p>
+  {% for designator, u in dictionary.items() %}
+  <details {% if loop.first %}open{% endif %}><summary><code>{{ designator }}</code> {{ u.component }}: {{ tr('fsw.dict_counts', commands=u.commands|length, telemetry=u.telemetry|length) }}</summary>
+    <div class="grid2">
+      <div><h3>{{ tr('fsw.commands') }}</h3>
+        <table class="dense"><thead><tr><th scope="col">{{ tr('fsw.col.name') }}</th><th scope="col">{{ tr('fsw.col.opcode') }}</th><th scope="col">{{ tr('fsw.col.kind') }}</th><th scope="col">{{ tr('fsw.col.args') }}</th></tr></thead>
+        <tbody>{% for c in u.commands %}<tr><td><code>{{ c.name }}</code></td><td><code>0x{{ '%08X' % c.opcode }}</code></td><td>{{ c.kind }}</td><td>{% for a in c.args %}<code>{{ a.name }}</code>: {{ a.type }}{% if a.unit %} [{{ a.unit }}]{% endif %}{{ ', ' if not loop.last }}{% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+      <div><h3>{{ tr('fsw.telemetry') }}</h3>
+        <table class="dense"><thead><tr><th scope="col">{{ tr('fsw.col.name') }}</th><th scope="col">{{ tr('fsw.col.id') }}</th><th scope="col">{{ tr('fsw.col.type') }}</th><th scope="col">{{ tr('fsw.col.unit_of_measure') }}</th></tr></thead>
+        <tbody>{% for c in u.telemetry %}<tr><td><code>{{ c.name }}</code></td><td><code>0x{{ '%08X' % c.id }}</code></td><td>{{ c.type }}</td><td>{{ c.unit or '–' }}</td></tr>{% endfor %}</tbody></table></div>
+    </div>
+  </details>
+  {% else %}<p>{{ badge(S.UNKNOWN) }} {{ tr('fsw.no_units') }}</p>{% endfor %}
+</section>
+{% endblock %}

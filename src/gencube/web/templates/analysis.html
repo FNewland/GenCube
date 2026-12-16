@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "macros.html" import hardware_note with context %}
+{% block title %}{{ tr('nav.analysis') }}{% endblock %}
+{% block main %}
+<h1>{{ tr('analysis.title') }} {{ badge(stage.status) }}</h1>
+{{ hardware_note() }}
+<p class="lead">{{ statement }}</p>
+{% if not d.has_engineering %}<p class="panel panel-note">{{ badge(S.UNKNOWN) }} {{ tr('analysis.no_engineering') }}</p>{% endif %}
+<nav class="toc" aria-label="{{ tr('analysis.toc') }}"><ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ badge(s.status, s.word) }} {{ s.title }}</a></li>{% endfor %}</ul></nav>
+
+{% for s in sections %}
+<section id="{{ s.id }}" class="panel st-edge-{{ s.status }}" aria-labelledby="ah-{{ s.id }}">
+  <h2 id="ah-{{ s.id }}">{{ s.title }} {{ badge(s.status, s.word) }}</h2>
+  {% if s.missing_input %}<p>{{ badge(S.UNKNOWN) }} {{ tr('analysis.missing_input') }}</p>{% endif %}
+  {% for o in s.outside %}<p>{{ badge(S.UNCHECKABLE) }} {{ o }}</p>{% endfor %}
+  {% if s.checks %}
+  <div class="tablewrap"><table class="dense">
+    <thead><tr><th scope="col">{{ tr('findings.col.check') }}</th><th scope="col">{{ tr('findings.col.result') }}</th><th scope="col" class="num">{{ tr('analysis.col.value') }}</th><th scope="col" class="num">{{ tr('analysis.col.limit') }}</th><th scope="col" class="num">{{ tr('analysis.col.margin') }}</th><th scope="col">{{ tr('analysis.col.confidence') }}</th></tr></thead>
+    <tbody>{% for c in s.checks %}
+      <tr><td>{{ c.label }}{% if c.note %}<br><span class="muted">{{ c.note }}</span>{% endif %}</td><td class="nowrap">{{ badge(c.status, c.word) }}</td>
+        <td class="num nowrap">{% if c.value is not none %}{{ n(c.value, 2) }} {{ c.unit }}{% else %}–{% endif %}</td>
+        <td class="num nowrap">{% if c.limit is not none %}{{ n(c.limit, 2) }} {{ c.unit }}{% else %}–{% endif %}</td>
+        <td class="num nowrap">{% if c.margin is not none %}{{ n(c.margin, 2) }} {{ c.margin_unit }}{% else %}–{% endif %}</td>
+        <td>{{ conf_word(c.confidence) }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% endif %}
+  {% if s.needed %}<h3>{{ tr('analysis.needed') }}</h3><ul>{% for item in s.needed %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+
+  {% if s.id == 'power' %}
+  <h3>{{ tr('chart.power.title') }}</h3>
+  {% if power_svg %}
+  <div class="figure">{{ power_svg }}</div>
+  <p class="muted">{{ tr('chart.power.note', load=n(power.orbit_average_load_w, 2), cont=n(power.orbit_average_load_with_contingency_w, 2)) }}</p>
+  <details><summary>{{ tr('chart.table') }}</summary><table class="dense"><thead><tr><th scope="col">{{ tr('chart.power.mode') }}</th><th scope="col" class="num">{{ tr('chart.power.load') }}</th><th scope="col" class="num">{{ tr('chart.power.duty_col') }}</th></tr></thead>
+    <tbody>{% for m in modes %}<tr><td>{{ m.name }}</td><td class="num">{{ '≥ ' if m.unknown }}{{ n(m.power_w, 2) }} W</td><td class="num">{% if m.duty is not none %}{{ n(100 * m.duty, 0) }} %{% else %}–{% endif %}</td></tr>{% endfor %}</tbody></table></details>
+  {% else %}<p>{{ badge(S.UNKNOWN) }} {{ tr('chart.power.none') }}</p>{% endif %}
+  {% endif %}
+
+  {% if s.id == 'lifetime' %}
+  <h3>{{ tr('chart.decay.heading') }}</h3>
+  {% if decay_svg %}
+  <p class="muted">{{ tr('chart.decay.title', bc=n(d.curve.ballistic_kg_m2, 1)) }} {{ tr('chart.decay.mass', mass=n(d.mass_kg, 3)) }}</p>
+  <div class="figure">{{ decay_svg }}</div>
+  <details><summary>{{ tr('chart.table') }}</summary><table class="dense"><thead><tr><th scope="col" class="num">{{ tr('chart.decay.x') }}</th><th scope="col" class="num">{{ tr('chart.activity.low') }}</th><th scope="col" class="num">{{ tr('chart.activity.mean') }}</th><th scope="col" class="num">{{ tr('chart.activity.high') }}</th></tr></thead>
+    <tbody>{% for p in d.curve.points %}<tr><td class="num">{{ n(p.altitude_km, 0) }} km</td><td class="num">{{ n(p.low, 2) }} a</td><td class="num">{{ n(p.mean, 2) }} a</td><td class="num">{{ n(p.high, 2) }} a</td></tr>{% endfor %}</tbody></table></details>
+  {% else %}<p>{{ badge(S.UNKNOWN) }} {{ tr('chart.decay.none') }}{% if d.mass_unknown %} {{ tr('chart.decay.no_mass', items=d.mass_unknown|join(', ')) }}{% endif %}</p>{% endif %}
+  {% endif %}
+
+  <details><summary>{{ tr('analysis.assumptions', count=s.assumptions|length) }}</summary>
+    <table class="dense"><thead><tr><th scope="col">{{ tr('analysis.col.assumption') }}</th><th scope="col" class="num">{{ tr('analysis.col.value') }}</th><th scope="col">{{ tr('analysis.col.confidence') }}</th><th scope="col">{{ tr('analysis.col.source') }}</th></tr></thead>
+    <tbody>{% for a in s.assumptions %}<tr><td>{{ loc(a.text) }}</td><td class="num nowrap">{% if a.value is defined and a.value is not none %}{{ a.value if a.value is string else (a.value if a.value is iterable else n(a.value, 3)) }} {{ a.unit or '' }}{% endif %}</td><td>{{ conf_word(a.confidence) }}</td><td>{{ a.source or '' }}</td></tr>{% endfor %}</tbody></table>
+  </details>
+</section>
+{% endfor %}
+{% endblock %}

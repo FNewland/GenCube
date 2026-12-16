@@ -1,0 +1,12 @@
+{# The status strip of the whole chain: one cell per stage, with the result as word and symbol. Expects `strip`. #}
+<ol class="strip" aria-label="{{ tr('strip.label') }}">
+{% for s in strip %}
+  <li class="strip-cell st-edge-{{ s.status }}">
+    <a href="{{ s.href }}">
+      <span class="strip-stage">{{ tr('stage.' + s.name) }}</span>
+      {{ badge(s.status) }}
+      <span class="strip-count">{% if s.error %}{{ tr('strip.error') }}{% else %}{{ tr('strip.open', open=s.open, total=s.total) }}{% endif %}</span>
+    </a>
+  </li>
+{% endfor %}
+</ol>
