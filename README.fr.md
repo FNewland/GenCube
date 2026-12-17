@@ -50,6 +50,8 @@ gencube --lang fr web --public-only --mission examples/worked/3u-teaching/missio
 
 Python 3.11 ou plus récent. La commande ouvre l'exemple dans votre navigateur, à une adresse locale qu'elle affiche aussi. L'interface tourne sur votre ordinateur seulement et n'envoie rien sur le réseau. Guide : [docs/gui/README.fr.md](docs/gui/README.fr.md).
 
+Pour construire votre propre conception, ouvrez la page « Construire » d'une mission : elle fixe la mission, l'orbite, les besoins de la charge utile et les pièces, et essaie chaque pièce du catalogue dans la conception avant que vous ne la choisissiez. Une pièce en conflit peut quand même être choisie, et le conflit levé plus tard.
+
 La même chaîne se lance en ligne de commande. [RUN.fr.md](examples/worked/3u-teaching/RUN.fr.md) donne chaque commande, et les sorties qu'elles écrivent sont versionnées dans `out/`, à côté.
 
 ## Ce que montre l'exemple

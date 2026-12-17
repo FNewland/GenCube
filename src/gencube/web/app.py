@@ -26,6 +26,7 @@ from ..core.i18n import LANGS
 from ..core.io import dump_model, to_yaml
 from ..core.store import is_inside
 from ..core.values import local
+from . import builder as B
 from . import md, svg
 from . import status as S
 from .chain import PAGE_OF, STAGES, Chain, Row, Settings, mech_row, mech_status
@@ -34,7 +35,7 @@ from .text import num, t
 
 HERE = Path(__file__).parent
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "[::1]", "testserver"}
-MISSION_PAGES = ("overview", "backbone", "adapters", "mechanical", "analysis", "documents", "regulatory", "spectrum", "fsw", "findings")
+MISSION_PAGES = ("overview", "build", "backbone", "adapters", "mechanical", "analysis", "documents", "regulatory", "spectrum", "fsw", "findings")
 STAGE_OF_PAGE = {page: stage for stage, page in PAGE_OF.items()}
 FSW_FILES = ("units.yaml", "mode_table.yaml", "fdir_limits.yaml", "housekeeping.yaml", "dictionary.yaml", "pus_mapping.yaml", "pus_mapping.md", "report.yaml",
              "HOOKS.md", "README.md")
@@ -113,6 +114,11 @@ def create_app(root: str | Path | None = None, private: str | Path | None = None
         Route("/hw/{board}/{kind}", views.hw_file),
         Route("/m/{key}", views.overview),
         Route("/m/{key}/files", views.mission_files, methods=["POST"]),
+        Route("/m/{key}/build", views.build),
+        Route("/m/{key}/build/copy", views.build_copy, methods=["POST"]),
+        Route("/m/{key}/build/mission", views.build_mission, methods=["POST"]),
+        Route("/m/{key}/build/payload", views.build_payload, methods=["POST"]),
+        Route("/m/{key}/build/part", views.build_part, methods=["POST"]),
         Route("/m/{key}/backbone", views.backbone),
         Route("/m/{key}/adapters", views.adapters),
         Route("/m/{key}/adapters/{designator}.yaml", views.adapter_file),
@@ -251,9 +257,20 @@ class Views:
                         "open": sum(1 for r in stage.rows if r.status in S.OPEN), "total": len(stage.rows)})
         return out
 
+    @staticmethod
+    def profile_ids(cat) -> list[str]:
+        """Profile ids as the mission file writes them (GC-A), not the file names (gc-a)."""
+        out = []
+        for name in cat.ids("profile"):
+            try:
+                out.append(cat.profile(name).id)
+            except Exception:
+                out.append(name)
+        return out
+
     def mission_new(self, request: Request) -> Response:
         parts = [p for p in self.state.parts() if not p.get("error")]
-        return self.render(request, "mission_new.html", page="start", parts=parts, sizes=("1U", "2U", "3U", "4U", "6U", "12U"), profiles=self.state.settings.catalogue().ids("profile"),
+        return self.render(request, "mission_new.html", page="start", parts=parts, sizes=("1U", "2U", "3U", "4U", "6U", "12U"), profiles=self.profile_ids(self.state.settings.catalogue()),
                            form=dict(request.query_params), rows=range(10))
 
     async def mission_create(self, request: Request) -> Response:
@@ -264,7 +281,7 @@ class Views:
             return self.back("/missions/new", err=exc.message(self.lang(request)))
         except Exception as exc:   # a validation error names the field
             return self.back("/missions/new", err=str(exc)[:700])
-        return self.back(f"/m/{quote(entry.key)}")
+        return self.back(f"/m/{quote(entry.key)}/build")
 
     async def mission_open(self, request: Request) -> Response:
         form = await self.form(request)
@@ -311,6 +328,128 @@ class Views:
             item["rows"] = [r for r in stage.rows if r.status in S.OPEN][:4]
             stages.append(item)
         return self.render(request, "overview.html", chain, "overview", stages=stages, report=report, conf=conf, side=SIDE_FILES)
+
+    # -- 1b. build: edit the mission and try parts against it -------------------------------------
+    def build(self, request: Request) -> Response:
+        chain = self.chain(request)
+        entry, lang, settings = chain.entry, self.lang(request), self.state.settings
+        cat = settings.catalogue()
+        raw = B.read_raw(entry.path)
+        raw.setdefault("identity", {}).setdefault("name", entry.name)
+        raw.setdefault("orbit", {})
+        conf = chain.stage("configurator")
+        base = None if conf.error else conf.data["design"]
+        rows = [r for r in self.state.parts() if not r.get("error")]
+        q = request.query_params
+        replace = q.get("replace") or None
+        if replace and replace not in {p["designator"] for p in raw.get("parts") or []}:
+            replace = None
+        function = q.get("function") if q.get("function") in dict(B.FUNCTIONS) else None
+        parts = B.part_rows(cat, raw, base) if base is not None else []
+        if replace and not function:
+            function = next((p["function"] for p in parts if p["designator"] == replace), None)
+        candidates = B.try_parts(cat, raw, base, rows, dict(B.FUNCTIONS)[function], replace) if function and base is not None else None
+        have = {}
+        for p in parts:
+            have[p["function"]] = have.get(p["function"], 0) + 1
+        functions = [{"name": name, "count": sum(1 for r in rows if r["category"] in cats), "have": have.get(name, 0)} for name, cats in B.FUNCTIONS]
+        function_of = {p["designator"]: p["function"] for p in parts}
+        findings = []
+        for note in (B._open(base) if base is not None else []):
+            line = B._line(note)
+            line.update(part=note.part, function=function_of.get(note.part))
+            findings.append(line)
+        findings.sort(key=lambda f: S.ORDER.index(f["status"]))
+        pay = raw.get("payload") or {}
+        contracts = []
+        for cid in cat.ids("contract"):
+            try:
+                c = cat.contract(cid)
+            except Exception:
+                continue
+            contracts.append({"id": c.id, "size": str(c.size), "profile": c.profile, "matches": str(c.size) == str(raw.get("size")) and c.profile == raw.get("profile"), "model": c})
+        contracts.sort(key=lambda c: (not c["matches"], c["id"]))
+        chosen = pay.get("contract") or next((c["id"] for c in contracts if c["matches"]), contracts[0]["id"] if contracts else "")
+        limit = None
+        model = next((c["model"] for c in contracts if c["id"] == chosen), None)
+        if model is not None:
+            vol = model.volume_mm.value if isinstance(model.volume_mm.value, list) else [None, None, None]
+            limit = {"mass": f"{num(model.mass_max.value, 0, lang)} g" if model.mass_max.value is not None else "?",
+                     "volume": [f"{num(v, 0, lang)} mm" if v is not None else "?" for v in vol],
+                     "power": {rail: f"{num(v.value, 1, lang)} W" for rail, v in model.power.items() if v.value is not None},
+                     "interfaces": [str(p) for p in model.data_interfaces], "thermal": str(model.thermal_class)}
+        vol = (pay.get("volume_mm") or {}).get("value") if isinstance(pay.get("volume_mm"), dict) else pay.get("volume_mm")
+        volume = [B.shown(v) for v in vol] if isinstance(vol, list) and len(vol) == 3 else ["", "", ""]
+        try:
+            port_names = {str(k): local(v.name, lang) for k, v in cat.port_classes().classes.items()}
+        except Exception:
+            port_names = {}
+        return self.render(request, "build.html", chain, "build", raw=raw, can_edit=B.editable(entry, settings.workdir), problem=conf.error, parts=parts,
+                           functions=functions, function=function, replace=replace, candidates=candidates, findings=findings, pay=pay, contracts=contracts,
+                           chosen_contract=chosen, limit=limit, volume=volume, sizes=B.SIZES, orbits=B.ORBITS, rails=B.RAILS, thermal=B.THERMAL,
+                           port_classes=[{"id": p, "name": port_names.get(p, "")} for p in B.PORT_CLASSES], profiles=self.profile_ids(cat), shown=B.shown,
+                           default_stack=next((p["stack"] for p in raw.get("parts") or [] if p.get("stack")), "main"))
+
+    async def build_copy(self, request: Request) -> Response:
+        chain = self.chain(request)
+        await self.form(request)
+        try:
+            entry = B.copy_for_edit(self.state.registry, chain.entry, self.state.settings.catalogue())
+        except GencubeError as exc:
+            return self.back(f"/m/{quote(chain.entry.key)}/build", err=exc.message(self.lang(request)))
+        except Exception as exc:
+            return self.back(f"/m/{quote(chain.entry.key)}/build", err=str(exc)[:700])
+        return self.back(f"/m/{quote(entry.key)}/build", msg=t("build.copied", self.lang(request), path=str(entry.path)))
+
+    async def _build_edit(self, request: Request, change, anchor: str) -> Response:
+        """Apply ``change(raw, form, catalogue) -> (raw, message)`` to an editable mission. Nothing is written when the result does not validate."""
+        chain = self.chain(request)
+        lang, entry = self.lang(request), chain.entry
+        form = await self.form(request)
+        here = f"/m/{quote(entry.key)}/build"
+        if not B.editable(entry, self.state.settings.workdir):
+            return self.back(here, err=t("build.not_editable", lang))
+        cat = self.state.settings.catalogue()
+        try:
+            raw, message, extra = change(B.read_raw(entry.path), form, cat)
+            B.save(self.state.registry, entry, raw, cat)
+        except GencubeError as exc:
+            return self.back(here, err=exc.message(lang))
+        except KeyError as exc:
+            return self.back(here, err=t("build.unknown_part", lang, part=str(exc).strip("'")))
+        except Exception as exc:   # a validation error names the field
+            return self.back(here, err=str(exc)[:700])
+        query = {k: v for k, v in (("msg", message), *extra.items()) if v}
+        return RedirectResponse(here + ("?" + urlencode(query) if query else "") + anchor, status_code=303)
+
+    async def build_mission(self, request: Request) -> Response:
+        lang = self.lang(request)
+        return await self._build_edit(request, lambda raw, form, cat: (B.update_mission(raw, form), t("build.saved", lang), {}), "#b-mission")
+
+    async def build_payload(self, request: Request) -> Response:
+        lang = self.lang(request)
+        return await self._build_edit(request, lambda raw, form, cat: (B.update_payload(raw, form), t("build.saved", lang), {}), "#b-payload")
+
+    async def build_part(self, request: Request) -> Response:
+        lang = self.lang(request)
+
+        def change(raw, form, cat):
+            action, designator = str(form.get("action") or ""), str(form.get("designator") or "").strip()
+            if action == "add":
+                out, name = B.add_part(raw, cat.part(str(form.get("part") or "")), designator, form.get("stack"), form.get("slot"))
+                return out, t("build.added", lang, part=name), {"function": str(form.get("function") or "")}
+            if action == "replace":
+                return B.replace_part(raw, designator, cat.part(str(form.get("part") or ""))), t("build.replaced", lang, part=designator), {}
+            if action == "remove":
+                out, also = B.remove_part(raw, designator)
+                return out, t("build.removed", lang, part=designator) + (" " + t("build.removed_also", lang, items=", ".join(also)) if also else ""), {}
+            if action in ("up", "down"):
+                return B.move_part(raw, designator, -1 if action == "up" else 1), t("build.moved", lang, part=designator), {}
+            if action == "options":
+                return B.set_options(raw, designator, {k[len("option_"):]: str(v) for k, v in form.items() if k.startswith("option_")}), t("build.saved", lang), {}
+            raise ValueError(action)
+
+        return await self._build_edit(request, change, "#b-parts")
 
     # -- 2. catalogue -------------------------------------------------------------------------------
     def catalogue(self, request: Request) -> Response:

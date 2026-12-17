@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('build.title') }} · {{ entry.name }}{% endblock %}
+{% macro lines(items, limit=4) -%}
+<ul class="plain build-lines">
+  {% for f in items[:limit] %}<li>{{ badge(f.status) }} {{ f[lang] }}</li>{% endfor %}
+  {% if items|length > limit %}<li class="muted">{{ tr('build.more', count=items|length - limit) }}</li>{% endif %}
+</ul>
+{%- endmacro %}
+{% block main %}
+<h1>{{ tr('build.title') }}</h1>
+<p class="lead">{{ tr('build.lead') }}</p>
+
+{% if not can_edit %}
+<div class="panel panel-note">
+  <p><strong>{{ tr('build.readonly_title') }}</strong> {{ tr('build.readonly', path=rel(entry.path)) }}</p>
+  <form method="post" action="/m/{{ entry.key }}/build/copy">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button type="submit">{{ tr('build.copy_button') }}</button>
+  </form>
+</div>
+{% endif %}
+{% if problem %}
+<div class="panel panel-problem"><p><strong>{{ tr('build.problem') }}</strong></p><pre class="report">{{ problem }}</pre></div>
+{% endif %}
+
+<section aria-labelledby="b-mission">
+  <h2 id="b-mission">1. {{ tr('build.mission') }}</h2>
+  <form method="post" action="/m/{{ entry.key }}/build/mission" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('new.identity') }}</legend>
+      <div class="fields">
+        <div><label for="name">{{ tr('new.name') }}</label><input id="name" name="name" value="{{ raw.identity.name }}"></div>
+        <div><label for="size">{{ tr('new.size') }}</label><select id="size" name="size">{% for s in sizes %}<option value="{{ s }}" {% if s == raw.size %}selected{% endif %}>{{ s }}{% if s == '4U' %} ({{ tr('new.custom_size') }}){% endif %}</option>{% endfor %}</select></div>
+        <div><label for="profile">{{ tr('new.profile') }}</label><select id="profile" name="profile">{% for p in profiles %}<option value="{{ p }}" {% if p == raw.profile %}selected{% endif %}>{{ p }}</option>{% endfor %}</select><small>{{ tr('build.profile_help') }}</small></div>
+      </div>
+    </fieldset>
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('new.orbit') }}</legend>
+      <div class="fields">
+        <div><label for="orbit_type">{{ tr('new.orbit_type') }}</label><select id="orbit_type" name="orbit_type">{% for o in orbits %}<option value="{{ o }}" {% if o == (raw.orbit.type or 'undecided') %}selected{% endif %}>{{ tr('new.orbit_types.' + o) }}</option>{% endfor %}</select></div>
+        <div><label for="altitude_km">{{ tr('new.altitude') }}</label><input id="altitude_km" name="altitude_km" inputmode="decimal" value="{{ shown(raw.orbit.altitude_km) }}"></div>
+        <div><label for="inclination_deg">{{ tr('new.inclination') }}</label><input id="inclination_deg" name="inclination_deg" inputmode="decimal" value="{{ shown(raw.orbit.inclination_deg) }}"></div>
+        <div><label for="ltan">{{ tr('new.ltan') }}</label><input id="ltan" name="ltan" value="{{ raw.orbit.ltan or '' }}" placeholder="10:30"></div>
+        <div><label for="lifetime_years">{{ tr('new.lifetime') }}</label><input id="lifetime_years" name="lifetime_years" inputmode="decimal" value="{{ shown(raw.orbit.lifetime_years) }}"></div>
+      </div>
+      <p class="muted">{{ tr('build.assumed_note') }}</p>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('build.save_mission') }}</button></p>{% endif %}
+  </form>
+</section>
+
+<section aria-labelledby="b-payload">
+  <h2 id="b-payload">2. {{ tr('build.payload') }}</h2>
+  <p class="muted">{{ tr('build.payload_help') }}</p>
+  <form method="post" action="/m/{{ entry.key }}/build/payload" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('build.payload_needs') }}</legend>
+      <div class="fields">
+        <div><label for="payload_name">{{ tr('build.payload_name') }}</label><input id="payload_name" name="payload_name" value="{{ pay.name or '' }}"><small>{{ tr('build.payload_name_help') }}</small></div>
+        <div><label for="contract">{{ tr('build.contract') }}</label><select id="contract" name="contract">{% for c in contracts %}<option value="{{ c.id }}" {% if c.id == chosen_contract %}selected{% endif %}>{{ c.id }} ({{ c.size }}, {{ c.profile }}){% if not c.matches %} — {{ tr('build.contract_other') }}{% endif %}</option>{% endfor %}</select></div>
+        <div><label for="mass_g">{{ tr('build.payload_mass') }}</label><input id="mass_g" name="mass_g" inputmode="decimal" value="{{ shown(pay.mass) }}">{% if limit %}<small>{{ tr('build.limit', value=limit.mass) }}</small>{% endif %}</div>
+        <div><label for="thermal_class">{{ tr('build.thermal') }}</label><select id="thermal_class" name="thermal_class">{% for c in thermal %}<option value="{{ c }}" {% if c == (pay.thermal_class or 'unknown') %}selected{% endif %}>{{ c if c != 'unknown' else tr('build.not_decided') }}</option>{% endfor %}</select>{% if limit %}<small>{{ tr('build.offered', value=limit.thermal) }}</small>{% endif %}</div>
+      </div>
+      <div class="fields">
+        {% for axis in ('x', 'y', 'z') %}
+        <div><label for="volume_{{ axis }}">{{ tr('build.volume', axis=axis|upper) }}</label><input id="volume_{{ axis }}" name="volume_{{ axis }}" inputmode="decimal" value="{{ volume[loop.index0] }}">{% if limit %}<small>{{ tr('build.limit', value=limit.volume[loop.index0]) }}</small>{% endif %}</div>
+        {% endfor %}
+        {% for rail in rails %}
+        <div><label for="power_{{ rail }}">{{ tr('build.power', rail=rail) }}</label><input id="power_{{ rail }}" name="power_{{ rail }}" inputmode="decimal" value="{{ shown((pay.power or {}).get(rail)) }}">{% if limit and limit.power.get(rail) %}<small>{{ tr('build.limit', value=limit.power[rail]) }}</small>{% elif limit %}<small>{{ tr('build.rail_not_offered') }}</small>{% endif %}</div>
+        {% endfor %}
+      </div>
+      <p class="checks"><span class="label">{{ tr('build.interfaces') }}</span>
+        {% for p in port_classes %}<label class="check"><input type="checkbox" name="data_interfaces" value="{{ p.id }}" {% if p.id in (pay.data_interfaces or []) %}checked{% endif %}> {{ p.id }} <span class="muted">{{ p.name }}</span>{% if limit and p.id in limit.interfaces %} <span class="offered">{{ tr('build.offered_short') }}</span>{% endif %}</label>{% endfor %}
+      </p>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('build.save_payload') }}</button></p>{% endif %}
+  </form>
+</section>
+
+<section aria-labelledby="b-parts">
+  <h2 id="b-parts">3. {{ tr('build.parts') }}</h2>
+  {% if parts %}
+  <div class="tablewrap"><table class="build-parts">
+    <thead><tr><th scope="col">{{ tr('new.col.designator') }}</th><th scope="col">{{ tr('build.col.part') }}</th><th scope="col">{{ tr('build.col.where') }}</th><th scope="col">{{ tr('build.col.status') }}</th><th scope="col">{{ tr('build.col.actions') }}</th></tr></thead>
+    <tbody>
+    {% for p in parts %}
+      <tr id="part-{{ p.designator }}">
+        <th scope="row"><code>{{ p.designator }}</code>{% if p.quantity > 1 %} × {{ p.quantity }}{% endif %}</th>
+        <td><a href="/catalogue/{{ p.part }}">{{ p.vendor }} {{ p.model }}</a><br><span class="muted">{{ p.category }}</span>{% if p.error %}<br>{{ badge(S.FAILS) }} {{ p.error }}{% endif %}
+          {% if p.options %}
+          <form method="post" action="/m/{{ entry.key }}/build/part" class="optform">
+            <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="action" value="options"><input type="hidden" name="designator" value="{{ p.designator }}">
+            {% for name, o in p.options.items() %}<label>{{ name }} <select name="option_{{ name }}" {% if not can_edit %}disabled{% endif %}><option value="">{{ tr('build.option_default', value=o.default or tr('build.not_decided')) }}</option>{% for c in o.choices %}<option value="{{ c }}" {% if p.chosen.get(name) == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>{% endfor %}
+            {% if can_edit %}<button type="submit" class="small">{{ tr('build.set_options') }}</button>{% endif %}
+          </form>
+          {% endif %}
+        </td>
+        <td>{% if p.stack %}{{ tr('build.in_stack', stack=p.stack, position=p.position or '?') }}{% else %}{{ p.slot or tr('build.outside') }}{% endif %}</td>
+        <td>{% if p.findings %}{{ lines(p.findings, 3) }}{% else %}{{ badge(S.MEETS, tr('build.none_open')) }}{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url('/m/' + entry.key + '/build', function=p.function, replace=p.designator) }}#b-add">{{ tr('build.alternatives') }}</a>
+          {% if can_edit %}
+          <form method="post" action="/m/{{ entry.key }}/build/part" class="inline">
+            <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="designator" value="{{ p.designator }}">
+            {% if p.stack and not p.first %}<button type="submit" name="action" value="up" class="small" aria-label="{{ tr('build.up', part=p.designator) }}">↑</button>{% endif %}
+            {% if p.stack and not p.last %}<button type="submit" name="action" value="down" class="small" aria-label="{{ tr('build.down', part=p.designator) }}">↓</button>{% endif %}
+            <button type="submit" name="action" value="remove" class="small quiet">{{ tr('build.remove') }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">{{ tr('build.no_parts') }}</p>{% endif %}
+</section>
+
+<section aria-labelledby="b-add">
+  <h2 id="b-add">4. {% if replace %}{{ tr('build.replace_title', part=replace) }}{% else %}{{ tr('build.add_title') }}{% endif %}</h2>
+  <p class="muted">{{ tr('build.add_help') }}</p>
+  <ul class="funcs" aria-label="{{ tr('build.functions') }}">
+    {% for f in functions %}<li><a href="{{ url('/m/' + entry.key + '/build', function=f.name) }}#b-add" {% if f.name == function and not replace %}aria-current="true"{% endif %}>{{ tr('build.function.' + f.name) }} <span class="muted">{{ f.have }} / {{ f.count }}</span></a></li>{% endfor %}
+  </ul>
+  {% if replace %}<p><a href="{{ url('/m/' + entry.key + '/build', function=function) }}#b-add">{{ tr('build.add_instead') }}</a></p>{% endif %}
+  {% if function and candidates is not none %}
+  <div class="tablewrap"><table class="build-candidates">
+    <caption>{{ tr('build.candidates_caption', function=tr('build.function.' + function), count=candidates|length) }}</caption>
+    <thead><tr><th scope="col">{{ tr('build.col.part') }}</th><th scope="col">{{ tr('build.col.fit') }}</th><th scope="col">{{ tr('build.col.why') }}</th><th scope="col">{{ tr('build.col.select') }}</th></tr></thead>
+    <tbody>
+    {% for c in candidates %}
+      <tr class="st-row-{{ c.status }}">
+        <th scope="row"><a href="/catalogue/{{ c.part_id }}">{{ c.vendor }} {{ c.model }}</a><br><span class="muted">{{ c.category }} · {{ tr('build.data_complete') if c.complete else tr('build.data_partial') }}</span></th>
+        <td class="nowrap">{% if c.current %}{{ tr('build.current') }}{% else %}{{ badge(c.status, tr('build.fit.' + c.status)) }}{% endif %}</td>
+        <td>
+          {% if c.error %}<p>{{ c.error }}</p>{% endif %}
+          {% if c.new %}{{ lines(c.new, 5) }}{% elif c.thin %}<span>{{ tr('build.nothing_new_thin') }}</span>{% elif not c.current and not c.error %}<span class="muted">{{ tr('build.nothing_new') }}</span>{% endif %}
+          {% if c.cleared %}<details><summary>{{ tr('build.would_clear', count=c.cleared|length) }}</summary>{{ lines(c.cleared, 8) }}</details>{% endif %}
+        </td>
+        <td>
+          {% if can_edit and not c.current %}
+          <form method="post" action="/m/{{ entry.key }}/build/part" class="selform">
+            <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="part" value="{{ c.part_id }}"><input type="hidden" name="function" value="{{ function }}">
+            {% if replace %}<input type="hidden" name="action" value="replace"><input type="hidden" name="designator" value="{{ replace }}">
+            {% else %}<input type="hidden" name="action" value="add">
+            <label class="sr" for="d-{{ loop.index }}">{{ tr('new.col.designator') }}</label><input id="d-{{ loop.index }}" name="designator" placeholder="{{ tr('new.col.designator') }}" pattern="[a-z0-9][a-z0-9._-]*">
+            {% if c.board %}<label class="sr" for="s-{{ loop.index }}">{{ tr('new.col.stack') }}</label><input id="s-{{ loop.index }}" name="stack" value="{{ default_stack }}" placeholder="{{ tr('new.col.stack') }}">
+            {% else %}<label class="sr" for="s-{{ loop.index }}">{{ tr('build.slot') }}</label><input id="s-{{ loop.index }}" name="slot" placeholder="{{ tr('build.slot') }}">{% endif %}
+            {% endif %}
+            <button type="submit" class="small">{{ tr('build.select_anyway') if c.status in (S.FAILS, S.UNCHECKABLE) else tr('build.select') }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="muted">{{ tr('build.trial_note') }}</p>
+  {% elif not function %}<p class="muted">{{ tr('build.pick_function') }}</p>{% endif %}
+</section>
+
+<section aria-labelledby="b-findings">
+  <h2 id="b-findings">5. {{ tr('build.findings') }}</h2>
+  {% if findings %}
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">{{ tr('findings.col.result') }}</th><th scope="col">{{ tr('findings.col.check') }}</th><th scope="col">{{ tr('build.col.try') }}</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr><td class="nowrap">{{ badge(f.status) }}</td><td>{{ f[lang] }}</td>
+        <td>{% if f.part and f.function %}<a href="{{ url('/m/' + entry.key + '/build', function=f.function, replace=f.part) }}#b-add">{{ tr('build.try_other', part=f.part) }}</a>{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% elif not problem %}<p>{{ badge(S.MEETS) }} {{ tr('build.no_findings') }}</p>{% endif %}
+  <p><a href="/m/{{ entry.key }}/findings">{{ tr('build.all_findings') }}</a></p>
+</section>
+{% endblock %}

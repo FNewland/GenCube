@@ -50,6 +50,7 @@ A missing value is never shown as "meets". A stack checked on assumed board mass
 | Missions | The worked example, the reference configurations and the other examples; a file opened by path, uploaded, or created from a form (size, orbit, profile, parts). The status strip gives the result of each of the eight stages for the current mission | `core` (mission model and loader) |
 | Catalogue | Parts filtered by category, maker, data completeness and export status. A part page lists each data group with its state, the tier that holds it and the "define or upload" list, the export status, and the pin table. With the private store in use, a form stores filled-in values or a vendor document in the private store | `core.part_status`, `template_for`, `import_overlay`, `PrivateStore.attach` |
 | Overview | Size, orbit, profile, the status strip, the first open lines of each stage, the files of the mission, the parts | all stages |
+| Build | Mission and orbit, the payload needs against the payload contract, and the parts. Choosing a function lists every catalogue part for it, each tried in a copy of the mission: fits, fits with a caution, cannot tell (data missing), cannot be checked, or conflict, with the findings it would add and those it would clear. A part with a conflict can still be selected. Parts are added, replaced, moved in the stack and removed, and their options set. Only missions in the work folder are edited; an example is copied there first | `configurator.configure` on the mission as it is and on each trial |
 | Backbone and stack | Pin map of headers H1 and H2 with the core pins; per board, the pins that match, are linked, are left open or conflict; the adapter proposal and its blank; the side view of the stack with pitch, adapters, proposed ties, payload and spare length; bus addresses, pull-ups and terminators | `configurator.configure`, `core.check_stack` |
 | Adapters | Each adapter build checked against its blank: result, findings, connection plan, the build file and the generated files of the blank (netlist, bill of materials, drawing, board file) | `hw.apply_build`, `hw.export` |
 | Mechanical | Per stack: stations, spans, joint and frequency margins, first mode, ties given and proposed. A form runs the check again with working masses and tie heights | `mech.mission.stations_from_mission`, `mech.envelope.check_stack` |
@@ -70,7 +71,9 @@ With `--public-only` no private value reaches a page: the catalogue, the checks,
 
 ## What it does not do
 
-- It does not edit a mission file after creation: mode table, payload, harness and radio plan are edited by hand, and the pages follow the file.
+- The build page edits the mission, the orbit, the payload needs and the parts. The mode table, the harness, the ground stations and the radio plan are still edited by hand in the mission file, and the pages follow the file.
+- A candidate part is tried in one place only: a stack board on top of the stack, another part outside it. Another position can change the result.
+- With public data only, most candidates read "cannot tell" or "cannot be checked", because the public records hold no pin tables. Conflicts between pins, bus addresses and supplies show once those values are in the private store.
 - It does not run the envelope grids (`gencube analysis run`), import occupancy data, write an organisation profile, generate CAD or run KiCad checks. Use the command line.
 - It does not write the generated documents or the regulatory pack to a folder; it serves them for reading and download.
 - It does not compile the generated flight software or check the FPP.

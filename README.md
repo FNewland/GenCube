@@ -50,6 +50,8 @@ gencube web --public-only --mission examples/worked/3u-teaching/mission.yaml --o
 
 Python 3.11 or later. The command opens the worked example in your browser, at a local address that it also prints. The interface runs on your computer only and sends nothing over the network. Guide: [docs/gui/README.md](docs/gui/README.md).
 
+To build your own design, open the "Build" page of a mission: it sets the mission, the orbit, the payload needs and the parts, and tries each catalogue part against the design before you choose it. A part with a conflict can still be chosen and resolved later.
+
 The same chain runs from the command line. [RUN.md](examples/worked/3u-teaching/RUN.md) lists every command, and the outputs they write are committed in `out/` beside it.
 
 ## What the worked example shows

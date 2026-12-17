@@ -190,7 +190,7 @@ def test_a_mission_with_missing_inputs_shows_them_as_unknown(app, client):
     form = {"token": token(app), "id": "web-test-bare", "name": "Bare test mission", "size": "1U", "profile": "GC-A", "orbit_type": "undecided", "language": "en",
             "designator_0": "obc", "part_0": "acubesat.obc-adcs.v2-5", "stack_0": "main", "designator_1": "radio", "part_1": "libre-space.satnogs-comms.v0-3", "stack_1": "main"}
     r = client.post("/missions/create", data=form, follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == "/m/web-test-bare"
+    assert r.status_code == 303 and r.headers["location"] == "/m/web-test-bare/build"
     stored = app.state.gencube.settings.workdir / "missions" / "web-test-bare" / "mission.yaml"
     assert stored.is_file() and not str(stored).startswith(str(REPO))
     assert yaml.safe_load(stored.read_text())["parts"][1] == {"designator": "radio", "part": "libre-space.satnogs-comms.v0-3", "stack": "main", "position": 2}

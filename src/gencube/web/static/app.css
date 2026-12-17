@@ -182,3 +182,29 @@ legend { font-weight: 700; padding: 0 6px; }
 @media (max-width: 760px) { .grid2, .grid3, .cards-2 { grid-template-columns: 1fr; } .filelist { columns: 1; } .filerow { grid-template-columns: 1fr; } }
 @media print { header.top nav, .langswitch, nav.mission ul, form, .skip { display: none; } body { background: #fff; } details > *:not(summary) { display: block; } }
 th code { white-space: nowrap; }
+
+/* build page */
+.build-lines { margin: 4px 0 0; font-size: 0.9rem; }
+.build-lines li { margin: 2px 0; }
+.funcs { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.funcs a { display: inline-block; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--surface); text-decoration: none; }
+.funcs a[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); font-weight: 700; }
+button.small { padding: 3px 9px; margin-top: 4px; font-size: 0.86rem; }
+button.quiet { background: var(--surface); color: var(--accent); }
+button.quiet:hover { background: #eef2f7; }
+form.inline { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+td.actions { white-space: nowrap; }
+td.actions > a { display: block; }
+.selform { display: grid; gap: 4px; min-width: 150px; }
+.selform input { font-size: 0.86rem; padding: 3px 6px; }
+.optform { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: end; margin-top: 4px; }
+.optform label { font-weight: 400; font-size: 0.84rem; margin: 0; }
+.optform select { width: auto; font-size: 0.84rem; padding: 2px 4px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 10px 0 0; }
+.checks .label { margin: 0 6px 0 0; }
+form label.check { display: inline-flex; gap: 5px; align-items: center; font-weight: 400; margin: 0; }
+.offered { font-size: 0.76rem; border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 4px; }
+fieldset:disabled { opacity: 0.85; }
+table.build-candidates caption { text-align: left; font-weight: 700; padding: 4px 0; }
+tr.st-row-fails > th { box-shadow: inset 4px 0 0 #b42318; }
+tr.st-row-meets > th { box-shadow: inset 4px 0 0 #1a7f4b; }
