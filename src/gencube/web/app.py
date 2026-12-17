@@ -35,7 +35,7 @@ from .text import num, t
 
 HERE = Path(__file__).parent
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1", "[::1]", "testserver"}
-MISSION_PAGES = ("overview", "build", "backbone", "adapters", "mechanical", "analysis", "documents", "regulatory", "spectrum", "fsw", "findings")
+MISSION_PAGES = ("overview", "build", "plan", "backbone", "adapters", "mechanical", "analysis", "documents", "regulatory", "spectrum", "fsw", "findings")
 STAGE_OF_PAGE = {page: stage for stage, page in PAGE_OF.items()}
 FSW_FILES = ("units.yaml", "mode_table.yaml", "fdir_limits.yaml", "housekeeping.yaml", "dictionary.yaml", "pus_mapping.yaml", "pus_mapping.md", "report.yaml",
              "HOOKS.md", "README.md")
@@ -119,6 +119,8 @@ def create_app(root: str | Path | None = None, private: str | Path | None = None
         Route("/m/{key}/build/mission", views.build_mission, methods=["POST"]),
         Route("/m/{key}/build/payload", views.build_payload, methods=["POST"]),
         Route("/m/{key}/build/part", views.build_part, methods=["POST"]),
+        Route("/m/{key}/plan", views.plan),
+        Route("/m/{key}/plan/{what}", views.plan_save, methods=["POST"]),
         Route("/m/{key}/backbone", views.backbone),
         Route("/m/{key}/adapters", views.adapters),
         Route("/m/{key}/adapters/{designator}.yaml", views.adapter_file),
@@ -392,21 +394,22 @@ class Views:
 
     async def build_copy(self, request: Request) -> Response:
         chain = self.chain(request)
-        await self.form(request)
+        form = await self.form(request)
+        page = "plan" if form.get("next") == "plan" else "build"
         try:
             entry = B.copy_for_edit(self.state.registry, chain.entry, self.state.settings.catalogue())
         except GencubeError as exc:
             return self.back(f"/m/{quote(chain.entry.key)}/build", err=exc.message(self.lang(request)))
         except Exception as exc:
             return self.back(f"/m/{quote(chain.entry.key)}/build", err=str(exc)[:700])
-        return self.back(f"/m/{quote(entry.key)}/build", msg=t("build.copied", self.lang(request), path=str(entry.path)))
+        return self.back(f"/m/{quote(entry.key)}/{page}", msg=t("build.copied", self.lang(request), path=str(entry.path)))
 
-    async def _build_edit(self, request: Request, change, anchor: str) -> Response:
+    async def _build_edit(self, request: Request, change, anchor: str, page: str = "build") -> Response:
         """Apply ``change(raw, form, catalogue) -> (raw, message)`` to an editable mission. Nothing is written when the result does not validate."""
         chain = self.chain(request)
         lang, entry = self.lang(request), chain.entry
         form = await self.form(request)
-        here = f"/m/{quote(entry.key)}/build"
+        here = f"/m/{quote(entry.key)}/{page}"
         if not B.editable(entry, self.state.settings.workdir):
             return self.back(here, err=t("build.not_editable", lang))
         cat = self.state.settings.catalogue()
@@ -450,6 +453,60 @@ class Views:
             raise ValueError(action)
 
         return await self._build_edit(request, change, "#b-parts")
+
+    # -- 1c. plan: mode table, harness, radio plan, ground stations --------------------------------
+    PLAN_CODES = ("mode", "duty", "harness", "radio", "power", "budget")
+
+    def plan(self, request: Request) -> Response:
+        chain = self.chain(request)
+        entry, lang, settings = chain.entry, self.lang(request), self.state.settings
+        cat = settings.catalogue()
+        raw = B.read_raw(entry.path)
+        units = B.units(raw)
+        ops = raw.get("operations") or {}
+        modes = []
+        for mid, m in (ops.get("modes") or {}).items():
+            name = m.get("name") or {}
+            modes.append({"id": mid, "en": name.get("en", "") if isinstance(name, dict) else str(name), "fr": name.get("fr", "") if isinstance(name, dict) else "",
+                          "duty": B.shown(m.get("duty")), "power": {u: B.shown(v) for u, v in (m.get("power_w") or {}).items()}})
+        duties = [B._num(m["duty"]) for m in modes if m["duty"]]
+        total = round(sum(d for d in duties if d is not None), 4)
+        modes += [{"id": "", "en": "", "fr": "", "duty": "", "power": {}}]
+        blank = lambda keys: [{k: "" for k in keys} for _ in range(B.BLANK_ROWS)]   # noqa: E731
+        harness = [{"id": h.get("id", ""), "from": h.get("from", ""), "to": h.get("to", ""), "port_class": h.get("port_class") or "", "note": h.get("note") or ""}
+                   for h in raw.get("harness") or []] + blank(("id", "from", "to", "port_class", "note"))
+        radio = [{"id": r.get("id", ""), "radio": r.get("radio") or "", "direction": r.get("direction") or "both", "band": r.get("band") or "",
+                  "service": r.get("service") or "", "frequency_mhz": B.shown(r.get("frequency_mhz")), "bandwidth_khz": B.shown(r.get("bandwidth_khz")),
+                  "status": r.get("status") or "placeholder"} for r in raw.get("radio_plan") or []]
+        radio += [{"id": "", "radio": "", "direction": "both", "band": "", "service": "", "frequency_mhz": "", "bandwidth_khz": "", "status": "placeholder"}
+                  for _ in range(B.BLANK_ROWS)]
+        stations = [{"name": g.get("name", ""), "latitude_deg": B.shown(g.get("latitude_deg")), "longitude_deg": B.shown(g.get("longitude_deg")),
+                     "altitude_m": B.shown(g.get("altitude_m")), "bands": ", ".join(g.get("bands") or []), "operator": g.get("operator") or ""}
+                    for g in raw.get("ground_stations") or []] + blank(("name", "latitude_deg", "longitude_deg", "altitude_m", "bands", "operator"))
+        conf = chain.stage("configurator")
+        findings = []
+        if not conf.error:
+            for note in B._open(conf.data["design"]):
+                if any(word in note.code for word in self.PLAN_CODES):
+                    findings.append(B._line(note))
+            findings.sort(key=lambda f: S.ORDER.index(f["status"]))
+        try:
+            port_names = {str(k): local(v.name, lang) for k, v in cat.port_classes().classes.items()}
+        except Exception:
+            port_names = {}
+        return self.render(request, "plan.html", chain, "plan", can_edit=B.editable(entry, settings.workdir), units=units, modes=modes,
+                           initial=ops.get("initial_mode") or "", duty_sum=num(total, 3, lang) if duties else "-", duty_off=bool(duties) and abs(total - 1) > 0.005,
+                           harness=harness, radio=radio, stations=stations, findings=findings, directions=B.DIRECTIONS, link_states=B.LINK_STATES,
+                           part_names=[p["designator"] for p in raw.get("parts") or []],
+                           port_classes=[{"id": p, "name": port_names.get(p, "")} for p in B.PORT_CLASSES])
+
+    async def plan_save(self, request: Request) -> Response:
+        lang = self.lang(request)
+        what = request.path_params["what"]
+        change = {"modes": B.update_modes, "harness": B.update_harness, "radio": B.update_radio, "stations": B.update_stations}.get(what)
+        if change is None:
+            return self.missing(request, what)
+        return await self._build_edit(request, lambda raw, form, cat: (change(raw, form), t("build.saved", lang), {}), f"#p-{what}", page="plan")
 
     # -- 2. catalogue -------------------------------------------------------------------------------
     def catalogue(self, request: Request) -> Response:

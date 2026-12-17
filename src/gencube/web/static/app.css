@@ -208,3 +208,9 @@ fieldset:disabled { opacity: 0.85; }
 table.build-candidates caption { text-align: left; font-weight: 700; padding: 4px 0; }
 tr.st-row-fails > th { box-shadow: inset 4px 0 0 #b42318; }
 tr.st-row-meets > th { box-shadow: inset 4px 0 0 #1a7f4b; }
+
+/* plan page: whole-table forms */
+table.grid th, table.grid td { padding: 3px 5px; vertical-align: middle; }
+table.grid input, table.grid select { width: 100%; min-width: 4.5rem; padding: 3px 5px; font-size: 0.88rem; }
+table.grid input[type="checkbox"] { width: auto; min-width: 0; }
+table.grid th[scope="row"] { white-space: nowrap; font-weight: 600; }
