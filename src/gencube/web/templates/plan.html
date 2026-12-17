@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('plan.title') }} · {{ entry.name }}{% endblock %}
+{% block main %}
+<h1>{{ tr('plan.title') }}</h1>
+<p class="lead">{{ tr('plan.lead') }}</p>
+
+{% if not can_edit %}
+<div class="panel panel-note">
+  <p><strong>{{ tr('build.readonly_title') }}</strong> {{ tr('build.readonly', path=rel(entry.path)) }}</p>
+  <form method="post" action="/m/{{ entry.key }}/build/copy">
+    <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="next" value="plan">
+    <button type="submit">{{ tr('build.copy_button') }}</button>
+  </form>
+</div>
+{% endif %}
+
+<section aria-labelledby="p-modes">
+  <h2 id="p-modes">1. {{ tr('plan.modes') }}</h2>
+  <p class="muted">{{ tr('plan.modes_help') }}</p>
+  <form method="post" action="/m/{{ entry.key }}/plan/modes" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('plan.modes') }}</legend>
+    <div class="tablewrap"><table class="grid">
+      <thead>
+        <tr><th scope="row">{{ tr('plan.mode_id') }}</th>{% for m in modes %}<td><input type="hidden" name="mode_{{ loop.index0 }}_was" value="{{ m.id }}"><input name="mode_{{ loop.index0 }}_id" value="{{ m.id }}" aria-label="{{ tr('plan.mode_id') }} {{ loop.index }}" pattern="[A-Za-z0-9][A-Za-z0-9 ._-]*"></td>{% endfor %}</tr>
+        <tr><th scope="row">{{ tr('plan.name_en') }}</th>{% for m in modes %}<td><input name="mode_{{ loop.index0 }}_name_en" value="{{ m.en }}" aria-label="{{ tr('plan.name_en') }} {{ m.id }}"></td>{% endfor %}</tr>
+        <tr><th scope="row">{{ tr('plan.name_fr') }}</th>{% for m in modes %}<td><input name="mode_{{ loop.index0 }}_name_fr" value="{{ m.fr }}" aria-label="{{ tr('plan.name_fr') }} {{ m.id }}"></td>{% endfor %}</tr>
+        <tr><th scope="row">{{ tr('plan.duty') }}</th>{% for m in modes %}<td><input name="mode_{{ loop.index0 }}_duty" value="{{ m.duty }}" inputmode="decimal" aria-label="{{ tr('plan.duty') }} {{ m.id }}"></td>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for u in units %}
+        <tr><th scope="row"><code>{{ u }}</code> <span class="muted">W</span></th>{% for m in modes %}<td><input name="power_{{ loop.index0 }}_{{ u }}" value="{{ m.power.get(u, '') }}" inputmode="decimal" aria-label="{{ u }}, {{ m.id or tr('plan.new_mode') }}, W"></td>{% endfor %}</tr>
+        {% endfor %}
+        <tr><th scope="row">{{ tr('build.remove') }}</th>{% for m in modes %}<td>{% if m.id %}<label class="check"><input type="checkbox" name="mode_{{ loop.index0 }}_remove" value="1"> {{ tr('build.remove') }}</label>{% else %}<span class="muted">{{ tr('plan.new_mode') }}</span>{% endif %}</td>{% endfor %}</tr>
+      </tbody>
+    </table></div>
+    <div class="fields">
+      <div><label for="initial_mode">{{ tr('plan.initial') }}</label><select id="initial_mode" name="initial_mode"><option value="">{{ tr('build.not_decided') }}</option>{% for m in modes if m.id %}<option value="{{ m.id }}" {% if m.id == initial %}selected{% endif %}>{{ m.id }}</option>{% endfor %}</select></div>
+      <div><span class="label">{{ tr('plan.duty_sum') }}</span><p>{{ duty_sum }}{% if duty_off %} {{ badge(S.MARGINAL, tr('plan.duty_not_one')) }}{% endif %}</p></div>
+    </div>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('plan.save_modes') }}</button></p>{% endif %}
+  </form>
+  <p><a href="/m/{{ entry.key }}/analysis">{{ tr('plan.see_power') }}</a></p>
+</section>
+
+<section aria-labelledby="p-harness">
+  <h2 id="p-harness">2. {{ tr('plan.harness') }}</h2>
+  <p class="muted">{{ tr('plan.harness_help') }}</p>
+  <form method="post" action="/m/{{ entry.key }}/plan/harness" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('plan.harness') }}</legend>
+    <div class="tablewrap"><table class="grid">
+      <thead><tr><th scope="col">{{ tr('plan.h_id') }}</th><th scope="col">{{ tr('plan.h_from') }}</th><th scope="col">{{ tr('plan.h_to') }}</th><th scope="col">{{ tr('plan.h_class') }}</th><th scope="col">{{ tr('plan.note') }}</th><th scope="col">{{ tr('build.remove') }}</th></tr></thead>
+      <tbody>
+      {% for h in harness %}
+        <tr>
+          <td><input name="h_{{ loop.index0 }}_id" value="{{ h.id }}" aria-label="{{ tr('plan.h_id') }} {{ loop.index }}"></td>
+          <td><input name="h_{{ loop.index0 }}_from" value="{{ h.from }}" list="unit-list" aria-label="{{ tr('plan.h_from') }} {{ loop.index }}"></td>
+          <td><input name="h_{{ loop.index0 }}_to" value="{{ h.to }}" list="unit-list" aria-label="{{ tr('plan.h_to') }} {{ loop.index }}"></td>
+          <td><select name="h_{{ loop.index0 }}_port_class" aria-label="{{ tr('plan.h_class') }} {{ loop.index }}"><option value="">—</option>{% for p in port_classes %}<option value="{{ p.id }}" {% if p.id == h.port_class %}selected{% endif %}>{{ p.id }} {{ p.name }}</option>{% endfor %}</select></td>
+          <td><input name="h_{{ loop.index0 }}_note" value="{{ h.note }}" aria-label="{{ tr('plan.note') }} {{ loop.index }}"></td>
+          <td>{% if h.id %}<input type="checkbox" name="h_{{ loop.index0 }}_remove" value="1" aria-label="{{ tr('build.remove') }} {{ h.id }}">{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <datalist id="unit-list">{% for u in units %}<option value="{{ u }}">{% endfor %}</datalist>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('plan.save_harness') }}</button></p>{% endif %}
+  </form>
+</section>
+
+<section aria-labelledby="p-radio">
+  <h2 id="p-radio">3. {{ tr('plan.radio') }}</h2>
+  <p class="muted">{{ tr('plan.radio_help') }}</p>
+  <form method="post" action="/m/{{ entry.key }}/plan/radio" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('plan.radio') }}</legend>
+    <div class="tablewrap"><table class="grid">
+      <thead><tr><th scope="col">{{ tr('plan.r_id') }}</th><th scope="col">{{ tr('plan.r_radio') }}</th><th scope="col">{{ tr('plan.r_direction') }}</th><th scope="col">{{ tr('plan.r_band') }}</th><th scope="col">{{ tr('plan.r_service') }}</th><th scope="col">{{ tr('plan.r_freq') }}</th><th scope="col">{{ tr('plan.r_bw') }}</th><th scope="col">{{ tr('plan.r_status') }}</th><th scope="col">{{ tr('build.remove') }}</th></tr></thead>
+      <tbody>
+      {% for r in radio %}
+        <tr>
+          <td><input name="r_{{ loop.index0 }}_id" value="{{ r.id }}" aria-label="{{ tr('plan.r_id') }} {{ loop.index }}"></td>
+          <td><select name="r_{{ loop.index0 }}_radio" aria-label="{{ tr('plan.r_radio') }} {{ loop.index }}"><option value="">—</option>{% for u in part_names %}<option value="{{ u }}" {% if u == r.radio %}selected{% endif %}>{{ u }}</option>{% endfor %}</select></td>
+          <td><select name="r_{{ loop.index0 }}_direction" aria-label="{{ tr('plan.r_direction') }} {{ loop.index }}">{% for d in directions %}<option value="{{ d }}" {% if d == r.direction %}selected{% endif %}>{{ tr('plan.direction.' + d) }}</option>{% endfor %}</select></td>
+          <td><input name="r_{{ loop.index0 }}_band" value="{{ r.band }}" size="5" aria-label="{{ tr('plan.r_band') }} {{ loop.index }}"></td>
+          <td><input name="r_{{ loop.index0 }}_service" value="{{ r.service }}" aria-label="{{ tr('plan.r_service') }} {{ loop.index }}"></td>
+          <td><input name="r_{{ loop.index0 }}_frequency_mhz" value="{{ r.frequency_mhz }}" inputmode="decimal" size="8" aria-label="{{ tr('plan.r_freq') }} {{ loop.index }}"></td>
+          <td><input name="r_{{ loop.index0 }}_bandwidth_khz" value="{{ r.bandwidth_khz }}" inputmode="decimal" size="8" aria-label="{{ tr('plan.r_bw') }} {{ loop.index }}"></td>
+          <td><select name="r_{{ loop.index0 }}_status" aria-label="{{ tr('plan.r_status') }} {{ loop.index }}">{% for s in link_states %}<option value="{{ s }}" {% if s == r.status %}selected{% endif %}>{{ tr('plan.state.' + s) }}</option>{% endfor %}</select></td>
+          <td>{% if r.id %}<input type="checkbox" name="r_{{ loop.index0 }}_remove" value="1" aria-label="{{ tr('build.remove') }} {{ r.id }}">{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('plan.save_radio') }}</button></p>{% endif %}
+  </form>
+  <p><a href="/m/{{ entry.key }}/spectrum">{{ tr('plan.see_spectrum') }}</a></p>
+</section>
+
+<section aria-labelledby="p-stations">
+  <h2 id="p-stations">4. {{ tr('plan.stations') }}</h2>
+  <form method="post" action="/m/{{ entry.key }}/plan/stations" class="panel form-wide">
+    <input type="hidden" name="token" value="{{ token }}">
+    <fieldset {% if not can_edit %}disabled{% endif %}><legend>{{ tr('plan.stations') }}</legend>
+    <div class="tablewrap"><table class="grid">
+      <thead><tr><th scope="col">{{ tr('plan.g_name') }}</th><th scope="col">{{ tr('plan.g_lat') }}</th><th scope="col">{{ tr('plan.g_lon') }}</th><th scope="col">{{ tr('plan.g_alt') }}</th><th scope="col">{{ tr('plan.g_bands') }}</th><th scope="col">{{ tr('plan.g_operator') }}</th><th scope="col">{{ tr('build.remove') }}</th></tr></thead>
+      <tbody>
+      {% for g in stations %}
+        <tr>
+          <td><input name="g_{{ loop.index0 }}_name" value="{{ g.name }}" aria-label="{{ tr('plan.g_name') }} {{ loop.index }}"></td>
+          <td><input name="g_{{ loop.index0 }}_latitude_deg" value="{{ g.latitude_deg }}" inputmode="decimal" size="8" aria-label="{{ tr('plan.g_lat') }} {{ loop.index }}"></td>
+          <td><input name="g_{{ loop.index0 }}_longitude_deg" value="{{ g.longitude_deg }}" inputmode="decimal" size="8" aria-label="{{ tr('plan.g_lon') }} {{ loop.index }}"></td>
+          <td><input name="g_{{ loop.index0 }}_altitude_m" value="{{ g.altitude_m }}" inputmode="decimal" size="6" aria-label="{{ tr('plan.g_alt') }} {{ loop.index }}"></td>
+          <td><input name="g_{{ loop.index0 }}_bands" value="{{ g.bands }}" placeholder="UHF, S" aria-label="{{ tr('plan.g_bands') }} {{ loop.index }}"></td>
+          <td><input name="g_{{ loop.index0 }}_operator" value="{{ g.operator }}" aria-label="{{ tr('plan.g_operator') }} {{ loop.index }}"></td>
+          <td>{% if g.name %}<input type="checkbox" name="g_{{ loop.index0 }}_remove" value="1" aria-label="{{ tr('build.remove') }} {{ g.name }}">{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    </fieldset>
+    {% if can_edit %}<p><button type="submit">{{ tr('plan.save_stations') }}</button></p>{% endif %}
+  </form>
+</section>
+
+<section aria-labelledby="p-findings">
+  <h2 id="p-findings">5. {{ tr('build.findings') }}</h2>
+  {% if findings %}
+  <ul class="plain">{% for f in findings %}<li>{{ badge(f.status) }} {{ f[lang] }}</li>{% endfor %}</ul>
+  {% else %}<p>{{ badge(S.MEETS) }} {{ tr('plan.no_findings') }}</p>{% endif %}
+  <p><a href="/m/{{ entry.key }}/findings">{{ tr('build.all_findings') }}</a></p>
+</section>
+{% endblock %}

@@ -418,3 +418,132 @@ def part_rows(cat, raw: dict, base) -> list[dict]:
             row["first"], row["last"] = ordered[0] is p, ordered[-1] is p
         out.append(row)
     return out
+
+
+# -- mode table, harness, radio plan, ground stations -----------------------------------------------
+DIRECTIONS = ("both", "uplink", "downlink")
+LINK_STATES = ("placeholder", "requested", "coordinated", "licensed")
+BLANK_ROWS = 2
+
+
+def units(raw: dict) -> list[str]:
+    """Designators a mode table or a harness entry can name: every part, then the payload."""
+    out = [p["designator"] for p in raw.get("parts") or []]
+    return out + (["payload"] if raw.get("payload") else [])
+
+
+def _rows(form, prefix: str, fields: tuple[str, ...], limit: int = 80) -> list[dict[str, str]]:
+    """Rows of a whole-table form (``<prefix>_<n>_<field>``), in order, without those ticked for removal or left without a first field."""
+    out = []
+    for n in range(limit):
+        if f"{prefix}_{n}_{fields[0]}" not in form:
+            break
+        row = {f: str(form.get(f"{prefix}_{n}_{f}") or "").strip() for f in fields}
+        if form.get(f"{prefix}_{n}_remove") or not row[fields[0]]:
+            continue
+        out.append(row)
+    return out
+
+
+def _unique(rows: list[dict], key: str, what: str) -> None:
+    seen = set()
+    for r in rows:
+        if r[key] in seen:
+            raise ValueError(f"{what}: '{r[key]}' is used twice")
+        seen.add(r[key])
+
+
+def update_modes(raw: dict, form) -> dict:
+    """The mode table from the grid form: one column per mode, one row per unit. An empty cell leaves the unit to its recorded load."""
+    out = copy.deepcopy(raw)
+    ops = out.setdefault("operations", {})
+    old = ops.get("modes") or {}
+    names = units(out)
+    modes: dict[str, dict] = {}
+    for n in range(40):
+        if f"mode_{n}_id" not in form:
+            break
+        mid = str(form.get(f"mode_{n}_id") or "").strip().lower().replace(" ", "_")
+        if not mid or form.get(f"mode_{n}_remove"):
+            continue
+        if mid in modes:
+            raise ValueError(f"mode '{mid}' is used twice")
+        was = old.get(str(form.get(f"mode_{n}_was") or mid)) or {}
+        mode = {k: v for k, v in was.items() if k not in ("name", "duty", "power_w")}
+        en, fr = str(form.get(f"mode_{n}_name_en") or "").strip(), str(form.get(f"mode_{n}_name_fr") or "").strip()
+        if en or fr:
+            mode["name"] = {"en": en or fr, "fr": fr or en}
+        duty = _num(form.get(f"mode_{n}_duty"))
+        if duty is not None:
+            if not 0 <= duty <= 1:
+                raise ValueError(f"mode '{mid}': the share of the orbit must be between 0 and 1")
+            kept = was.get("duty")
+            mode["duty"] = kept if isinstance(kept, dict) and kept.get("value") == duty else {"value": duty, "confidence": "assumed", "note": WEB_NOTE}
+        power = {}
+        for name in names:
+            v = _value((was.get("power_w") or {}).get(name), _num(form.get(f"power_{n}_{name}")), "W")
+            if v is not None:
+                power[name] = v
+        _set(mode, "power_w", power)
+        modes[mid] = mode
+    _set(ops, "modes", modes)
+    first = str(form.get("initial_mode") or "").strip()
+    _set(ops, "initial_mode", first if first in modes else None)
+    if not ops:
+        out.pop("operations")
+    return out
+
+
+def update_harness(raw: dict, form) -> dict:
+    out = copy.deepcopy(raw)
+    rows = _rows(form, "h", ("id", "from", "to", "port_class", "note"))
+    _unique(rows, "id", "harness")
+    known = set(units(out))
+    for r in rows:
+        for end in ("from", "to"):
+            if _end(r[end]) not in known:
+                raise ValueError(f"harness {r['id']}: '{r[end]}' is not a part of this mission")
+    _set(out, "harness", [{k: v for k, v in r.items() if v} for r in rows])
+    return out
+
+
+def update_radio(raw: dict, form) -> dict:
+    out = copy.deepcopy(raw)
+    old = {l.get("id"): l for l in out.get("radio_plan") or []}
+    rows = _rows(form, "r", ("id", "radio", "direction", "band", "service", "frequency_mhz", "bandwidth_khz", "status"))
+    _unique(rows, "id", "radio plan")
+    known = {p["designator"] for p in out.get("parts") or []}
+    links = []
+    for r in rows:
+        if r["radio"] and r["radio"] not in known:
+            raise ValueError(f"radio link {r['id']}: '{r['radio']}' is not a part of this mission")
+        was = old.get(r["id"]) or {}
+        link = {"id": r["id"], "direction": r["direction"] if r["direction"] in DIRECTIONS else "both"}
+        for key in ("radio", "band", "service"):
+            _set(link, key, r[key])
+        _set(link, "frequency_mhz", _value(was.get("frequency_mhz"), _num(r["frequency_mhz"]), "MHz"))
+        _set(link, "bandwidth_khz", _value(was.get("bandwidth_khz"), _num(r["bandwidth_khz"]), "kHz"))
+        link["status"] = r["status"] if r["status"] in LINK_STATES else "placeholder"
+        links.append(link)
+    _set(out, "radio_plan", links)
+    return out
+
+
+def update_stations(raw: dict, form) -> dict:
+    out = copy.deepcopy(raw)
+    rows = _rows(form, "g", ("name", "latitude_deg", "longitude_deg", "altitude_m", "bands", "operator"))
+    stations = []
+    for r in rows:
+        st: dict = {"name": r["name"]}
+        lat, lon = _num(r["latitude_deg"]), _num(r["longitude_deg"])
+        if lat is not None and not -90 <= lat <= 90:
+            raise ValueError(f"station {r['name']}: latitude must be between -90 and 90")
+        if lon is not None and not -180 <= lon <= 360:
+            raise ValueError(f"station {r['name']}: longitude must be between -180 and 360")
+        for key, v in (("latitude_deg", lat), ("longitude_deg", lon), ("altitude_m", _num(r["altitude_m"]))):
+            _set(st, key, v)
+        _set(st, "bands", [b.strip() for b in r["bands"].replace(";", ",").split(",") if b.strip()])
+        _set(st, "operator", r["operator"])
+        stations.append(st)
+    _set(out, "ground_stations", stations)
+    return out
